@@ -43,7 +43,8 @@
 
     <title>
       {{ page_title }}
-      {% unless page_title contains shop.name %} – {{ shop.name }}{% endunless %}
+      {% assign page_title_suffix = page_title | strip | slice: -8, 8 %}
+      {% unless page_title contains shop.name or page_title_suffix == '| DocMed' %} – {{ shop.name }}{% endunless %}
     </title>
 
     {% if page_description %}
