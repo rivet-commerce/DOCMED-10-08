@@ -66,9 +66,9 @@
   @keyframes dmsFade{from{opacity:0}to{opacity:1}}
   @media (prefers-reduced-motion:reduce){body::after{animation:none!important}}
   {%- endif -%}
-  /* Desktop: Dropdown immer mittig unter der Suche, auf großen Bildschirmen größer */
+  /* Desktop: Position wird per Script unter dem Suchfeld ausgerichtet */
   @media (min-width:990px){
-    .predictive-search.predictive-search--header{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:calc(100vw - 48px)!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+    .predictive-search.predictive-search--header{overflow:visible!important}
   }
   @media (min-width:1600px){
     .dms{max-width:calc({{ s.dm_search_width | default: 880 }}px * 1.2);grid-template-columns:340px minmax(0,1fr)}
@@ -165,3 +165,44 @@
     </ul>
   </div>
 </div>
+
+<script>
+  (function () {
+    if (window.__dmsPlace) return;
+    window.__dmsPlace = true;
+    function place() {
+      if (window.innerWidth < 990) {
+        document.querySelectorAll('.dms').forEach(function (d) { d.style.marginLeft = ''; d.style.marginRight = ''; });
+        return;
+      }
+      document.querySelectorAll('.predictive-search--header .dms').forEach(function (d) {
+        var box = d.parentElement;
+        if (!box || !d.offsetWidth) return;
+        var form = d.closest('form') || document;
+        var field = form.querySelector('.search__input');
+        if (!field) return;
+        field = field.closest('.field') || field;
+        var r = field.getBoundingClientRect();
+        var c = box.getBoundingClientRect();
+        var w = d.offsetWidth;
+        var left = r.left + r.width / 2 - w / 2;
+        left = Math.max(16, Math.min(left, window.innerWidth - 16 - w));
+        d.style.marginLeft = (left - c.left) + 'px';
+        d.style.marginRight = '0';
+      });
+    }
+    var t1, t2;
+    function soon() {
+      if (!document.querySelector('.predictive-search--header .dms')) return;
+      clearTimeout(t1); clearTimeout(t2);
+      requestAnimationFrame(place);
+      t1 = setTimeout(place, 80);
+      t2 = setTimeout(place, 400);
+    }
+    ['focusin', 'input', 'click'].forEach(function (e) { document.addEventListener(e, soon, true); });
+    window.addEventListener('resize', place);
+    document.querySelectorAll('[data-predictive-search]').forEach(function (el) {
+      new MutationObserver(soon).observe(el, { childList: true });
+    });
+  })();
+</script>
