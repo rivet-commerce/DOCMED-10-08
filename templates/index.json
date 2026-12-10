@@ -837,20 +837,20 @@
         "google_reviews_carousel_widget_block_NV3qfY": {
           "type": "shopify://apps/google-reviews/blocks/carousel-widget-block/8b378e9e-c56d-47ce-a754-feca5e0caf59",
           "settings": {
+            "variant": "carousel",
+            "themeId": "light",
+            "cardColor": "#f3f6f9",
+            "starsColor": "#fbb000",
+            "textColor": "#404040",
             "contentIndex": "1",
             "tag": "",
-            "variant": "carousel",
             "headerType_rotator": "top",
             "headerType_carousel": "top",
             "navigationType": "arrows",
             "customContentIndex": 31,
             "font": "default",
-            "themeId": "light",
             "ratingType": "stars",
             "emojiType": "0",
-            "cardColor": "#f3f6f9",
-            "starsColor": "#fbb000",
-            "textColor": "#404040",
             "transparent": 1,
             "solidShadow": false,
             "hasShadow": false,
@@ -1022,70 +1022,6 @@
         "padding_bottom": 28
       }
     },
-    "contact_form_MtCmVQ": {
-      "type": "contact-form",
-      "blocks": {
-        "text_z4NE9n": {
-          "type": "text",
-          "settings": {
-            "field_label": "",
-            "label_placeholder": "Name",
-            "required_field": false
-          }
-        },
-        "email_BBpV9b": {
-          "type": "email",
-          "settings": {
-            "field_label": "",
-            "label_placeholder": "Email",
-            "required_field": true
-          }
-        },
-        "phone_crHPYU": {
-          "type": "phone",
-          "settings": {
-            "field_label": "",
-            "label_placeholder": "Telefon",
-            "required_field": true
-          }
-        },
-        "message_YVhe7B": {
-          "type": "message",
-          "settings": {
-            "field_label": "",
-            "label_placeholder": "Ihre Nachricht...",
-            "required_field": false
-          }
-        }
-      },
-      "block_order": [
-        "text_z4NE9n",
-        "email_BBpV9b",
-        "phone_crHPYU",
-        "message_YVhe7B"
-      ],
-      "settings": {
-        "title": "Kontaktieren Sie uns!",
-        "heading_size": "h1",
-        "head_align": "left",
-        "heading_color_scheme": "scheme-77b2cfd5-6085-45ba-893c-34c1568058e1",
-        "head_space": true,
-        "description": "",
-        "description_style": "body",
-        "enable_all": "text",
-        "contact_iframe_code": "",
-        "texttitle": "<strong>Sie benötigen Hilfe ?</strong>",
-        "demotext": "Ob für den privaten oder professionellen Gebrauch – wir helfen Ihnen, die optimale Lösung zu finden. Kontaktieren Sie uns!",
-        "contacttitle": "",
-        "contsubtext": "",
-        "footer_contact_no": "",
-        "show_social": true,
-        "contactfollow": "",
-        "color_scheme": "scheme-77b2cfd5-6085-45ba-893c-34c1568058e1",
-        "padding_top": 60,
-        "padding_bottom": 60
-      }
-    },
     "1784204548fd4a1085": {
       "type": "_blocks",
       "blocks": {
@@ -1120,7 +1056,6 @@
     "text_columns_tjFfPx",
     "17914666578698ff2f",
     "featured_blog_97NRwq",
-    "contact_form_MtCmVQ",
     "1784204548fd4a1085"
   ]
 }
