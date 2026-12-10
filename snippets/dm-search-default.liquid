@@ -66,6 +66,27 @@
   @keyframes dmsFade{from{opacity:0}to{opacity:1}}
   @media (prefers-reduced-motion:reduce){body::after{animation:none!important}}
   {%- endif -%}
+  /* Desktop: Dropdown immer mittig unter der Suche, auf großen Bildschirmen größer */
+  @media (min-width:990px){
+    .predictive-search.predictive-search--header{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:calc(100vw - 48px)!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+  }
+  @media (min-width:1600px){
+    .dms{max-width:calc({{ s.dm_search_width | default: 880 }}px * 1.2);grid-template-columns:340px minmax(0,1fr)}
+    .dms__terms a{font-size:16px;padding:10px 24px}
+    .dms__label{font-size:13px;margin-left:24px;margin-right:24px}
+    .dms__cats{margin:0 24px}
+    .dms__cats a{font-size:14px;padding:7px 14px}
+    .dms__product{padding:10px 24px;gap:16px}
+    .dms__img{width:64px;height:64px}
+    .dms__vendor{font-size:13px}
+    .dms__title,.dms__price{font-size:16px}
+    .dms__col{padding:24px 0}
+  }
+  @media (min-width:2200px){
+    .dms{max-width:calc({{ s.dm_search_width | default: 880 }}px * 1.4)}
+    .dms__title,.dms__price,.dms__terms a{font-size:17px}
+    .dms__img{width:72px;height:72px}
+  }
   .dms__price--m{display:none}
   @media (max-width:749px){
     .predictive-search.predictive-search--header{padding:0!important}

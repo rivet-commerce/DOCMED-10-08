@@ -60,6 +60,19 @@
       .dms__price-wrap{display:none}
       .dms__all-btn{width:calc(100% - 32px);margin:6px 16px 8px}
     }
+    @media (min-width:1600px){
+      .dms.dms--results{grid-template-columns:340px minmax(0,1fr)!important}
+      .dms--results .dms__product{padding:10px 24px!important}
+      .dms--results .dms__img{width:64px!important;height:64px!important}
+      .dms--results .dms__cats{padding:0 24px!important}
+      .dms--results .dms__cats a{font-size:14px!important;padding:7px 14px!important}
+      .dms--results .dms__links a{padding:8px 24px;font-size:15px}
+      .dms--results .dms__all-btn{width:calc(100% - 48px)!important;margin:8px 24px 0;font-size:15px}
+      .dms__unit,.dms__compare{font-size:13px}
+    }
+    @media (min-width:2200px){
+      .dms--results .dms__img{width:72px!important;height:72px!important}
+    }
     .dms__sticky{display:none}
     @media (max-width:749px){
       .dms.dms--results{max-height:calc(100dvh - 150px)!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
