@@ -1,0 +1,143 @@
+{%- comment -%}
+  DocMed Such-Dropdown (Zustand vor dem Tippen) – Variante C
+  Aufruf im Header: {% render 'dm-search-default', section: section %}
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign terms = s.dm_search_terms | newline_to_br | split: '<br />'
+  assign cats = s.dm_search_cats
+  assign p_count = s.dm_search_count | default: 5
+  assign coll = s.dm_search_collection
+  if coll == blank
+    assign coll = settings.search_collection
+  endif
+  if coll == blank
+    assign coll = collections.all
+  endif
+-%}
+<style>
+  /* Theme-Rahmen, Hintergründe und Scrollbalken um das Dropdown entfernen */
+  .predictive-search.predictive-search--header{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:none}
+  .predictive-search.predictive-search--header::-webkit-scrollbar{display:none}
+  .predictive-search.predictive-search--header::before,.predictive-search.predictive-search--header::after{display:none!important}
+  .dms{--dms-accent:{{ s.dm_search_accent | default: '#1f5fbf' }};--dms-text:#10213a;--dms-muted:#4d5b6c;--dms-line:#e3e9f2;--dms-chip:#f1f4f8;
+    max-width:{{ s.dm_search_width | default: 880 }}px;margin:8px auto 0;background:#fff;color:var(--dms-text);border-radius:16px;box-shadow:0 24px 48px rgba(16,33,58,.18);
+    display:grid;grid-template-columns:300px minmax(0,1fr);width:100%;text-align:left;overflow:hidden}
+  .dms *{box-sizing:border-box}
+  .dms__col{padding:20px 0}
+  .dms__col--left{border-right:1px solid var(--dms-line)}
+  .dms__label{margin:0 20px 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dms-muted)}
+  .dms__terms{margin:0 0 16px;padding:0;list-style:none}
+  .dms__terms a{display:flex;align-items:center;gap:12px;padding:8px 20px;font-size:15px;color:var(--dms-text);text-decoration:none}
+  .dms__terms a:hover,.dms__terms a:focus-visible{background:var(--dms-chip)}
+  .dms__terms svg{flex:none;width:16px;height:16px;color:#6b7785}
+  .dms__cats{display:flex;flex-wrap:wrap;gap:8px;margin:0 20px;padding:0;list-style:none}
+  .dms__cats a{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--dms-chip);font-size:13px;font-weight:500;color:var(--dms-text);text-decoration:none;white-space:nowrap}
+  .dms__cats a:hover,.dms__cats a:focus-visible{background:var(--dms-accent);color:#fff}
+  .dms__products{margin:0;padding:0;list-style:none}
+  .dms__product{display:flex;align-items:center;gap:14px;padding:8px 20px;color:var(--dms-text);text-decoration:none}
+  .dms__product:hover,.dms__product:focus-visible{background:var(--dms-chip)}
+  .dms__img{flex:none;width:52px;height:52px;border-radius:8px;background:var(--dms-chip);overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .dms__img img{width:100%;height:100%;object-fit:contain;background:#fff}
+  .dms__info{flex:1 1 auto;min-width:0}
+  .dms__vendor{display:block;font-size:12px;color:#6b7785;line-height:1.3}
+  .dms__title{display:block;font-size:14px;font-weight:600;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dms__price{flex:none;font-size:14px;font-weight:700}
+  .dms__all{display:block;margin:8px 20px 0;padding-top:12px;border-top:1px solid var(--dms-line);font-size:14px;font-weight:600;color:var(--dms-accent);text-decoration:none}
+  .dms__all:hover{text-decoration:underline}
+
+  {%- if s.dm_search_backdrop -%}
+  /* Milchiger, unscharfer Hintergrund, solange die Suche offen ist */
+  body:has(.default--search:not(.hidden))::after,
+  body:has(predictive-search[open])::after,
+  body.psearch-hidden::after{
+    content:'';position:fixed;inset:0;z-index:20;pointer-events:none;
+    background:rgba(255,255,255,{{ s.dm_search_tint | default: 55 | divided_by: 100.0 }});
+    -webkit-backdrop-filter:blur({{ s.dm_search_blur | default: 8 }}px);backdrop-filter:blur({{ s.dm_search_blur | default: 8 }}px);
+    animation:dmsFade .2s ease}
+  body:has(.default--search:not(.hidden)) .section-header,
+  body:has(predictive-search[open]) .section-header,
+  body.psearch-hidden .section-header{position:relative;z-index:21}
+  body:has(.default--search:not(.hidden)) .section-header.shopify-section-header-sticky,
+  body:has(predictive-search[open]) .section-header.shopify-section-header-sticky{position:sticky}
+  .psearch-hidden:before{background:transparent!important}
+  @keyframes dmsFade{from{opacity:0}to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){body::after{animation:none!important}}
+  {%- endif -%}
+  .dms__price--m{display:none}
+  @media (max-width:749px){
+    .dms{grid-template-columns:minmax(0,1fr);width:100%;max-width:100%;margin:6px 0 0;border-radius:14px;box-shadow:none;border:1px solid var(--dms-line);max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+    .dms__col{padding:14px 0 6px;min-width:0}
+    .dms__col--left{border-right:0;border-bottom:1px solid var(--dms-line);display:flex;flex-direction:column;gap:12px;padding-bottom:14px}
+    .dms__label{margin:0 16px 8px;font-size:11px}
+    /* Suchbegriffe + Kategorien als kompakte, wischbare Chips */
+    .dms__terms,.dms__cats{display:flex;flex-wrap:nowrap;gap:8px;margin:0;padding:0 16px 2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .dms__terms::-webkit-scrollbar,.dms__cats::-webkit-scrollbar{display:none}
+    .dms__terms li,.dms__cats li{flex:none}
+    .dms__terms a{gap:6px;padding:7px 12px;border-radius:999px;background:var(--dms-chip);font-size:13px;font-weight:500;white-space:nowrap;border:0}
+    .dms__terms svg{width:14px;height:14px}
+    .dms__cats a{padding:7px 12px}
+    /* Produkte: Titel 2-zeilig, Preis darunter */
+    .dms__product{align-items:flex-start;gap:12px;padding:8px 16px}
+    .dms__img{width:48px;height:48px}
+    .dms__info{display:flex;flex-direction:column}
+    .dms__vendor{font-size:11px}
+    .dms__title{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:14px}
+    .dms__price{order:3;margin-top:2px}
+    .dms__product .dms__price{display:none}
+    .dms__price--m{display:block;font-size:14px;font-weight:700;margin-top:2px}
+    .dms__all{margin:6px 16px 8px;padding-top:12px}
+  }
+</style>
+
+<div class="dms">
+  <div class="dms__col dms__col--left">
+    {%- if s.dm_search_terms != blank -%}
+      <div class="dms__terms-wrap">
+        <p class="dms__label">{{ s.dm_search_terms_heading }}</p>
+        <ul class="dms__terms">
+          {%- for line in terms -%}
+            {%- assign term = line | strip -%}
+            {%- if term != blank -%}
+              <li><a href="{{ routes.search_url }}?q={{ term | url_encode }}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>{{ term }}</a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    {%- if cats != blank and cats.size > 0 -%}
+      <div class="dms__cats-wrap">
+        <p class="dms__label">{{ s.dm_search_cats_heading }}</p>
+        <ul class="dms__cats">
+          {%- for c in cats -%}
+            <li><a href="{{ c.url }}">{{ c.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="dms__col">
+    <p class="dms__label">{{ s.dm_search_products_heading }}</p>
+    <ul class="dms__products">
+      {%- for product in coll.products limit: p_count -%}
+        <li>
+          <a class="dms__product" href="{{ product.url }}">
+            <span class="dms__img">
+              {%- if product.featured_image -%}
+                {{ product.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', width: 52, height: 52, alt: product.featured_image.alt | default: product.title }}
+              {%- endif -%}
+            </span>
+            <span class="dms__info">
+              {%- if s.dm_search_show_vendor and product.vendor != blank -%}<span class="dms__vendor">{{ product.vendor }}</span>{%- endif -%}
+              <span class="dms__title">{{ product.title }}</span>
+              <span class="dms__price--m">{{ product.price | money }}</span>
+            </span>
+            <span class="dms__price">{{ product.price | money }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
