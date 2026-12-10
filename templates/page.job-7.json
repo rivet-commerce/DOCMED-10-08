@@ -114,127 +114,81 @@
         "bg": "#ffffff",
         "head_bg": "#f5f7fb",
         "soft_bg": "#f5f7fb",
-        "tint": "#F1FAFB",
+        "tint": "#f1fafb",
         "border": "#e3e9f2",
-        "accent": "#7FC7CF",
+        "accent": "#7fc7cf",
         "btn_text": "#ffffff",
-        "text_color": "#1D2E40",
-        "muted": "#1D2E40"
+        "text_color": "#1d2e40",
+        "muted": "#1d2e40"
       }
     },
-    "about_comapny_XXzEzD": {
-      "type": "about_comapny",
-      "name": "About Company",
-      "settings": {
-        "eyebrow": "Karriere bei DocMed",
-        "heading": "Gestalten Sie die Zukunft des E-Commerce im Gesundheitswesen",
-        "heading_tag": "h2",
-        "text": "<p>Als schnell wachsendes E-Commerce-Unternehmen für <strong>Medizin und Pharma</strong> suchen wir Menschen, die mit uns wachsen möchten – mit <strong>Verantwortung</strong>, eigenen <strong>Ideen</strong> und Raum für fachliche wie persönliche Entwicklung.</p><p>Unsere Teams verbindet Offenheit, Motivation und der Wille, wirklich etwas zu bewegen.</p>",
-        "tags_label": "",
-        "show_card": true,
-        "card_title": "Keine passende Stelle dabei?",
-        "card_text": "<p>Senden Sie uns Ihre Initiativbewerbung mit Lebenslauf – wir melden uns bei Ihnen.</p>",
-        "btn_label": "Initiativ bewerben",
-        "email": "bewerbung@docmed.de",
-        "btn_link": "",
-        "show_email": true,
-        "card_position": "right",
-        "card_first_mobile": false,
-        "max_width": 1500,
-        "pt": 72,
-        "pb": 72,
-        "px": 20,
-        "col_gap": 48,
-        "card_width": 400,
-        "v_align": "center",
-        "h_size": 36,
-        "body_size": 17,
-        "radius": 18,
-        "pt_m": 40,
-        "pb_m": 40,
-        "px_m": 20,
-        "h_size_m": 26,
-        "body_size_m": 16,
-        "bg": "#ffffff",
-        "text_color": "#10213a",
-        "muted": "#3d4b5c",
-        "accent": "#1f5fbf",
-        "btn_text": "#ffffff",
-        "tag_bg": "#e8effa",
-        "card_bg": "#f5f7fb",
-        "card_border": "#e3e9f2",
-        "icon_bg": "#ffffff"
-      }
-    },
-    "contact_form_jqGVW4": {
-      "type": "contact-form",
+    "dm_about_teaser_ghz99x": {
+      "type": "dm-about-teaser",
       "blocks": {
-        "text_bAFdFL": {
-          "type": "text",
+        "fact_Xwf9GT": {
+          "type": "fact",
           "settings": {
-            "field_label": "",
-            "label_placeholder": "Name",
-            "required_field": false
+            "icon": "pin",
+            "text": "Sitz in Bochum"
           }
         },
-        "email_ggFBBi": {
-          "type": "email",
+        "fact_WmtDii": {
+          "type": "fact",
           "settings": {
-            "field_label": "",
-            "label_placeholder": "Email",
-            "required_field": true
+            "icon": "globe",
+            "text": "Kunden in über 50 Ländern"
           }
         },
-        "phone_rwJbEd": {
-          "type": "phone",
+        "fact_QbkPxa": {
+          "type": "fact",
           "settings": {
-            "field_label": "",
-            "label_placeholder": "Telefon",
-            "required_field": true
-          }
-        },
-        "message_yED6GK": {
-          "type": "message",
-          "settings": {
-            "field_label": "",
-            "label_placeholder": "Ihre Nachricht...",
-            "required_field": false
+            "icon": "users",
+            "text": "B2B & B2C"
           }
         }
       },
       "block_order": [
-        "text_bAFdFL",
-        "email_ggFBBi",
-        "phone_rwJbEd",
-        "message_yED6GK"
+        "fact_Xwf9GT",
+        "fact_WmtDii",
+        "fact_QbkPxa"
       ],
+      "name": "DocMed Über uns Teaser",
       "settings": {
-        "title": "",
-        "heading_size": "h0",
-        "head_align": "left",
-        "heading_color_scheme": "",
-        "head_space": true,
-        "description": "",
-        "description_style": "body",
-        "enable_all": "text",
-        "contact_iframe_code": "",
-        "texttitle": "<strong>Sie benötigen Hilfe ?</strong>",
-        "demotext": "Ob für den privaten oder professionellen Gebrauch – wir helfen Ihnen, die optimale Lösung zu finden. Kontaktieren Sie uns!",
-        "contacttitle": "",
-        "contsubtext": "",
-        "footer_contact_no": "<p><strong>0234 - 357 905 59</strong></p>",
-        "show_social": true,
-        "contactfollow": "",
-        "color_scheme": "",
-        "padding_top": 60,
-        "padding_bottom": 60
+        "layout": "banner",
+        "scheme": "light",
+        "eyebrow": "Über DocMed",
+        "heading": "Lernen Sie uns kennen",
+        "text": "<p>DocMed ist ein mittelständisches E-Commerce-Unternehmen aus Bochum. Wir liefern pharmazeutische und medizinische Produkte an Geschäfts- und Privatkunden in über 50 Ländern.</p>",
+        "btn_label": "Mehr über uns",
+        "btn_url": "",
+        "btn_style": "filled",
+        "image_position": "left",
+        "ratio": "4 / 3",
+        "max_width": 1500,
+        "pt": 64,
+        "pb": 64,
+        "px": 20,
+        "col_gap": 64,
+        "h_size": 38,
+        "radius": 16,
+        "pt_m": 40,
+        "pb_m": 40,
+        "px_m": 20,
+        "h_size_m": 26,
+        "bg": "#ffffff",
+        "text_color": "#1D2E40",
+        "muted": "#1D2E40",
+        "accent": "#7FC7CF",
+        "box_bg": "#f5f7fb",
+        "box_border": "#e3e9f2",
+        "section_bg": "#ffffff",
+        "dark_bg": "#10213a"
       }
     }
   },
   "order": [
     "main",
     "jobs_section_AbdEH9",
-    "about_comapny_XXzEzD",
-    "contact_form_jqGVW4"
+    "dm_about_teaser_ghz99x"
   ]
 }
