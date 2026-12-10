@@ -23,6 +23,43 @@
     },
     "jobs_section_3J6Ypi": {
       "type": "jobs_section",
+      "blocks": {
+        "list_izgy8n": {
+          "type": "list",
+          "settings": {
+            "title": "Aufgaben",
+            "icon": "tasks",
+            "text": "",
+            "items": "Identifikation und Bewertung neuer Geschäftsmöglichkeiten, Märkte und Expansionspotenziale (national & international).\n\nEntwicklung und Umsetzung strategischer Wachstumsinitiativen im Einklang mit der Unternehmensstrategie.\n\nAufbau und Pflege langfristiger Beziehungen zu Herstellern, Lieferanten und strategischen Partnern.\n\nVerhandlung kommerzieller Konditionen sowie Begleitung des Onboardings neuer Marken und Produktportfolios.\n\nIdentifikation von Potenzialen zur Erweiterung unseres Produktportfolios, einschließlich neuer Kategorien oder Eigenmarkenansätze.\n\nAnalyse von Markt- und Verkaufsdaten zur gezielten Steigerung von Umsatz und Profitabilität.\n\nEnge Zusammenarbeit mit E-Commerce, Marketing, Einkauf und Logistik zur erfolgreichen Umsetzung von Wachstumsprojekten.\n\nErstellung von Business Cases, Forecasts und strategischen Entscheidungsvorlagen für die Geschäftsleitung.",
+            "columns": "2"
+          }
+        },
+        "list_YYcb9w": {
+          "type": "list",
+          "settings": {
+            "title": "Qualifikation",
+            "icon": "profile",
+            "text": "",
+            "items": "Abgeschlossenes Studium im Bereich BWL, Wirtschaftswissenschaften, Management oder eine vergleichbare Qualifikation\n\nMehrjährige Erfahrung im Business Development, in einer kommerziellen\nStrategieposition oder in einer vergleichbaren wachstumsorientierten Rolle\n\nAusgeprägtes strategisches und analytisches Denkvermögen\n\nUnternehmerische Denkweise mit Hands-on-Mentalität\n\nVerhandlungssichere Kommunikationsfähigkeiten\n\nDeutsch auf muttersprachlichem Niveau sowie verhandlungssicheres Englisch\n\nSicherer Umgang mit MS Office",
+            "columns": "2"
+          }
+        },
+        "list_hNn8NM": {
+          "type": "list",
+          "settings": {
+            "title": "Benefits",
+            "icon": "chart",
+            "text": "",
+            "items": "ine Schlüsselposition mit direktem Einfluss auf das Unternehmenswachstum\nHohen Gestaltungsspielraum und strategische Verantwortung\nDirekte Zusammenarbeit mit der Geschäftsleitung und kurze Entscheidungswege\nKlare Entwicklungsperspektiven in einem dynamisch wachsenden Unternehmen\nFlexible Arbeitszeiten\nModernes Arbeitsumfeld in Bochum\nEin motiviertes und ambitioniertes Team im Gesundheits-E-Commerce",
+            "columns": "2"
+          }
+        }
+      },
+      "block_order": [
+        "list_izgy8n",
+        "list_YYcb9w",
+        "list_hNn8NM"
+      ],
       "name": "Job Detail",
       "settings": {
         "back_label": "Alle offenen Stellen",
@@ -42,7 +79,7 @@
         "salary_text": "",
         "intro_heading": "Du willst Wachstum nicht nur begleiten, sondern aktiv gestalten? ",
         "intro_text": "<p>DocMed ist ein mittelständisches E-Commerce-Unternehmen mit Sitz in Bochum und gehört zu den schnell wachsenden Anbietern pharmazeutischer und medizinischer Produkte. Wir machen hochwertige Produkte für B2B- und B2C-Kunden in über 50 Ländern einfach und zuverlässig zugänglich.</p><p>Wir suchen motivierte Talente und erfahrene Branchenprofis, die unsere Vision teilen und mit uns wachsen wollen.</p>",
-        "highlight": "Werden Sie Teil der DocMed-Familie und gestalten Sie die Zukunft aktiv mit!",
+        "highlight": "",
         "email": "bewerbung@docmed.de",
         "apply_heading": "Jetzt bewerben",
         "apply_text": "<p>Senden Sie uns Ihre Bewerbung mit Lebenslauf und Zeugnissen per E-Mail. Wir melden uns schnellstmöglich bei Ihnen.</p>",
@@ -79,10 +116,10 @@
         "soft_bg": "#f5f7fb",
         "tint": "#e8effa",
         "border": "#e3e9f2",
-        "accent": "#7FC7CF",
+        "accent": "#7fc7cf",
         "btn_text": "#ffffff",
-        "text_color": "#1D2E40",
-        "muted": "#1D2E40"
+        "text_color": "#1d2e40",
+        "muted": "#1d2e40"
       }
     }
   },
