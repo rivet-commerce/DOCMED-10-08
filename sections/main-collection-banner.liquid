@@ -1,230 +1,189 @@
-{% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
-{{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
-  <div class="section-{{ section.id }}-padding collection-hero {% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %}">
-    <div class="collection-hero__inner {% if section.settings.hero_layout == 'overlay' %}chero-overlay {% else %}chero-column {% endif %} {% unless section.settings.show_collection_image or section.settings.def_image or collection.metafields.custom.collection_image %} chero-column{% endunless %}">
-      <div class="collection-hero__text-wrapper page-width">
-        <h1 class="collection-hero__title">
-          <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
-          {{- collection.title | escape -}}
-        </h1>
-        {%- if section.settings.show_collection_description and collection.description != blank -%}
-          <div class="collection-hero__description rte">{{ collection.description }}</div>
-        {%- endif -%}
-      </div>
-      <div class="collection-hero__image-wrapper">
-        {%- if collection.metafields.custom.collection_image -%}
-          <div class="collection-hero__image-container media gradient">
-            <img
-              srcset="
-                {%- if collection.metafields.custom.collection_image.width >= 165 -%}{{ collection.metafields.custom.collection_image | image_url: width: 165 }} 165w,{%- endif -%}
-                {%- if collection.metafields.custom.collection_image.width >= 360 -%}{{ collection.metafields.custom.collection_image | image_url: width: 360 }} 360w,{%- endif -%}
-                {%- if collection.metafields.custom.collection_image.width >= 535 -%}{{ collection.metafields.custom.collection_image | image_url: width: 535 }} 535w,{%- endif -%}
-                {%- if collection.metafields.custom.collection_image.width >= 750 -%}{{ collection.metafields.custom.collection_image | image_url: width: 750 }} 750w,{%- endif -%}
-                {%- if collection.metafields.custom.collection_image.width >= 1070 -%}{{ collection.metafields.custom.collection_image | image_url: width: 1070 }} 1070w,{%- endif -%}
-                {%- if collection.metafields.custom.collection_image.width >= 1500 -%}{{ collection.metafields.custom.collection_image | image_url: width: 1500 }} 1500w,{%- endif -%}
-                {%- if collection.metafields.custom.collection_image.width >= 1800 -%}{{ collection.metafields.custom.collection_image | image_url: width: 2000 }} 1500w,{%- endif -%}
-                {%- if collection.metafields.custom.collection_image.width >= 2200 -%}{{ collection.metafields.custom.collection_image | image_url: width: 2200 }} 2200w,{%- endif -%}
-                {%- if collection.metafields.custom.collection_image.width >= 3000 -%}{{ collection.metafields.custom.collection_image | image_url: width: 3000 }} 3000w,{%- endif -%}
-                {{ collection.metafields.custom.collection_image | image_url }} {{ collection.metafields.custom.collection_image.width }}w"
-              src="{{ collection.metafields.custom.collection_image | image_url: width: 2000 }}"
-              sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 10 }}px, (min-width: 768px) calc(70vw - 10px), calc(50vw - 10px)"
-              alt=""
-              width="{{ collection.metafields.custom.collection_image.width }}"
-              height="{{ collection.metafields.custom.collection_image.height }}"
-            >
-          </div> 
-        {%- elsif section.settings.def_image -%}
-          <div class="collection-hero__image-container media gradient">
-            <img
-              srcset="
-                {%- if section.settings.def_image.width >= 165 -%}{{ section.settings.def_image | image_url: width: 165 }} 165w,{%- endif -%}
-                {%- if section.settings.def_image.width >= 360 -%}{{ section.settings.def_image | image_url: width: 360 }} 360w,{%- endif -%}
-                {%- if section.settings.def_image.width >= 535 -%}{{ section.settings.def_image | image_url: width: 535 }} 535w,{%- endif -%}
-                {%- if section.settings.def_image.width >= 750 -%}{{ section.settings.def_image | image_url: width: 750 }} 750w,{%- endif -%}
-                {%- if section.settings.def_image.width >= 1070 -%}{{ section.settings.def_image | image_url: width: 1070 }} 1070w,{%- endif -%}
-                {%- if section.settings.def_image.width >= 1500 -%}{{ section.settings.def_image | image_url: width: 1500 }} 1500w,{%- endif -%}
-                {%- if section.settings.def_image.width >= 1800 -%}{{ section.settings.def_image | image_url: width: 2000 }} 1500w,{%- endif -%}
-                {%- if section.settings.def_image.width >= 2200 -%}{{ section.settings.def_image | image_url: width: 2200 }} 2200w,{%- endif -%}
-                {%- if section.settings.def_image.width >= 3000 -%}{{ section.settings.def_image | image_url: width: 3000 }} 3000w,{%- endif -%}
-                {{ section.settings.def_image | image_url }} {{ section.settings.def_image.width }}w"
-              src="{{ section.settings.def_image | image_url: width: 2000 }}"
-              sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 10 }}px, (min-width: 768px) calc(70vw - 10px), calc(50vw - 10px)"
-              alt=""
-              width="{{ section.settings.def_image.width }}"
-              height="{{ section.settings.def_image.height }}"
-            >
-          </div>
-        {%- elsif section.settings.show_collection_image-%}
-          {% if collection.featured_image != blank %}
-            <div class="collection-hero__image-container media gradient">
-              <img
-                srcset="
-                  {%- if collection.featured_image.width >= 165 -%}{{ collection.featured_image | image_url: width: 165 }} 165w,{%- endif -%}
-                  {%- if collection.featured_image.width >= 360 -%}{{ collection.featured_image | image_url: width: 360 }} 360w,{%- endif -%}
-                  {%- if collection.featured_image.width >= 535 -%}{{ collection.featured_image | image_url: width: 535 }} 535w,{%- endif -%}
-                  {%- if collection.featured_image.width >= 750 -%}{{ collection.featured_image | image_url: width: 750 }} 750w,{%- endif -%}
-                  {%- if collection.featured_image.width >= 1070 -%}{{ collection.featured_image | image_url: width: 1070 }} 1070w,{%- endif -%}
-                  {%- if collection.featured_image.width >= 1500 -%}{{ collection.featured_image | image_url: width: 1500 }} 1500w,{%- endif -%}
-                  {%- if collection.featured_image.width >= 1800 -%}{{ collection.featured_image | image_url: width: 2000 }} 1500w,{%- endif -%}
-                  {%- if collection.featured_image.width >= 2200 -%}{{ collection.featured_image | image_url: width: 2200 }} 2200w,{%- endif -%}
-                  {%- if collection.featured_image.width >= 3000 -%}{{ collection.featured_image | image_url: width: 3000 }} 3000w,{%- endif -%}
-                  {{ collection.featured_image | image_url }} {{ collection.featured_image.width }}w
-                "
-                src="{{ collection.featured_image | image_url: width: 2000 }}"
-                sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 10 | divided_by: 2 }}px, (min-width: 768px) calc(70vw - 10px), calc(50vw - 10px)"
-                alt=""
-                width="{{ collection.featured_image.width }}"
-                height="{{ collection.featured_image.height }}"
-              >
-            </div>
-            {% endif %}
-        {%- endif -%}
-      </div>
-    </div>
-  </div>
+{%- comment -%}
+  DocMed Kollektions-Kopfbereich
+  Metafelder (Kollektionen):
+  - custom.collection_intro-text (Mehrzeiliger Text oder Rich Text) – Text unter dem Titel
+  - custom.subcollections     (Liste: Kollektion)               – Buttons zu Unterkategorien
+  - custom.parent_collection  (Kollektion, optional)            – Zwischenstufe in den Brotkrumen
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign sid = '#dm-coll-' | append: section.id
+  assign mf = collection.metafields.custom
+  assign intro = mf['collection_intro-text']
+  assign subs = mf.subcollections.value
+  assign parent = mf.parent_collection.value
+  assign has_intro = false
+  if intro != blank
+    assign has_intro = true
+  elsif s.fallback_description and collection.description != blank
+    assign has_intro = true
+  endif
+-%}
 {%- style -%}
-.collection-hero__inner {
-  text-align: {{ section.settings.content_alignment }};
-}
-.chero-overlay::before {
-  background: {{ section.settings.coll_bgcolor }};
-}
-.chero-overlay::before {
-  opacity: {{ section.settings.coll_overlay | divided_by: 100.0 }};
-}
-.collection-hero .breadcrumb_colmun,.collection-hero .breadcrumb_colmun a,
-.collection-hero .collection-hero__title,.collection-hero .collection-hero__description,.collection-hero .collection-hero__description p,
-.collection-hero__description a,.collection-hero__description > *{
-  color: {{ section.settings.coll_color }};
-}
-.collection-hero .breadcrumb_colmun svg{
-  fill: {{ section.settings.coll_color }};
-}
-.section-{{ section.id }}-padding {
-  padding-top: {{ section.settings.padding_top }}px;
-  padding-bottom: {{ section.settings.padding_bottom }}px;
-}
-@media screen and (max-width: 991px) {
-  .section-{{ section.id }}-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
+  {{ sid }}{
+    --dc-bg:{{ s.bg }};--dc-text:{{ s.text_color }};--dc-muted:{{ s.muted }};--dc-line:{{ s.border }};--dc-pill-bg:{{ s.pill_bg }};--dc-accent:{{ s.accent }};
+    --dc-max:{{ s.max_width }}px;--dc-px:{{ s.px }}px;--dc-px-m:{{ s.px_m }}px;
+    --dc-pt:{{ s.pt }}px;--dc-pb:{{ s.pb }}px;--dc-pt-m:{{ s.pt_m }}px;--dc-pb-m:{{ s.pb_m }}px;
+    --dc-h1:{{ s.h1_size }}px;--dc-h1-m:{{ s.h1_size_m }}px;--dc-body:{{ s.body_size }}px;--dc-body-m:{{ s.body_size_m }}px;--dc-text-w:{{ s.text_width }}px;
+    background:var(--dc-bg);color:var(--dc-text);padding:var(--dc-pt) var(--dc-px) var(--dc-pb);
+    {%- if s.show_border -%}border-bottom:1px solid var(--dc-line);{%- endif -%}
   }
-}
-@media screen and (max-width: 767px) {
-    .collection-hero--with-image .collection-hero__inner {
-      padding-bottom: calc({{ settings.media_shadow_vertical_offset | at_least: 0 }}px + 2rem);
-    }
+  {{ sid }} *{box-sizing:border-box}
+  {{ sid }} .dc-wrap{max-width:var(--dc-max);margin:0 auto;text-align:{{ s.align }}}
+  {{ sid }} .dc-crumbs{margin:0 0 18px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--dc-muted){% if s.align == 'center' %};justify-content:center{% endif %}}
+  {{ sid }} .dc-crumbs li{display:flex;align-items:center;gap:6px}
+  {{ sid }} .dc-crumbs li + li::before{content:'›';color:var(--dc-muted)}
+  {{ sid }} .dc-crumbs a{color:var(--dc-muted);text-decoration:none}
+  {{ sid }} .dc-crumbs a:hover{color:var(--dc-text);text-decoration:underline}
+  {{ sid }} .dc-crumbs [aria-current]{color:var(--dc-text);font-weight:600}
+  {{ sid }} .dc-title{margin:0 0 12px;font-size:var(--dc-h1);line-height:1.15;color:var(--dc-text)}
+  {{ sid }} .dc-intro{max-width:var(--dc-text-w);font-size:var(--dc-body);line-height:1.6;color:var(--dc-muted){% if s.align == 'center' %};margin-left:auto;margin-right:auto{% endif %}}
+  {{ sid }} .dc-intro p{margin:0 0 10px}
+  {{ sid }} .dc-intro p:last-child{margin:0}
+  {{ sid }} .dc-intro a{color:var(--dc-accent)}
+  {{ sid }} .dc-intro strong{color:var(--dc-text)}
+  {{ sid }} .dc-pills{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none{% if s.align == 'center' %};justify-content:center{% endif %}}
+  {{ sid }} .dc-pills a{display:inline-block;padding:8px 16px;border-radius:999px;background:var(--dc-pill-bg);border:1px solid var(--dc-line);font-size:14px;font-weight:600;line-height:1.3;color:var(--dc-text);text-decoration:none;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+  {{ sid }} .dc-pills a:hover,{{ sid }} .dc-pills a:focus-visible{background:var(--dc-accent);border-color:var(--dc-accent);color:#fff}
+  @media (max-width:749px){
+    {{ sid }}{padding:var(--dc-pt-m) var(--dc-px-m) var(--dc-pb-m)}
+    {{ sid }} .dc-crumbs{font-size:12px;margin-bottom:12px}
+    {{ sid }} .dc-title{font-size:var(--dc-h1-m);margin-bottom:8px}
+    {{ sid }} .dc-intro{font-size:var(--dc-body-m);line-height:1.55}
+    {{ sid }} .dc-pills{flex-wrap:nowrap;overflow-x:auto;margin:16px calc(var(--dc-px-m) * -1) 0;padding:0 var(--dc-px-m) 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch{% if s.align == 'center' %};justify-content:flex-start{% endif %}}
+    {{ sid }} .dc-pills::-webkit-scrollbar{display:none}
+    {{ sid }} .dc-pills li{flex:none}
+    {{ sid }} .dc-pills a{font-size:13px;padding:7px 14px}
   }
+  @media (prefers-reduced-motion:reduce){ {{ sid }} *{transition:none!important} }
 {%- endstyle -%}
+
+<section id="dm-coll-{{ section.id }}" class="dc collection-hero" aria-labelledby="dc-title-{{ section.id }}">
+  <div class="dc-wrap">
+    {%- if s.show_breadcrumbs -%}
+      <nav aria-label="Breadcrumb">
+        <ol class="dc-crumbs">
+          <li><a href="{{ routes.root_url }}">{{ s.home_label }}</a></li>
+          {%- if parent != blank -%}<li><a href="{{ parent.url }}">{{ parent.title | escape }}</a></li>{%- endif -%}
+          <li><span aria-current="page">{{ collection.title | escape }}</span></li>
+        </ol>
+      </nav>
+    {%- endif -%}
+
+    <h1 id="dc-title-{{ section.id }}" class="dc-title h1">{{ collection.title | escape }}</h1>
+
+    {%- if has_intro -%}
+      <div class="dc-intro rte">
+        {%- if intro != blank -%}
+          {{ intro | metafield_tag }}
+        {%- else -%}
+          {{ collection.description }}
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if s.show_pills and subs != blank and subs.size > 0 -%}
+      <ul class="dc-pills" aria-label="{{ s.pills_label | escape }}">
+        {%- for c in subs -%}
+          <li><a href="{{ c.url }}">{{ c.title | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{%- if s.schema_enabled -%}
+  {%- liquid
+    assign base = request.origin
+    assign intro_text = ''
+    if intro != blank
+      assign intro_text = intro | metafield_text | strip_newlines | strip
+    elsif collection.description != blank
+      assign intro_text = collection.description | strip_html | strip_newlines | strip
+    endif
+  -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": {{ base | append: collection.url | append: '#collection' | json }},
+        "url": {{ base | append: collection.url | json }},
+        "name": {{ collection.title | json }},
+        {%- if intro_text != blank %}"description": {{ intro_text | truncate: 300 | json }},{% endif %}
+        "inLanguage": {{ request.locale.iso_code | json }},
+        "isPartOf": { "@type": "WebSite", "name": {{ shop.name | json }}, "url": {{ base | json }} },
+        "breadcrumb": { "@id": {{ base | append: collection.url | append: '#breadcrumb' | json }} },
+        "mainEntity": {
+          "@type": "ItemList",
+          "numberOfItems": {{ collection.products_count }},
+          "itemListElement": [
+            {%- for product in collection.products limit: 20 -%}
+              { "@type": "ListItem", "position": {{ forloop.index }}, "url": {{ base | append: product.url | json }}, "name": {{ product.title | json }} }{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          ]
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": {{ base | append: collection.url | append: '#breadcrumb' | json }},
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": {{ s.home_label | json }}, "item": {{ base | append: routes.root_url | json }} },
+          {%- if parent != blank -%}
+          { "@type": "ListItem", "position": 2, "name": {{ parent.title | json }}, "item": {{ base | append: parent.url | json }} },
+          { "@type": "ListItem", "position": 3, "name": {{ collection.title | json }}, "item": {{ base | append: collection.url | json }} }
+          {%- else -%}
+          { "@type": "ListItem", "position": 2, "name": {{ collection.title | json }}, "item": {{ base | append: collection.url | json }} }
+          {%- endif -%}
+        ]
+      }
+    ]
+  }
+  </script>
+{%- endif -%}
+
 {% schema %}
 {
-  "name": "t:sections.main-collection-banner.name",
+  "name": "DocMed Kollektion Kopf",
   "class": "section",
   "settings": [
-    {
-      "type": "paragraph",
-      "content": "t:sections.main-collection-banner.settings.paragraph.content"
-    },
-    {
-      "type": "image_picker",
-      "id": "def_image",
-      "label": "t:sections.main-collection-banner.settings.show_def_image.label"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_collection_image",
-      "default": false,
-      "label": "t:sections.main-collection-banner.settings.show_collection_image.label",
-      "info": "t:sections.main-collection-banner.settings.show_collection_image.info"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_collection_description",
-      "default": true,
-      "label": "t:sections.main-collection-banner.settings.show_collection_description.label"
-    },
-    {
-      "type": "select",
-      "id": "content_alignment",
-      "options": [
-        {
-          "value": "left",
-          "label": "t:sections.image-banner.settings.desktop_content_alignment.options__1.label"
-        },
-        {
-          "value": "center",
-          "label": "t:sections.image-banner.settings.desktop_content_alignment.options__2.label"
-        },
-        {
-          "value": "right",
-          "label": "t:sections.image-banner.settings.desktop_content_alignment.options__3.label"
-        }
-      ],
-      "default": "center",
-      "label": "t:sections.multicolumn.settings.column_alignment.label"
-    },
-    {
-      "type": "select",
-      "id": "hero_layout",
-      "options": [
-        {
-          "value": "column",
-          "label": "t:sections.main-collection-banner.settings.hero_layout.options__1.label"
-        },
-        {
-          "value": "overlay",
-          "label": "t:sections.main-collection-banner.settings.hero_layout.options__2.label"
-        }
-      ],
-      "default": "overlay",
-      "label": "t:sections.main-collection-banner.settings.hero_layout.label"
-    },
-    {
-      "type": "color",
-      "id": "coll_bgcolor",
-      "label": "t:sections.main-collection-banner.settings.bg_color.label",
-      "default": "#000"
-    },
-    {
-      "type": "color",
-      "id": "coll_color",
-      "label": "t:sections.main-collection-banner.settings.banner_text.label",
-      "default": "#fff"
-    },
-    {
-      "type": "range",
-      "id": "coll_overlay",
-      "min": 1,
-      "max": 100,
-      "step": 1,
-      "default": 50,
-      "unit": "%",
-      "label": "t:sections.main-collection-banner.settings.bg_overlay.label"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.all.padding.section_padding_heading"
-    },
-    {
-      "type": "range",
-      "id": "padding_top",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
-      "default": 0
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom",
-      "min": 0,
-      "max": 100,
-      "step": 4,
-      "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
-      "default": 0
-    }
+    { "type": "header", "content": "Inhalt" },
+    { "type": "paragraph", "content": "Der Text kommt aus dem Kollektions-Metafeld custom.collection_intro-text, die Buttons aus custom.subcollections." },
+    { "type": "checkbox", "id": "show_breadcrumbs", "label": "Brotkrumen anzeigen", "default": true },
+    { "type": "text", "id": "home_label", "label": "Text „Startseite“", "default": "Startseite" },
+    { "type": "checkbox", "id": "fallback_description", "label": "Ohne Metafeld: Kollektionsbeschreibung anzeigen", "default": true },
+    { "type": "checkbox", "id": "show_pills", "label": "Unterkategorie-Buttons anzeigen", "default": true },
+    { "type": "text", "id": "pills_label", "label": "Beschriftung Buttons (für Screenreader)", "default": "Unterkategorien" },
+    { "type": "select", "id": "align", "label": "Ausrichtung", "default": "left", "options": [
+      { "value": "left", "label": "Links" }, { "value": "center", "label": "Zentriert" }
+    ] },
+    { "type": "checkbox", "id": "schema_enabled", "label": "Strukturierte Daten ausgeben (CollectionPage, Brotkrumen)", "default": true },
+
+    { "type": "header", "content": "Layout Desktop" },
+    { "type": "range", "id": "max_width", "label": "Max. Breite Inhalt", "min": 800, "max": 1800, "step": 20, "unit": "px", "default": 1500 },
+    { "type": "range", "id": "text_width", "label": "Max. Breite Text", "min": 480, "max": 1200, "step": 20, "unit": "px", "default": 820 },
+    { "type": "range", "id": "px", "label": "Abstand seitlich", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 20 },
+    { "type": "range", "id": "pt", "label": "Abstand oben", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 28 },
+    { "type": "range", "id": "pb", "label": "Abstand unten", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "h1_size", "label": "Schriftgröße Titel", "min": 22, "max": 60, "step": 1, "unit": "px", "default": 40 },
+    { "type": "range", "id": "body_size", "label": "Schriftgröße Text", "min": 13, "max": 22, "step": 1, "unit": "px", "default": 17 },
+
+    { "type": "header", "content": "Layout Mobil" },
+    { "type": "range", "id": "px_m", "label": "Abstand seitlich", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "pt_m", "label": "Abstand oben", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 16 },
+    { "type": "range", "id": "pb_m", "label": "Abstand unten", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 20 },
+    { "type": "range", "id": "h1_size_m", "label": "Schriftgröße Titel", "min": 18, "max": 40, "step": 1, "unit": "px", "default": 28 },
+    { "type": "range", "id": "body_size_m", "label": "Schriftgröße Text", "min": 12, "max": 20, "step": 1, "unit": "px", "default": 15 },
+
+    { "type": "header", "content": "Farben" },
+    { "type": "color", "id": "bg", "label": "Hintergrund", "default": "#f5f7fb" },
+    { "type": "checkbox", "id": "show_border", "label": "Linie unten", "default": true },
+    { "type": "color", "id": "border", "label": "Linien & Button-Rahmen", "default": "#e3e9f2" },
+    { "type": "color", "id": "text_color", "label": "Titel", "default": "#10213a" },
+    { "type": "color", "id": "muted", "label": "Text & Brotkrumen", "default": "#3d4b5c" },
+    { "type": "color", "id": "pill_bg", "label": "Button-Hintergrund", "default": "#ffffff" },
+    { "type": "color", "id": "accent", "label": "Button-Hover & Links", "default": "#1D2E40" }
   ]
 }
 {% endschema %}
