@@ -1,7 +1,7 @@
 {%- comment -%}
   DocMed Kollektions-Kopfbereich
   Metafelder (Kollektionen):
-  - custom.collection_intro-text (Mehrzeiliger Text oder Rich Text) – Text unter dem Titel
+  Text unter dem Titel = Kollektionsbeschreibung (Produkte > Kollektionen > Beschreibung)
   - custom.subcollections     (Liste: Kollektion)               – Buttons zu Unterkategorien
   - custom.parent_collection  (Kollektion, optional)            – Zwischenstufe in den Brotkrumen
 {%- endcomment -%}
@@ -9,15 +9,8 @@
   assign s = section.settings
   assign sid = '#dm-coll-' | append: section.id
   assign mf = collection.metafields.custom
-  assign intro = mf['collection_intro-text']
   assign subs = mf.subcollections.value
   assign parent = mf.parent_collection.value
-  assign has_intro = false
-  if intro != blank
-    assign has_intro = true
-  elsif s.fallback_description and collection.description != blank
-    assign has_intro = true
-  endif
 -%}
 {%- style -%}
   {{ sid }}{
@@ -72,14 +65,8 @@
 
     <h1 id="dc-title-{{ section.id }}" class="dc-title h1">{{ collection.title | escape }}</h1>
 
-    {%- if has_intro -%}
-      <div class="dc-intro rte">
-        {%- if intro != blank -%}
-          {{ intro | metafield_tag }}
-        {%- else -%}
-          {{ collection.description }}
-        {%- endif -%}
-      </div>
+    {%- if s.show_description and collection.description != blank -%}
+      <div class="dc-intro rte">{{ collection.description }}</div>
     {%- endif -%}
 
     {%- if s.show_pills and subs != blank and subs.size > 0 -%}
@@ -95,12 +82,7 @@
 {%- if s.schema_enabled -%}
   {%- liquid
     assign base = request.origin
-    assign intro_text = ''
-    if intro != blank
-      assign intro_text = intro | metafield_text | strip_newlines | strip
-    elsif collection.description != blank
-      assign intro_text = collection.description | strip_html | strip_newlines | strip
-    endif
+    assign intro_text = collection.description | strip_html | strip_newlines | strip
   -%}
   <script type="application/ld+json">
   {
@@ -149,10 +131,10 @@
   "class": "section",
   "settings": [
     { "type": "header", "content": "Inhalt" },
-    { "type": "paragraph", "content": "Der Text kommt aus dem Kollektions-Metafeld custom.collection_intro-text, die Buttons aus custom.subcollections." },
+    { "type": "paragraph", "content": "Der Text kommt aus der Kollektionsbeschreibung, die Buttons aus dem Metafeld custom.subcollections." },
     { "type": "checkbox", "id": "show_breadcrumbs", "label": "Brotkrumen anzeigen", "default": true },
     { "type": "text", "id": "home_label", "label": "Text „Startseite“", "default": "Startseite" },
-    { "type": "checkbox", "id": "fallback_description", "label": "Ohne Metafeld: Kollektionsbeschreibung anzeigen", "default": true },
+    { "type": "checkbox", "id": "show_description", "label": "Kollektionsbeschreibung anzeigen", "default": true },
     { "type": "checkbox", "id": "show_pills", "label": "Unterkategorie-Buttons anzeigen", "default": true },
     { "type": "text", "id": "pills_label", "label": "Beschriftung Buttons (für Screenreader)", "default": "Unterkategorien" },
     { "type": "select", "id": "align", "label": "Ausrichtung", "default": "left", "options": [
