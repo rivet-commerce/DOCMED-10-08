@@ -217,14 +217,14 @@
         "px_m": 20,
         "gap_m": 12,
         "h_size_m": 26,
-        "bg": "#f5f7fb",
-        "card_bg": "#ffffff",
+        "bg": "#FFFFFF",
+        "card_bg": "#FFFFFF",
         "border": "#e3e9f2",
         "no_border": false,
-        "icon_bg": "#e8effa",
-        "accent": "#1f5fbf",
-        "text_color": "#10213a",
-        "muted": "#5b6878"
+        "icon_bg": "#F1FAFB",
+        "accent": "#1D2E40",
+        "text_color": "#1D2E40",
+        "muted": "#818181"
       }
     },
     "contact_form_jLG7qh": {
