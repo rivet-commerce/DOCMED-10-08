@@ -113,146 +113,81 @@
         "bg": "#ffffff",
         "head_bg": "#f5f7fb",
         "soft_bg": "#f5f7fb",
-        "tint": "#F1FAFB",
+        "tint": "#f1fafb",
         "border": "#e3e9f2",
-        "accent": "#7FC7CF",
+        "accent": "#7fc7cf",
         "btn_text": "#ffffff",
-        "text_color": "#1D2E40",
-        "muted": "#1D2E40"
+        "text_color": "#1d2e40",
+        "muted": "#1d2e40"
       }
     },
-    "jobs_section_DLgikW": {
-      "type": "jobs_section",
-      "name": "Job Detail",
-      "settings": {
-        "back_label": "Alle offenen Stellen",
-        "back_url": "",
-        "company_name": "",
-        "job_title": "",
-        "job_location": "",
-        "job_type": "",
-        "job_category": "",
-        "variant1": "",
-        "variant2": "",
-        "aside_heading": "Auf einen Blick",
-        "start": "ab sofort",
-        "hours": "flexibel nach Absprache",
-        "duration": "",
-        "salary_text": "",
-        "intro_heading": "Das lernst du bei uns ",
-        "intro_text": "<p>DocMed ist ein mittelständisches E-Commerce-Unternehmen mit Sitz in Bochum und gehört zu den schnell wachsenden Anbietern pharmazeutischer und medizinischer Produkte. Wir machen hochwertige Produkte für B2B- und B2C-Kunden in über 50 Ländern einfach und zuverlässig zugänglich.</p><p>Wir suchen motivierte Talente und erfahrene Branchenprofis, die unsere Vision teilen und mit uns wachsen wollen.</p>",
-        "highlight": "Werden Sie Teil der DocMed-Familie und gestalten Sie die Zukunft aktiv mit!",
-        "email": "bewerbung@docmed.de",
-        "apply_heading": "Jetzt bewerben",
-        "apply_text": "<p>Senden Sie uns Ihre Bewerbung mit Lebenslauf und Zeugnissen per E-Mail. Wir melden uns schnellstmöglich bei Ihnen.</p>",
-        "apply_label": "Jetzt per E-Mail bewerben",
-        "mobile_bar": true,
-        "schema_enabled": true,
-        "employment_type": "PART_TIME",
-        "date_posted": "",
-        "valid_through": "",
-        "street": "Lothringer Höhe 1",
-        "zip": "44805",
-        "city": "Bochum",
-        "country": "DE",
-        "salary_min": 0,
-        "salary_max": 0,
-        "salary_unit": "HOUR",
-        "max_width": 1500,
-        "px": 20,
-        "pt": 56,
-        "pb": 72,
-        "aside_width": 360,
-        "col_gap": 56,
-        "block_gap": 16,
-        "radius": 16,
-        "h1_size": 44,
-        "body_size": 17,
-        "px_m": 20,
-        "pt_m": 24,
-        "pb_m": 40,
-        "h1_size_m": 28,
-        "body_size_m": 16,
-        "bg": "#ffffff",
-        "head_bg": "#f5f7fb",
-        "soft_bg": "#f5f7fb",
-        "tint": "#e8effa",
-        "border": "#e3e9f2",
-        "accent": "#1f5fbf",
-        "btn_text": "#ffffff",
-        "text_color": "#10213a",
-        "muted": "#3d4b5c"
-      }
-    },
-    "contact_form_jqGVW4": {
-      "type": "contact-form",
+    "dm_about_teaser_fT6LyT": {
+      "type": "dm-about-teaser",
       "blocks": {
-        "text_bAFdFL": {
-          "type": "text",
+        "fact_TbD8HW": {
+          "type": "fact",
           "settings": {
-            "field_label": "",
-            "label_placeholder": "Name",
-            "required_field": false
+            "icon": "pin",
+            "text": "Sitz in Bochum"
           }
         },
-        "email_ggFBBi": {
-          "type": "email",
+        "fact_KBXwVM": {
+          "type": "fact",
           "settings": {
-            "field_label": "",
-            "label_placeholder": "Email",
-            "required_field": true
+            "icon": "globe",
+            "text": "Kunden in über 50 Ländern"
           }
         },
-        "phone_rwJbEd": {
-          "type": "phone",
+        "fact_7tU44V": {
+          "type": "fact",
           "settings": {
-            "field_label": "",
-            "label_placeholder": "Telefon",
-            "required_field": true
-          }
-        },
-        "message_yED6GK": {
-          "type": "message",
-          "settings": {
-            "field_label": "",
-            "label_placeholder": "Ihre Nachricht...",
-            "required_field": false
+            "icon": "users",
+            "text": "B2B & B2C"
           }
         }
       },
       "block_order": [
-        "text_bAFdFL",
-        "email_ggFBBi",
-        "phone_rwJbEd",
-        "message_yED6GK"
+        "fact_TbD8HW",
+        "fact_KBXwVM",
+        "fact_7tU44V"
       ],
+      "name": "DocMed Über uns Teaser",
       "settings": {
-        "title": "",
-        "heading_size": "h0",
-        "head_align": "left",
-        "heading_color_scheme": "",
-        "head_space": true,
-        "description": "",
-        "description_style": "body",
-        "enable_all": "text",
-        "contact_iframe_code": "",
-        "texttitle": "<strong>Sie benötigen Hilfe ?</strong>",
-        "demotext": "Ob für den privaten oder professionellen Gebrauch – wir helfen Ihnen, die optimale Lösung zu finden. Kontaktieren Sie uns!",
-        "contacttitle": "",
-        "contsubtext": "",
-        "footer_contact_no": "<p><strong>0234 - 357 905 59</strong></p>",
-        "show_social": true,
-        "contactfollow": "",
-        "color_scheme": "",
-        "padding_top": 60,
-        "padding_bottom": 60
+        "layout": "banner",
+        "scheme": "light",
+        "eyebrow": "Über DocMed",
+        "heading": "Lernen Sie uns kennen",
+        "text": "<p>DocMed ist ein mittelständisches E-Commerce-Unternehmen aus Bochum. Wir liefern pharmazeutische und medizinische Produkte an Geschäfts- und Privatkunden in über 50 Ländern.</p>",
+        "btn_label": "Mehr über uns",
+        "btn_url": "",
+        "btn_style": "filled",
+        "image_position": "left",
+        "ratio": "4 / 3",
+        "max_width": 1500,
+        "pt": 64,
+        "pb": 64,
+        "px": 20,
+        "col_gap": 64,
+        "h_size": 38,
+        "radius": 16,
+        "pt_m": 40,
+        "pb_m": 40,
+        "px_m": 20,
+        "h_size_m": 26,
+        "bg": "#ffffff",
+        "text_color": "#1D2E40",
+        "muted": "#1D2E40",
+        "accent": "#7FC7CF",
+        "box_bg": "#f5f7fb",
+        "box_border": "#e3e9f2",
+        "section_bg": "#ffffff",
+        "dark_bg": "#10213a"
       }
     }
   },
   "order": [
     "main",
     "jobs_section_xQhFQD",
-    "jobs_section_DLgikW",
-    "contact_form_jqGVW4"
+    "dm_about_teaser_fT6LyT"
   ]
 }
