@@ -91,11 +91,100 @@
         "padding_top": 12,
         "padding_bottom": 60
       }
+    },
+    "docmed_collection_faq_wNaUEE": {
+      "type": "docmed-collection-faq",
+      "blocks": {
+        "faq_Kp6HwF": {
+          "type": "faq",
+          "settings": {
+            "question": "{{ collection.metafields.custom.custom_faq_1_question.value }}",
+            "answer": "<p>{{ collection.metafields.custom.custom_faq_1_answer | metafield_tag }}</p>"
+          }
+        },
+        "faq_HQ9xVz": {
+          "type": "faq",
+          "settings": {
+            "question": "{{ collection.metafields.custom.custom_faq_2_question.value }}",
+            "answer": "<p>{{ collection.metafields.custom.custom_faq_2_answer | metafield_tag }}</p>"
+          }
+        },
+        "faq_tp8iQt": {
+          "type": "faq",
+          "settings": {
+            "question": "{{ collection.metafields.custom.custom_faq_3_question.value }}",
+            "answer": "<p>{{ collection.metafields.custom.custom_faq_3_answer | metafield_tag }}</p>"
+          }
+        },
+        "faq_BGHizJ": {
+          "type": "faq",
+          "settings": {
+            "question": "{{ collection.metafields.custom.custom_faq_4_question.value }}",
+            "answer": "<p>{{ collection.metafields.custom.custom_faq_4_answer | metafield_tag }}</p>"
+          }
+        },
+        "faq_aL9CK6": {
+          "type": "faq",
+          "settings": {
+            "question": "{{ collection.metafields.custom.custom_faq_5_question.value }}",
+            "answer": "<p>{{ collection.metafields.custom.custom_faq_5_answer | metafield_tag }}</p>"
+          }
+        },
+        "faq_xUHwD3": {
+          "type": "faq",
+          "settings": {
+            "question": "{{ collection.metafields.custom.custom_faq_6_question.value }}",
+            "answer": "<p>{{ collection.metafields.custom.custom_faq_6_answer | metafield_tag }}</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_Kp6HwF",
+        "faq_HQ9xVz",
+        "faq_tp8iQt",
+        "faq_BGHizJ",
+        "faq_aL9CK6",
+        "faq_xUHwD3"
+      ],
+      "disabled": true,
+      "name": "DocMed Kategorie-FAQ",
+      "settings": {
+        "heading": "Häufig gestellte Fragen zu [kategorie]",
+        "intro": "",
+        "single_open": false,
+        "enable_schema": true,
+        "columns_desktop": "2",
+        "font_family": "Manrope, sans-serif",
+        "heading_size_desktop": 36,
+        "heading_size_mobile": 26,
+        "question_size_desktop": 18,
+        "question_size_mobile": 16,
+        "answer_size_desktop": 16,
+        "answer_size_mobile": 15,
+        "color_background": "#FFFFFF",
+        "color_heading": "#1D2E40",
+        "color_question": "#1D2E40",
+        "color_text": "#4A5868",
+        "color_accent": "#7FC7CF",
+        "color_divider": "#E4E8ED",
+        "color_panel": "#F5F8FB",
+        "color_card": "#FFFFFF",
+        "max_width": 1500,
+        "padding_top_desktop": 64,
+        "padding_bottom_desktop": 64,
+        "padding_side_desktop": 40,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "padding_side_mobile": 16,
+        "header_gap": 40,
+        "item_padding": 22
+      }
     }
   },
   "order": [
     "breadcrumb_KhexJX",
     "banner",
-    "product-grid"
+    "product-grid",
+    "docmed_collection_faq_wNaUEE"
   ]
 }
