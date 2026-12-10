@@ -24,96 +24,102 @@
     "jobs_section_x76yYe": {
       "type": "jobs_section",
       "blocks": {
-        "task_xCDmAN": {
-          "type": "task",
+        "list_zHp6Dz": {
+          "type": "list",
           "settings": {
-            "task_item": "<p>Verpacken von Waren</p>"
+            "title": "Aufgaben",
+            "icon": "tasks",
+            "text": "",
+            "items": "Verpacken von Waren\n\nEtikettieren von Waren\n\nBearbeitung von Retouren\n\nAllgemeine Lagerarbeiten",
+            "columns": "2"
           }
         },
-        "task_9JMJg7": {
-          "type": "task",
+        "list_eAm4kq": {
+          "type": "list",
           "settings": {
-            "task_item": "<p>Etikettieren von Waren</p>"
+            "title": "Qualifikation",
+            "icon": "profile",
+            "text": "",
+            "items": "Teamfähigkeit\n\nZuverlässigkeit und Teamfähigkeit\n\nDeutsche Sprachkenntnisse (ab B2)",
+            "columns": "2"
           }
         },
-        "task_RaXEkm": {
-          "type": "task",
+        "list_aqTpgn": {
+          "type": "list",
           "settings": {
-            "task_item": "<p>Bearbeitung von Retouren</p>"
-          }
-        },
-        "task_LMr9ny": {
-          "type": "task",
-          "settings": {
-            "task_item": "<p>Allgemeine Lagerarbeiten</p>"
-          }
-        },
-        "qual_MwPxmf": {
-          "type": "qual",
-          "settings": {
-            "qual_item": "<p>Teamfähigkeit</p>"
-          }
-        },
-        "qual_xL74AK": {
-          "type": "qual",
-          "settings": {
-            "qual_item": "<p>Zuverlässigkeit und Teamfähigkeit</p>"
-          }
-        },
-        "qual_gidXeD": {
-          "type": "qual",
-          "settings": {
-            "qual_item": "<p>Deutsche Sprachkenntnisse (ab B2)</p>"
-          }
-        },
-        "benefit_ahU9td": {
-          "type": "benefit",
-          "settings": {
-            "benefit_item": "Angenehme Arbeitsatmosphäre in einem motivierten Team"
-          }
-        },
-        "benefit_JFpecP": {
-          "type": "benefit",
-          "settings": {
-            "benefit_item": "Perfekt als erster Job oder Nebenjob geeignet"
-          }
-        },
-        "benefit_jcrmbB": {
-          "type": "benefit",
-          "settings": {
-            "benefit_item": "Flexible und individuell vereinbare Arbeitszeiten"
+            "title": "Benefits",
+            "icon": "benefits",
+            "text": "",
+            "items": "Angenehme Arbeitsatmosphäre in einem motivierten Team\nPerfekt als erster Job oder Nebenjob geeignet\nFlexible und individuell vereinbare Arbeitszeiten",
+            "columns": "2"
           }
         }
       },
       "block_order": [
-        "task_xCDmAN",
-        "task_9JMJg7",
-        "task_RaXEkm",
-        "task_LMr9ny",
-        "qual_MwPxmf",
-        "qual_xL74AK",
-        "qual_gidXeD",
-        "benefit_ahU9td",
-        "benefit_JFpecP",
-        "benefit_jcrmbB"
+        "list_zHp6Dz",
+        "list_eAm4kq",
+        "list_aqTpgn"
       ],
       "name": "Job Detail",
       "settings": {
+        "back_label": "Alle offenen Stellen",
+        "back_url": "",
+        "company_logo": "shopify://shop_images/DocMed_logo_4feb433d-8567-452a-8556-080ee222d917.png",
         "company_name": "",
         "job_title": "Mini-Job Lagerhelfer/in (m/w/d)",
         "job_location": "Mini Job",
-        "job_type": "Lager- und Transportarbeiter/in",
-        "job_category": "",
+        "job_type": "",
+        "job_category": "Lager",
         "variant1": "",
         "variant2": "",
+        "aside_heading": "Auf einen Blick",
+        "start": "ab sofort",
+        "hours": "flexibel nach Absprache",
+        "duration": "",
+        "salary_text": "",
         "intro_heading": "Du bist auf der Suche nach einem Minijob, der nicht stressig ist und sich gut in deinen Alltag integrieren lässt?",
-        "intro_paragraph_1": "DocMed ist ein mittelständisches E-Commerce-Unternehmen mit Sitz in Bochum und gehören zu den schnell wachsenden Anbietern im Bereich pharmazeutischer und medizinischer Produkte. Unsere Mission ist es, hochwertige Produkte im Gesundheitswesen für B2B- und B2C-Kunden in über 50 Ländern weltweit einfach und zuverlässig zugänglich zu machen.\n\nMit einem engagierten Team, modernen Technologien und einer klaren Wachstumsstrategie gestalten wir den digitalen Handel im Gesundheitssektor aktiv mit.",
-        "intro_paragraph_2": "Wir suchen nach motivierten Talenten aber auch erfahrenen Branchenprofis, die unsere Vision teilen und gemeinsam mit uns wachsen wollen.",
-        "intro_paragraph_3": "Bewerbung gerne per E-Mail an: bewerbung@docmed.de",
-        "intro_paragraph_4": "",
-        "tasks_title": "Aufgaben",
-        "qual_title": "Qualifikation",
-        "benefit_title": "Benefits"
+        "intro_text": "<p>DocMed ist ein mittelständisches E-Commerce-Unternehmen mit Sitz in Bochum und gehört zu den schnell wachsenden Anbietern pharmazeutischer und medizinischer Produkte. Wir machen hochwertige Produkte für B2B- und B2C-Kunden in über 50 Ländern einfach und zuverlässig zugänglich.</p><p>Wir suchen motivierte Talente und erfahrene Branchenprofis, die unsere Vision teilen und mit uns wachsen wollen.</p>",
+        "highlight": "",
+        "email": "bewerbung@docmed.de",
+        "apply_heading": "Jetzt bewerben",
+        "apply_text": "<p>Senden Sie uns Ihre Bewerbung mit Lebenslauf und Zeugnissen per E-Mail. Wir melden uns schnellstmöglich bei Ihnen.</p>",
+        "apply_label": "Jetzt per E-Mail bewerben",
+        "mobile_bar": true,
+        "schema_enabled": true,
+        "employment_type": "PART_TIME",
+        "date_posted": "",
+        "valid_through": "",
+        "street": "Lothringer Höhe 1",
+        "zip": "44805",
+        "city": "Bochum",
+        "country": "DE",
+        "salary_min": 0,
+        "salary_max": 0,
+        "salary_unit": "HOUR",
+        "max_width": 1500,
+        "px": 20,
+        "pt": 56,
+        "pb": 72,
+        "aside_width": 360,
+        "col_gap": 56,
+        "block_gap": 16,
+        "radius": 16,
+        "h1_size": 44,
+        "body_size": 17,
+        "px_m": 20,
+        "pt_m": 24,
+        "pb_m": 40,
+        "h1_size_m": 28,
+        "body_size_m": 16,
+        "bg": "#ffffff",
+        "head_bg": "#f5f7fb",
+        "soft_bg": "#f5f7fb",
+        "tint": "#F1FAFB",
+        "border": "#e3e9f2",
+        "accent": "#7FC7CF",
+        "btn_text": "#ffffff",
+        "text_color": "#1D2E40",
+        "muted": "#1D2E40"
       }
     },
     "contact_form_jqGVW4": {
