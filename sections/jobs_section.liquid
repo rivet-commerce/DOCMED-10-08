@@ -98,8 +98,6 @@
     {{ sid }} .jd-aside .jd-btn{display:none}
     {{ sid }} .jd-bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--jd-border);box-shadow:0 -6px 20px rgba(16,33,58,.08)}
     {{ sid }} .jd-bar .jd-btn--primary{flex:1 1 auto}
-    {{ sid }} .jd-bar .jd-btn--ghost{flex:none;width:50px;padding:0}
-    {{ sid }} .jd-bar .jd-btn svg{width:20px;height:20px}
     {{ sid }}{padding-bottom:78px}
     {%- endif -%}
   }
@@ -107,7 +105,6 @@
 {%- endstyle -%}
 
 {%- capture jd_icon_check -%}<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>{%- endcapture -%}
-{%- capture jd_icon_mail -%}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>{%- endcapture -%}
 
 <article id="dm-job-{{ section.id }}" class="jd">
   <header class="jd-head">
@@ -227,13 +224,11 @@
         {%- if s.salary_text != blank -%}<div><dt>Vergütung</dt><dd>{{ s.salary_text }}</dd></div>{%- endif -%}
       </dl>
       {%- if s.show_form -%}<a class="jd-btn jd-btn--primary" href="#bewerben">{{ s.apply_label }}</a>{%- endif -%}
-      {%- if mail != blank -%}<a class="jd-btn jd-btn--ghost" href="{{ mailto }}">{{ s.mail_label }}</a>{%- endif -%}
     </aside>
   </div>
 
   {%- if s.mobile_bar -%}
     <div class="jd-bar">
-      {%- if mail != blank -%}<a class="jd-btn jd-btn--ghost" href="{{ mailto }}" aria-label="{{ s.mail_label | escape }}">{{ jd_icon_mail }}</a>{%- endif -%}
       <a class="jd-btn jd-btn--primary" href="{% if s.show_form %}#bewerben{% else %}{{ mailto }}{% endif %}">{{ s.apply_label }}</a>
     </div>
   {%- endif -%}
@@ -330,7 +325,6 @@
     { "type": "text", "id": "apply_text", "label": "Text Formular", "default": "Kurz-Bewerbung absenden oder Unterlagen schicken an" },
     { "type": "text", "id": "submit_label", "label": "Button Formular", "default": "Bewerbung absenden" },
     { "type": "text", "id": "apply_label", "label": "Button „Bewerben“", "default": "Jetzt bewerben" },
-    { "type": "text", "id": "mail_label", "label": "Button „E-Mail“", "default": "Per E-Mail bewerben" },
     { "type": "text", "id": "success", "label": "Erfolgsmeldung", "default": "Vielen Dank! Ihre Bewerbung ist bei uns eingegangen – wir melden uns schnellstmöglich." },
     { "type": "checkbox", "id": "mobile_bar", "label": "Mobil: feste Bewerben-Leiste unten", "default": true },
 
