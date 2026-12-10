@@ -172,7 +172,7 @@
     window.__dmsPlace = true;
     function place() {
       if (window.innerWidth < 990) {
-        document.querySelectorAll('.dms').forEach(function (d) { d.style.marginLeft = ''; d.style.marginRight = ''; });
+        document.querySelectorAll('.dms').forEach(function (d) { d.style.marginLeft = ''; d.style.marginRight = ''; d.style.maxHeight = ''; d.style.overflowY = ''; });
         return;
       }
       document.querySelectorAll('.predictive-search--header .dms').forEach(function (d) {
@@ -189,6 +189,11 @@
         left = Math.max(16, Math.min(left, window.innerWidth - 16 - w));
         d.style.marginLeft = (left - c.left) + 'px';
         d.style.marginRight = '0';
+        // Höhe bis knapp über den unteren Bildschirmrand, Inhalt scrollt im Dropdown
+        var top = d.getBoundingClientRect().top;
+        d.style.maxHeight = Math.max(260, window.innerHeight - top - 24) + 'px';
+        d.style.overflowY = 'auto';
+        d.style.overscrollBehavior = 'contain';
       });
     }
     var t1, t2;
