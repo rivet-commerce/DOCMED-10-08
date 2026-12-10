@@ -43,9 +43,9 @@
         "h_size_m": 26,
         "body_size_m": 16,
         "bg": "#ffffff",
-        "text_color": "#1D2E40",
-        "muted": "#1D2E40",
-        "accent": "#7FC7CF",
+        "text_color": "#1d2e40",
+        "muted": "#1d2e40",
+        "accent": "#7fc7cf",
         "btn_text": "#ffffff",
         "tag_bg": "#e8effa",
         "card_bg": "#f5f7fb",
@@ -56,120 +56,76 @@
     "main": {
       "type": "page-carrer",
       "blocks": {
-        "item_8mXn6m": {
-          "type": "item",
+        "job_tDmnkG": {
+          "type": "job",
           "settings": {
-            "title_job": "Mini-Job Lagerhelfer/in (m/w/d)",
-            "loction_job": "Bochum",
-            "type_job": "Mini-Job",
-            "income_job": "",
-            "date_job": "ab sofort / nach Absprache",
-            "detail_job": "shopify://pages/mini-job-lagerhelfer-in-m-w-d",
-            "detail_label_job": "Details"
+            "title": "Mini-Job Lagerhelfer (m/w/d)",
+            "type": "Vollzeit",
+            "location": "Bochum",
+            "start": "ab sofort",
+            "income": "",
+            "date": "",
+            "url": "shopify://pages/mini-job-lagerhelfer-in-m-w-d",
+            "btn_label": "",
+            "badge": ""
           }
         },
-        "86eb261b-e18e-4ad6-af9f-e978e4f90ee4": {
-          "type": "item",
+        "job_4k6P9t": {
+          "type": "job",
           "settings": {
-            "title_job": "Lagerhelfer/innen (m/w/d)",
-            "loction_job": "Bochum",
-            "type_job": "Vollzeit",
-            "income_job": "",
-            "date_job": "ab sofort / nach Absprache",
-            "detail_job": "https://www.docmed.de/pages/jobs-lagermitarbeiter",
-            "detail_label_job": "Details"
-          }
-        },
-        "item_PtmeWH": {
-          "type": "item",
-          "settings": {
-            "title_job": "Praktikum / Werkstudententätigkeit (m/w/d)",
-            "loction_job": "Bochum",
-            "type_job": "Beginn: ab sofort / nach Absprache",
-            "income_job": "",
-            "date_job": "",
-            "detail_job": "https://www.docmed.de/pages/werkstudent-praktikum",
-            "detail_label_job": "Details"
-          }
-        },
-        "item_c4RkU8": {
-          "type": "item",
-          "settings": {
-            "title_job": "Ausbildung zum Kaufmann / zur Kauffrau im E-Commerce (m/w/d)",
-            "loction_job": "Bochum",
-            "type_job": "Ausbildung",
-            "income_job": "",
-            "date_job": "nach Absprache",
-            "detail_job": "shopify://pages/ausbildung-zum-kaufmann-zur-kauffrau-im-e-commerce",
-            "detail_label_job": "Details"
-          }
-        },
-        "item_JMd9mX": {
-          "type": "item",
-          "settings": {
-            "title_job": "(Junior) E-Commerce Manager/in (m/w/d)",
-            "loction_job": "Bochum",
-            "type_job": "Vollzeit",
-            "income_job": "",
-            "date_job": "flexibel/ nach Absprache",
-            "detail_job": "shopify://pages/junior-e-commerce-manager-in",
-            "detail_label_job": "Details"
-          }
-        },
-        "item_B64NHp": {
-          "type": "item",
-          "settings": {
-            "title_job": "Steuerfachangestellte/r, Steuerfachwirt/in, Bilanzbuchhalter/in (m/w/d)",
-            "loction_job": "Bochum",
-            "type_job": "Vollzeit",
-            "income_job": "",
-            "date_job": "Ab sofort",
-            "detail_job": "https://www.docmed.de/pages/jobs-steuerfachangestellter-steuerfachwirt-bilanzbuchhalter",
-            "detail_label_job": "Details"
-          }
-        },
-        "item_VFqfdq": {
-          "type": "item",
-          "settings": {
-            "title_job": "Business Development Manager/in (m/w/d) ",
-            "loction_job": "Bochum",
-            "type_job": "Vollzeit",
-            "income_job": "",
-            "date_job": "flexibel / nach Absprache ",
-            "detail_job": "shopify://pages/business-development-manager-in",
-            "detail_label_job": "Details"
-          }
-        },
-        "item_ajGkB6": {
-          "type": "item",
-          "settings": {
-            "title_job": "Einkäufer/in (m/w/d) ",
-            "loction_job": "Bochum",
-            "type_job": "Vollzeit",
-            "income_job": "",
-            "date_job": "flexibel / nach Absprache ",
-            "detail_job": "shopify://pages/purchasing-specialist",
-            "detail_label_job": "Details"
+            "title": "Lagerhelfer/in (m/w/d)",
+            "type": "Vollzeit",
+            "location": "Bochum",
+            "start": "ab sofort",
+            "income": "",
+            "date": "",
+            "url": "shopify://pages/jobs-lagermitarbeiter",
+            "btn_label": "",
+            "badge": ""
           }
         }
       },
       "block_order": [
-        "item_8mXn6m",
-        "86eb261b-e18e-4ad6-af9f-e978e4f90ee4",
-        "item_PtmeWH",
-        "item_c4RkU8",
-        "item_JMd9mX",
-        "item_B64NHp",
-        "item_VFqfdq",
-        "item_ajGkB6"
+        "job_tDmnkG",
+        "job_4k6P9t"
       ],
       "name": "Open Positions",
       "settings": {
-        "container": "container",
-        "limit": 2,
-        "eb_loadmore": false,
-        "padding_top": 48,
-        "padding_bottom": 24
+        "eyebrow": "[anzahl] offene Stellen",
+        "heading": "Aktuelle Stellenangebote in Bochum",
+        "heading_tag": "h2",
+        "text": "",
+        "align": "left",
+        "anchor": "stellen",
+        "btn_label": "Details ansehen",
+        "empty_text": "<p>Aktuell sind keine Stellen ausgeschrieben. Senden Sie uns gern eine Initiativbewerbung an <a href=\"mailto:bewerbung@docmed.de\">bewerbung@docmed.de</a>.</p>",
+        "cols": "4",
+        "cols_t": "2",
+        "max_width": 1500,
+        "pt": 72,
+        "pb": 72,
+        "px": 20,
+        "gap": 20,
+        "head_gap": 32,
+        "card_pad": 24,
+        "radius": 16,
+        "h_size": 36,
+        "title_size": 18,
+        "cols_m": "1",
+        "pt_m": 40,
+        "pb_m": 40,
+        "px_m": 20,
+        "gap_m": 12,
+        "h_size_m": 26,
+        "btn_style": "filled",
+        "badge_colors": true,
+        "bg": "#FFFFFF",
+        "card_bg": "#ffffff",
+        "border": "#e3e9f2",
+        "accent": "#7FC7CF",
+        "btn_text": "#ffffff",
+        "text_color": "#1D2E40",
+        "muted": "#1D2E40"
       }
     },
     "benefits_cqda3C": {
