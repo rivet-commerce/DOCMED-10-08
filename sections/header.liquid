@@ -1542,43 +1542,8 @@ body .wbhuserleft span, .wbcarthtotal span,body .wbhcart .wbcarthtotal span:nth-
                       </div> 
                     </div>
                     <div class="default--search page-width predictive-search predictive-search--header hidden" tabindex="-1">
-                      <div class="1 wbsearch_inner color-{{ settings.color_schemesearch }} gradient">
-                        {% render 'search-quick-links' %}
-                          {% unless settings.search_collection == blank and settings.collection_list == blank and settings.search_blog == blank %}
-                        <div class="search_default{% if settings.collection_list != blank and settings.search_collection != blank and settings.search_blog != blank %} search-col-3{% elsif settings.collection_list != blank or settings.search_collection != blank or settings.search_blog != blank %} search-col-2{% endif %}">
-                            {% render 'predictive-search-default', select_collection : settings.collection_list, coll_products: settings.search_collection, select_article: settings.search_blog %}
-                          </div>
-                        </div>
-                        {% else %}
-                        <ul class="grid product-grid grid--4-col-desktop grid--1-col-tablet-down grid--3-col-tablet contains-card contains-card--product{% if settings.card_style == 'standard' %} contains-card--standard{% endif %}">
-                          {%- for i in (1..6) -%}
-                            <li class="product__col_wrapper grid__item">
-                              <div class="card-wrapper wbproduct-container collagebg product-card-wrapper">
-                                <div class="card card--{{ settings.card_style }} default_search_placeholder card--text
-                                    {% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}">
-                                    <div class="wbimgblock card__inner">
-                                        {%- liquid
-                                          assign placeholder_image_index = forloop.index0 | modulo: 3 | plus: 1
-                                          assign placeholder_image = 'product-apparel-' | append: placeholder_image_index
-                                        -%}
-                                        {% capture current %}{% cycle 1, 2, 3, 4, 5, 6 %}{% endcapture %}
-                                        {%- if placeholder_image -%}
-                                            {{ placeholder_image | placeholder_svg_tag: 'placeholder-svg' }}
-                                        {%- else -%}
-                                            {{ 'product-apparel-2' | placeholder_svg_tag: 'placeholder-svg' }}
-                                        {%- endif -%}
-                                    </div>
-                                    <div class="wbproductdes card__content">
-                                        <p class="product__vendor">{{ 'products.product.vendor' | t }}</p>
-                                        <h3 class="card__heading">{{ 'onboarding.product_title' | t }}</h3>
-                                        {% render 'price' %}
-                                    </div>
-                                </div>
-                            </div>  
-                            </li>
-                          {% endfor %}
-                        </ul> 
-                        {% endunless %}
+                      {%- comment -%} DocMed Such-Dropdown (Variante C) {%- endcomment -%}
+                      {% render 'dm-search-default', section: section %}
                     </div>
                     <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
                   {% endif %}
@@ -1661,43 +1626,8 @@ body .wbhuserleft span, .wbcarthtotal span,body .wbhcart .wbcarthtotal span:nth-
                   </div> 
                 </div>
                 <div class="default--search page-width predictive-search predictive-search--header hidden" tabindex="-1" style="overflow: scroll;">
-                  <div class="2 wbsearch_inner color-{{ settings.color_schemesearch }} gradient">
-                    {% render 'search-quick-links' %}
-                      {% unless settings.search_collection == blank and settings.collection_list == blank and settings.search_blog == blank %}
-                    <div class="search_default{% if settings.collection_list != blank and settings.search_collection != blank and settings.search_blog != blank %} search-col-3{% elsif settings.collection_list != blank or settings.search_collection != blank or settings.search_blog != blank %} search-col-2{% endif %}">
-                        {% render 'predictive-search-default', select_collection : settings.collection_list, coll_products: settings.search_collection, select_article: settings.search_blog %}
-                      </div>
-                      {% else %}
-                      <ul class="grid product-grid grid--4-col-desktop grid--1-col-tablet-down grid--3-col-tablet contains-card contains-card--product{% if settings.card_style == 'standard' %} contains-card--standard{% endif %}">
-                        {%- for i in (1..8) -%}
-                          <li class="product__col_wrapper grid__item">
-                            <div class="card-wrapper wbproduct-container collagebg product-card-wrapper">
-                              <div class="card card--{{ settings.card_style }} default_search_placeholder card--text
-                                  {% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}">
-                                  <div class="wbimgblock card__inner">
-                                        {%- liquid
-                                          assign placeholder_image_index = forloop.index0 | modulo: 3 | plus: 1
-                                          assign placeholder_image = 'product-apparel-' | append: placeholder_image_index
-                                        -%}
-                                        {% capture current %}{% cycle 1, 2, 3, 4, 5, 6 %}{% endcapture %}
-                                        {%- if placeholder_image -%}
-                                            {{ placeholder_image | placeholder_svg_tag: 'placeholder-svg' }}
-                                        {%- else -%}
-                                            {{ 'product-apparel-2' | placeholder_svg_tag: 'placeholder-svg' }}
-                                        {%- endif -%}
-                                  </div>
-                                  <div class="wbproductdes card__content">
-                                      <p class="product__vendor">{{ 'products.product.vendor' | t }}</p>
-                                      <h3 class="card__heading">{{ 'onboarding.product_title' | t }}</h3>
-                                      {% render 'price' %}
-                                  </div>
-                              </div>
-                          </div>  
-                          </li>
-                        {% endfor %}
-                      </ul> 
-                    {% endunless %}
-                    </div>
+                  {%- comment -%} DocMed Such-Dropdown (Variante C) {%- endcomment -%}
+                  {% render 'dm-search-default', section: section %}
                 </div>
                 <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
               {% endif %}
@@ -1836,43 +1766,8 @@ body .wbhuserleft span, .wbcarthtotal span,body .wbhcart .wbcarthtotal span:nth-
                           </div>
                         </div>
                         <div class="default--search page-width predictive-search predictive-search--header hidden" tabindex="-1">
-                          <div class="3 wbsearch_inner color-{{ settings.color_schemesearch }} gradient">
-                              {% render 'search-quick-links' %}
-                              {% unless settings.search_collection == blank and settings.collection_list == blank and settings.search_blog == blank %}
-                              <div class="search_default{% if settings.collection_list != blank and settings.search_collection != blank and settings.search_blog != blank %} search-col-3{% elsif settings.collection_list != blank or settings.search_collection != blank or settings.search_blog != blank %} search-col-2{% endif %}">
-                                {% render 'predictive-search-default', select_collection : settings.collection_list, coll_products: settings.search_collection, select_article: settings.search_blog %}
-                              </div>
-                              {% else %}
-                              <ul class="grid product-grid grid--4-col-desktop grid--1-col-tablet-down grid--3-col-tablet contains-card contains-card--product{% if settings.card_style == 'standard' %} contains-card--standard{% endif %}">
-                                {%- for i in (1..6) -%}
-                                  <li class="product__col_wrapper grid__item">
-                                    <div class="card-wrapper wbproduct-container collagebg product-card-wrapper">
-                                      <div class="card card--{{ settings.card_style }} default_search_placeholder card--text
-                                          {% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}">
-                                          <div class="wbimgblock card__inner">
-                                              {%- liquid
-                                                assign placeholder_image_index = forloop.index0 | modulo: 3 | plus: 1
-                                                assign placeholder_image = 'product-apparel-' | append: placeholder_image_index
-                                              -%}
-                                              {% capture current %}{% cycle 1, 2, 3, 4, 5, 6 %}{% endcapture %}
-                                              {%- if placeholder_image -%}
-                                                  {{ placeholder_image | placeholder_svg_tag: 'placeholder-svg' }}
-                                              {%- else -%}
-                                                  {{ 'product-apparel-2' | placeholder_svg_tag: 'placeholder-svg' }}
-                                              {%- endif -%}
-                                          </div>
-                                          <div class="wbproductdes card__content">
-                                              <p class="product__vendor">{{ 'products.product.vendor' | t }}</p>
-                                              <h3 class="card__heading">{{ 'onboarding.product_title' | t }}</h3>
-                                              {% render 'price' %}
-                                          </div>
-                                      </div>
-                                  </div>  
-                                  </li>
-                                {% endfor %}
-                              </ul> 
-                        {% endunless %}
-                            </div>
+                          {%- comment -%} DocMed Such-Dropdown (Variante C) {%- endcomment -%}
+                          {% render 'dm-search-default', section: section %}
                           </div>
                         <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
                       {%- endif -%}
@@ -2512,43 +2407,8 @@ body .wbhuserleft span, .wbcarthtotal span,body .wbhcart .wbcarthtotal span:nth-
                   </div> 
                 </div>
                 <div class="default--search page-width predictive-search predictive-search--header hidden" tabindex="-1" style="overflow: hidden;">
-                  <div class="wbsearch_inner color-{{ settings.color_schemesearch }} gradient">
-                    {% render 'search-quick-links' %}
-                      {% unless settings.search_collection == blank and settings.collection_list == blank and settings.search_blog == blank %}
-                    <div class="search_default{% if settings.collection_list != blank and settings.search_collection != blank and settings.search_blog != blank %} search-col-3{% elsif settings.collection_list != blank or settings.search_collection != blank or settings.search_blog != blank %} search-col-2{% endif %}">
-                        {% render 'predictive-search-default', select_collection : settings.collection_list, coll_products: settings.search_collection, select_article: settings.search_blog %}
-                      </div>
-                      {% else %}
-                      <ul class="grid product-grid grid--4-col-desktop grid--1-col-tablet-down grid--3-col-tablet contains-card contains-card--product{% if settings.card_style == 'standard' %} contains-card--standard{% endif %}">
-                        {%- for i in (1..8) -%}
-                          <li class="product__col_wrapper grid__item">
-                            <div class="card-wrapper wbproduct-container collagebg product-card-wrapper">
-                              <div class="card card--{{ settings.card_style }} default_search_placeholder card--text
-                                  {% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}">
-                                  <div class="wbimgblock card__inner">
-                                        {%- liquid
-                                          assign placeholder_image_index = forloop.index0 | modulo: 3 | plus: 1
-                                          assign placeholder_image = 'product-apparel-' | append: placeholder_image_index
-                                        -%}
-                                        {% capture current %}{% cycle 1, 2, 3, 4, 5, 6 %}{% endcapture %}
-                                        {%- if placeholder_image -%}
-                                            {{ placeholder_image | placeholder_svg_tag: 'placeholder-svg' }}
-                                        {%- else -%}
-                                            {{ 'product-apparel-2' | placeholder_svg_tag: 'placeholder-svg' }}
-                                        {%- endif -%}
-                                  </div>
-                                  <div class="wbproductdes card__content">
-                                      <p class="product__vendor">{{ 'products.product.vendor' | t }}</p>
-                                      <h3 class="card__heading">{{ 'onboarding.product_title' | t }}</h3>
-                                      {% render 'price' %}
-                                  </div>
-                              </div>
-                          </div>  
-                          </li>
-                        {% endfor %}
-                      </ul> 
-                    {% endunless %}
-                    </div>
+                  {%- comment -%} DocMed Such-Dropdown (Variante C) {%- endcomment -%}
+                  {% render 'dm-search-default', section: section %}
                 </div>
                 <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
               {% endif %}
@@ -3037,6 +2897,20 @@ customElements.define('sticky-header', StickyHeader);
   "class": "section-header",
   "max_blocks": 10,
   "settings": [
+    {"type": "header", "content": "Such-Dropdown (DocMed)"},
+    {"type": "textarea", "id": "dm_search_terms", "label": "Beliebte Suchbegriffe", "info": "Ein Begriff pro Zeile – führt automatisch zur Suche", "default": "Nitrilhandschuhe\nDesinfektionsmittel\nAlkoholtupfer\nWundversorgung"},
+    {"type": "text", "id": "dm_search_terms_heading", "label": "Überschrift Suchbegriffe", "default": "Beliebte Suchbegriffe"},
+    {"type": "collection_list", "id": "dm_search_cats", "label": "Kategorien (Kollektionen)", "limit": 12},
+    {"type": "text", "id": "dm_search_cats_heading", "label": "Überschrift Kategorien", "default": "Kategorien"},
+    {"type": "collection", "id": "dm_search_collection", "label": "Kollektion: Beliebte Produkte", "info": "Leer = Kollektion aus den Theme-Sucheinstellungen bzw. alle Produkte"},
+    {"type": "range", "id": "dm_search_count", "label": "Anzahl Produkte", "min": 3, "max": 8, "step": 1, "default": 5},
+    {"type": "text", "id": "dm_search_products_heading", "label": "Überschrift Produkte", "default": "Beliebte Produkte"},
+    {"type": "checkbox", "id": "dm_search_show_vendor", "label": "Marke anzeigen", "default": true},
+    {"type": "range", "id": "dm_search_width", "label": "Breite Dropdown (Desktop)", "min": 640, "max": 1200, "step": 20, "unit": "px", "default": 880},
+    {"type": "color", "id": "dm_search_accent", "label": "Akzentfarbe", "default": "#1f5fbf"},
+    {"type": "checkbox", "id": "dm_search_backdrop", "label": "Hintergrund milchig/unscharf bei offener Suche", "default": true},
+    {"type": "range", "id": "dm_search_blur", "label": "Unschärfe Hintergrund", "min": 0, "max": 20, "step": 1, "unit": "px", "default": 8},
+    {"type": "range", "id": "dm_search_tint", "label": "Milchiger Schleier (Deckkraft)", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 55},
     {
       "type": "select",
       "id": "logo_position",
