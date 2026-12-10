@@ -1,401 +1,204 @@
+{%- comment -%}
+  DocMed Live-Suche (Ergebnisse beim Tippen) – Variante C
+  Styles kommen aus snippets/dm-search-default.liquid (im Header immer geladen).
+{%- endcomment -%}
 {%- if predictive_search.performed -%}
-{% assign first_column_results_size = predictive_search.resources.queries.size
-| plus: predictive_search.resources.collections.size
-| plus: predictive_search.resources.pages.size
-| plus: predictive_search.resources.articles.size
-%}
+  {%- liquid
+    assign res = predictive_search.resources
+    assign left_size = res.queries.size | plus: res.collections.size | plus: res.pages.size | plus: res.articles.size
+    assign total_results = res.products.size | plus: left_size
+  -%}
+  <style>
+    [data-predictive-search]:has(.dms){border:0!important;background:transparent!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
+    /* Theme-Styles der alten Live-Suche neutralisieren */
+    [data-predictive-search]:has(.dms){height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+    #predictive-search-results{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+    .dms.dms--results{display:grid!important;grid-template-columns:300px minmax(0,1fr)!important;height:auto!important;flex-direction:initial!important}
+    .dms.dms--results.dms--single{grid-template-columns:minmax(0,1fr)!important}
+    .dms--results .dms__col--left{order:0!important}
+    .dms--results .dms__col{order:1}
+    .dms--results ul{margin:0;padding:0;list-style:none}
+    .dms--results li{display:block;margin:0;padding:0;border:0;background:none;width:auto}
+    .dms--results .dms__product{display:flex!important;align-items:center;gap:14px;padding:8px 20px!important;grid-template-columns:none}
+    .dms--results .dms__img{display:flex!important;flex:none;width:52px!important;height:52px!important}
+    .dms--results .dms__img img{display:block!important;position:static!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain;opacity:1!important;visibility:visible!important}
+    .dms--results .dms__label{display:block!important}
+    .dms--results .dms__terms-wrap,.dms--results .dms__cats-wrap,.dms--results .dms__pages-wrap{padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--dms-line)}
+    .dms--results .dms__col--left > div:last-child{padding-bottom:0;margin-bottom:0;border-bottom:0}
+    .dms--results .dms__terms{display:block!important;margin:0!important;padding:0!important}
+    .dms--results .dms__terms li{display:block!important}
+    .dms--results .dms__cats{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:0!important;padding:0 20px!important}
+    .dms--results .dms__cats li{display:block!important;flex:none!important;width:auto!important}
+    .dms--results .dms__cats a{display:inline-block!important;padding:6px 12px!important;border-radius:999px;background:var(--dms-chip);font-size:13px!important;font-weight:500;line-height:1.3;color:var(--dms-text);text-decoration:none;white-space:nowrap}
+    .dms--results .dms__cats a:hover,.dms--results .dms__cats a:focus-visible{background:var(--dms-accent);color:#fff}
+    .dms--results .dms__links{margin:0!important}
+    .dms--results .dms__all-btn{display:block!important;width:calc(100% - 40px)!important;padding:12px 0 0!important;white-space:normal;overflow:visible;text-indent:0}
+    .dms__terms mark{background:none;color:inherit;font-weight:700}
+    .dms__links{margin:0 0 16px;padding:0;list-style:none}
+    .dms__links a{display:block;padding:6px 20px;font-size:14px;color:var(--dms-text);text-decoration:none}
+    .dms__links a:hover,.dms__links a:focus-visible{background:var(--dms-chip)}
+    .dms__price-wrap{flex:none;text-align:right}
+    .dms__compare{display:block;font-size:12px;color:#6b7785;text-decoration:line-through}
+    .dms__price--sale{color:#c62828}
+    .dms__unit{display:block;font-size:11px;color:#6b7785;font-weight:500}
+    .dms__empty{padding:24px 20px;font-size:15px;color:var(--dms-muted)}
+    .dms__all-btn{display:block;width:calc(100% - 40px);margin:8px 20px 0;padding:12px 0 0;border:0;border-top:1px solid var(--dms-line);background:none;text-align:left;font:inherit;font-size:14px;font-weight:600;color:var(--dms-accent);cursor:pointer}
+    .dms__all-btn:hover{text-decoration:underline}
+    [aria-selected="true"] > .dms__product,[aria-selected="true"] > a{background:var(--dms-chip)}
+    @media (max-width:749px){
+      .dms.dms--results{grid-template-columns:minmax(0,1fr)!important}
+      .dms--results .dms__product{padding:8px 16px!important;align-items:flex-start}
+      .dms--results .dms__img{width:48px!important;height:48px!important}
+      .dms--results .dms__all-btn{width:calc(100% - 32px)!important}
+      .dms--results .dms__terms-wrap,.dms--results .dms__cats-wrap,.dms--results .dms__pages-wrap{padding-bottom:12px;margin-bottom:12px}
+      .dms--results .dms__terms{display:flex!important;flex-wrap:nowrap!important;gap:8px;overflow-x:auto;padding:0 16px!important}
+      .dms--results .dms__terms li{flex:none}
+      .dms--results .dms__cats{flex-wrap:nowrap!important;overflow-x:auto;padding:0 16px!important}
+      .dms__links a{padding:8px 16px}
+      .dms__price-wrap{display:none}
+      .dms__all-btn{width:calc(100% - 32px);margin:6px 16px 8px}
+    }
+    .dms__sticky{display:none}
+    @media (max-width:749px){
+      .dms.dms--results{max-height:calc(100dvh - 150px)!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+      .dms--results .dms__all-desktop{display:none!important}
+      .dms__sticky{display:block;grid-column:1/-1;position:sticky;bottom:0;z-index:2;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--dms-line)}
+      .dms__sticky-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:0;border-radius:999px;background:#1D2E40;color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+    }
+  </style>
 
-<style>
-  .card__heading a {
-    text-transform: none !important;
-  }
-</style>
+  <div id="predictive-search-results" role="listbox" aria-label="{{ 'general.search.search' | t | escape }}">
+    <div id="dms-results" class="dms dms--results{% if left_size == 0 or res.products.size == 0 %} dms--single{% endif %}">
 
-{% assign section_id = section.id %}
-  <div id="predictive-search-results" role="listbox" class="color-{{ settings.color_schemesearch }} gradient wbsearch_inner">
-    {% comment %} <div id="predictive-search-option-search-keywords" class="predictive-search__search-for-button">
-      <button class="predictive-search__item predictive-search__item--term link link--text animate-arrow" tabindex="-1" role="option" aria-selected="false">
-        <span class="search-result-text" data-predictive-search-search-for-text>{{ 'templates.search.search_for' | t: terms: predictive_search.terms }}</span>
-        {% render 'icon-arrow' %}
-      </button>
-    </div> {% endcomment %}
-    <div id="predictive-search-results-groups-wrapper" class="{% if first_column_results_size > 0 %}predictive-search__results-groups-wrapper{% endif %}{% if predictive_search.resources.products.size < 0 %} predictive-search__results-groups-wrapper--no-products{% endif %}{% if predictive_search.resources.queries.size < 0 and predictive_search.resources.collections.size < 0 and predictive_search.resources.pages.size < 0 and predictive_search.resources.articles.size < 0 %} predictive-search__results-groups-wrapper--no-suggestions{% endif %}"> 
-      {%- if first_column_results_size > 0 -%}
-        <div class="predictive-search__result-group seachbar-left content-border">
-          {% if predictive_search.resources.collections.size > 0 %}
-            <div class="predictive-search__collection-wrapper">
-              <h2 id="predictive-search-pages-desktop" class="predictive-search__heading caption-with-letter-spacing">
-                {{- 'templates.search.collections' | t -}}
-              </h2>
-              <ul id="predictive-search-results-queries-list" class="predictive-search__results-list list-unstyled" role="group" aria-labelledby="predictive-search-queries">
-                {%- for collection in predictive_search.resources.collections -%}
-                  <li id="predictive-search-option-collection-{{ forloop.index }}" class="predictive-search__list-item" role="option" aria-selected="false">
-                    <a href="{{ collection.url }}" class="predictive-search__item predictive-search__item-1 link link--text" tabindex="-1">
-                      <div class="predictive-search__item-content predictive-search__item-content--centered">
-                        <p class="predictive-search__item-heading">{{ collection.title }}</p>
-                      </div>
-                      <div style="font-size: 26px; line-height: 20px;">></div>
-                    </a>
-                  </li>
-                {%- endfor -%}
-              </ul>
-            </div>
-          {% endif %}
-          {%- if predictive_search.resources.queries.size > 0 -%}
-            <div class="search-suggestions">
-              <h2 id="predictive-search-queries" class="predictive-search__heading caption-with-letter-spacing">
-                {{- 'templates.search.suggestions' | t -}}
-              </h2>
-              <ul id="predictive-search-results-queries-list" class="predictive-search__results-list list-unstyled" role="group" aria-labelledby="predictive-search-queries">
-                {%- for query in predictive_search.resources.queries -%}
-                  <li id="predictive-search-option-query-{{ forloop.index }}" class="predictive-search__list-item" role="option" aria-selected="false">
-                    <a href="{{ query.url }}" class="predictive-search__item link link--text" tabindex="-1">
-                      <div class="predictive-search__item-content predictive-search__item-content--centered">
-                        <p class="predictive-search__item-heading predictive-search__item-query-result" aria-label="{{ query.text }}">{{ query.styled_text }}</p>
-                      </div>
+      {%- if left_size > 0 -%}
+        <div class="dms__col dms__col--left">
+          {%- if res.queries.size > 0 -%}
+            <div class="dms__terms-wrap">
+              <p class="dms__label" id="predictive-search-queries">{{ 'templates.search.suggestions' | t }}</p>
+              <ul class="dms__terms" role="group" aria-labelledby="predictive-search-queries">
+                {%- for query in res.queries -%}
+                  <li id="predictive-search-option-query-{{ forloop.index }}" role="option" aria-selected="false">
+                    <a href="{{ query.url }}" tabindex="-1" aria-label="{{ query.text | escape }}">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                      <span>{{ query.styled_text }}</span>
                     </a>
                   </li>
                 {%- endfor -%}
               </ul>
             </div>
           {%- endif -%}
-          {%- if predictive_search.resources.pages.size > 0 -%}
-            <div class="predictive-search__pages-wrapper">
-              <h2 id="predictive-search-pages-desktop" class="predictive-search__heading caption-with-letter-spacing">
-                {{- 'templates.search.pages' | t -}}
-              </h2>
-              <ul id="predictive-search-results-queries-list" class="predictive-search__results-list list-unstyled" role="group" aria-labelledby="predictive-search-queries">
-                {%- for page in predictive_search.resources.pages -%}
-                  <li id="predictive-search-option-page-desktop-{{ forloop.index }}" class="predictive-search__list-item" role="option" aria-selected="false">
-                    <a href="{{ page.url }}" class="predictive-search__item link link--text" tabindex="-1">
-                      <div class="predictive-search__item-content predictive-search__item-content--centered">
-                        <p class="predictive-search__item-heading">{{ page.title }}</p>
-                      </div>
-                    </a>
+
+          {%- if res.collections.size > 0 -%}
+            <div class="dms__cats-wrap">
+              <p class="dms__label" id="predictive-search-collections">{{ 'templates.search.collections' | t }}</p>
+              <ul class="dms__cats" role="group" aria-labelledby="predictive-search-collections">
+                {%- for collection in res.collections -%}
+                  <li id="predictive-search-option-collection-{{ forloop.index }}" role="option" aria-selected="false">
+                    <a href="{{ collection.url }}" tabindex="-1">{{ collection.title }}</a>
                   </li>
                 {%- endfor -%}
               </ul>
             </div>
           {%- endif -%}
-          {%- if predictive_search.resources.articles.size > 0 -%}
-            <div class="predictive-search__article-wrapper">
-              <h2 id="predictive-search-pages-desktop" class="predictive-search__heading caption-with-letter-spacing">
-                {{- 'templates.search.articles' | t -}}
-              </h2>
-              <ul id="predictive-search-results-queries-list" class="predictive-search__results-list list-unstyled" role="group" aria-labelledby="predictive-search-queries">
-                {%- for article in predictive_search.resources.articles -%}
-                  <li id="predictive-search-option-article-desktop-{{ forloop.index }}" class="predictive-search__list-item" role="option" aria-selected="false">
-                    <a href="{{ article.url }}" class="predictive-search__item link link--text" tabindex="-1">
-                      <div class="predictive-search__item-content predictive-search__item-content--centered">
-                        <p class="predictive-search__item-heading">{{ article.title }}</p>
-                      </div>
-                    </a>
-                  </li> 
+
+          {%- if res.pages.size > 0 or res.articles.size > 0 -%}
+            <div class="dms__pages-wrap">
+              <p class="dms__label" id="predictive-search-pages">{{ 'templates.search.pages' | t }}</p>
+              <ul class="dms__links" role="group" aria-labelledby="predictive-search-pages">
+                {%- for page in res.pages -%}
+                  <li id="predictive-search-option-page-{{ forloop.index }}" role="option" aria-selected="false">
+                    <a href="{{ page.url }}" tabindex="-1">{{ page.title }}</a>
+                  </li>
+                {%- endfor -%}
+                {%- for article in res.articles -%}
+                  <li id="predictive-search-option-article-{{ forloop.index }}" role="option" aria-selected="false">
+                    <a href="{{ article.url }}" tabindex="-1">{{ article.title }}</a>
+                  </li>
                 {%- endfor -%}
               </ul>
             </div>
           {%- endif -%}
         </div>
       {%- endif -%}
-      <div class="predictive-search__result-group searchbar-right wbsrightpart">
-        {%- if predictive_search.resources.products.size > 0 -%}
-          <div class="search_result-products search__results content-border">
-            <div class="heading-wrapper">
-              <div class="default-content-heading">{{- 'wbcustomlabel.wballtext.popular_products' | t -}}</div>
-              <a href="{{ routes.all_products_collection_url }}" class="default-heading-link">{{- 'wbcustomlabel.wballtext.all_products' | t | append: "&nbsp&nbsp→" -}}</a>
-            </div>
-            <ul id="predictive-search-results-products-list" class="predictive-search__results-list list-unstyled grid" role="group" aria-labelledby="predictive-search-products">
-              {%- for product in predictive_search.resources.products -%} 
-                <li id="predictive-search-option-product-{{ forloop.index }}" class="predictive-search__list-item" role="option" aria-selected="false">
-                  {%- if product and product != empty -%}
-                    {%- liquid
-                      assign ratio = 1
-                      if product.featured_media and settings.simage_ratio == 'portrait'
-                        assign ratio = 0.8
-                      elsif product.featured_media and settings.simage_ratio == 'adapt'
-                        assign ratio = product.featured_media.aspect_ratio
-                      endif
-                      if ratio == 0 or ratio == null
-                        assign ratio = 1
-                      endif
-                    -%}
-                    <div class="card-wrapper wbproduct-container product-card-wrapper">
-                      <div class=" card card--{{ settings.card_style }}{%- if product.featured_media == blank and settings.card_style == 'card' -%} blank__image {% endif %}{% if product.featured_media %} card--media{% else %} card--text{% endif %}{% if settings.card_style == 'card' %} color-{{ settings.card_color_scheme }} gradient{% endif %}" style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;">
-                      <div class="card__inner wbimgblock{% if settings.card_style == 'standard' %} color-{{ settings.card_color_scheme }} gradient{% endif %}{% if product.featured_media or settings.card_style == 'standard' %} ratio{% endif %}" style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;">
-                        {%- if product.featured_media -%}
-                          <div id="webipro-{{ section.id }}-{{ product.id }}" class="card__media color-{{ settings.card_color_scheme }} gradient">
-                            {%- assign media = product.selected_or_first_available_variant.featured_media -%}
-                            <div class="product__media-item" data-media-id="{{ section.id }}-{{ product.id }}-{{ media.id }}">
-                              <a href="{{ product.url | append: '?variant=' | append: product.selected_or_first_available_variant.id | default: '#' }}"
-                                title="{{ product.title | escape }}"
-                                class="media media--transparent media--hover-effect">
-                                  <img srcset="
-                                  {%- if product.featured_media.width >= 165 -%}{{ product.featured_media | image_url: width: 165 }} 165w,{%- endif -%}
-                                  {%- if product.featured_media.width >= 360 -%}{{ product.featured_media | image_url: width: 360 }} 360w,{%- endif -%}
-                                  {%- if product.featured_media.width >= 533 -%}{{ product.featured_media | image_url: width: 533 }} 533w,{%- endif -%}
-                                  {%- if product.featured_media.width >= 720 -%}{{ product.featured_media | image_url: width: 720 }} 720w,{%- endif -%}
-                                  {%- if product.featured_media.width >= 940 -%}{{ product.featured_media | image_url: width: 940 }} 940w,{%- endif -%}
-                                  {%- if product.featured_media.width >= 1066 -%}{{ product.featured_media | image_url: width: 1066 }} 1066w,{%- endif -%}
-                                  {{ product.featured_media | image_url }} {{ product.featured_media.width }}w" src="{{ product.featured_media | image_url: width: 533 }}"
-                                  sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 992px) calc((100vw - 130px) / 4), (min-width: 768px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                                  alt="{{ product.featured_media.alt | escape }}"
-                                  class="motion-reduce" loading="lazy" width="{{ product.featured_media.width }}" height="{{ product.featured_media.height }}">
-                                  {%- if product.media[1] != nil -%}
-                                      <img srcset="{%- if product.media[1].width >= 165 -%}{{ product.media[1] | image_url: width: 165 }} 165w,{%- endif -%}
-                                      {%- if product.media[1].width >= 360 -%}{{ product.media[1] | image_url: width: 360 }} 360w,{%- endif -%}
-                                      {% if product.media[1].width >= 493 %}{{ product.media[1] | image_url: width: 493 }} 493w,{% endif %}
-                                      {% if product.media[1].width >= 600 %}{{ product.media[1] | image_url: width: 600 }} 600w,{% endif %}
-                                      {% if product.media[1].width >= 713 %}{{ product.media[1] | image_url: width: 713 }} 713w,{% endif %}
-                                      {% if product.media[1].width >= 823 %}{{ product.media[1] | image_url: width: 823 }} 823w,{% endif %}
-                                      {% if product.media[1].width >= 992 %}{{ product.media[1] | image_url: width: 992 }} 992w,{% endif %}
-                                      {{ product.media[1] | image_url }} {{ product.media[1].width }}w"
-                                      src="{{ product.media[1] | image_url: width: 370 }}"
-                                      alt="{{ product.media[1].alt | escape }}"
-                                      sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 992px) calc((100vw - 130px) / 4), (min-width: 768px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                                      class="motion-reduce img-fluid mx-auto lazyload"
-                                      loading="lazy"
-                                      width="{{ product.media[1].width }}"
-                                      height="{{ product.media[1].height }}">
-                                  {%- endif -%}
-                              </a>
-                            </div>
-                            {%- liquid
-                              assign media_to_render = product.featured_media.id
-                              for variant in product.variants
-                                assign media_to_render = media_to_render | append: variant.featured_media.id | append: ' '
-                              endfor
-                            -%}
-                              {%- for media in product.media -%}
-                                {%- if media_to_render contains media.id and media.id != product.selected_or_first_available_variant.featured_media.id -%}
-                                  <div class="product__media-item" data-media-id="{{ section.id }}-{{ product.id }}-{{ media.id }}">
-                                    <a href="{{ product.url | append: '?variant=' | append: product.selected_or_first_available_variant.id | default: '#' }}"
-                                      title="{{ product.title | escape }}"
-                                      class="media media--transparent media--hover-effect">
-                                        <img class="img-fluid mx-auto lazyload"
-                                          srcset="{%- if media.preview_image.width >= 165 -%}{{ media.preview_image | image_url: width: 165 }} 165w,{%- endif -%}
-                                          {%- if media.preview_image.width >= 360 -%}{{ media.preview_image | image_url: width: 360 }} 360w,{%- endif -%}
-                                          {% if media.preview_image.width >= 493 %}{{ media.preview_image | image_url: width: 493 }} 493w,{% endif %}
-                                          {% if media.preview_image.width >= 600 %}{{ media.preview_image | image_url: width: 600 }} 600w,{% endif %}
-                                          {% if media.preview_image.width >= 713 %}{{ media.preview_image | image_url: width: 713 }} 713w,{% endif %}
-                                          {% if media.preview_image.width >= 823 %}{{ media.preview_image | image_url: width: 823 }} 823w,{% endif %}
-                                          {% if media.preview_image.width >= 992 %}{{ media.preview_image | image_url: width: 992 }} 992w,{% endif %}
-                                          {% if media.preview_image.width >= 1100 %}{{ media.preview_image | image_url: width: 1100 }} 1100w,{% endif %}
-                                          {% if media.preview_image.width >= 1206 %}{{ media.preview_image | image_url: width: 1206 }} 1206w,{% endif %}
-                                          {% if media.preview_image.width >= 1346 %}{{ media.preview_image | image_url: width: 1346 }} 1346w,{% endif %}
-                                          {% if media.preview_image.width >= 1426 %}{{ media.preview_image | image_url: width: 1426 }} 1426w,{% endif %}
-                                          {% if media.preview_image.width >= 1646 %}{{ media.preview_image | image_url: width: 1646 }} 1646w,{% endif %}
-                                          {% if media.preview_image.width >= 1946 %}{{ media.preview_image | image_url: width: 1946 }} 1946w,{% endif %}
-                                          {{ media.preview_image | image_url }} {{ media.preview_image.width }}w"
-                                          src="{{ media.preview_image | image_url: width: 370 }} 370w"
-                                          sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 992px) calc((100vw - 130px) / 4), (min-width: 768px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                                          loading="lazy"
-                                          width="{{ media.preview_image.width }}"
-                                          height="{{ media.preview_image.height }}"
-                                          alt="{{ media.preview_image.alt | escape }}">
-                                        {%- if product.media[1] != nil -%}
-                                          <img srcset="{%- if product.media[1].width >= 165 -%}{{ product.media[1] | image_url: width: 165 }} 165w,{%- endif -%}
-                                            {%- if product.media[1].width >= 360 -%}{{ product.media[1] | image_url: width: 360 }} 360w,{%- endif -%}
-                                            {% if product.media[1].width >= 493 %}{{ product.media[1] | image_url: width: 493 }} 493w,{% endif %}
-                                            {% if product.media[1].width >= 600 %}{{ product.media[1] | image_url: width: 600 }} 600w,{% endif %}
-                                            {% if product.media[1].width >= 713 %}{{ product.media[1] | image_url: width: 713 }} 713w,{% endif %}
-                                            {% if product.media[1].width >= 823 %}{{ product.media[1] | image_url: width: 823 }} 823w,{% endif %}
-                                            {% if product.media[1].width >= 992 %}{{ product.media[1] | image_url: width: 992 }} 992w,{% endif %}
-                                            {{ product.media[1] | image_url }} {{ product.media[1].width }}w"
-                                            src="{{ product.media[1] | image_url: width: 370 }}"
-                                            alt="{{ product.media[1].alt | escape }}"
-                                            sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 992px) calc((100vw - 130px) / 4), (min-width: 768px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
-                                            class="motion-reduce img-fluid mx-auto lazyload"
-                                            loading="lazy"
-                                            width="{{ product.media[1].width }}"
-                                            height="{{ product.media[1].height }}">
-                                        {%- endif -%}
-                                    </a>
-                                  </div>
-                                {%- endif -%}
-                              {%- endfor -%}
-                          </div>
-                        {%- endif -%}
-                        {%- liquid
-                          assign target = product.selected_or_first_available_variant
-                          assign compare_at_price = target.compare_at_price
-                          assign price = target.price | default: 40300
-                          assign available = target.available | default: false
-                          assign money_price = price | money
-                          if settings.currency_code_enabled
-                          assign money_price = price | money_with_currency
-                          endif
-                          if target == product and product.price_varies
-                          assign money_price = 'products.product.price.from_price_html' | t: price: money_price
-                          endif
-                        -%}
-                        <div class="price
-                          {%- if price_class %} {{ price_class }}{% endif -%}
-                          {%- if available == false %} price--sold-out {% endif -%}
-                          {%- if compare_at_price > price and product.quantity_price_breaks_configured? != true %} price--on-sale{% endif -%}
-                          {%- if compare_at_price > price and product.quantity_price_breaks_configured? %} volume-pricing--sale-badge{% endif -%}
-                          {%- if product.price_varies == false and product.compare_at_price_varies %} price--no-compare{% endif -%}
-                          {%- if show_badges %} price--show-badge{% endif -%}">
-                          {%- if product.price -%}
-                            <div class="wbvariantbadges"> 
-                                <span class="badge price__badge-sale">
-                                {{ 'products.product.on_sale' | t }}
-                                </span>
-                                <span class="badge price__badge-sold-out">
-                                {{ 'products.product.sold_out' | t }}
-                                </span>
-                            </div>
-                          {%- endif -%}
-                        </div>
-                      </div>
-                      <div class="wbproductdes card__content">
-                        <product-info id="ProductInfo-{{ section.id }}-{{ product.id }}" data-section="{{ section.id }}-{{ product.id }}" data-url="{{ product.url }}">
-                          <div class="card__information">
-                            {%- if settings.predictive_search_show_vendor == true -%}
-                              <div class="product__vendor">
-                                {{ product.vendor }}
-                              </div>
-                            {%- endif -%}
-                            <h3 class="card__heading" {% if product.featured_media or settings.card_style == 'card' %} id="title-{{ section_id }}-{{ product.id }}" {% endif %}>
-                              <a href="{{ product.url | default: '#' }}" id="CardLink-{{ section_id }}-{{ product.id }}" class="full-unstyled-link" aria-labelledby="CardLink-{{ section_id }}-{{ product.id }} Badge-{{ section_id }}-{{ product.id }}" >
-                                {{ product.title | escape }}
-                              </a>
-                            </h3>
-                            {% if settings.predictive_search_show_price == true %}
-                              <div class="card-information">
-                                <div class="no-js-hidden wbhprice" id="price-{{ section.id }}-{{ product.id }}"
-                                  role="status" {{ block.shopify_attributes }}>
-                                  {%- render 'price', product: product, use_variant: false, show_badges: true, from_varies: true -%}
-                                </div>
-                              </div>
-                            {% endif %}
-                          </div>               
-                        </product-info>
-                      </div>
-                      </div>
-                    </div>
+
+      <div class="dms__col">
+        {%- if res.products.size > 0 -%}
+          <p class="dms__label" id="predictive-search-products">{{ 'templates.search.products' | t }}</p>
+          <ul class="dms__products" role="group" aria-labelledby="predictive-search-products">
+            {%- for product in res.products -%}
+              {%- liquid
+                assign v = product.selected_or_first_available_variant
+                assign on_sale = false
+                if v.compare_at_price > v.price
+                  assign on_sale = true
+                endif
+                assign price_text = v.price | money
+                if product.price_varies
+                  assign price_text = 'products.product.price.from_price_html' | t: price: price_text
+                endif
+              -%}
+              <li id="predictive-search-option-product-{{ forloop.index }}" role="option" aria-selected="false">
+                <a class="dms__product" href="{{ product.url }}" tabindex="-1">
+                  <span class="dms__img">
+                    {%- if product.featured_media -%}
+                      {{ product.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', width: 52, height: 52, alt: product.featured_media.alt | default: product.title }}
+                    {%- endif -%}
+                  </span>
+                  <span class="dms__info">
+                    {%- if settings.predictive_search_show_vendor and product.vendor != blank -%}<span class="dms__vendor">{{ product.vendor }}</span>{%- endif -%}
+                    <span class="dms__title">{{ product.title | escape }}</span>
+                    {%- if settings.predictive_search_show_price -%}
+                      <span class="dms__price--m{% if on_sale %} dms__price--sale{% endif %}">{{ price_text }}</span>
+                    {%- endif -%}
+                  </span>
+                  {%- if settings.predictive_search_show_price -%}
+                    <span class="dms__price-wrap">
+                      {%- if on_sale -%}<span class="dms__compare">{{ v.compare_at_price | money }}</span>{%- endif -%}
+                      <span class="dms__price{% if on_sale %} dms__price--sale{% endif %}">{{ price_text }}</span>
+                      {%- if v.unit_price_measurement -%}
+                        <span class="dms__unit">{{ v.unit_price | money }} / {% if v.unit_price_measurement.reference_value != 1 %}{{ v.unit_price_measurement.reference_value }} {% endif %}{{ v.unit_price_measurement.reference_unit }}</span>
+                      {%- endif -%}
+                    </span>
                   {%- endif -%}
-                </li>
-              {%- endfor -%}
-            </ul>
-          </div>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- elsif total_results == 0 -%}
+          <p class="dms__empty">{{ 'templates.search.no_results' | t: terms: predictive_search.terms }}</p>
         {%- endif -%}
-        {% comment %} {%- if predictive_search.resources.collections.size > 0 or predictive_search.resources.articles.size > 0 -%}
-          <div class="collection-and-articles">
-            {%- if predictive_search.resources.collections.size > 0 -%}
-              <div class="search_result-collections search__results">
-                <div class="heading-wrapper">
-                  <div class="default-content-heading">{{- 'wbcustomlabel.wballtext.popular_categories' | t -}}</div>
-                  <a href="{{ routes.collections_url }}" class="default-heading-link">{{- 'wbcustomlabel.wballtext.all_categories' | t -}}</a>
-                </div>
-                <ul id="predictive-search-results-pages-list-mobile" class="predictive-search__results-list list-unstyled grid grid--3-col-desktop grid--3-col-tablet grid--1-col-tablet-down" role="group" aria-labelledby="prpredictive-search-pages-desktop">
-                  {%- for collection in predictive_search.resources.collections -%}
-                  <li class="collection-list__item grid__item">
-                    {% render 'card-collection',
-                    card_collection: collection,
-                    show_collection_title: settings.show_collection_title,
-                    show_item_count: settings.show_item_count,
-                    columns: 3
-                    %}
-                  </li>
-                  {%- endfor -%}
-                </ul>
-              </div>
-            {%- endif -%}
-            {%- if predictive_search.resources.articles.size > 0 -%}
-              <div class="search_result-articles search__results">
-                <div class="heading-wrapper">
-                  <div class="default-content-heading d">{{- 'wbcustomlabel.wballtext.popular_blogs' | t -}}</div>
-                  <a href="{{ settings.search_blog.url }}" class="default-heading-link">{{- 'wbcustomlabel.wballtext.all_blogs' | t -}}</a>
-                </div>
-                <div class="search_blog-wrapper">
-                  <ul id="predictive-search-results-pages-list-mobile" class="predictive-search__results-list blog__posts articles-wrapper contains-card contains-card--article grid product-grid contains-card{% if settings.blog_card_style == 'standard' %} contains-card--standard{% endif %}" role="group" aria-labelledby="prpredictive-search-pages-desktop">
-                    {%- for article in predictive_search.resources.articles -%}
-                      {%- liquid
-                        assign ratio = 1
-                        if ratio == 0 or ratio == null
-                          assign ratio = 1
-                        endif
-                      -%} 
-                      <li class="blog_col_wrapper">
-                        <div class="article-card-wrapper card-wrapper">
-                          <div class="card article-card card--{{ settings.blog_card_style }} flex_direction--row article-card__image--square{% if article.image %} card--media{% else %} card--text{% endif %}{% if settings.blog_card_style == 'card' %} color-{{ settings.blog_card_color_scheme }} gradient{% endif %}{% if template contains 'search' %} color-{{ settings.card_color_scheme }} gradient card--{{ settings.card_style }}{% endif %}">
-                            {%- if article.image -%}
-                              <div class="card__inner{% if settings.blog_card_style == 'standard' %} color-{{ settings.blog_card_color_scheme }} gradient{% endif %}{% if article.image or settings.blog_card_style == 'standard' %} ratio{% endif %}" style="--ratio-percent: {{ 1 | divided_by: ratio | times: 100 }}%;">
-                                <div class="article-card__image-wrapper card__media">
-                                  <a class="" href="{{ article.url }}">
-                                    <div class="article-card__image media media--hover-effect">
-                                      <img srcset="
-                                      {%- if article.image.src.width >= 165 -%}
-                                        {{ article.image.src | image_url: width: 165 }} 165w,{%- endif -%}
-                                      {%- if article.image.src.width >= 360 -%}
-                                        {{ article.image.src | image_url: width: 360 }} 360w,{%- endif -%}
-                                      {%- if article.image.src.width >= 533 -%}
-                                        {{ article.image.src | image_url: width: 533 }} 533w,{%- endif -%}
-                                      {%- if article.image.src.width >= 720 -%}
-                                        {{ article.image.src | image_url: width: 720 }} 720w,{%- endif -%}
-                                      {%- if article.image.src.width >= 1000 -%}
-                                        {{ article.image.src | image_url: width: 1000 }} 1000w,{%- endif -%}
-                                      {%- if article.image.src.width >= 1500 -%}
-                                        {{ article.image.src | image_url: width: 1500 }} 1500w,{%- endif -%}
-                                      {{ article.image.src | image_url }} {{ article.image.src.width }}w"
-                                      src="{{ article.image.src | image_url: width: 533 }}"
-                                      sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 768px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)"
-                                      alt="{{ article.image.src.alt | escape }}"
-                                      class="motion-reduce"
-                                      loading="lazy"
-                                      width="{{ article.image.width }}"
-                                      height="{{ article.image.height }}">
-                                    </div>
-                                  </a>
-                                </div>
-                              </div>
-                            {%- endif -%}
-                            <div class="card__content {% unless article.image %}blog_blank{% endunless %}">
-                              <div class="card__information">
-                                <h2 class="card__heading">
-                                  <a href="{{ article.url }}" class="full-unstyled-link">
-                                    {{ article.title }}
-                                  </a>
-                                </h2>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </li>
-                    {%- endfor -%}
-                  </ul>
-                </div>
-              </div>
-            {%- endif -%}
-          </div>
-        {%- endif -%} {% endcomment %}
+
+        <div id="predictive-search-option-search-keywords" class="dms__all-desktop" role="option" aria-selected="false">
+          <button class="dms__all-btn" tabindex="-1">
+            <span data-predictive-search-search-for-text>{{ 'templates.search.search_for' | t: terms: predictive_search.terms }}</span> →
+          </button>
+        </div>
       </div>
+
+      {%- if total_results > 0 -%}
+        <div class="dms__sticky">
+          <button type="submit" class="dms__sticky-btn">
+            {%- if request.locale.iso_code == 'en' -%}View all results{%- else -%}Alle Ergebnisse anzeigen{%- endif -%}
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      {%- endif -%}
     </div>
+
     <div class="predictive-search__loading-state" aria-hidden="true">
       <svg aria-hidden="true" focusable="false" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
         <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
       </svg>
     </div>
   </div>
+
   <span class="hidden" data-predictive-search-live-region-count-value>
-    {% liquid
-      assign total_results = predictive_search.resources.products.size | plus: first_column_results_size
+    {%- liquid
       if total_results == 0
         echo 'templates.search.no_results' | t: terms: predictive_search.terms
       else
-        echo 'templates.search.results_with_count' | t: count: total_results | append: ': '
-        if predictive_search.resources.queries.size > 0
-          assign count = predictive_search.resources.queries.size | plus: predictive_search.resources.collections.size
-          echo 'templates.search.results_suggestions_with_count' | t: count: count | append: ', '
-        endif
-        if predictive_search.resources.pages.size > 0
-          assign count = predictive_search.resources.pages.size | plus: predictive_search.resources.articles.size
-          echo 'templates.search.results_pages_with_count' | t: count: count | append: ', '
-        endif
-        if predictive_search.resources.products.size > 0
-          echo 'templates.search.results_products_with_count' | t: count: predictive_search.resources.products.size
-        endif
+        echo 'templates.search.results_with_count' | t: count: total_results
       endif
-    %}
+    -%}
   </span>
 {%- endif -%}
