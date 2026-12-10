@@ -25,74 +25,46 @@
     "jobs_section_p77A4z": {
       "type": "jobs_section",
       "blocks": {
-        "task_NpK3yh": {
-          "type": "task",
+        "list_8gK3Fi": {
+          "type": "list",
           "settings": {
-            "task_item": "<p>Fensterreinigung</p>"
+            "title": "Aufgaben",
+            "icon": "tasks",
+            "text": "",
+            "items": "Stichpunkt 1\nStichpunkt 2\nStichpunkt 3",
+            "columns": "2"
           }
         },
-        "task_4RitXC": {
-          "type": "task",
+        "list_RybgCM": {
+          "type": "list",
           "settings": {
-            "task_item": "<p>Ordnung und Sauberkeit im Lagerbereich</p>"
+            "title": "Qualifikation",
+            "icon": "profile",
+            "text": "",
+            "items": "Stichpunkt 1\nStichpunkt 2\nStichpunkt 3",
+            "columns": "2"
           }
         },
-        "task_hVHGtW": {
-          "type": "task",
+        "list_FpzpBh": {
+          "type": "list",
           "settings": {
-            "task_item": "<p>Reinigung der Büroräume, Küche und Sanitäranlagen</p>"
-          }
-        },
-        "qual_ahFKcR": {
-          "type": "qual",
-          "settings": {
-            "qual_item": "<p>Zuverlässigkeit und Teamfähigkeit</p>"
-          }
-        },
-        "qual_7biqFx": {
-          "type": "qual",
-          "settings": {
-            "qual_item": "<p>Keine besonderen Vorkenntnisse erforderlich</p>"
-          }
-        },
-        "benefit_4wekqA": {
-          "type": "benefit",
-          "settings": {
-            "benefit_item": "Flexible Arbeitszeiten"
-          }
-        },
-        "benefit_zH6TdD": {
-          "type": "benefit",
-          "settings": {
-            "benefit_item": "Bezahlung je nach Qualifikation"
-          }
-        },
-        "benefit_XbyVVE": {
-          "type": "benefit",
-          "settings": {
-            "benefit_item": "Eine unbefristete Stelle in Vollzeit/Teilzeit"
-          }
-        },
-        "benefit_6zLnEf": {
-          "type": "benefit",
-          "settings": {
-            "benefit_item": "Eine angenehme Arbeitsatmosphäre in einem motivierten Team"
+            "title": "Benefits",
+            "icon": "chart",
+            "text": "",
+            "items": "Stichpunkt 1\nStichpunkt 2\nStichpunkt 3",
+            "columns": "2"
           }
         }
       },
       "block_order": [
-        "task_NpK3yh",
-        "task_4RitXC",
-        "task_hVHGtW",
-        "qual_ahFKcR",
-        "qual_7biqFx",
-        "benefit_4wekqA",
-        "benefit_zH6TdD",
-        "benefit_XbyVVE",
-        "benefit_6zLnEf"
+        "list_8gK3Fi",
+        "list_RybgCM",
+        "list_FpzpBh"
       ],
       "name": "Job Detail",
       "settings": {
+        "back_label": "Alle offenen Stellen",
+        "back_url": "",
         "company_logo": "shopify://shop_images/DocMed_logo_4feb433d-8567-452a-8556-080ee222d917.png",
         "company_name": "",
         "job_title": "Helfer/in Reinigung (m/w/d)",
@@ -101,14 +73,54 @@
         "job_category": "Reinigung",
         "variant1": "",
         "variant2": "",
+        "aside_heading": "Auf einen Blick",
+        "start": "ab sofort",
+        "hours": "flexibel nach Absprache",
+        "duration": "",
+        "salary_text": "",
         "intro_heading": "Bist du bereit für eine neue berufliche Herausforderung in der Gesundheitsbranche?",
-        "intro_paragraph_1": "DocMed ist ein mittelständisches E-Commerce-Unternehmen mit Sitz in Bochum und gehören zu den schnell wachsenden Anbietern im Bereich pharmazeutischer und medizinischer Produkte.\nUnsere Mission ist es, hochwertige Produkte im Gesundheitswesen für B2B- und B2C-Kunden in über 50 Ländern weltweit einfach und zuverlässig zugänglich zu machen.",
-        "intro_paragraph_2": "Mit einem engagierten Team, modernen Technologien und einer klaren Wachstumsstrategie gestalten wir den digitalen Handel im Gesundheitssektor aktiv mit.",
-        "intro_paragraph_3": "Wir suchen nach motivierten Talenten aber auch erfahrenen Branchenprofis, die unsere Vision teilen und gemeinsam mit uns wachsen wollen.",
-        "intro_paragraph_4": "",
-        "tasks_title": "Aufgaben",
-        "qual_title": "Qualifikation",
-        "benefit_title": "Benefits"
+        "intro_text": "<p>DocMed ist ein mittelständisches E-Commerce-Unternehmen mit Sitz in Bochum und gehört zu den schnell wachsenden Anbietern pharmazeutischer und medizinischer Produkte. Wir machen hochwertige Produkte für B2B- und B2C-Kunden in über 50 Ländern einfach und zuverlässig zugänglich.</p><p>Wir suchen motivierte Talente und erfahrene Branchenprofis, die unsere Vision teilen und mit uns wachsen wollen.</p>",
+        "highlight": "Werden Sie Teil der DocMed-Familie und gestalten Sie die Zukunft aktiv mit!",
+        "email": "bewerbung@docmed.de",
+        "apply_heading": "Jetzt bewerben",
+        "apply_text": "<p>Senden Sie uns Ihre Bewerbung mit Lebenslauf und Zeugnissen per E-Mail. Wir melden uns schnellstmöglich bei Ihnen.</p>",
+        "apply_label": "Jetzt per E-Mail bewerben",
+        "mobile_bar": true,
+        "schema_enabled": true,
+        "employment_type": "PART_TIME",
+        "date_posted": "",
+        "valid_through": "",
+        "street": "Lothringer Höhe 1",
+        "zip": "44805",
+        "city": "Bochum",
+        "country": "DE",
+        "salary_min": 0,
+        "salary_max": 0,
+        "salary_unit": "HOUR",
+        "max_width": 1500,
+        "px": 20,
+        "pt": 56,
+        "pb": 72,
+        "aside_width": 360,
+        "col_gap": 56,
+        "block_gap": 16,
+        "radius": 16,
+        "h1_size": 44,
+        "body_size": 17,
+        "px_m": 20,
+        "pt_m": 24,
+        "pb_m": 40,
+        "h1_size_m": 28,
+        "body_size_m": 16,
+        "bg": "#ffffff",
+        "head_bg": "#f5f7fb",
+        "soft_bg": "#f5f7fb",
+        "tint": "#F1FAFB",
+        "border": "#e3e9f2",
+        "accent": "#7FC7CF",
+        "btn_text": "#ffffff",
+        "text_color": "#1D2E40",
+        "muted": "#1D2E40"
       }
     },
     "contact_form_hQxpjd": {
