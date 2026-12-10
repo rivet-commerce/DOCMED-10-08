@@ -19,6 +19,7 @@
     },
     "banner": {
       "type": "main-collection-banner",
+      "disabled": true,
       "settings": {
         "show_breadcrumbs": true,
         "home_label": "Startseite",
