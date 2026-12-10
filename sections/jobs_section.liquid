@@ -1,321 +1,432 @@
-<style>
-  .job-detail-section {
-    background: #ffffff;
-    color: #333;
-    padding: 60px 20px;
-    font-family: Arial
-    , sans-serif;
-    word-wrap: break-word;
+{%- liquid
+  assign s = section.settings
+  assign sid = '#dm-job-' | append: section.id
+  assign form_id = 'dmjd-form-' | append: section.id
+  assign title = s.job_title | default: page.title
+  assign mail = s.email | strip
+  assign subject = 'Bewerbung: ' | append: title
+  assign subject_enc = subject | url_encode | replace: '+', '%20'
+  assign mailto = 'mailto:' | append: mail | append: '?subject=' | append: subject_enc
+-%}
+{%- style -%}
+  {{ sid }}{
+    --jd-bg:{{ s.bg }};--jd-head-bg:{{ s.head_bg }};--jd-text:{{ s.text_color }};--jd-muted:{{ s.muted }};--jd-accent:{{ s.accent }};--jd-btn-text:{{ s.btn_text }};
+    --jd-soft:{{ s.soft_bg }};--jd-border:{{ s.border }};--jd-tint:{{ s.tint }};
+    --jd-max:{{ s.max_width }}px;--jd-px:{{ s.px }}px;--jd-px-m:{{ s.px_m }}px;--jd-pt:{{ s.pt }}px;--jd-pb:{{ s.pb }}px;--jd-pt-m:{{ s.pt_m }}px;--jd-pb-m:{{ s.pb_m }}px;
+    --jd-aside:{{ s.aside_width }}px;--jd-col-gap:{{ s.col_gap }}px;--jd-gap:{{ s.block_gap }}px;--jd-radius:{{ s.radius }}px;
+    --jd-h1:{{ s.h1_size }}px;--jd-h1-m:{{ s.h1_size_m }}px;--jd-body:{{ s.body_size }}px;--jd-body-m:{{ s.body_size_m }}px;
+    background:var(--jd-bg);color:var(--jd-text);
   }
+  {{ sid }} *{box-sizing:border-box}
+  {{ sid }} .jd-in{max-width:var(--jd-max);margin:0 auto;padding:0 var(--jd-px)}
+  {{ sid }} .jd-head{background:var(--jd-head-bg);border-bottom:1px solid var(--jd-border);padding:calc(var(--jd-pt) * .7) 0 36px}
+  {{ sid }} .jd-back{display:inline-flex;align-items:center;gap:6px;margin-bottom:24px;font-size:14px;font-weight:600;color:var(--jd-accent);text-decoration:none}
+  {{ sid }} .jd-back:hover{text-decoration:underline}
+  {{ sid }} .jd-company{display:flex;align-items:center;gap:14px;margin:0 0 18px;font-size:17px;font-weight:600}
+  {{ sid }} .jd-logo{width:56px;height:56px;padding:6px;border-radius:12px;background:#fff;border:1px solid var(--jd-border);object-fit:contain}
+  {{ sid }} .jd-title{margin:0 0 18px;font-size:var(--jd-h1);line-height:1.15;color:var(--jd-text)}
+  {{ sid }} .jd-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  {{ sid }} .jd-tags li{padding:6px 14px;border-radius:999px;background:#fff;border:1px solid var(--jd-border);font-size:14px;font-weight:600;line-height:1.3}
+  {{ sid }} .jd-body{display:flex;gap:var(--jd-col-gap);align-items:flex-start;padding-top:48px;padding-bottom:var(--jd-pb)}
+  {{ sid }} .jd-main{flex:1 1 auto;min-width:0}
+  {{ sid }} .jd-intro-h{margin:0 0 14px;font-size:26px;line-height:1.3;color:var(--jd-text)}
+  {{ sid }} .jd-rte{font-size:var(--jd-body);line-height:1.7;color:var(--jd-muted)}
+  {{ sid }} .jd-rte p{margin:0 0 12px}
+  {{ sid }} .jd-rte p:last-child{margin:0}
+  {{ sid }} .jd-rte a{color:var(--jd-accent)}
+  {{ sid }} .jd-rte strong{color:var(--jd-text)}
+  {{ sid }} .jd-highlight{margin:24px 0 0;padding:18px 22px;border-radius:calc(var(--jd-radius) * .8);background:var(--jd-tint);font-size:var(--jd-body);font-weight:600;line-height:1.5;color:var(--jd-text)}
+  {{ sid }} .jd-blocks{display:flex;flex-direction:column;gap:var(--jd-gap);margin-top:40px}
+  {{ sid }} .jd-card{padding:26px 28px;border-radius:var(--jd-radius);border:1px solid var(--jd-border);background:#fff}
+  {{ sid }} .jd-card--plain{padding:0;border:0;background:transparent}
+  {{ sid }} .jd-card-h{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:22px;line-height:1.3;color:var(--jd-text)}
+  {{ sid }} .jd-ic{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:var(--jd-tint);color:var(--jd-accent)}
+  {{ sid }} .jd-ic svg{width:20px;height:20px}
+  {{ sid }} .jd-list{display:grid;grid-template-columns:repeat(var(--jd-list-cols,1),minmax(0,1fr));gap:10px 28px;margin:0;padding:0;list-style:none}
+  {{ sid }} .jd-list li{display:flex;gap:10px;align-items:flex-start;font-size:calc(var(--jd-body) - 1px);line-height:1.5;color:var(--jd-text)}
+  {{ sid }} .jd-list svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--jd-accent)}
+  {{ sid }} .jd-apply{margin-top:40px;padding:32px;border-radius:calc(var(--jd-radius) + 2px);background:var(--jd-soft);scroll-margin-top:100px}
+  {{ sid }} .jd-apply-h{margin:0 0 6px;font-size:26px;line-height:1.25;color:var(--jd-text)}
+  {{ sid }} .jd-apply-sub{margin:0 0 20px;font-size:15px;line-height:1.5;color:var(--jd-muted)}
+  {{ sid }} .jd-apply-sub a{color:var(--jd-accent)}
+  {{ sid }} .jd-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  {{ sid }} .jd-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-size:14px;font-weight:600}
+  {{ sid }} .jd-field input,{{ sid }} .jd-field textarea{width:100%;padding:12px 14px;border:1px solid var(--jd-border);border-radius:10px;background:#fff;font:inherit;font-weight:400;color:var(--jd-text)}
+  {{ sid }} .jd-field textarea{min-height:110px;resize:vertical}
+  {{ sid }} .jd-field input:focus,{{ sid }} .jd-field textarea:focus{outline:2px solid var(--jd-accent);outline-offset:1px}
+  {{ sid }} .jd-check{display:flex;gap:10px;align-items:flex-start;margin:4px 0 18px;font-size:14px;line-height:1.5;color:var(--jd-muted)}
+  {{ sid }} .jd-check input{margin-top:3px;accent-color:var(--jd-accent)}
+  {{ sid }} .jd-check a{color:var(--jd-accent)}
+  {{ sid }} .jd-msg{margin:0 0 18px;padding:14px 16px;border-radius:10px;font-weight:600}
+  {{ sid }} .jd-msg--ok{background:#e8f6ee;color:#17663a}
+  {{ sid }} .jd-msg--err{background:#fdecec;color:#a12626}
+  {{ sid }} .jd-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 30px;border-radius:999px;border:2px solid var(--jd-accent);font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;text-decoration:none;text-align:center;cursor:pointer;transition:opacity .15s,background .15s,color .15s}
+  {{ sid }} .jd-btn--primary{background:var(--jd-accent);color:var(--jd-btn-text)}
+  {{ sid }} .jd-btn--primary:hover{opacity:.9}
+  {{ sid }} .jd-btn--ghost{background:transparent;color:var(--jd-accent)}
+  {{ sid }} .jd-btn--ghost:hover{background:var(--jd-accent);color:var(--jd-btn-text)}
+  {{ sid }} .jd-aside{flex:0 0 var(--jd-aside);position:sticky;top:24px;padding:28px;border-radius:calc(var(--jd-radius) + 2px);border:1px solid var(--jd-border);background:#fff;box-shadow:0 12px 32px rgba(16,33,58,.06)}
+  {{ sid }} .jd-aside-h{margin:0 0 18px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--jd-muted)}
+  {{ sid }} .jd-facts{margin:0 0 24px}
+  {{ sid }} .jd-facts div{display:flex;justify-content:space-between;gap:16px;padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid var(--jd-border);font-size:15px}
+  {{ sid }} .jd-facts dt{color:var(--jd-muted)}
+  {{ sid }} .jd-facts dd{margin:0;font-weight:600;text-align:right}
+  {{ sid }} .jd-aside .jd-btn{display:flex;width:100%;margin-bottom:10px}
+  {{ sid }} .jd-bar{display:none}
 
-  .job-container {
-    max-width: 1200px;
-    margin: 0 auto;
+  @media (max-width:989px){
+    {{ sid }} .jd-body{flex-direction:column}
+    {{ sid }} .jd-aside{position:static;width:100%;flex-basis:auto;order:-1}
+    {{ sid }} .jd-row{grid-template-columns:1fr}
   }
-
-  .job-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    /* margin-bottom: 20px; */
+  @media (max-width:749px){
+    {{ sid }} .jd-in{padding:0 var(--jd-px-m)}
+    {{ sid }} .jd-head{padding:var(--jd-pt-m) 0 24px}
+    {{ sid }} .jd-logo{width:44px;height:44px}
+    {{ sid }} .jd-title{font-size:var(--jd-h1-m);margin-bottom:14px}
+    {{ sid }} .jd-tags li{font-size:13px;padding:5px 12px}
+    {{ sid }} .jd-body{padding-top:28px;padding-bottom:var(--jd-pb-m);gap:24px}
+    {{ sid }} .jd-intro-h{font-size:21px}
+    {{ sid }} .jd-rte,{{ sid }} .jd-highlight{font-size:var(--jd-body-m)}
+    {{ sid }} .jd-card{padding:20px}
+    {{ sid }} .jd-card-h{font-size:20px}
+    {{ sid }} .jd-list{grid-template-columns:1fr}
+    {{ sid }} .jd-list li{font-size:calc(var(--jd-body-m) - 1px)}
+    {{ sid }} .jd-apply{padding:22px}
+    {{ sid }} .jd-apply .jd-btn{width:100%}
+    {%- if s.mobile_bar -%}
+    {{ sid }} .jd-aside .jd-btn{display:none}
+    {{ sid }} .jd-bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--jd-border);box-shadow:0 -6px 20px rgba(16,33,58,.08)}
+    {{ sid }} .jd-bar .jd-btn--primary{flex:1 1 auto}
+    {{ sid }} .jd-bar .jd-btn--ghost{flex:none;width:50px;padding:0}
+    {{ sid }} .jd-bar .jd-btn svg{width:20px;height:20px}
+    {{ sid }}{padding-bottom:78px}
+    {%- endif -%}
   }
+  @media (prefers-reduced-motion:reduce){ {{ sid }} *{transition:none!important} }
+{%- endstyle -%}
 
-  .company-logo {
-    width: 120px;
-    height: 120px;
-    object-fit: contain;
-  }
+{%- capture jd_icon_check -%}<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>{%- endcapture -%}
+{%- capture jd_icon_mail -%}<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>{%- endcapture -%}
 
-  .company-name {
-    font-size: 18px;
-    font-weight: 600;
-    margin: 0;
-  }
+<article id="dm-job-{{ section.id }}" class="jd">
+  <header class="jd-head">
+    <div class="jd-in">
+      {%- if s.back_label != blank -%}
+        <a class="jd-back" href="{{ s.back_url | default: '/pages/offene-stellen' }}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>{{ s.back_label }}</a>
+      {%- endif -%}
 
-  .job-title {
-    font-size: 32px;
-    font-weight: 700;
-    margin-bottom: 2rem;
-  }
+      {%- if s.company_logo != blank or s.company_name != blank -%}
+        <p class="jd-company">
+          {%- if s.company_logo != blank -%}
+            {{ s.company_logo | image_url: width: 160 | image_tag: class: 'jd-logo', loading: 'eager', width: 56, height: 56, alt: s.company_name }}
+          {%- endif -%}
+          <span>{{ s.company_name }}</span>
+        </p>
+      {%- endif -%}
 
-  .job-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    color: #666;
-    font-size: 14px;
-    margin-bottom: 18px;
-  }
+      <h1 class="jd-title h1">{{ title }}</h1>
 
-  .job-meta-cell {
-    background: #4b6179;
-    color: white;
-    padding: 0.2rem 1rem;
-    border-radius: 14px;
-    width: fit-content;
-  }
+      <ul class="jd-tags" aria-label="Eckdaten">
+        {%- if s.job_location != blank -%}<li>{{ s.job_location }}</li>{%- endif -%}
+        {%- if s.job_type != blank -%}<li>{{ s.job_type }}</li>{%- endif -%}
+        {%- if s.job_category != blank -%}<li>{{ s.job_category }}</li>{%- endif -%}
+        {%- if s.variant1 != blank -%}<li>{{ s.variant1 }}</li>{%- endif -%}
+        {%- if s.variant2 != blank -%}<li>{{ s.variant2 }}</li>{%- endif -%}
+      </ul>
+    </div>
+  </header>
 
-  .section-heading {
-    font-size: 20px;
-    font-weight: 700;
-    color: #222;
-    margin-bottom: 10px;
-  }
+  <div class="jd-in jd-body">
+    <div class="jd-main">
+      {%- capture jd_desc -%}
+        {%- if s.intro_heading != blank -%}<h2 class="jd-intro-h">{{ s.intro_heading }}</h2>{%- endif -%}
+        {%- if s.intro_text != blank -%}<div class="jd-rte">{{ s.intro_text }}</div>{%- endif -%}
+        {%- if s.highlight != blank -%}<p class="jd-highlight">{{ s.highlight }}</p>{%- endif -%}
 
-  .section-subheading {
-    font-size: 18px;
-    font-weight: 600;
-    margin-top: 40px;
-    margin-bottom: 15px;
-  }
+        {%- if section.blocks.size > 0 -%}
+          <div class="jd-blocks">
+            {%- for block in section.blocks -%}
+              {%- assign b = block.settings -%}
+              {%- case block.type -%}
+                {%- when 'list' -%}
+                  {%- assign lines = b.items | newline_to_br | split: '<br />' -%}
+                  <section class="jd-card" style="--jd-list-cols:{{ b.columns }}" {{ block.shopify_attributes }}>
+                    {%- if b.title != blank -%}
+                      <h2 class="jd-card-h">
+                        {%- unless b.icon == 'none' -%}
+                          <span class="jd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            {%- case b.icon -%}
+                              {%- when 'tasks' -%}<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="9" y="2" width="6" height="4" rx="1"/>
+                              {%- when 'profile' -%}<path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/>
+                              {%- when 'benefits' -%}<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                              {%- when 'learn' -%}<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                              {%- when 'star' -%}<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                              {%- when 'chart' -%}<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+                              {%- else -%}<polyline points="20 6 9 17 4 12"/>
+                            {%- endcase -%}
+                          </svg></span>
+                        {%- endunless -%}
+                        {{ b.title }}
+                      </h2>
+                    {%- endif -%}
+                    {%- if b.text != blank -%}<div class="jd-rte" style="margin-bottom:14px">{{ b.text }}</div>{%- endif -%}
+                    <ul class="jd-list">
+                      {%- for line in lines -%}
+                        {%- assign item = line | strip -%}
+                        {%- if item != blank -%}<li>{{ jd_icon_check }}<span>{{ item }}</span></li>{%- endif -%}
+                      {%- endfor -%}
+                    </ul>
+                  </section>
+                {%- when 'text' -%}
+                  <section class="jd-card{% unless b.boxed %} jd-card--plain{% endunless %}" {{ block.shopify_attributes }}>
+                    {%- if b.title != blank -%}<h2 class="jd-card-h">{{ b.title }}</h2>{%- endif -%}
+                    <div class="jd-rte">{{ b.text }}</div>
+                  </section>
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      {%- endcapture -%}
+      {{ jd_desc }}
 
-  .job-list {
-    list-style-type: disc;
-    padding-left: 20px;
-    margin-bottom: 30px;
-  }
-
-  .job-list li {
-    margin-bottom: 10px;
-    line-height: 1.6;
-    /* font-weight: bold; */
-  }
-
-  .highlight {
-    font-weight: 600;
-    color: #111;
-  }
-
-  hr {
-    border: none;
-    border-top: 2px solid #eee;
-    margin: 40px 0;
-  }
-
-  @media (max-width: 600px) {
-    .job-title {
-      font-size: 2.2rem;
-    }
-    .job-meta {
-      flex-direction: column;
-      gap: 10px;
-      font-size: 12px;
-    }
-
-    .job-detail-section {
-      padding: 30px 20px;
-    }
-
-    .section-heading {
-      font-size: 1.8rem;
-    }
-}
-</style>
-
-
-<section class="job-detail-section">
-  <div class="job-container">
-
-    <!-- Logo & Company -->
-    <div class="job-header">
-      {% if section.settings.company_logo != blank %}
-        <img
-          src="{{ section.settings.company_logo | img_url: '100x100' }}"
-          alt="{{ section.settings.company_name }}"
-          class="company-logo"
-      {% endif %}
-      <h3 class="company-name">{{ section.settings.company_name }}</h3>
+      {%- if s.show_form -%}
+        <section class="jd-apply" id="bewerben" aria-labelledby="{{ form_id }}-h">
+          <h2 class="jd-apply-h" id="{{ form_id }}-h">{{ s.apply_heading }}</h2>
+          <p class="jd-apply-sub">{{ s.apply_text }} {% if mail != blank %}<a href="{{ mailto }}">{{ mail }}</a>{% endif %}</p>
+          {%- form 'contact', id: form_id -%}
+            {%- if form.posted_successfully? -%}
+              <p class="jd-msg jd-msg--ok" id="{{ form_id }}-ok" tabindex="-1">{{ s.success }}</p>
+              <script>document.getElementById('{{ form_id }}-ok').scrollIntoView({block:'center'});</script>
+            {%- elsif form.errors -%}
+              <div class="jd-msg jd-msg--err" role="alert">Bitte prüfen Sie Ihre Angaben.{{ form.errors | default_errors }}</div>
+            {%- endif -%}
+            <input type="hidden" name="contact[Stelle]" value="{{ title | escape }}">
+            <div class="jd-row">
+              <label class="jd-field" for="{{ form_id }}-name">Name *<input id="{{ form_id }}-name" type="text" name="contact[name]" autocomplete="name" required value="{{ form.name }}"></label>
+              <label class="jd-field" for="{{ form_id }}-email">E-Mail *<input id="{{ form_id }}-email" type="email" name="contact[email]" autocomplete="email" spellcheck="false" autocapitalize="off" required value="{{ form.email }}"></label>
+              <label class="jd-field" for="{{ form_id }}-phone">Telefon *<input id="{{ form_id }}-phone" type="tel" name="contact[phone]" autocomplete="tel" required value="{{ form.phone }}"></label>
+            </div>
+            <label class="jd-field" for="{{ form_id }}-msg">Nachricht<textarea id="{{ form_id }}-msg" name="contact[body]">{{ form.body }}</textarea></label>
+            <label class="jd-check"><input type="checkbox" name="contact[Datenschutz]" value="akzeptiert" required><span>Ich habe die <a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Daten einverstanden. *</span></label>
+            <button type="submit" class="jd-btn jd-btn--primary">{{ s.submit_label }}</button>
+          {%- endform -%}
+        </section>
+      {%- endif -%}
     </div>
 
-    <!-- Job Title -->
-    <h2 class="job-title">{{ section.settings.job_title }}</h2>
-
-    <!-- Job Info -->
-    <div class="job-meta">
-      {% if section.settings.job_location != blank %}
-        <div class="job-meta-cell">{{ section.settings.job_location }}</div>
-      {% endif %}
-      {% if section.settings.job_type != blank %}
-        <div class="job-meta-cell">{{ section.settings.job_type }}</div>
-      {% endif %}
-      {% if section.settings.job_category != blank %}
-        <div class="job-meta-cell">{{ section.settings.job_category }}</div>
-      {% endif %}
-
-      {% if section.settings.variant1 != blank %}
-        <div class="job-meta-cell">{{ section.settings.variant1 }}</div>
-      {% endif %}
-
-      {% if section.settings.variant2 != blank %}
-        <div class="job-meta-cell">{{ section.settings.variant2 }}</div>
-      {% endif %}
-    </div>
-
-    <!-- Intro -->
-    <h3 class="section-heading">{{ section.settings.intro_heading }}</h3>
-    <p>{{ section.settings.intro_paragraph_1 }}</p>
-    <p>{{ section.settings.intro_paragraph_2 }}</p>
-    <p class="highlight">{{ section.settings.intro_paragraph_3 }}</p>
-
-    <hr>
-
-    <!-- Aufgaben -->
-    <h4 class="section-subheading">{{ section.settings.tasks_title }}</h4>
-    <ul class="job-list">
-      {% for block in section.blocks %}
-        {% if block.type == 'task' %}
-          <li>{{ block.settings.task_item }}</li>
-        {% endif %}
-      {% endfor %}
-    </ul>
-
-    <!-- Qualifikation -->
-    <h4 class="section-subheading">{{ section.settings.qual_title }}</h4>
-    <ul class="job-list">
-      {% for block in section.blocks %}
-        {% if block.type == 'qual' %}
-          <li>{{ block.settings.qual_item }}</li>
-        {% endif %}
-      {% endfor %}
-    </ul>
-
-    <h4 class="section-subheading">{{ section.settings.benefit_title }}</h4>
-    <ul class="job-list">
-      {% for block in section.blocks %}
-        {% if block.type == 'benefit' %}
-          <li>{{ block.settings.benefit_item }}</li>
-        {% endif %}
-      {% endfor %}
-    </ul>
-
-    <div>{{ section.settings.intro_paragraph_4 }}</div>
-
+    <aside class="jd-aside" aria-labelledby="jd-aside-h-{{ section.id }}">
+      <h2 class="jd-aside-h" id="jd-aside-h-{{ section.id }}">{{ s.aside_heading }}</h2>
+      <dl class="jd-facts">
+        {%- if s.job_location != blank -%}<div><dt>Standort</dt><dd>{{ s.job_location }}</dd></div>{%- endif -%}
+        {%- if s.job_type != blank -%}<div><dt>Anstellungsart</dt><dd>{{ s.job_type }}</dd></div>{%- endif -%}
+        {%- if s.job_category != blank -%}<div><dt>Bereich</dt><dd>{{ s.job_category }}</dd></div>{%- endif -%}
+        {%- if s.start != blank -%}<div><dt>Beginn</dt><dd>{{ s.start }}</dd></div>{%- endif -%}
+        {%- if s.hours != blank -%}<div><dt>Arbeitszeit</dt><dd>{{ s.hours }}</dd></div>{%- endif -%}
+        {%- if s.duration != blank -%}<div><dt>Dauer</dt><dd>{{ s.duration }}</dd></div>{%- endif -%}
+        {%- if s.salary_text != blank -%}<div><dt>Vergütung</dt><dd>{{ s.salary_text }}</dd></div>{%- endif -%}
+      </dl>
+      {%- if s.show_form -%}<a class="jd-btn jd-btn--primary" href="#bewerben">{{ s.apply_label }}</a>{%- endif -%}
+      {%- if mail != blank -%}<a class="jd-btn jd-btn--ghost" href="{{ mailto }}">{{ s.mail_label }}</a>{%- endif -%}
+    </aside>
   </div>
-</section>
+
+  {%- if s.mobile_bar -%}
+    <div class="jd-bar">
+      {%- if mail != blank -%}<a class="jd-btn jd-btn--ghost" href="{{ mailto }}" aria-label="{{ s.mail_label | escape }}">{{ jd_icon_mail }}</a>{%- endif -%}
+      <a class="jd-btn jd-btn--primary" href="{% if s.show_form %}#bewerben{% else %}{{ mailto }}{% endif %}">{{ s.apply_label }}</a>
+    </div>
+  {%- endif -%}
+</article>
+
+{%- if s.schema_enabled -%}
+  {%- liquid
+    if s.date_posted != blank
+      assign posted = s.date_posted
+    elsif page.published_at
+      assign posted = page.published_at | date: '%Y-%m-%d'
+    else
+      assign posted = 'now' | date: '%Y-%m-%d'
+    endif
+    if s.company_logo != blank
+      assign logo_url = s.company_logo | image_url: width: 600 | prepend: 'https:'
+    endif
+  -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    "title": {{ title | json }},
+    "description": {{ jd_desc | strip | json }},
+    "datePosted": {{ posted | json }},
+    {%- if s.valid_through != blank %}"validThrough": {{ s.valid_through | append: 'T23:59' | json }},{% endif %}
+    "employmentType": {{ s.employment_type | json }},
+    "directApply": {{ s.show_form }},
+    "hiringOrganization": {
+      "@type": "Organization",
+      "name": {{ s.company_name | default: shop.name | json }},
+      "sameAs": {{ shop.url | json }}
+      {%- if logo_url %},"logo": {{ logo_url | json }}{% endif %}
+    },
+    "jobLocation": {
+      "@type": "Place",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": {{ s.street | json }},
+        "addressLocality": {{ s.city | json }},
+        "postalCode": {{ s.zip | json }},
+        "addressCountry": {{ s.country | json }}
+      }
+    }
+    {%- if s.salary_min > 0 -%}
+    ,"baseSalary": {
+      "@type": "MonetaryAmount",
+      "currency": "EUR",
+      "value": {
+        "@type": "QuantitativeValue",
+        {%- if s.salary_max > s.salary_min %}"minValue": {{ s.salary_min }},"maxValue": {{ s.salary_max }},{% else %}"value": {{ s.salary_min }},{% endif %}
+        "unitText": {{ s.salary_unit | json }}
+      }
+    }
+    {%- endif %}
+  }
+  </script>
+{%- endif -%}
 
 {% schema %}
-  {
-    "name": "Job Detail Section",
-    "settings": [
-      {
-        "type": "image_picker",
-        "id": "company_logo",
-        "label": "Company Logo"
-      },
-      {
-        "type": "text",
-        "id": "company_name",
-        "label": "Company Name",
-        "default": "DocMed GmbH"
-      },
-      {
-        "type": "text",
-        "id": "job_title",
-        "label": "Job Title",
-        "default": "Berufsbezeichnung / Stelle (m/w/d)"
-      },
-      {
-        "type": "text",
-        "id": "job_location",
-        "label": "Location",
-        "default": "Bochum, Deutschland (Hybrid)"
-      }, {
-        "type": "text",
-        "id": "job_type",
-        "label": "Job Type",
-        "default": "Art der Anstellung"
-      }, {
-        "type": "text",
-        "id": "job_category",
-        "label": "Category",
-        "default": "Katgeorie / Position"
-      }, {
-        "type": "text",
-        "id": "variant1",
-        "label": "Variant"
-      }, {
-        "type": "text",
-        "id": "variant2",
-        "label": "Variant"
-      },{
-        "type": "text",
-        "id": "intro_heading",
-        "label": "Intro Heading",
-        "default": "Bist du bereit für eine neue berufliche Herausforderung in der Gesundheitsbranche?"
-      }, {
-        "type": "textarea",
-        "id": "intro_paragraph_1",
-        "label": "Intro Paragraph 1",
-        "default": "DocMed ist ein mittelständisches E-Commerce-Unternehmen mit Sitz in Bochum und gehören zu den schnell wachsenden Anbietern im Bereich pharmazeutischer und medizinischer Produkte. Unsere Mission ist es, hochwertige Produkte im Gesundheitswesen für B2B- und B2C-Kunden in über 50 Ländern weltweit einfach und zuverlässig zugänglich zu machen. Mit einem engagierten Team, modernen Technologien und einer klaren Wachstumsstrategie gestalten wir den digitalen Handel im Gesundheitssektor aktiv mit."
-      }, {
-        "type": "textarea",
-        "id": "intro_paragraph_2",
-        "label": "Intro Paragraph 2",
-        "default": "Wir suchen nach motivierten Talenten aber auch erfahrenen Branchenprofis, die unsere Vision teilen und gemeinsam mit uns wachsen wollen."
-      }, {
-        "type": "textarea",
-        "id": "intro_paragraph_3",
-        "label": "Intro Paragraph 3",
-        "default": "Werde Teil unserer DocMed-Familie und gestalte die Zukunft aktiv mit!"
-      }, {
-        "type": "richtext",
-        "id": "intro_paragraph_4",
-        "label": "Intro Paragraph 4",
-        "default": "<p>Werde Teil unserer DocMed-Familie und gestalte die Zukunft aktiv mit!</p>"
-      }, {
-        "type": "text",
-        "id": "tasks_title",
-        "label": "Tasks Heading",
-        "default": "Aufgaben"
-      }, {
-        "type": "text",
-        "id": "qual_title",
-        "label": "Qualification Heading",
-        "default": "Qualifikation"
-      }, {
-        "type": "text",
-        "id": "benefit_title",
-        "label": "Benefits Heading",
-        "default": "Benefits"
-      }
-    ],
-    "blocks": [
-      {
-        "type": "task",
-        "name": "Task Item",
-        "settings": [
-          {
-            "type": "richtext",
-            "id": "task_item",
-            "label": "Task Description"
-          }
-        ]
-      }, {
-        "type": "qual",
-        "name": "Qualification Item",
-        "settings": [
-          {
-            "type": "richtext",
-            "id": "qual_item",
-            "label": "Qualification Description"
-          }
-        ]
-      }, {
-        "type": "benefit",
-        "name": "Benefits Item",
-        "settings": [
-          {
-            "type": "text",
-            "id": "benefit_item",
-            "label": "Benefits Description"
-          }
-        ]
-      }
-    ],
-    "presets": [
-      {
-        "name": "Job Detail"
-      }
-    ]
-  }
+{
+  "name": "DocMed Stellenanzeige",
+  "tag": "div",
+  "class": "dm-job-detail-section",
+  "settings": [
+    { "type": "header", "content": "Kopfbereich" },
+    { "type": "text", "id": "back_label", "label": "Zurück-Link Text", "default": "Alle offenen Stellen", "info": "Leer = ausblenden" },
+    { "type": "url", "id": "back_url", "label": "Zurück-Link Ziel", "info": "Leer = /pages/offene-stellen" },
+    { "type": "image_picker", "id": "company_logo", "label": "Firmenlogo" },
+    { "type": "text", "id": "company_name", "label": "Firmenname", "default": "DocMed GmbH" },
+    { "type": "text", "id": "job_title", "label": "Stellentitel (H1)", "info": "Leer = Seitentitel wird verwendet", "default": "Mini-Job Lagerhelfer/in (m/w/d)" },
+    { "type": "text", "id": "job_location", "label": "Standort", "default": "Bochum" },
+    { "type": "text", "id": "job_type", "label": "Anstellungsart (Anzeige)", "default": "Mini-Job" },
+    { "type": "text", "id": "job_category", "label": "Bereich / Kategorie", "default": "Lager & Logistik" },
+    { "type": "text", "id": "variant1", "label": "Zusatz-Tag 1 (optional)" },
+    { "type": "text", "id": "variant2", "label": "Zusatz-Tag 2 (optional)" },
+
+    { "type": "header", "content": "Eckdaten-Box" },
+    { "type": "text", "id": "aside_heading", "label": "Überschrift", "default": "Auf einen Blick" },
+    { "type": "text", "id": "start", "label": "Beginn", "default": "ab sofort" },
+    { "type": "text", "id": "hours", "label": "Arbeitszeit (optional)", "default": "flexibel nach Absprache" },
+    { "type": "text", "id": "duration", "label": "Dauer (optional)", "info": "z. B. 3 Jahre (Ausbildung)" },
+    { "type": "text", "id": "salary_text", "label": "Vergütung Anzeige (optional)" },
+
+    { "type": "header", "content": "Einleitung" },
+    { "type": "text", "id": "intro_heading", "label": "Intro-Überschrift", "default": "Sie suchen einen Minijob, der sich gut in Ihren Alltag integrieren lässt?" },
+    { "type": "richtext", "id": "intro_text", "label": "Intro-Text", "default": "<p>DocMed ist ein mittelständisches E-Commerce-Unternehmen mit Sitz in Bochum und gehört zu den schnell wachsenden Anbietern pharmazeutischer und medizinischer Produkte. Wir machen hochwertige Produkte für B2B- und B2C-Kunden in über 50 Ländern einfach und zuverlässig zugänglich.</p><p>Wir suchen motivierte Talente und erfahrene Branchenprofis, die unsere Vision teilen und mit uns wachsen wollen.</p>" },
+    { "type": "text", "id": "highlight", "label": "Hervorgehobener Satz", "default": "Werden Sie Teil der DocMed-Familie und gestalten Sie die Zukunft aktiv mit!" },
+
+    { "type": "header", "content": "Bewerbung" },
+    { "type": "text", "id": "email", "label": "Bewerbungs-E-Mail", "default": "bewerbung@docmed.de" },
+    { "type": "checkbox", "id": "show_form", "label": "Bewerbungsformular anzeigen", "default": true },
+    { "type": "text", "id": "apply_heading", "label": "Überschrift Formular", "default": "Jetzt bewerben" },
+    { "type": "text", "id": "apply_text", "label": "Text Formular", "default": "Kurz-Bewerbung absenden oder Unterlagen schicken an" },
+    { "type": "text", "id": "submit_label", "label": "Button Formular", "default": "Bewerbung absenden" },
+    { "type": "text", "id": "apply_label", "label": "Button „Bewerben“", "default": "Jetzt bewerben" },
+    { "type": "text", "id": "mail_label", "label": "Button „E-Mail“", "default": "Per E-Mail bewerben" },
+    { "type": "text", "id": "success", "label": "Erfolgsmeldung", "default": "Vielen Dank! Ihre Bewerbung ist bei uns eingegangen – wir melden uns schnellstmöglich." },
+    { "type": "checkbox", "id": "mobile_bar", "label": "Mobil: feste Bewerben-Leiste unten", "default": true },
+
+    { "type": "header", "content": "Google Jobs (strukturierte Daten)" },
+    { "type": "checkbox", "id": "schema_enabled", "label": "JobPosting-Daten ausgeben", "default": true },
+    { "type": "select", "id": "employment_type", "label": "Anstellungsart für Google", "default": "PART_TIME", "options": [
+      { "value": "FULL_TIME", "label": "Vollzeit" },
+      { "value": "PART_TIME", "label": "Teilzeit / Mini-Job" },
+      { "value": "INTERN", "label": "Praktikum / Werkstudent" },
+      { "value": "OTHER", "label": "Ausbildung / Sonstiges" },
+      { "value": "TEMPORARY", "label": "Befristet" }
+    ] },
+    { "type": "text", "id": "date_posted", "label": "Veröffentlicht am (JJJJ-MM-TT)", "info": "Leer = Veröffentlichungsdatum der Seite" },
+    { "type": "text", "id": "valid_through", "label": "Gültig bis (JJJJ-MM-TT, optional)" },
+    { "type": "text", "id": "street", "label": "Straße", "default": "Lothringer Höhe 1" },
+    { "type": "text", "id": "zip", "label": "PLZ", "default": "44805" },
+    { "type": "text", "id": "city", "label": "Ort", "default": "Bochum" },
+    { "type": "text", "id": "country", "label": "Land (ISO)", "default": "DE" },
+    { "type": "number", "id": "salary_min", "label": "Gehalt von (€, optional)", "default": 0 },
+    { "type": "number", "id": "salary_max", "label": "Gehalt bis (€, optional)", "default": 0 },
+    { "type": "select", "id": "salary_unit", "label": "Gehalt pro", "default": "HOUR", "options": [
+      { "value": "HOUR", "label": "Stunde" }, { "value": "MONTH", "label": "Monat" }, { "value": "YEAR", "label": "Jahr" }
+    ] },
+
+    { "type": "header", "content": "Layout Desktop" },
+    { "type": "range", "id": "max_width", "label": "Max. Breite Inhalt", "min": 800, "max": 1800, "step": 20, "unit": "px", "default": 1500 },
+    { "type": "range", "id": "px", "label": "Abstand seitlich", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 20 },
+    { "type": "range", "id": "pt", "label": "Abstand oben", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "pb", "label": "Abstand unten", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "aside_width", "label": "Breite Eckdaten-Box", "min": 280, "max": 460, "step": 10, "unit": "px", "default": 360 },
+    { "type": "range", "id": "col_gap", "label": "Abstand Inhalt ↔ Box", "min": 16, "max": 96, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "block_gap", "label": "Abstand zwischen Abschnitten", "min": 0, "max": 48, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "radius", "label": "Eckenradius", "min": 0, "max": 30, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "h1_size", "label": "Schriftgröße Titel", "min": 24, "max": 60, "step": 1, "unit": "px", "default": 44 },
+    { "type": "range", "id": "body_size", "label": "Schriftgröße Text", "min": 14, "max": 22, "step": 1, "unit": "px", "default": 17 },
+
+    { "type": "header", "content": "Layout Mobil" },
+    { "type": "range", "id": "px_m", "label": "Abstand seitlich", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "pt_m", "label": "Abstand oben", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "pb_m", "label": "Abstand unten", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "h1_size_m", "label": "Schriftgröße Titel", "min": 20, "max": 40, "step": 1, "unit": "px", "default": 28 },
+    { "type": "range", "id": "body_size_m", "label": "Schriftgröße Text", "min": 13, "max": 20, "step": 1, "unit": "px", "default": 16 },
+
+    { "type": "header", "content": "Farben" },
+    { "type": "color", "id": "bg", "label": "Hintergrund", "default": "#ffffff" },
+    { "type": "color", "id": "head_bg", "label": "Hintergrund Kopfbereich", "default": "#f5f7fb" },
+    { "type": "color", "id": "soft_bg", "label": "Hintergrund Formular", "default": "#f5f7fb" },
+    { "type": "color", "id": "tint", "label": "Akzent hell (Icons, Hervorhebung)", "default": "#e8effa" },
+    { "type": "color", "id": "border", "label": "Rahmen", "default": "#e3e9f2" },
+    { "type": "color", "id": "accent", "label": "Akzent (Buttons, Icons)", "default": "#1f5fbf" },
+    { "type": "color", "id": "btn_text", "label": "Button-Text", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Überschriften", "default": "#10213a" },
+    { "type": "color", "id": "muted", "label": "Fließtext", "default": "#3d4b5c" }
+  ],
+  "blocks": [
+    {
+      "type": "list",
+      "name": "Liste",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Überschrift", "default": "Aufgaben" },
+        { "type": "select", "id": "icon", "label": "Icon", "default": "tasks", "options": [
+          { "value": "tasks", "label": "Aufgaben (Klemmbrett)" },
+          { "value": "profile", "label": "Profil / Qualifikation" },
+          { "value": "benefits", "label": "Benefits (Herz)" },
+          { "value": "learn", "label": "Lernen / Ausbildung" },
+          { "value": "chart", "label": "Entwicklung / Performance" },
+          { "value": "star", "label": "Stern" },
+          { "value": "check", "label": "Haken" },
+          { "value": "none", "label": "Kein Icon" }
+        ] },
+        { "type": "richtext", "id": "text", "label": "Einleitungstext (optional)" },
+        { "type": "textarea", "id": "items", "label": "Stichpunkte", "info": "Ein Stichpunkt pro Zeile", "default": "Stichpunkt 1\nStichpunkt 2\nStichpunkt 3" },
+        { "type": "select", "id": "columns", "label": "Spalten (Desktop)", "default": "2", "options": [
+          { "value": "1", "label": "1" }, { "value": "2", "label": "2" }
+        ] }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Textabschnitt",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Überschrift (optional)" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Text</p>" },
+        { "type": "checkbox", "id": "boxed", "label": "Mit Rahmen", "default": true }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "DocMed Stellenanzeige",
+      "blocks": [
+        { "type": "list", "settings": { "title": "Aufgaben", "icon": "tasks", "items": "Verpacken von Waren\nEtikettieren von Waren\nBearbeitung von Retouren\nAllgemeine Lagerarbeiten" } },
+        { "type": "list", "settings": { "title": "Qualifikation", "icon": "profile", "items": "Teamfähigkeit\nZuverlässigkeit\nDeutschkenntnisse ab B2" } },
+        { "type": "list", "settings": { "title": "Benefits", "icon": "benefits", "items": "Angenehme Arbeitsatmosphäre in einem motivierten Team\nIdeal als erster Job oder Nebenjob\nFlexible, individuell vereinbare Arbeitszeiten" } }
+      ]
+    }
+  ]
+}
 {% endschema %}
