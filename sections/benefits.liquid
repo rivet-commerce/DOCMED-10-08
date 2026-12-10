@@ -1,189 +1,181 @@
-<!-- Benefits Section (2-column layout, manual icon input) -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+{%- liquid
+  assign s = section.settings
+  assign sid = '#dm-benefits-' | append: section.id
+-%}
+{%- style -%}
+  {{ sid }}{
+    --dmb-bg:{{ s.bg }};--dmb-card:{{ s.card_bg }};--dmb-border:{{ s.border }};--dmb-icon-bg:{{ s.icon_bg }};
+    --dmb-accent:{{ s.accent }};--dmb-text:{{ s.text_color }};--dmb-muted:{{ s.muted }};
+    --dmb-pt:{{ s.pt }}px;--dmb-pb:{{ s.pb }}px;--dmb-pt-m:{{ s.pt_m }}px;--dmb-pb-m:{{ s.pb_m }}px;
+    --dmb-px:{{ s.px }}px;--dmb-px-m:{{ s.px_m }}px;--dmb-max:{{ s.max_width }}px;
+    --dmb-cols:{{ s.cols }};--dmb-cols-t:{{ s.cols_t }};--dmb-cols-m:{{ s.cols_m }};
+    --dmb-gap:{{ s.gap }}px;--dmb-gap-m:{{ s.gap_m }}px;--dmb-radius:{{ s.radius }}px;
+    --dmb-h:{{ s.h_size }}px;--dmb-h-m:{{ s.h_size_m }}px;--dmb-head-gap:{{ s.head_gap }}px;
+    --dmb-icon:{{ s.icon_size }}px;--dmb-item:{{ s.item_size }}px;
+    background:var(--dmb-bg);color:var(--dmb-text);padding:var(--dmb-pt) var(--dmb-px) var(--dmb-pb);
+  }
+  {{ sid }} *{box-sizing:border-box}
+  {{ sid }} .dmb-wrap{max-width:var(--dmb-max);margin:0 auto}
+  {{ sid }} .dmb-head{margin:0 0 var(--dmb-head-gap)}
+  {{ sid }} .dmb-head--center{text-align:center}
+  {{ sid }} .dmb-eyebrow{margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dmb-accent)}
+  {{ sid }} .dmb-title{margin:0;font-size:var(--dmb-h);line-height:1.15;color:var(--dmb-text)}
+  {{ sid }} .dmb-sub{margin:10px 0 0;color:var(--dmb-muted);font-size:16px;line-height:1.55}
+  {{ sid }} .dmb-sub p{margin:0}
+  {{ sid }} .dmb-grid{display:grid;grid-template-columns:repeat(var(--dmb-cols),minmax(0,1fr));gap:var(--dmb-gap);margin:0;padding:0;list-style:none}
+  {{ sid }} .dmb-item{display:flex;align-items:center;gap:14px;padding:10px 16px 10px 10px;background:var(--dmb-card);border:1px solid var(--dmb-border);border-radius:var(--dmb-radius);min-height:64px}
+  {{ sid }} .dmb-icon{flex:none;display:flex;align-items:center;justify-content:center;width:calc(var(--dmb-icon) + 22px);height:calc(var(--dmb-icon) + 22px);border-radius:calc(var(--dmb-radius) * .7);background:var(--dmb-icon-bg);color:var(--dmb-accent)}
+  {{ sid }} .dmb-icon svg,{{ sid }} .dmb-icon img{width:var(--dmb-icon);height:var(--dmb-icon);object-fit:contain}
+  {{ sid }} .dmb-label{font-size:var(--dmb-item);font-weight:500;line-height:1.35;hyphens:auto;overflow-wrap:break-word;min-width:0}
+  {{ sid }} .dmb-note{margin:20px 0 0;font-size:13px;line-height:1.5;color:var(--dmb-muted)}
+  {%- if s.no_border -%}{{ sid }} .dmb-item{border-color:transparent}{%- endif -%}
 
-<style>
-  .benefits-section {
-    background: #fff;
-    font-family: 'Inter', sans-serif;
+  @media (max-width:989px){
+    {{ sid }} .dmb-grid{grid-template-columns:repeat(var(--dmb-cols-t),minmax(0,1fr))}
   }
-  
-  .benefits-section h2 {
-    font-size: 2rem;
-    margin-bottom: 24px;
-    color: #111827;
-    font-weight: 700;
-    text-align: left;
+  @media (max-width:749px){
+    {{ sid }}{padding:var(--dmb-pt-m) var(--dmb-px-m) var(--dmb-pb-m)}
+    {{ sid }} .dmb-title{font-size:var(--dmb-h-m)}
+    {{ sid }} .dmb-grid{grid-template-columns:repeat(var(--dmb-cols-m),minmax(0,1fr));gap:var(--dmb-gap-m)}
+    {%- if s.mobile_style == 'tiles' -%}
+      {{ sid }} .dmb-item{flex-direction:column;justify-content:flex-start;text-align:center;gap:10px;padding:16px 10px}
+      {{ sid }} .dmb-label{font-size:calc(var(--dmb-item) - 3px);font-weight:600}
+    {%- endif -%}
+    {{ sid }} .dmb-note{font-size:12px}
   }
-  
-  .benefits_container{
-    padding: 20px 40px;
-    max-width: 1600px;
-    margin: auto;
-    /* box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); */
-    border-radius: 12px;
-    margin-bottom: 20px;
-  }
+{%- endstyle -%}
 
-  .benefits-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px 40px;
-  }
-
-  @media screen and (max-width: 600px) {
-    .benefits-grid {
-      grid-template-columns: repeat(1, 1fr);
-    }
-  }
-
-  .benefit-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .benefit-icon {
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 6px;
-    background-color: #e8efff;
-  }
-
-  .benefit-icon i {
-    font-size: 1.6rem;
-    color: #0c2340;
-  }
-
-  .benefit-item span {
-    font-size: 1.4rem;
-    color: #111827;
-  }
-
-  .benefits-note {
-    font-size: 0.9rem;
-    color: #6b7280;
-    margin-top: 16px;
-  }
-
-  @media (max-width: 600px) {
-    .benefits-section h2{
-      font-size: 1.8rem;
-    }
-    .benefit-item span {
-      font-size: 1.2rem;
-    }
-  }
-</style>
-
-<section class="benefits-section">
-  <div class="benefits_container">
-    <h2>{{ section.settings.section_title }}</h2>
-    <div class="benefits-grid">
-      {% for block in section.blocks %}
-        <div class="benefit-item">
-          <div class="benefit-icon">
-            <!-- manually paste icon like: <i class="fa-solid fa-clock"></i> -->
-            {{ block.settings.icon_html }}
-          </div>
-          <span>{{ block.settings.label }}</span>
-        </div>
-      {% endfor %}
+<section id="dm-benefits-{{ section.id }}" class="dmb" aria-labelledby="dmb-title-{{ section.id }}">
+  <div class="dmb-wrap">
+    <div class="dmb-head dmb-head--{{ s.align }}">
+      {%- if s.eyebrow != blank -%}<p class="dmb-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <h2 id="dmb-title-{{ section.id }}" class="dmb-title h2">{{ s.heading }}</h2>
+      {%- if s.text != blank -%}<div class="dmb-sub">{{ s.text }}</div>{%- endif -%}
     </div>
-    {% if section.settings.note_text != blank %}
-      <p class="benefits-note">{{ section.settings.note_text }}</p>
-    {% endif %}
+
+    <ul class="dmb-grid">
+      {%- for block in section.blocks -%}
+        <li class="dmb-item" {{ block.shopify_attributes }}>
+          <span class="dmb-icon" aria-hidden="true">
+            {%- if block.settings.icon_image != blank -%}
+              {{ block.settings.icon_image | image_url: width: 96 | image_tag: loading: 'lazy', alt: '' }}
+            {%- else -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                {%- case block.settings.icon -%}
+                  {%- when 'clock' -%}<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                  {%- when 'users' -%}<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                  {%- when 'health' -%}<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/><polyline points="4 12 8 12 10 9 13 15 15 12 20 12"/>
+                  {%- when 'coins' -%}<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/>
+                  {%- when 'idea' -%}<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/>
+                  {%- when 'laptop' -%}<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>
+                  {%- when 'gift' -%}<polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+                  {%- when 'trending' -%}<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+                  {%- when 'coffee' -%}<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>
+                  {%- when 'car' -%}<rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+                  {%- when 'home' -%}<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+                  {%- when 'book' -%}<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                  {%- else -%}<polyline points="20 6 9 17 4 12"/>
+                {%- endcase -%}
+              </svg>
+            {%- endif -%}
+          </span>
+          <span class="dmb-label">{{ block.settings.title }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if s.note != blank -%}<p class="dmb-note">{{ s.note }}</p>{%- endif -%}
   </div>
 </section>
 
 {% schema %}
 {
-  "name": "Benefits section",
+  "name": "DocMed Benefits",
+  "tag": "div",
+  "class": "dm-benefits-section",
   "settings": [
-    {
-      "type": "text",
-      "id": "section_title",
-      "label": "Section title",
-      "default": "Vorteile für Mitarbeitende"
-    },
-    {
-      "type": "text",
-      "id": "note_text",
-      "label": "Note text",
-      "default": "Die abgebildeten Vorteile für Mitarbeitende können je nach Abteilung und Position variieren."
-    }
+    { "type": "header", "content": "Inhalt" },
+    { "type": "text", "id": "eyebrow", "label": "Dachzeile", "default": "Ihre Vorteile" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Vorteile für Mitarbeitende" },
+    { "type": "richtext", "id": "text", "label": "Text unter Überschrift" },
+    { "type": "select", "id": "align", "label": "Ausrichtung Überschrift", "default": "left", "options": [
+      { "value": "left", "label": "Links" }, { "value": "center", "label": "Zentriert" }
+    ] },
+    { "type": "text", "id": "note", "label": "Hinweis unten", "default": "* Die abgebildeten Vorteile können je nach Abteilung und Position variieren." },
+
+    { "type": "header", "content": "Layout Desktop" },
+    { "type": "range", "id": "cols", "label": "Spalten Desktop", "min": 1, "max": 4, "step": 1, "default": 3 },
+    { "type": "select", "id": "cols_t", "label": "Spalten Tablet", "default": "2", "options": [ { "value": "1", "label": "1" }, { "value": "2", "label": "2" }, { "value": "3", "label": "3" } ] },
+    { "type": "range", "id": "max_width", "label": "Max. Breite Inhalt", "min": 800, "max": 1600, "step": 20, "unit": "px", "default": 1200 },
+    { "type": "range", "id": "pt", "label": "Abstand oben", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "pb", "label": "Abstand unten", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "px", "label": "Abstand seitlich", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 20 },
+    { "type": "range", "id": "gap", "label": "Abstand zwischen Kacheln", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "head_gap", "label": "Abstand Überschrift → Kacheln", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "h_size", "label": "Schriftgröße Überschrift", "min": 18, "max": 48, "step": 1, "unit": "px", "default": 32 },
+    { "type": "range", "id": "item_size", "label": "Schriftgröße Kacheln", "min": 12, "max": 22, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "icon_size", "label": "Icon-Größe", "min": 14, "max": 36, "step": 1, "unit": "px", "default": 22 },
+    { "type": "range", "id": "radius", "label": "Eckenradius", "min": 0, "max": 30, "step": 1, "unit": "px", "default": 14 },
+
+    { "type": "header", "content": "Layout Mobil" },
+    { "type": "select", "id": "mobile_style", "label": "Darstellung Mobil", "default": "tiles", "options": [
+      { "value": "tiles", "label": "Kacheln (Icon über Text)" },
+      { "value": "list", "label": "Liste (Icon neben Text)" }
+    ] },
+    { "type": "select", "id": "cols_m", "label": "Spalten Mobil", "default": "2", "options": [ { "value": "1", "label": "1" }, { "value": "2", "label": "2" } ] },
+    { "type": "range", "id": "pt_m", "label": "Abstand oben", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "pb_m", "label": "Abstand unten", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "px_m", "label": "Abstand seitlich", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "gap_m", "label": "Abstand zwischen Kacheln", "min": 0, "max": 30, "step": 2, "unit": "px", "default": 12 },
+    { "type": "range", "id": "h_size_m", "label": "Schriftgröße Überschrift", "min": 16, "max": 40, "step": 1, "unit": "px", "default": 26 },
+
+    { "type": "header", "content": "Farben" },
+    { "type": "color", "id": "bg", "label": "Hintergrund", "default": "#f5f7fb" },
+    { "type": "color", "id": "card_bg", "label": "Kachel-Hintergrund", "default": "#ffffff" },
+    { "type": "color", "id": "border", "label": "Kachel-Rahmen", "default": "#e3e9f2" },
+    { "type": "checkbox", "id": "no_border", "label": "Rahmen ausblenden", "default": false },
+    { "type": "color", "id": "icon_bg", "label": "Icon-Hintergrund", "default": "#e8effa" },
+    { "type": "color", "id": "accent", "label": "Akzent (Icons, Dachzeile)", "default": "#1f5fbf" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#10213a" },
+    { "type": "color", "id": "muted", "label": "Text sekundär", "default": "#5b6878" }
   ],
   "blocks": [
     {
       "type": "benefit",
-      "name": "Benefit item",
+      "name": "Vorteil",
       "settings": [
-        {
-          "type": "html",
-          "id": "icon_html",
-          "label": "Icon HTML (e.g. <i class='fa-solid fa-clock'></i>)",
-          "default": "<i class='fa-solid fa-clock'></i>"
-        },
-        {
-          "type": "text",
-          "id": "label",
-          "label": "Benefit text",
-          "default": "Flexible Arbeitszeiten"
-        }
-        /* 
-        -- Hidden Select Example (for reference only) --
-        {
-          "type": "select",
-          "id": "icon_class",
-          "label": "Choose an icon",
-          "options": [
-            { "value": "fa-solid fa-clock", "label": "Clock" },
-            { "value": "fa-solid fa-champagne-glasses", "label": "Firmenevents" },
-            { "value": "fa-solid fa-heart-pulse", "label": "Sport & Gesundheit" },
-            { "value": "fa-solid fa-bus", "label": "ÖPNV-Ticket" }
-          ]
-        }
-        */
+        { "type": "text", "id": "title", "label": "Text", "default": "Vorteil" },
+        { "type": "select", "id": "icon", "label": "Icon", "default": "check", "options": [
+          { "value": "clock", "label": "Uhr" },
+          { "value": "users", "label": "Team / Events" },
+          { "value": "health", "label": "Gesundheit" },
+          { "value": "coins", "label": "Geld / Sonderzahlung" },
+          { "value": "idea", "label": "Idee / Mitgestaltung" },
+          { "value": "laptop", "label": "Laptop / Technik" },
+          { "value": "gift", "label": "Geschenk" },
+          { "value": "trending", "label": "Wachstum" },
+          { "value": "coffee", "label": "Kaffee / Getränke" },
+          { "value": "car", "label": "Fahrzeug / Mobilität" },
+          { "value": "home", "label": "Homeoffice" },
+          { "value": "book", "label": "Weiterbildung" },
+          { "value": "check", "label": "Haken" }
+        ] },
+        { "type": "image_picker", "id": "icon_image", "label": "Eigenes Icon (optional)", "info": "Ersetzt das Standard-Icon. SVG/PNG, quadratisch." }
       ]
     }
   ],
   "presets": [
     {
-      "name": "Benefits list",
-      "category": "Text",
+      "name": "DocMed Benefits",
       "blocks": [
-        {
-          "type": "benefit",
-          "settings": {
-            "icon_html": "<i class='fa-solid fa-clock'></i>",
-            "label": "Flexible Arbeitszeiten"
-          }
-        },
-        {
-          "type": "benefit",
-          "settings": {
-            "icon_html": "<i class='fa-solid fa-champagne-glasses'></i>",
-            "label": "Firmenevents"
-          }
-        },
-        {
-          "type": "benefit",
-          "settings": {
-            "icon_html": "<i class='fa-solid fa-heart-pulse'></i>",
-            "label": "Sport- und Gesundheitsangebote"
-          }
-        },
-        {
-          "type": "benefit",
-          "settings": {
-            "icon_html": "<i class='fa-solid fa-coins'></i>",
-            "label": "Sonderzahlungen"
-          }
-        }
+        { "type": "benefit", "settings": { "title": "Flexible Arbeitszeiten", "icon": "clock" } },
+        { "type": "benefit", "settings": { "title": "Firmenevents", "icon": "users" } },
+        { "type": "benefit", "settings": { "title": "Sport- und Gesundheitsangebote", "icon": "health" } },
+        { "type": "benefit", "settings": { "title": "Sonderzahlungen", "icon": "coins" } },
+        { "type": "benefit", "settings": { "title": "Mitgestaltungsmöglichkeiten", "icon": "idea" } },
+        { "type": "benefit", "settings": { "title": "Moderne technische Ausstattung", "icon": "laptop" } }
       ]
     }
   ]
 }
-{% endschema %}  
+{% endschema %}
