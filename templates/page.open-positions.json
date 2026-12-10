@@ -193,7 +193,7 @@
       ],
       "name": "Benefits list",
       "settings": {
-        "eyebrow": "Ihre Vorteile",
+        "eyebrow": "",
         "heading": "Vorteile für Mitarbeitende",
         "text": "",
         "align": "left",
