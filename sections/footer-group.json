@@ -34,6 +34,7 @@
         "link_list_ENYhrB"
       ],
       "settings": {
+        "mobile_menus_open": true,
         "show_footer_button": true,
         "footer_button_text": "Vertrag widerrufen",
         "footer_button_url": "shopify://pages/vertrag-widerrufen",
