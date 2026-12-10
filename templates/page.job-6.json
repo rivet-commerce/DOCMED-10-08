@@ -23,166 +23,10 @@
     },
     "jobs_section_3J6Ypi": {
       "type": "jobs_section",
-      "blocks": {
-        "task_Rxed3w": {
-          "type": "task",
-          "settings": {
-            "task_item": "<p>Identifikation und Bewertung neuer Geschäftsmöglichkeiten, Märkte und Expansionspotenziale (national & international).</p>"
-          }
-        },
-        "task_yFECKP": {
-          "type": "task",
-          "settings": {
-            "task_item": "<p>Entwicklung und Umsetzung strategischer Wachstumsinitiativen im Einklang mit der Unternehmensstrategie.</p>"
-          }
-        },
-        "task_LmrbFy": {
-          "type": "task",
-          "settings": {
-            "task_item": "<p>Aufbau und Pflege langfristiger Beziehungen zu Herstellern, Lieferanten und strategischen Partnern.</p>"
-          }
-        },
-        "task_xgJcFb": {
-          "type": "task",
-          "settings": {
-            "task_item": "<p>Verhandlung kommerzieller Konditionen sowie Begleitung des Onboardings neuer Marken und Produktportfolios.</p>"
-          }
-        },
-        "task_i4m8Kc": {
-          "type": "task",
-          "settings": {
-            "task_item": "<p>Identifikation von Potenzialen zur Erweiterung unseres Produktportfolios, einschließlich neuer Kategorien oder Eigenmarkenansätze.</p>"
-          }
-        },
-        "task_CXxNiq": {
-          "type": "task",
-          "settings": {
-            "task_item": "<p>Analyse von Markt- und Verkaufsdaten zur gezielten Steigerung von Umsatz und Profitabilität.</p>"
-          }
-        },
-        "task_dC9gVH": {
-          "type": "task",
-          "settings": {
-            "task_item": "<p>Enge Zusammenarbeit mit E-Commerce, Marketing, Einkauf und Logistik zur erfolgreichen Umsetzung von Wachstumsprojekten.</p>"
-          }
-        },
-        "task_UXExKR": {
-          "type": "task",
-          "settings": {
-            "task_item": "<p>Erstellung von Business Cases, Forecasts und strategischen Entscheidungsvorlagen für die Geschäftsleitung.</p>"
-          }
-        },
-        "qual_yMe49L": {
-          "type": "qual",
-          "settings": {
-            "qual_item": "<p>Abgeschlossenes Studium im Bereich BWL, Wirtschaftswissenschaften, Management oder eine vergleichbare Qualifikation</p>"
-          }
-        },
-        "qual_TcF4LE": {
-          "type": "qual",
-          "settings": {
-            "qual_item": "<p>Mehrjährige Erfahrung im Business Development, in einer kommerziellen<br/>Strategieposition oder in einer vergleichbaren wachstumsorientierten Rolle</p>"
-          }
-        },
-        "qual_CnP8WR": {
-          "type": "qual",
-          "settings": {
-            "qual_item": "<p>Ausgeprägtes strategisches und analytisches Denkvermögen</p>"
-          }
-        },
-        "qual_zKzEXD": {
-          "type": "qual",
-          "settings": {
-            "qual_item": "<p>Unternehmerische Denkweise mit Hands-on-Mentalität</p>"
-          }
-        },
-        "qual_rq4CUP": {
-          "type": "qual",
-          "settings": {
-            "qual_item": "<p>Verhandlungssichere Kommunikationsfähigkeiten</p>"
-          }
-        },
-        "qual_azwWLU": {
-          "type": "qual",
-          "settings": {
-            "qual_item": "<p>Deutsch auf muttersprachlichem Niveau sowie verhandlungssicheres Englisch</p>"
-          }
-        },
-        "qual_NwLi7T": {
-          "type": "qual",
-          "settings": {
-            "qual_item": "<p>Sicherer Umgang mit MS Office</p>"
-          }
-        },
-        "benefit_EX8qYA": {
-          "type": "benefit",
-          "settings": {
-            "benefit_item": "Eine Schlüsselposition mit direktem Einfluss auf das Unternehmenswachstum"
-          }
-        },
-        "benefit_R6mH8C": {
-          "type": "benefit",
-          "settings": {
-            "benefit_item": "Hohen Gestaltungsspielraum und strategische Verantwortung"
-          }
-        },
-        "benefit_nd6wja": {
-          "type": "benefit",
-          "settings": {
-            "benefit_item": "Direkte Zusammenarbeit mit der Geschäftsleitung und kurze Entscheidungswege"
-          }
-        },
-        "benefit_d9XhzD": {
-          "type": "benefit",
-          "settings": {
-            "benefit_item": "Klare Entwicklungsperspektiven in einem dynamisch wachsenden Unternehmen"
-          }
-        },
-        "benefit_njpMVJ": {
-          "type": "benefit",
-          "settings": {
-            "benefit_item": "Flexible Arbeitszeiten"
-          }
-        },
-        "benefit_FR4GnD": {
-          "type": "benefit",
-          "settings": {
-            "benefit_item": "Modernes Arbeitsumfeld in Bochum"
-          }
-        },
-        "benefit_fyfkdB": {
-          "type": "benefit",
-          "settings": {
-            "benefit_item": "Ein motiviertes und ambitioniertes Team im Gesundheits-E-Commerce"
-          }
-        }
-      },
-      "block_order": [
-        "task_Rxed3w",
-        "task_yFECKP",
-        "task_LmrbFy",
-        "task_xgJcFb",
-        "task_i4m8Kc",
-        "task_CXxNiq",
-        "task_dC9gVH",
-        "task_UXExKR",
-        "qual_yMe49L",
-        "qual_TcF4LE",
-        "qual_CnP8WR",
-        "qual_zKzEXD",
-        "qual_rq4CUP",
-        "qual_azwWLU",
-        "qual_NwLi7T",
-        "benefit_EX8qYA",
-        "benefit_R6mH8C",
-        "benefit_nd6wja",
-        "benefit_d9XhzD",
-        "benefit_njpMVJ",
-        "benefit_FR4GnD",
-        "benefit_fyfkdB"
-      ],
       "name": "Job Detail",
       "settings": {
+        "back_label": "Alle offenen Stellen",
+        "back_url": "",
         "company_logo": "shopify://shop_images/DocMed_logo_4feb433d-8567-452a-8556-080ee222d917.png",
         "company_name": "",
         "job_title": "Business Development Manager/in (m/w/d) ",
@@ -191,14 +35,54 @@
         "job_category": "Start: flexibel / nach Absprache ",
         "variant1": "",
         "variant2": "",
+        "aside_heading": "Auf einen Blick",
+        "start": "ab sofort",
+        "hours": "",
+        "duration": "",
+        "salary_text": "",
         "intro_heading": "Du willst Wachstum nicht nur begleiten, sondern aktiv gestalten? ",
-        "intro_paragraph_1": "Wir sind ein international tätiges, schnell wachsendes E-Commerce-Unternehmen im Gesundheitssektor mit Sitz in Bochum. Unsere Produkte vertreiben wir über mehrere digitale Vertriebskanäle – darunter unser eigener Webshop sowie verschiedene nationale und internationale Marktplätze. \n\nZur weiteren Expansion unseres Geschäfts suchen wir eine:n strategisch denkende:n und unternehmerisch handelnde:n Business Development Manager:in (m/w/d), der/die neue Geschäftspotenziale identifiziert, strategische Partnerschaften aufbaut und unser nachhaltiges Wachstum maßgeblich vorantreibt.",
-        "intro_paragraph_2": "Als Business Development Manager:in identifizierst und entwickelst du neue Wachstumsfelder für unser Unternehmen. \n\nDu analysierst Märkte, bewertest Chancen und Risiken, baust strategische Partnerschaften auf und trägst direkt zur Umsatz- und Margenentwicklung bei. Dabei arbeitest du eng mit der Geschäftsleitung zusammen und gestaltest aktiv unsere langfristige Expansionsstrategie.",
-        "intro_paragraph_3": "Bewerbung gerne per E-Mail an: bewerbung@docmed.de",
-        "intro_paragraph_4": "",
-        "tasks_title": "Deine Aufgaben:",
-        "qual_title": "Dein Profil:",
-        "benefit_title": "Wir bieten:"
+        "intro_text": "<p>DocMed ist ein mittelständisches E-Commerce-Unternehmen mit Sitz in Bochum und gehört zu den schnell wachsenden Anbietern pharmazeutischer und medizinischer Produkte. Wir machen hochwertige Produkte für B2B- und B2C-Kunden in über 50 Ländern einfach und zuverlässig zugänglich.</p><p>Wir suchen motivierte Talente und erfahrene Branchenprofis, die unsere Vision teilen und mit uns wachsen wollen.</p>",
+        "highlight": "Werden Sie Teil der DocMed-Familie und gestalten Sie die Zukunft aktiv mit!",
+        "email": "bewerbung@docmed.de",
+        "apply_heading": "Jetzt bewerben",
+        "apply_text": "<p>Senden Sie uns Ihre Bewerbung mit Lebenslauf und Zeugnissen per E-Mail. Wir melden uns schnellstmöglich bei Ihnen.</p>",
+        "apply_label": "Jetzt per E-Mail bewerben",
+        "mobile_bar": true,
+        "schema_enabled": true,
+        "employment_type": "PART_TIME",
+        "date_posted": "",
+        "valid_through": "",
+        "street": "Lothringer Höhe 1",
+        "zip": "44805",
+        "city": "Bochum",
+        "country": "DE",
+        "salary_min": 0,
+        "salary_max": 0,
+        "salary_unit": "HOUR",
+        "max_width": 1500,
+        "px": 20,
+        "pt": 56,
+        "pb": 72,
+        "aside_width": 360,
+        "col_gap": 56,
+        "block_gap": 16,
+        "radius": 16,
+        "h1_size": 44,
+        "body_size": 17,
+        "px_m": 20,
+        "pt_m": 24,
+        "pb_m": 40,
+        "h1_size_m": 28,
+        "body_size_m": 16,
+        "bg": "#ffffff",
+        "head_bg": "#f5f7fb",
+        "soft_bg": "#f5f7fb",
+        "tint": "#e8effa",
+        "border": "#e3e9f2",
+        "accent": "#7FC7CF",
+        "btn_text": "#ffffff",
+        "text_color": "#1D2E40",
+        "muted": "#1D2E40"
       }
     }
   },
