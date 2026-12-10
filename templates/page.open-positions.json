@@ -143,43 +143,43 @@
         "benefit_bF9kic": {
           "type": "benefit",
           "settings": {
-            "icon_html": "<i class=\"fa-solid fa-clock\"></i>",
-            "label": "Flexible Arbeitszeiten"
+            "title": "Flexible Arbeitszeiten",
+            "icon": "clock"
           }
         },
         "benefit_pCggn8": {
           "type": "benefit",
           "settings": {
-            "icon_html": "<i class=\"fa-solid fa-champagne-glasses\"></i>",
-            "label": "Firmenevents"
+            "title": "Firmenevents",
+            "icon": "users"
           }
         },
         "benefit_6XFYHM": {
           "type": "benefit",
           "settings": {
-            "icon_html": "<i class=\"fa-solid fa-heart-pulse\"></i>",
-            "label": "Sport- und Gesundheitsangebote"
+            "title": "Mitgestaltungsmöglichkeiten",
+            "icon": "idea"
           }
         },
         "benefit_MMawqn": {
           "type": "benefit",
           "settings": {
-            "icon_html": "<i class=\"fa-solid fa-coins\"></i>",
-            "label": "Sonderzahlungen"
+            "title": "Sport- und Gesundheitsangebote",
+            "icon": "health"
           }
         },
         "benefit_66aaPw": {
           "type": "benefit",
           "settings": {
-            "icon_html": "<i class=\"fa-solid fa-person\"></i>",
-            "label": "Mitgestaltungsmöglichkeiten"
+            "title": "Sonderzahlungen",
+            "icon": "coins"
           }
         },
         "benefit_k8Pccj": {
           "type": "benefit",
           "settings": {
-            "icon_html": "<i class=\"fa-solid fa-laptop\"></i>",
-            "label": "Moderne technische Ausstattung"
+            "title": "Moderne technische Ausstattung",
+            "icon": "laptop"
           }
         }
       },
@@ -193,8 +193,38 @@
       ],
       "name": "Benefits list",
       "settings": {
-        "section_title": "Vorteile für Mitarbeitende",
-        "note_text": "Die abgebildeten Vorteile für Mitarbeitende können je nach Abteilung und Position variieren."
+        "eyebrow": "Ihre Vorteile",
+        "heading": "Vorteile für Mitarbeitende",
+        "text": "",
+        "align": "left",
+        "note": "* Die abgebildeten Vorteile können je nach Abteilung und Position variieren.",
+        "cols": 3,
+        "cols_t": "2",
+        "max_width": 1200,
+        "pt": 64,
+        "pb": 64,
+        "px": 20,
+        "gap": 16,
+        "head_gap": 32,
+        "h_size": 32,
+        "item_size": 16,
+        "icon_size": 22,
+        "radius": 14,
+        "mobile_style": "tiles",
+        "cols_m": "2",
+        "pt_m": 40,
+        "pb_m": 40,
+        "px_m": 20,
+        "gap_m": 12,
+        "h_size_m": 26,
+        "bg": "#f5f7fb",
+        "card_bg": "#ffffff",
+        "border": "#e3e9f2",
+        "no_border": false,
+        "icon_bg": "#e8effa",
+        "accent": "#1f5fbf",
+        "text_color": "#10213a",
+        "muted": "#5b6878"
       }
     },
     "contact_form_jLG7qh": {
