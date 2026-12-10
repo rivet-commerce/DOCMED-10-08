@@ -17,11 +17,11 @@
 -%}
 <style>
   /* Theme-Rahmen, Hintergründe und Scrollbalken um das Dropdown entfernen */
-  .predictive-search.predictive-search--header{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:none}
+  .predictive-search.predictive-search--header{background:transparent!important;border:0!important;box-shadow:none!important;padding:0 24px 48px!important;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:none}
   .predictive-search.predictive-search--header::-webkit-scrollbar{display:none}
   .predictive-search.predictive-search--header::before,.predictive-search.predictive-search--header::after{display:none!important}
   .dms{--dms-accent:{{ s.dm_search_accent | default: '#1f5fbf' }};--dms-text:#10213a;--dms-muted:#4d5b6c;--dms-line:#e3e9f2;--dms-chip:#f1f4f8;
-    max-width:{{ s.dm_search_width | default: 880 }}px;margin:8px auto 0;background:#fff;color:var(--dms-text);border-radius:16px;box-shadow:0 24px 48px rgba(16,33,58,.18);
+    max-width:{{ s.dm_search_width | default: 880 }}px;margin:8px auto 0;background:#fff;color:var(--dms-text);border-radius:16px;border:1px solid var(--dms-line);box-shadow:0 16px 40px rgba(16,33,58,.12);
     display:grid;grid-template-columns:300px minmax(0,1fr);width:100%;text-align:left;overflow:hidden}
   .dms *{box-sizing:border-box}
   .dms__col{padding:20px 0}
@@ -66,6 +66,7 @@
   {%- endif -%}
   .dms__price--m{display:none}
   @media (max-width:749px){
+    .predictive-search.predictive-search--header{padding:0!important}
     .dms{grid-template-columns:minmax(0,1fr);width:100%;max-width:100%;margin:6px 0 0;border-radius:14px;box-shadow:none;border:1px solid var(--dms-line);max-height:calc(100dvh - 150px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
     .dms__col{padding:14px 0 6px;min-width:0}
     .dms__col--left{border-right:0;border-bottom:1px solid var(--dms-line);display:flex;flex-direction:column;gap:12px;padding-bottom:14px}
