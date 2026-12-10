@@ -60,7 +60,7 @@
           "type": "job",
           "settings": {
             "title": "Mini-Job Lagerhelfer (m/w/d)",
-            "type": "Vollzeit",
+            "type": "Mini-Job",
             "location": "Bochum",
             "start": "ab sofort",
             "income": "",
@@ -88,7 +88,7 @@
           "type": "job",
           "settings": {
             "title": "Praktikum / Werkstudententätigkeit (m/w/d)",
-            "type": "Vollzeit",
+            "type": "Praktikum / Werkstudent",
             "location": "Bochum",
             "start": "ab sofort",
             "income": "",
@@ -144,7 +144,7 @@
           "type": "job",
           "settings": {
             "title": "Ausbildung zum Kaufmann / zur Kauffrau im E-Commerce (m/w/d)",
-            "type": "Vollzeit",
+            "type": "Ausbildung",
             "location": "Bochum",
             "start": "ab sofort",
             "income": "",
