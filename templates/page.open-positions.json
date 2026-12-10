@@ -307,11 +307,75 @@
         "text_color": "#1d2e40",
         "muted": "#818181"
       }
+    },
+    "dm_about_teaser_Mqb6hP": {
+      "type": "dm-about-teaser",
+      "blocks": {
+        "fact_zMDAAj": {
+          "type": "fact",
+          "settings": {
+            "icon": "pin",
+            "text": "Sitz in Bochum"
+          }
+        },
+        "fact_hRQWEk": {
+          "type": "fact",
+          "settings": {
+            "icon": "globe",
+            "text": "Kunden in über 50 Ländern"
+          }
+        },
+        "fact_6ibCKE": {
+          "type": "fact",
+          "settings": {
+            "icon": "users",
+            "text": "B2B & B2C"
+          }
+        }
+      },
+      "block_order": [
+        "fact_zMDAAj",
+        "fact_hRQWEk",
+        "fact_6ibCKE"
+      ],
+      "name": "DocMed Über uns Teaser",
+      "settings": {
+        "layout": "banner",
+        "scheme": "light",
+        "eyebrow": "Über DocMed",
+        "heading": "Lernen Sie uns kennen",
+        "text": "<p>DocMed ist ein mittelständisches E-Commerce-Unternehmen aus Bochum. Wir liefern pharmazeutische und medizinische Produkte an Geschäfts- und Privatkunden in über 50 Ländern.</p>",
+        "btn_label": "Mehr über uns",
+        "btn_url": "",
+        "btn_style": "filled",
+        "image_position": "left",
+        "ratio": "4 / 3",
+        "max_width": 1500,
+        "pt": 64,
+        "pb": 64,
+        "px": 20,
+        "col_gap": 64,
+        "h_size": 38,
+        "radius": 16,
+        "pt_m": 40,
+        "pb_m": 40,
+        "px_m": 20,
+        "h_size_m": 26,
+        "bg": "#ffffff",
+        "text_color": "#1D2E40",
+        "muted": "#1D2E40",
+        "accent": "#7FC7CF",
+        "box_bg": "#f5f7fb",
+        "box_border": "#e3e9f2",
+        "section_bg": "#ffffff",
+        "dark_bg": "#1D2E40"
+      }
     }
   },
   "order": [
     "about_comapny_pWGYPA",
     "main",
-    "benefits_cqda3C"
+    "benefits_cqda3C",
+    "dm_about_teaser_Mqb6hP"
   ]
 }
