@@ -44,6 +44,38 @@
       margin-top: 20px;
     }
   }
+
+  /* Menü-Spalte: Desktop 65 %, Tablet/Mobil volle Breite */
+  .footer__menus-col { width: 65%; }
+  @media screen and (max-width: 991px) {
+    .footer__menus-col { width: 100%; flex: 1 1 100%; }
+    .footer__menus-col .footer__menus,
+    .footer__menus-col .footer-block { width: 100%; max-width: none; }
+    .footer__menus-col .footer-block__heading { width: 100%; }
+    .footer-block__button-wrap { margin-left: 0; }
+  }
+
+  {%- if section.settings.mobile_menus_open %}
+  /* Mobil: Menüs immer aufgeklappt */
+  @media screen and (max-width: 991px) {
+    .footer__menus .footer-collapse,
+    .footer__menus .footer-collapse.collapse:not(.show) {
+      display: block !important;
+      height: auto !important;
+      visibility: visible !important;
+      overflow: visible !important;
+    }
+    .footer__menus .footer-block__heading {
+      pointer-events: none;
+      cursor: default;
+    }
+    .footer__menus .footer-block__heading::before,
+    .footer__menus .footer-block__heading::after,
+    .footer__menus .footer-block__heading svg {
+      display: none !important;
+    }
+  }
+  {%- endif %}
   .footer {
       margin-top: {{ section.settings.margin_top | times: 0.75 | round: 0 }}px;
   }
@@ -211,7 +243,7 @@
               assign footer_grid_class = 'grid--5-col-desktop grid--5-col-tablet'
             endif
           -%}
-          <div style="width: 65%">
+          <div class="footer__menus-col">
             <webi-collapse class="footer__blocks-wrapper footer__menus grid grid--1-col-tablet-down grid--{{ section.blocks.size }}-col-desktop grid--2-col grid--4-col-tablet {{ footer_grid_class }} {%- for block in section.blocks -%}{% if block.type == 'newsletter' %} custom-newsletter {% endif %}{%- endfor -%}">
               {%- for block in section.blocks -%}
                 <div
@@ -895,6 +927,16 @@
     }
   ],
   "settings": [
+    {
+      "type": "header",
+      "content": "Mobil"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_menus_open",
+      "label": "Menüs mobil immer aufgeklappt",
+      "default": true
+    },
     {
       "type": "header",
       "content": "Footer button"
