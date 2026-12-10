@@ -1,7 +1,6 @@
 {%- liquid
   assign s = section.settings
   assign sid = '#dm-job-' | append: section.id
-  assign form_id = 'dmjd-form-' | append: section.id
   assign title = s.job_title | default: page.title
   assign mail = s.email | strip
   assign subject = 'Bewerbung: ' | append: title
@@ -49,17 +48,10 @@
   {{ sid }} .jd-apply-h{margin:0 0 6px;font-size:26px;line-height:1.25;color:var(--jd-text)}
   {{ sid }} .jd-apply-sub{margin:0 0 20px;font-size:15px;line-height:1.5;color:var(--jd-muted)}
   {{ sid }} .jd-apply-sub a{color:var(--jd-accent)}
-  {{ sid }} .jd-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  {{ sid }} .jd-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-size:14px;font-weight:600}
-  {{ sid }} .jd-field input,{{ sid }} .jd-field textarea{width:100%;padding:12px 14px;border:1px solid var(--jd-border);border-radius:10px;background:#fff;font:inherit;font-weight:400;color:var(--jd-text)}
-  {{ sid }} .jd-field textarea{min-height:110px;resize:vertical}
-  {{ sid }} .jd-field input:focus,{{ sid }} .jd-field textarea:focus{outline:2px solid var(--jd-accent);outline-offset:1px}
-  {{ sid }} .jd-check{display:flex;gap:10px;align-items:flex-start;margin:4px 0 18px;font-size:14px;line-height:1.5;color:var(--jd-muted)}
-  {{ sid }} .jd-check input{margin-top:3px;accent-color:var(--jd-accent)}
-  {{ sid }} .jd-check a{color:var(--jd-accent)}
-  {{ sid }} .jd-msg{margin:0 0 18px;padding:14px 16px;border-radius:10px;font-weight:600}
-  {{ sid }} .jd-msg--ok{background:#e8f6ee;color:#17663a}
-  {{ sid }} .jd-msg--err{background:#fdecec;color:#a12626}
+  {{ sid }} .jd-apply-sub p{margin:0}
+  {{ sid }} .jd-apply-mail{margin:0 0 20px;font-size:18px;font-weight:600}
+  {{ sid }} .jd-apply-mail a{color:var(--jd-accent);text-decoration:none}
+  {{ sid }} .jd-apply-mail a:hover{text-decoration:underline}
   {{ sid }} .jd-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 30px;border-radius:999px;border:2px solid var(--jd-accent);font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;text-decoration:none;text-align:center;cursor:pointer;transition:opacity .15s,background .15s,color .15s}
   {{ sid }} .jd-btn--primary{background:var(--jd-accent);color:var(--jd-btn-text)}
   {{ sid }} .jd-btn--primary:hover{opacity:.9}
@@ -77,7 +69,6 @@
   @media (max-width:989px){
     {{ sid }} .jd-body{flex-direction:column}
     {{ sid }} .jd-aside{position:static;width:100%;flex-basis:auto;order:-1}
-    {{ sid }} .jd-row{grid-template-columns:1fr}
   }
   @media (max-width:749px){
     {{ sid }} .jd-in{padding:0 var(--jd-px-m)}
@@ -187,27 +178,12 @@
       {%- endcapture -%}
       {{ jd_desc }}
 
-      {%- if s.show_form -%}
-        <section class="jd-apply" id="bewerben" aria-labelledby="{{ form_id }}-h">
-          <h2 class="jd-apply-h" id="{{ form_id }}-h">{{ s.apply_heading }}</h2>
-          <p class="jd-apply-sub">{{ s.apply_text }} {% if mail != blank %}<a href="{{ mailto }}">{{ mail }}</a>{% endif %}</p>
-          {%- form 'contact', id: form_id -%}
-            {%- if form.posted_successfully? -%}
-              <p class="jd-msg jd-msg--ok" id="{{ form_id }}-ok" tabindex="-1">{{ s.success }}</p>
-              <script>document.getElementById('{{ form_id }}-ok').scrollIntoView({block:'center'});</script>
-            {%- elsif form.errors -%}
-              <div class="jd-msg jd-msg--err" role="alert">Bitte prüfen Sie Ihre Angaben.{{ form.errors | default_errors }}</div>
-            {%- endif -%}
-            <input type="hidden" name="contact[Stelle]" value="{{ title | escape }}">
-            <div class="jd-row">
-              <label class="jd-field" for="{{ form_id }}-name">Name *<input id="{{ form_id }}-name" type="text" name="contact[name]" autocomplete="name" required value="{{ form.name }}"></label>
-              <label class="jd-field" for="{{ form_id }}-email">E-Mail *<input id="{{ form_id }}-email" type="email" name="contact[email]" autocomplete="email" spellcheck="false" autocapitalize="off" required value="{{ form.email }}"></label>
-              <label class="jd-field" for="{{ form_id }}-phone">Telefon *<input id="{{ form_id }}-phone" type="tel" name="contact[phone]" autocomplete="tel" required value="{{ form.phone }}"></label>
-            </div>
-            <label class="jd-field" for="{{ form_id }}-msg">Nachricht<textarea id="{{ form_id }}-msg" name="contact[body]">{{ form.body }}</textarea></label>
-            <label class="jd-check"><input type="checkbox" name="contact[Datenschutz]" value="akzeptiert" required><span>Ich habe die <a href="{{ shop.privacy_policy.url | default: '/policies/privacy-policy' }}" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Daten einverstanden. *</span></label>
-            <button type="submit" class="jd-btn jd-btn--primary">{{ s.submit_label }}</button>
-          {%- endform -%}
+      {%- if mail != blank -%}
+        <section class="jd-apply" id="bewerben" aria-labelledby="jd-apply-h-{{ section.id }}">
+          <h2 class="jd-apply-h" id="jd-apply-h-{{ section.id }}">{{ s.apply_heading }}</h2>
+          {%- if s.apply_text != blank -%}<div class="jd-rte jd-apply-sub">{{ s.apply_text }}</div>{%- endif -%}
+          <p class="jd-apply-mail"><a href="{{ mailto }}">{{ mail }}</a></p>
+          <a class="jd-btn jd-btn--primary" href="{{ mailto }}">{{ s.apply_label }}</a>
         </section>
       {%- endif -%}
     </div>
@@ -223,13 +199,13 @@
         {%- if s.duration != blank -%}<div><dt>Dauer</dt><dd>{{ s.duration }}</dd></div>{%- endif -%}
         {%- if s.salary_text != blank -%}<div><dt>Vergütung</dt><dd>{{ s.salary_text }}</dd></div>{%- endif -%}
       </dl>
-      {%- if s.show_form -%}<a class="jd-btn jd-btn--primary" href="#bewerben">{{ s.apply_label }}</a>{%- endif -%}
+      {%- if mail != blank -%}<a class="jd-btn jd-btn--primary" href="{{ mailto }}">{{ s.apply_label }}</a>{%- endif -%}
     </aside>
   </div>
 
   {%- if s.mobile_bar -%}
     <div class="jd-bar">
-      <a class="jd-btn jd-btn--primary" href="{% if s.show_form %}#bewerben{% else %}{{ mailto }}{% endif %}">{{ s.apply_label }}</a>
+      <a class="jd-btn jd-btn--primary" href="{{ mailto }}">{{ s.apply_label }}</a>
     </div>
   {%- endif -%}
 </article>
@@ -256,7 +232,7 @@
     "datePosted": {{ posted | json }},
     {%- if s.valid_through != blank %}"validThrough": {{ s.valid_through | append: 'T23:59' | json }},{% endif %}
     "employmentType": {{ s.employment_type | json }},
-    "directApply": {{ s.show_form }},
+    "directApply": false,
     "hiringOrganization": {
       "@type": "Organization",
       "name": {{ s.company_name | default: shop.name | json }},
@@ -320,12 +296,9 @@
 
     { "type": "header", "content": "Bewerbung" },
     { "type": "text", "id": "email", "label": "Bewerbungs-E-Mail", "default": "bewerbung@docmed.de" },
-    { "type": "checkbox", "id": "show_form", "label": "Bewerbungsformular anzeigen", "default": true },
-    { "type": "text", "id": "apply_heading", "label": "Überschrift Formular", "default": "Jetzt bewerben" },
-    { "type": "text", "id": "apply_text", "label": "Text Formular", "default": "Kurz-Bewerbung absenden oder Unterlagen schicken an" },
-    { "type": "text", "id": "submit_label", "label": "Button Formular", "default": "Bewerbung absenden" },
-    { "type": "text", "id": "apply_label", "label": "Button „Bewerben“", "default": "Jetzt bewerben" },
-    { "type": "text", "id": "success", "label": "Erfolgsmeldung", "default": "Vielen Dank! Ihre Bewerbung ist bei uns eingegangen – wir melden uns schnellstmöglich." },
+    { "type": "text", "id": "apply_heading", "label": "Überschrift Bewerbungsbox", "default": "Jetzt bewerben" },
+    { "type": "richtext", "id": "apply_text", "label": "Text Bewerbungsbox", "default": "<p>Senden Sie uns Ihre Bewerbung mit Lebenslauf und Zeugnissen per E-Mail. Wir melden uns schnellstmöglich bei Ihnen.</p>" },
+    { "type": "text", "id": "apply_label", "label": "Button „Bewerben“ (öffnet E-Mail)", "default": "Jetzt per E-Mail bewerben" },
     { "type": "checkbox", "id": "mobile_bar", "label": "Mobil: feste Bewerben-Leiste unten", "default": true },
 
     { "type": "header", "content": "Google Jobs (strukturierte Daten)" },
@@ -371,7 +344,7 @@
     { "type": "header", "content": "Farben" },
     { "type": "color", "id": "bg", "label": "Hintergrund", "default": "#ffffff" },
     { "type": "color", "id": "head_bg", "label": "Hintergrund Kopfbereich", "default": "#f5f7fb" },
-    { "type": "color", "id": "soft_bg", "label": "Hintergrund Formular", "default": "#f5f7fb" },
+    { "type": "color", "id": "soft_bg", "label": "Hintergrund Bewerbungsbox", "default": "#f5f7fb" },
     { "type": "color", "id": "tint", "label": "Akzent hell (Icons, Hervorhebung)", "default": "#e8effa" },
     { "type": "color", "id": "border", "label": "Rahmen", "default": "#e3e9f2" },
     { "type": "color", "id": "accent", "label": "Akzent (Buttons, Icons)", "default": "#1f5fbf" },
