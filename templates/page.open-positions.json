@@ -29,7 +29,7 @@
         "card_first_mobile": false,
         "max_width": 1500,
         "pt": 72,
-        "pb": 72,
+        "pb": 20,
         "px": 20,
         "col_gap": 48,
         "card_width": 400,
@@ -192,7 +192,7 @@
         "cols": "4",
         "cols_t": "2",
         "max_width": 1500,
-        "pt": 72,
+        "pt": 24,
         "pb": 72,
         "px": 20,
         "gap": 20,
@@ -209,13 +209,13 @@
         "h_size_m": 26,
         "btn_style": "filled",
         "badge_colors": true,
-        "bg": "#FFFFFF",
+        "bg": "#ffffff",
         "card_bg": "#ffffff",
         "border": "#e3e9f2",
-        "accent": "#7FC7CF",
+        "accent": "#7fc7cf",
         "btn_text": "#ffffff",
-        "text_color": "#1D2E40",
-        "muted": "#1D2E40"
+        "text_color": "#1d2e40",
+        "muted": "#1d2e40"
       }
     },
     "benefits_cqda3C": {
