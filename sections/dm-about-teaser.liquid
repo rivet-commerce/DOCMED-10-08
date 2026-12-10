@@ -1,0 +1,251 @@
+{%- liquid
+  assign s = section.settings
+  assign sid = '#dm-about-' | append: section.id
+  assign link = s.btn_url | default: '/pages/about-us'
+  assign layout = s.layout
+  if s.scheme == 'dark'
+    assign bg = s.dark_bg
+    assign fg = '#ffffff'
+    assign muted = '#c9d4e3'
+    assign btn_bg = '#ffffff'
+    assign btn_fg = s.dark_bg
+    assign eyebrow_c = '#9db8e6'
+    assign box_bg = 'rgba(255,255,255,.06)'
+    assign box_border = 'rgba(255,255,255,.14)'
+  else
+    assign bg = s.bg
+    assign fg = s.text_color
+    assign muted = s.muted
+    assign btn_bg = s.accent
+    assign btn_fg = '#ffffff'
+    assign eyebrow_c = s.accent
+    assign box_bg = s.box_bg
+    assign box_border = s.box_border
+  endif
+-%}
+{%- style -%}
+  {{ sid }}{
+    --ab-bg:{{ bg }};--ab-fg:{{ fg }};--ab-muted:{{ muted }};--ab-accent:{{ s.accent }};--ab-eyebrow:{{ eyebrow_c }};
+    --ab-btn-bg:{{ btn_bg }};--ab-btn-fg:{{ btn_fg }};--ab-box-bg:{{ box_bg }};--ab-box-border:{{ box_border }};
+    --ab-pt:{{ s.pt }}px;--ab-pb:{{ s.pb }}px;--ab-px:{{ s.px }}px;--ab-pt-m:{{ s.pt_m }}px;--ab-pb-m:{{ s.pb_m }}px;--ab-px-m:{{ s.px_m }}px;
+    --ab-max:{{ s.max_width }}px;--ab-radius:{{ s.radius }}px;--ab-h:{{ s.h_size }}px;--ab-h-m:{{ s.h_size_m }}px;--ab-gap:{{ s.col_gap }}px;
+    background:{% if layout == 'strip' %}{{ s.section_bg }}{% else %}var(--ab-bg){% endif %};color:var(--ab-fg);padding:var(--ab-pt) var(--ab-px) var(--ab-pb);
+  }
+  {{ sid }} *{box-sizing:border-box}
+  {{ sid }} .ab-wrap{max-width:var(--ab-max);margin:0 auto}
+  {{ sid }} .ab-eyebrow{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ab-eyebrow)}
+  {{ sid }} .ab-title{margin:0 0 16px;font-size:var(--ab-h);line-height:1.15;color:var(--ab-fg)}
+  {{ sid }} .ab-text{font-size:17px;line-height:1.65;color:var(--ab-muted)}
+  {{ sid }} .ab-text p{margin:0 0 12px}
+  {{ sid }} .ab-text p:last-child{margin:0}
+  {{ sid }} .ab-text a{color:inherit}
+  {{ sid }} .ab-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 28px;border-radius:999px;border:2px solid var(--ab-btn-bg);font-size:16px;font-weight:600;text-decoration:none;text-align:center;transition:opacity .15s,background .15s,color .15s}
+  {{ sid }} .ab-btn svg{width:18px;height:18px;flex:none;transition:transform .15s}
+  {{ sid }} .ab-btn:hover svg{transform:translateX(3px)}
+  {{ sid }} .ab-btn--filled{background:var(--ab-btn-bg);color:var(--ab-btn-fg)}
+  {{ sid }} .ab-btn--filled:hover{opacity:.9}
+  {{ sid }} .ab-btn--outline{background:transparent;color:var(--ab-btn-bg)}
+  {{ sid }} .ab-btn--outline:hover{background:var(--ab-btn-bg);color:var(--ab-btn-fg)}
+  {{ sid }} .ab-facts{display:flex;flex-wrap:wrap;gap:10px 24px;margin:24px 0 0;padding:0;list-style:none;font-size:15px;font-weight:600;color:var(--ab-fg)}
+  {{ sid }} .ab-facts li{display:flex;align-items:center;gap:8px}
+  {{ sid }} .ab-facts svg{width:18px;height:18px;flex:none;color:var(--ab-eyebrow)}
+  {{ sid }} .ab-cta{margin-top:32px}
+
+  /* Layout: Bild + Text */
+  {{ sid }} .ab-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ab-gap);align-items:center}
+  {{ sid }} .ab-split--right .ab-media{order:2}
+  {{ sid }} .ab-media{border-radius:calc(var(--ab-radius) + 4px);overflow:hidden;background:var(--ab-box-bg)}
+  {{ sid }} .ab-media img,{{ sid }} .ab-media svg{display:block;width:100%;height:100%;aspect-ratio:{{ s.ratio }};object-fit:cover}
+
+  /* Layout: Banner */
+  {{ sid }} .ab-banner{max-width:780px;margin:0 auto;text-align:center}
+  {{ sid }} .ab-banner .ab-facts{justify-content:center}
+
+  /* Layout: Leiste */
+  {{ sid }} .ab-strip{display:flex;align-items:center;gap:24px;padding:32px 36px;border-radius:calc(var(--ab-radius) + 4px);background:var(--ab-box-bg);border:1px solid var(--ab-box-border)}
+  {{ sid }} .ab-strip-ic{flex:none;display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:14px;background:{% if s.scheme == 'dark' %}rgba(255,255,255,.1){% else %}#fff{% endif %};color:var(--ab-eyebrow)}
+  {{ sid }} .ab-strip-ic svg{width:26px;height:26px}
+  {{ sid }} .ab-strip-body{flex:1 1 auto;min-width:0}
+  {{ sid }} .ab-strip .ab-title{font-size:calc(var(--ab-h) * .66);margin-bottom:4px}
+  {{ sid }} .ab-strip .ab-text{font-size:16px}
+  {{ sid }} .ab-strip .ab-btn{flex:none}
+
+  @media (max-width:989px){
+    {{ sid }} .ab-split{grid-template-columns:1fr}
+    {{ sid }} .ab-split--right .ab-media{order:0}
+  }
+  @media (max-width:749px){
+    {{ sid }}{padding:var(--ab-pt-m) var(--ab-px-m) var(--ab-pb-m)}
+    {{ sid }} .ab-title{font-size:var(--ab-h-m)}
+    {{ sid }} .ab-text{font-size:16px}
+    {{ sid }} .ab-split{gap:24px}
+    {{ sid }} .ab-facts{flex-direction:column;gap:8px}
+    {{ sid }} .ab-banner .ab-facts{align-items:center}
+    {{ sid }} .ab-cta{margin-top:24px}
+    {{ sid }} .ab-btn{width:100%}
+    {{ sid }} .ab-strip{flex-direction:column;align-items:flex-start;padding:24px;gap:14px}
+    {{ sid }} .ab-strip .ab-title{font-size:22px}
+    {{ sid }} .ab-strip .ab-btn{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){ {{ sid }} *{transition:none!important} }
+{%- endstyle -%}
+
+{%- capture ab_arrow -%}<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>{%- endcapture -%}
+
+{%- capture ab_facts -%}
+  {%- if section.blocks.size > 0 and layout != 'strip' -%}
+    <ul class="ab-facts">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            {%- case block.settings.icon -%}
+              {%- when 'pin' -%}<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              {%- when 'globe' -%}<circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              {%- when 'users' -%}<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              {%- when 'box' -%}<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>
+              {%- when 'heart' -%}<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              {%- else -%}<polyline points="20 6 9 17 4 12"/>
+            {%- endcase -%}
+          </svg>
+          {{ block.settings.text }}
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture ab_head -%}
+  {%- if s.eyebrow != blank and layout != 'strip' -%}<p class="ab-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+  <h2 id="ab-title-{{ section.id }}" class="ab-title h2">{{ s.heading }}</h2>
+  {%- if s.text != blank -%}<div class="ab-text">{{ s.text }}</div>{%- endif -%}
+{%- endcapture -%}
+
+{%- capture ab_button -%}
+  {%- if s.btn_label != blank -%}
+    <a class="ab-btn ab-btn--{% if layout == 'strip' %}outline{% else %}{{ s.btn_style }}{% endif %}" href="{{ link }}">{{ s.btn_label }}{{ ab_arrow }}</a>
+  {%- endif -%}
+{%- endcapture -%}
+
+<section id="dm-about-{{ section.id }}" class="ab" aria-labelledby="ab-title-{{ section.id }}">
+  <div class="ab-wrap">
+    {%- case layout -%}
+      {%- when 'banner' -%}
+        <div class="ab-banner">
+          {{ ab_head }}
+          {{ ab_facts }}
+          <div class="ab-cta">{{ ab_button }}</div>
+        </div>
+
+      {%- when 'strip' -%}
+        <div class="ab-strip">
+          <span class="ab-strip-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><line x1="9" y1="9" x2="9" y2="9.01"/><line x1="9" y1="13" x2="9" y2="13.01"/><line x1="9" y1="17" x2="9" y2="17.01"/></svg></span>
+          <div class="ab-strip-body">{{ ab_head }}</div>
+          {{ ab_button }}
+        </div>
+
+      {%- else -%}
+        <div class="ab-split ab-split--{{ s.image_position }}">
+          <div class="ab-media">
+            {%- if s.image != blank -%}
+              {{ s.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '400, 600, 800, 1000, 1200, 1400', alt: s.image.alt | default: s.heading }}
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag }}
+            {%- endif -%}
+          </div>
+          <div>
+            {{ ab_head }}
+            {{ ab_facts }}
+            <div class="ab-cta">{{ ab_button }}</div>
+          </div>
+        </div>
+    {%- endcase -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "DocMed Über uns Teaser",
+  "tag": "div",
+  "class": "dm-about-teaser-section",
+  "settings": [
+    { "type": "select", "id": "layout", "label": "Layout", "default": "image", "options": [
+      { "value": "image", "label": "Bild + Text" },
+      { "value": "banner", "label": "Banner (zentriert)" },
+      { "value": "strip", "label": "Kompakte Leiste" }
+    ] },
+    { "type": "select", "id": "scheme", "label": "Farbschema", "default": "light", "options": [
+      { "value": "light", "label": "Hell" },
+      { "value": "dark", "label": "Dunkel" }
+    ] },
+
+    { "type": "header", "content": "Inhalt" },
+    { "type": "text", "id": "eyebrow", "label": "Dachzeile", "default": "Über DocMed" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Lernen Sie uns kennen" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>DocMed ist ein mittelständisches E-Commerce-Unternehmen aus Bochum. Wir liefern pharmazeutische und medizinische Produkte an Geschäfts- und Privatkunden in über 50 Ländern.</p>" },
+    { "type": "text", "id": "btn_label", "label": "Button-Text", "default": "Mehr über uns" },
+    { "type": "url", "id": "btn_url", "label": "Button-Link", "info": "Leer = /pages/about-us" },
+    { "type": "select", "id": "btn_style", "label": "Button-Stil", "default": "filled", "options": [
+      { "value": "filled", "label": "Gefüllt" }, { "value": "outline", "label": "Umrandet" }
+    ] },
+
+    { "type": "header", "content": "Bild (Layout „Bild + Text“)" },
+    { "type": "image_picker", "id": "image", "label": "Bild" },
+    { "type": "select", "id": "image_position", "label": "Bildposition (Desktop)", "default": "left", "options": [
+      { "value": "left", "label": "Links" }, { "value": "right", "label": "Rechts" }
+    ] },
+    { "type": "select", "id": "ratio", "label": "Bildformat", "default": "4 / 3", "options": [
+      { "value": "1 / 1", "label": "Quadrat" }, { "value": "4 / 3", "label": "4:3" }, { "value": "16 / 9", "label": "16:9" }, { "value": "3 / 4", "label": "Hochformat" }
+    ] },
+
+    { "type": "header", "content": "Layout Desktop" },
+    { "type": "range", "id": "max_width", "label": "Max. Breite Inhalt", "min": 800, "max": 1800, "step": 20, "unit": "px", "default": 1500 },
+    { "type": "range", "id": "pt", "label": "Abstand oben", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "pb", "label": "Abstand unten", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "px", "label": "Abstand seitlich", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 20 },
+    { "type": "range", "id": "col_gap", "label": "Abstand Bild ↔ Text", "min": 16, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "h_size", "label": "Schriftgröße Überschrift", "min": 20, "max": 56, "step": 1, "unit": "px", "default": 38 },
+    { "type": "range", "id": "radius", "label": "Eckenradius", "min": 0, "max": 30, "step": 1, "unit": "px", "default": 16 },
+
+    { "type": "header", "content": "Layout Mobil" },
+    { "type": "range", "id": "pt_m", "label": "Abstand oben", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "pb_m", "label": "Abstand unten", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "px_m", "label": "Abstand seitlich", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "h_size_m", "label": "Schriftgröße Überschrift", "min": 18, "max": 40, "step": 1, "unit": "px", "default": 26 },
+
+    { "type": "header", "content": "Farben (hell)" },
+    { "type": "color", "id": "bg", "label": "Hintergrund", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Überschrift", "default": "#10213a" },
+    { "type": "color", "id": "muted", "label": "Text", "default": "#3d4b5c" },
+    { "type": "color", "id": "accent", "label": "Akzent (Button, Icons)", "default": "#1f5fbf" },
+    { "type": "color", "id": "box_bg", "label": "Box-Hintergrund (Leiste, Bild-Platzhalter)", "default": "#f5f7fb" },
+    { "type": "color", "id": "box_border", "label": "Box-Rahmen (Leiste)", "default": "#e3e9f2" },
+    { "type": "color", "id": "section_bg", "label": "Hintergrund hinter der Leiste", "default": "#ffffff" },
+    { "type": "header", "content": "Farben (dunkel)" },
+    { "type": "color", "id": "dark_bg", "label": "Hintergrund dunkel", "default": "#10213a" }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Eckpunkt",
+      "limit": 5,
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "check", "options": [
+          { "value": "pin", "label": "Standort" }, { "value": "globe", "label": "Welt" }, { "value": "users", "label": "Kunden / Team" },
+          { "value": "box", "label": "Paket" }, { "value": "heart", "label": "Gesundheit" }, { "value": "check", "label": "Haken" }
+        ] },
+        { "type": "text", "id": "text", "label": "Text", "default": "Eckpunkt" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "DocMed Über uns Teaser",
+      "blocks": [
+        { "type": "fact", "settings": { "icon": "pin", "text": "Sitz in Bochum" } },
+        { "type": "fact", "settings": { "icon": "globe", "text": "Kunden in über 50 Ländern" } },
+        { "type": "fact", "settings": { "icon": "users", "text": "B2B & B2C" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
