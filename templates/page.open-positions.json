@@ -83,11 +83,101 @@
             "btn_label": "",
             "badge": ""
           }
+        },
+        "job_taKJEq": {
+          "type": "job",
+          "settings": {
+            "title": "Praktikum / Werkstudententätigkeit (m/w/d)",
+            "type": "Vollzeit",
+            "location": "Bochum",
+            "start": "ab sofort",
+            "income": "",
+            "date": "",
+            "url": "shopify://pages/jobs-werkstudent-praktikum",
+            "btn_label": "",
+            "badge": ""
+          }
+        },
+        "job_Dc3PHW": {
+          "type": "job",
+          "settings": {
+            "title": "Ausbildung zum Kaufmann / zur Kauffrau im E-Commerce (m/w/d)",
+            "type": "Vollzeit",
+            "location": "Bochum",
+            "start": "ab sofort",
+            "income": "",
+            "date": "",
+            "url": "shopify://pages/ausbildung-zum-kaufmann-zur-kauffrau-im-e-commerce",
+            "btn_label": "",
+            "badge": ""
+          }
+        },
+        "job_zBzCQ6": {
+          "type": "job",
+          "settings": {
+            "title": "(Junior) E-Commerce Manager/in (m/w/d)",
+            "type": "Vollzeit",
+            "location": "Bochum",
+            "start": "ab sofort",
+            "income": "",
+            "date": "",
+            "url": "shopify://pages/junior-e-commerce-manager-in",
+            "btn_label": "",
+            "badge": ""
+          }
+        },
+        "job_EwJ49c": {
+          "type": "job",
+          "settings": {
+            "title": "Steuerfachangestellte/r, Steuerfachwirt/in, Bilanzbuchhalter/in (m/w/d)",
+            "type": "Vollzeit",
+            "location": "Bochum",
+            "start": "ab sofort",
+            "income": "",
+            "date": "",
+            "url": "shopify://pages/jobs-steuerfachangestellter-steuerfachwirt-bilanzbuchhalter",
+            "btn_label": "",
+            "badge": ""
+          }
+        },
+        "job_eGn9kh": {
+          "type": "job",
+          "settings": {
+            "title": "Business Development Manager/in (m/w/d)",
+            "type": "Vollzeit",
+            "location": "Bochum",
+            "start": "ab sofort",
+            "income": "",
+            "date": "",
+            "url": "shopify://pages/business-development-manager-in",
+            "btn_label": "",
+            "badge": ""
+          }
+        },
+        "job_VGyJkd": {
+          "type": "job",
+          "settings": {
+            "title": "Einkäufer/in (m/w/d)",
+            "type": "Vollzeit",
+            "location": "Bochum",
+            "start": "ab sofort",
+            "income": "",
+            "date": "",
+            "url": "shopify://pages/purchasing-specialist",
+            "btn_label": "",
+            "badge": ""
+          }
         }
       },
       "block_order": [
         "job_tDmnkG",
-        "job_4k6P9t"
+        "job_4k6P9t",
+        "job_taKJEq",
+        "job_Dc3PHW",
+        "job_zBzCQ6",
+        "job_EwJ49c",
+        "job_eGn9kh",
+        "job_VGyJkd"
       ],
       "name": "Open Positions",
       "settings": {
