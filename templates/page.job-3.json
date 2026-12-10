@@ -115,82 +115,81 @@
         "bg": "#ffffff",
         "head_bg": "#f5f7fb",
         "soft_bg": "#f5f7fb",
-        "tint": "#F1FAFB",
+        "tint": "#f1fafb",
         "border": "#e3e9f2",
-        "accent": "#7FC7CF",
+        "accent": "#7fc7cf",
         "btn_text": "#ffffff",
-        "text_color": "#1D2E40",
-        "muted": "#1D2E40"
+        "text_color": "#1d2e40",
+        "muted": "#1d2e40"
       }
     },
-    "contact_form_hQxpjd": {
-      "type": "contact-form",
+    "dm_about_teaser_aAygnq": {
+      "type": "dm-about-teaser",
       "blocks": {
-        "text_7GyyEG": {
-          "type": "text",
+        "fact_xfq8de": {
+          "type": "fact",
           "settings": {
-            "field_label": "",
-            "label_placeholder": "Name",
-            "required_field": false
+            "icon": "pin",
+            "text": "Sitz in Bochum"
           }
         },
-        "email_69WUty": {
-          "type": "email",
+        "fact_aMJfP3": {
+          "type": "fact",
           "settings": {
-            "field_label": "",
-            "label_placeholder": "Email",
-            "required_field": true
+            "icon": "globe",
+            "text": "Kunden in über 50 Ländern"
           }
         },
-        "phone_dK7RD6": {
-          "type": "phone",
+        "fact_MfY6Tw": {
+          "type": "fact",
           "settings": {
-            "field_label": "",
-            "label_placeholder": "Telefon",
-            "required_field": true
-          }
-        },
-        "message_XDqK6C": {
-          "type": "message",
-          "settings": {
-            "field_label": "",
-            "label_placeholder": "Ihre Nachricht...",
-            "required_field": false
+            "icon": "users",
+            "text": "B2B & B2C"
           }
         }
       },
       "block_order": [
-        "text_7GyyEG",
-        "email_69WUty",
-        "phone_dK7RD6",
-        "message_XDqK6C"
+        "fact_xfq8de",
+        "fact_aMJfP3",
+        "fact_MfY6Tw"
       ],
+      "name": "DocMed Über uns Teaser",
       "settings": {
-        "title": "",
-        "heading_size": "h0",
-        "head_align": "left",
-        "heading_color_scheme": "",
-        "head_space": true,
-        "description": "",
-        "description_style": "body",
-        "enable_all": "text",
-        "contact_iframe_code": "",
-        "texttitle": "<strong>Sie haben Fragen zu Ihrer Bewerbung oder zum Bewerbungsverfahren?</strong>",
-        "demotext": "Unser Team steht Ihnen gerne für alle Rückfragen zur Verfügung. Kontaktieren Sie uns telefonisch oder per E-Mail – wir helfen Ihnen weiter.",
-        "contacttitle": "",
-        "contsubtext": "",
-        "footer_contact_no": "",
-        "show_social": true,
-        "contactfollow": "",
-        "color_scheme": "",
-        "padding_top": 60,
-        "padding_bottom": 60
+        "layout": "banner",
+        "scheme": "light",
+        "eyebrow": "Über DocMed",
+        "heading": "Lernen Sie uns kennen",
+        "text": "<p>DocMed ist ein mittelständisches E-Commerce-Unternehmen aus Bochum. Wir liefern pharmazeutische und medizinische Produkte an Geschäfts- und Privatkunden in über 50 Ländern.</p>",
+        "btn_label": "Mehr über uns",
+        "btn_url": "",
+        "btn_style": "filled",
+        "image_position": "left",
+        "ratio": "4 / 3",
+        "max_width": 1500,
+        "pt": 64,
+        "pb": 64,
+        "px": 20,
+        "col_gap": 64,
+        "h_size": 38,
+        "radius": 16,
+        "pt_m": 40,
+        "pb_m": 40,
+        "px_m": 20,
+        "h_size_m": 26,
+        "bg": "#ffffff",
+        "text_color": "#1D2E40",
+        "muted": "#1D2E40",
+        "accent": "#7FC7CF",
+        "box_bg": "#f5f7fb",
+        "box_border": "#e3e9f2",
+        "section_bg": "#ffffff",
+        "dark_bg": "#10213a"
       }
     }
   },
   "order": [
     "main",
     "jobs_section_p77A4z",
-    "contact_form_hQxpjd"
+    "dm_about_teaser_aAygnq"
   ]
 }
