@@ -1,92 +1,180 @@
-<!-- About Company Section -->
-<style>
-  .about-company {
-    background: #ffffff;
-    border-radius: 12px;
-    /* padding: 20px; */
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    font-family: 'Inter'
-    , sans-serif;
-    line-height: 1.6;
-    color: #1D2E40;
+{%- liquid
+  assign s = section.settings
+  assign sid = '#dm-intro-' | append: section.id
+  assign htag = s.heading_tag | default: 'h2'
+  assign mail = s.email | strip
+  if s.btn_link != blank
+    assign btn_href = s.btn_link
+  elsif mail != blank
+    assign btn_href = 'mailto:' | append: mail | append: '?subject=' | append: 'Initiativbewerbung'
+  endif
+-%}
+{%- style -%}
+  {{ sid }}{
+    --dmi-bg:{{ s.bg }};--dmi-text:{{ s.text_color }};--dmi-muted:{{ s.muted }};--dmi-accent:{{ s.accent }};--dmi-btn-text:{{ s.btn_text }};
+    --dmi-tag-bg:{{ s.tag_bg }};--dmi-card-bg:{{ s.card_bg }};--dmi-card-border:{{ s.card_border }};--dmi-icon-bg:{{ s.icon_bg }};
+    --dmi-pt:{{ s.pt }}px;--dmi-pb:{{ s.pb }}px;--dmi-px:{{ s.px }}px;--dmi-pt-m:{{ s.pt_m }}px;--dmi-pb-m:{{ s.pb_m }}px;--dmi-px-m:{{ s.px_m }}px;
+    --dmi-max:{{ s.max_width }}px;--dmi-col-gap:{{ s.col_gap }}px;--dmi-card-w:{{ s.card_width }}px;--dmi-radius:{{ s.radius }}px;
+    --dmi-h:{{ s.h_size }}px;--dmi-h-m:{{ s.h_size_m }}px;--dmi-body:{{ s.body_size }}px;--dmi-body-m:{{ s.body_size_m }}px;
+    background:var(--dmi-bg);color:var(--dmi-text);padding:var(--dmi-pt) var(--dmi-px) var(--dmi-pb);
   }
+  {{ sid }} *{box-sizing:border-box}
+  {{ sid }} .dmi-wrap{max-width:var(--dmi-max);margin:0 auto;display:flex;gap:var(--dmi-col-gap);align-items:{{ s.v_align }}}
+  {{ sid }} .dmi-wrap--card-left{flex-direction:row-reverse}
+  {{ sid }} .dmi-main{flex:1 1 auto;min-width:0}
+  {{ sid }} .dmi-eyebrow{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dmi-accent)}
+  {{ sid }} .dmi-title{margin:0 0 20px;font-size:var(--dmi-h);line-height:1.15;color:var(--dmi-text)}
+  {{ sid }} .dmi-rte{font-size:var(--dmi-body);line-height:1.6;color:var(--dmi-muted)}
+  {{ sid }} .dmi-rte p{margin:0 0 14px}
+  {{ sid }} .dmi-rte p:last-child{margin-bottom:0}
+  {{ sid }} .dmi-rte strong{color:var(--dmi-text)}
+  {{ sid }} .dmi-rte a{color:var(--dmi-accent)}
+  {{ sid }} .dmi-tags-label{margin:24px 0 10px;font-size:14px;font-weight:600;color:var(--dmi-text)}
+  {{ sid }} .dmi-tags{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
+  {{ sid }} .dmi-tags-label + .dmi-tags{margin-top:0}
+  {{ sid }} .dmi-tag{padding:8px 16px;border-radius:999px;background:var(--dmi-tag-bg);color:var(--dmi-text);font-size:14px;font-weight:600;line-height:1.3}
+  {{ sid }} .dmi-card{flex:0 0 var(--dmi-card-w);padding:32px;border-radius:var(--dmi-radius);background:var(--dmi-card-bg);border:1px solid var(--dmi-card-border)}
+  {{ sid }} .dmi-icon{display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin-bottom:16px;border-radius:12px;background:var(--dmi-icon-bg);color:var(--dmi-accent)}
+  {{ sid }} .dmi-icon svg{width:24px;height:24px}
+  {{ sid }} .dmi-card-title{margin:0 0 8px;font-size:20px;line-height:1.3;color:var(--dmi-text)}
+  {{ sid }} .dmi-card-text{margin:0 0 24px;font-size:15px;line-height:1.55;color:var(--dmi-muted)}
+  {{ sid }} .dmi-card-text p{margin:0}
+  {{ sid }} .dmi-btn{display:flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;border-radius:999px;background:var(--dmi-accent);color:var(--dmi-btn-text);font-size:16px;font-weight:600;text-decoration:none;text-align:center;transition:opacity .15s}
+  {{ sid }} .dmi-btn:hover{opacity:.9}
+  {{ sid }} .dmi-mail{display:block;margin:12px 0 0;font-size:14px;text-align:center;color:var(--dmi-muted);text-decoration:none;overflow-wrap:anywhere}
+  {{ sid }} .dmi-mail:hover{color:var(--dmi-accent)}
 
-  .about_company_container{
-    max-width: 1600px;
-    padding: 40px;
-    margin: auto;
+  @media (max-width:989px){
+    {{ sid }} .dmi-wrap,{{ sid }} .dmi-wrap--card-left{flex-direction:column;align-items:stretch}
+    {{ sid }} .dmi-card{flex-basis:auto;width:100%}
+    {%- if s.card_first_mobile -%}{{ sid }} .dmi-card{order:-1}{%- endif -%}
   }
-
-  .about-company h2 {
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 16px;
-    background-color: rgba(29, 46, 64, 0.1);
-    display: inline-block;
-    padding: 4px 8px;
-    border-radius: 4px;
+  @media (max-width:749px){
+    {{ sid }}{padding:var(--dmi-pt-m) var(--dmi-px-m) var(--dmi-pb-m)}
+    {{ sid }} .dmi-wrap{gap:28px}
+    {{ sid }} .dmi-title{font-size:var(--dmi-h-m);margin-bottom:16px}
+    {{ sid }} .dmi-rte{font-size:var(--dmi-body-m)}
+    {{ sid }} .dmi-tag{padding:7px 14px;font-size:13px}
+    {{ sid }} .dmi-card{padding:24px}
+    {{ sid }} .dmi-card-title{font-size:18px}
   }
+{%- endstyle -%}
 
-  .about-company p {
-    font-size: 1.6rem;
-    color: #1D2E40;
-    margin-bottom: 12px;
-  }
+<section id="dm-intro-{{ section.id }}" class="dmi" aria-labelledby="dmi-title-{{ section.id }}">
+  <div class="dmi-wrap{% if s.card_position == 'left' %} dmi-wrap--card-left{% endif %}">
+    <div class="dmi-main">
+      {%- if s.eyebrow != blank -%}<p class="dmi-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+      <{{ htag }} id="dmi-title-{{ section.id }}" class="dmi-title {{ htag }}">{{ s.heading }}</{{ htag }}>
+      {%- if s.text != blank -%}<div class="dmi-rte">{{ s.text }}</div>{%- endif -%}
 
-  .about-company strong {
-    font-weight: 700;
-  }
+      {%- if section.blocks.size > 0 -%}
+        {%- if s.tags_label != blank -%}<p class="dmi-tags-label">{{ s.tags_label }}</p>{%- endif -%}
+        <ul class="dmi-tags">
+          {%- for block in section.blocks -%}
+            <li class="dmi-tag" {{ block.shopify_attributes }}>{{ block.settings.label }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
 
-  .about-company em {
-    font-style: normal;
-    font-weight: 600;
-  }
-
-  @media (max-width: 600px) {
-    .about-company p {
-      font-size: 1.4rem;
-    }
-
-  .about-company h2 {
-    font-size: 1.8rem;
-  }
-  }
-</style>
-
-<section class="about-company">
-  <div class="about_company_container">
-    <h2>{{ section.settings.title }}</h2>
-    <p>{{ section.settings.paragraph_1 }}</p>
-    <p>{{ section.settings.paragraph_2 }}</p>
+    {%- if s.show_card -%}
+      <aside class="dmi-card" aria-labelledby="dmi-card-title-{{ section.id }}">
+        <span class="dmi-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </span>
+        <h3 id="dmi-card-title-{{ section.id }}" class="dmi-card-title">{{ s.card_title }}</h3>
+        {%- if s.card_text != blank -%}<div class="dmi-card-text">{{ s.card_text }}</div>{%- endif -%}
+        {%- if s.btn_label != blank and btn_href != blank -%}
+          <a class="dmi-btn" href="{{ btn_href }}">{{ s.btn_label }}</a>
+        {%- endif -%}
+        {%- if s.show_email and mail != blank -%}
+          <a class="dmi-mail" href="mailto:{{ mail }}">{{ mail }}</a>
+        {%- endif -%}
+      </aside>
+    {%- endif -%}
   </div>
 </section>
 
 {% schema %}
-  {
-    "name": "About Company Section",
-    "settings": [
-      {
-        "type": "text",
-        "id": "title",
-        "label": "Section title",
-        "default": "Über das Unternehmen"
-      }, {
-        "type": "richtext",
-        "id": "paragraph_1",
-        "label": "Paragraph 1",
-        "default": "<p>DocMed ist ein <strong>mittelständisches E-Commerce-Unternehmen</strong> mit Sitz in <strong>Bochum</strong> und gehören zu den <strong>schnell wachsenden Anbietern im Bereich pharmazeutischer und medizinischer Produkte</strong>.</p>"
-      }, {
-        "type": "richtext",
-        "id": "paragraph_2",
-        "label": "Paragraph 2",
-        "default": "<p>Unsere Mission ist es, hochwertige Produkte im Gesundheitswesen für <strong>B2B- und B2C-Kunden in über 50 Ländern</strong> weltweit einfach und zuverlässig zugänglich zu machen. Mit einem engagierten Team, modernen Technologien und einer klaren Wachstumsstrategie gestalten wir den digitalen Handel im Gesundheitssektor aktiv mit.</p>"
-      }
-    ],
-    "presets": [
-      {
-        "name": "About Company",
-        "category": "Text"
-      }
-    ]
-  }
+{
+  "name": "DocMed Karriere Intro",
+  "tag": "div",
+  "class": "dm-intro-section",
+  "settings": [
+    { "type": "header", "content": "Inhalt" },
+    { "type": "text", "id": "eyebrow", "label": "Dachzeile", "default": "Karriere bei DocMed" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Gestalten Sie die Zukunft des E-Commerce im Gesundheitswesen" },
+    { "type": "select", "id": "heading_tag", "label": "Überschrift-Ebene (SEO)", "default": "h2", "info": "Pro Seite nur eine H1. H1 wählen, wenn diese Überschrift die Hauptüberschrift der Seite ist.", "options": [
+      { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" }
+    ] },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Als schnell wachsendes E-Commerce-Unternehmen für <strong>Medizin und Pharma</strong> suchen wir Menschen, die mit uns wachsen möchten – mit <strong>Verantwortung</strong>, eigenen <strong>Ideen</strong> und Raum für fachliche wie persönliche Entwicklung.</p><p>Unsere Teams verbindet Offenheit, Motivation und der Wille, wirklich etwas zu bewegen.</p>" },
+    { "type": "text", "id": "tags_label", "label": "Überschrift über Tags (optional)", "info": "z. B. Unsere Bereiche" },
+
+    { "type": "header", "content": "Initiativ-Karte" },
+    { "type": "checkbox", "id": "show_card", "label": "Karte anzeigen", "default": true },
+    { "type": "text", "id": "card_title", "label": "Titel", "default": "Keine passende Stelle dabei?" },
+    { "type": "richtext", "id": "card_text", "label": "Text", "default": "<p>Senden Sie uns Ihre Initiativbewerbung mit Lebenslauf – wir melden uns bei Ihnen.</p>" },
+    { "type": "text", "id": "btn_label", "label": "Button Text", "default": "Initiativ bewerben" },
+    { "type": "text", "id": "email", "label": "Bewerbungs-E-Mail", "default": "bewerbung@docmed.de" },
+    { "type": "url", "id": "btn_link", "label": "Button Link (optional)", "info": "Leer lassen = Button öffnet E-Mail an die Bewerbungs-Adresse." },
+    { "type": "checkbox", "id": "show_email", "label": "E-Mail unter Button anzeigen", "default": true },
+    { "type": "select", "id": "card_position", "label": "Position Karte (Desktop)", "default": "right", "options": [
+      { "value": "right", "label": "Rechts" }, { "value": "left", "label": "Links" }
+    ] },
+    { "type": "checkbox", "id": "card_first_mobile", "label": "Karte mobil über dem Text", "default": false },
+
+    { "type": "header", "content": "Layout Desktop" },
+    { "type": "range", "id": "max_width", "label": "Max. Breite Inhalt", "min": 800, "max": 1800, "step": 20, "unit": "px", "default": 1500 },
+    { "type": "range", "id": "pt", "label": "Abstand oben", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "pb", "label": "Abstand unten", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "px", "label": "Abstand seitlich", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 20 },
+    { "type": "range", "id": "col_gap", "label": "Abstand Text ↔ Karte", "min": 16, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "card_width", "label": "Breite Karte", "min": 300, "max": 520, "step": 10, "unit": "px", "default": 400 },
+    { "type": "select", "id": "v_align", "label": "Vertikale Ausrichtung", "default": "center", "options": [
+      { "value": "flex-start", "label": "Oben" }, { "value": "center", "label": "Mitte" }
+    ] },
+    { "type": "range", "id": "h_size", "label": "Schriftgröße Überschrift", "min": 20, "max": 56, "step": 1, "unit": "px", "default": 36 },
+    { "type": "range", "id": "body_size", "label": "Schriftgröße Text", "min": 14, "max": 22, "step": 1, "unit": "px", "default": 17 },
+    { "type": "range", "id": "radius", "label": "Eckenradius Karte", "min": 0, "max": 30, "step": 1, "unit": "px", "default": 18 },
+
+    { "type": "header", "content": "Layout Mobil" },
+    { "type": "range", "id": "pt_m", "label": "Abstand oben", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "pb_m", "label": "Abstand unten", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "px_m", "label": "Abstand seitlich", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "h_size_m", "label": "Schriftgröße Überschrift", "min": 18, "max": 40, "step": 1, "unit": "px", "default": 26 },
+    { "type": "range", "id": "body_size_m", "label": "Schriftgröße Text", "min": 13, "max": 20, "step": 1, "unit": "px", "default": 16 },
+
+    { "type": "header", "content": "Farben" },
+    { "type": "color", "id": "bg", "label": "Hintergrund", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Überschrift & Hervorhebungen", "default": "#10213a" },
+    { "type": "color", "id": "muted", "label": "Fließtext", "default": "#3d4b5c" },
+    { "type": "color", "id": "accent", "label": "Akzent (Dachzeile, Button, Icon)", "default": "#1f5fbf" },
+    { "type": "color", "id": "btn_text", "label": "Button-Text", "default": "#ffffff" },
+    { "type": "color", "id": "tag_bg", "label": "Tag-Hintergrund", "default": "#e8effa" },
+    { "type": "color", "id": "card_bg", "label": "Karten-Hintergrund", "default": "#f5f7fb" },
+    { "type": "color", "id": "card_border", "label": "Karten-Rahmen", "default": "#e3e9f2" },
+    { "type": "color", "id": "icon_bg", "label": "Icon-Hintergrund", "default": "#ffffff" }
+  ],
+  "blocks": [
+    {
+      "type": "tag",
+      "name": "Bereich / Tag",
+      "limit": 12,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Text", "default": "Bereich" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "DocMed Karriere Intro",
+      "blocks": [
+        { "type": "tag", "settings": { "label": "Marketing" } },
+        { "type": "tag", "settings": { "label": "Logistik" } },
+        { "type": "tag", "settings": { "label": "Kundenservice" } },
+        { "type": "tag", "settings": { "label": "Finanzwesen" } }
+      ]
+    }
+  ]
+}
 {% endschema %}
