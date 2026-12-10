@@ -154,7 +154,7 @@
         "enable_schema": true,
         "columns_desktop": "2",
         "font_family": "Manrope, sans-serif",
-        "heading_size_desktop": 36,
+        "heading_size_desktop": 26,
         "heading_size_mobile": 26,
         "question_size_desktop": 18,
         "question_size_mobile": 16,
