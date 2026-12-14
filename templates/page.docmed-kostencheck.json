@@ -21,6 +21,120 @@
         "padding_bottom": 60
       }
     },
+    "kostencheck_hero_wxBYKw": {
+      "type": "kostencheck-hero",
+      "blocks": {
+        "item_77W3tT": {
+          "type": "item",
+          "settings": {
+            "icon": "clock",
+            "text": "Rückmeldung innerhalb von 24 Stunden"
+          }
+        },
+        "item_wMBwLf": {
+          "type": "item",
+          "settings": {
+            "icon": "document",
+            "text": "Schriftliches Angebot, Position für Position"
+          }
+        },
+        "item_Xtmt7x": {
+          "type": "item",
+          "settings": {
+            "icon": "person",
+            "text": "Persönlicher Ansprechpartner"
+          }
+        },
+        "item_axJBPk": {
+          "type": "item",
+          "settings": {
+            "icon": "check",
+            "text": "Keine Abnahmepflicht – Sie entscheiden"
+          }
+        }
+      },
+      "block_order": [
+        "item_77W3tT",
+        "item_wMBwLf",
+        "item_Xtmt7x",
+        "item_axJBPk"
+      ],
+      "name": "Kostencheck Hero",
+      "settings": {
+        "show_breadcrumb": false,
+        "breadcrumb_middle": "Praxis- & Laborbedarf",
+        "breadcrumb_middle_link": "",
+        "breadcrumb_current": "",
+        "badge": "Für Praxen & Labore · kostenlos",
+        "heading": "Praxis- und Laborbedarf auf dem Prüfstand.",
+        "heading_tag": "h1",
+        "text": "<p>Ob Handschuhe und Kanülen in der Praxis oder Pipettenspitzen und Probenröhrchen im Labor: Viele bestellen seit Jahren beim selben Lieferanten – ohne Vergleich. Schicken Sie uns Ihre Bestellliste, wir prüfen jede Position und senden Ihnen ein schriftliches Angebot.</p>",
+        "button1_label": "Kostencheck anfragen",
+        "button1_link": "#anfrage",
+        "button2_label": "Lieber telefonisch",
+        "button2_link": "#kontakt",
+        "show_card": true,
+        "card_heading": "Das bekommen Sie",
+        "card_footer": "Über 80.000 zufriedene Kunden · Kauf auf Rechnung",
+        "max_width": 1240,
+        "card_width": 38,
+        "gap_desktop": 56,
+        "gap_mobile": 36,
+        "padding_top_desktop": 72,
+        "padding_bottom_desktop": 80,
+        "padding_x_desktop": 24,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 48,
+        "padding_x_mobile": 20,
+        "heading_spacing": 20,
+        "text_spacing": 32,
+        "text_max_width": 600,
+        "card_position_mobile": "below",
+        "buttons_full_width_mobile": true,
+        "hide_breadcrumb_mobile": false,
+        "use_custom_fonts": false,
+        "heading_font": "inter_n7",
+        "body_font": "inter_n4",
+        "heading_size_desktop": 52,
+        "heading_size_mobile": 34,
+        "heading_line_height": 108,
+        "text_size_desktop": 19,
+        "text_size_mobile": 17,
+        "breadcrumb_size": 13,
+        "badge_size": 13,
+        "button_size": 16,
+        "card_heading_size": 22,
+        "card_text_size": 16,
+        "card_footer_size": 14,
+        "button_padding_y": 16,
+        "button_padding_x": 26,
+        "button_radius": 10,
+        "badge_radius": 40,
+        "card_padding_desktop": 36,
+        "card_padding_mobile": 24,
+        "card_radius": 20,
+        "item_gap": 18,
+        "icon_size": 22,
+        "color_bg": "#FFFFFF",
+        "color_text": "#1D2E40",
+        "color_text_muted": "#1D2E40",
+        "color_breadcrumb": "#50687A",
+        "color_badge_bg": "#E3F2F2",
+        "color_badge_text": "#1D2E40",
+        "color_btn1_bg": "#7FC7CF",
+        "color_btn1_text": "#FFFFFF",
+        "color_btn1_hover": "#7FC7CF",
+        "color_btn2_bg": "#FFFFFF",
+        "color_btn2_text": "#1D2E40",
+        "color_btn2_border": "#B9C9D2",
+        "color_btn2_hover_bg": "#F4F7F8",
+        "color_card_bg": "#10283A",
+        "color_card_text": "#FFFFFF",
+        "color_card_icon": "#7FC7CF",
+        "color_card_divider": "#1D2E40",
+        "color_card_footer": "#B8CCD6"
+      }
+    },
     "kostencheck_ablauf_3Pc6F9": {
       "type": "kostencheck-ablauf",
       "blocks": {
@@ -37,7 +151,7 @@
           "type": "step",
           "settings": {
             "title": "Anfrage senden",
-            "text": "Per Formular mit Upload oder per E-Mail an [E-MAIL-ADRESSE].",
+            "text": "Per Formular mit Upload oder per E-Mail an shop@docmed.de",
             "owner": "you",
             "number": ""
           }
@@ -82,7 +196,7 @@
         "anchor_id": "ablauf",
         "eyebrow": "So funktioniert's",
         "heading": "Sie schicken die Liste, wir machen den Rest",
-        "text": "<p>Fünf Schritte – die Arbeit in zweien davon liegt bei uns. Sie bleiben bis zum Schluss frei in Ihrer Entscheidung.</p>",
+        "text": "",
         "show_legend": true,
         "show_pills": true,
         "label_you": "Sie",
@@ -122,25 +236,26 @@
         "button_padding_y": 16,
         "button_padding_x": 26,
         "button_radius": 10,
-        "color_bg": "#10283A",
-        "color_eyebrow": "#6FD3D3",
-        "color_heading": "#FFFFFF",
-        "color_text": "#C6D6DE",
-        "color_you": "#FFFFFF",
-        "color_docmed": "#6FD3D3",
-        "color_docmed_pill_text": "#10283A",
+        "color_bg": "#10283a",
+        "color_eyebrow": "#6fd3d3",
+        "color_heading": "#ffffff",
+        "color_text": "#c6d6de",
+        "color_you": "#ffffff",
+        "color_docmed": "#6fd3d3",
+        "color_docmed_pill_text": "#10283a",
         "color_row_highlight": "#163447",
-        "color_divider": "#2C4658",
-        "color_step_title": "#FFFFFF",
-        "color_step_text": "#B8CCD6",
-        "color_btn_bg": "#6FD3D3",
-        "color_btn_text": "#10283A",
-        "color_btn_hover": "#9BE2E2"
+        "color_divider": "#2c4658",
+        "color_step_title": "#ffffff",
+        "color_step_text": "#b8ccd6",
+        "color_btn_bg": "#6fd3d3",
+        "color_btn_text": "#10283a",
+        "color_btn_hover": "#9be2e2"
       }
     }
   },
   "order": [
     "main",
+    "kostencheck_hero_wxBYKw",
     "kostencheck_ablauf_3Pc6F9"
   ]
 }
