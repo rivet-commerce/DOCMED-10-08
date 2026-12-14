@@ -210,30 +210,148 @@
         "card_radius": 20,
         "item_gap": 18,
         "icon_size": 22,
-        "color_bg": "#FFFFFF",
-        "color_text": "#1D2E40",
-        "color_text_muted": "#1D2E40",
-        "color_breadcrumb": "#1D2E40",
-        "color_badge_bg": "#E3F2F2",
-        "color_badge_text": "#1D2E40",
-        "color_btn1_bg": "#7FC7CF",
-        "color_btn1_text": "#FFFFFF",
-        "color_btn1_hover": "#7FC7CF",
-        "color_btn2_bg": "#FFFFFF",
-        "color_btn2_text": "#1D2E40",
-        "color_btn2_border": "#B9C9D2",
-        "color_btn2_hover_bg": "#F4F7F8",
-        "color_card_bg": "#1D2E40",
-        "color_card_text": "#FFFFFF",
-        "color_card_icon": "#7FC7CF",
-        "color_card_divider": "#1D2E40",
-        "color_card_footer": "#B8CCD6"
+        "color_bg": "#ffffff",
+        "color_text": "#1d2e40",
+        "color_text_muted": "#1d2e40",
+        "color_breadcrumb": "#1d2e40",
+        "color_badge_bg": "#e3f2f2",
+        "color_badge_text": "#1d2e40",
+        "color_btn1_bg": "#7fc7cf",
+        "color_btn1_text": "#ffffff",
+        "color_btn1_hover": "#7fc7cf",
+        "color_btn2_bg": "#ffffff",
+        "color_btn2_text": "#1d2e40",
+        "color_btn2_border": "#b9c9d2",
+        "color_btn2_hover_bg": "#f4f7f8",
+        "color_card_bg": "#1d2e40",
+        "color_card_text": "#ffffff",
+        "color_card_icon": "#7fc7cf",
+        "color_card_divider": "#1d2e40",
+        "color_card_footer": "#b8ccd6"
+      }
+    },
+    "kostencheck_ablauf_cLtJCH": {
+      "type": "kostencheck-ablauf",
+      "blocks": {
+        "step_QLfbHj": {
+          "type": "step",
+          "settings": {
+            "title": "Liste zusammenstellen",
+            "text": "Artikel, Menge, bisheriger Preis. Ein Export oder die letzte Rechnung reicht.",
+            "owner": "you",
+            "number": ""
+          }
+        },
+        "step_XB4W7J": {
+          "type": "step",
+          "settings": {
+            "title": "Anfrage senden",
+            "text": "Per Formular mit Upload oder per E-Mail an shop@docmed.de",
+            "owner": "you",
+            "number": ""
+          }
+        },
+        "step_xdQixB": {
+          "type": "step",
+          "settings": {
+            "title": "Positionen prüfen",
+            "text": "Abgleich mit über 12.000 Produkten: Preis pro Einheit, Packungsgröße, Lieferbarkeit.",
+            "owner": "docmed",
+            "number": ""
+          }
+        },
+        "step_3zUjXm": {
+          "type": "step",
+          "settings": {
+            "title": "Angebot erstellen",
+            "text": "Schriftlich, Position für Position – auf Wunsch mit gleichwertigen Alternativen.",
+            "owner": "docmed",
+            "number": ""
+          }
+        },
+        "step_cptfez": {
+          "type": "step",
+          "settings": {
+            "title": "Entscheiden",
+            "text": "Ganz, teilweise oder gar nicht bestellen. Ohne Verpflichtung.",
+            "owner": "you",
+            "number": ""
+          }
+        }
+      },
+      "block_order": [
+        "step_QLfbHj",
+        "step_XB4W7J",
+        "step_xdQixB",
+        "step_3zUjXm",
+        "step_cptfez"
+      ],
+      "name": "Kostencheck Ablauf",
+      "settings": {
+        "anchor_id": "ablauf",
+        "eyebrow": "So funktioniert's",
+        "heading": "Sie schicken die Liste, wir machen den Rest",
+        "text": "<p>Fünf Schritte – die Arbeit in zweien davon liegt bei uns. Sie bleiben bis zum Schluss frei in Ihrer Entscheidung.</p>",
+        "show_legend": true,
+        "show_pills": true,
+        "label_you": "Sie",
+        "label_docmed": "DocMed",
+        "button_label": "Kostencheck anfragen",
+        "button_link": "#anfrage",
+        "max_width": 1500,
+        "left_width": 420,
+        "sticky_intro": false,
+        "gap_desktop": 80,
+        "gap_mobile": 44,
+        "padding_top_desktop": 88,
+        "padding_bottom_desktop": 88,
+        "padding_x_desktop": 24,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 56,
+        "padding_x_mobile": 20,
+        "row_padding": 20,
+        "row_gap_desktop": 24,
+        "row_gap_mobile": 14,
+        "highlight_padding_desktop": 24,
+        "highlight_padding_mobile": 12,
+        "highlight_radius": 12,
+        "button_full_width_mobile": true,
+        "eyebrow_size": 14,
+        "heading_size_desktop": 40,
+        "heading_size_mobile": 28,
+        "heading_line_height": 112,
+        "intro_size": 17,
+        "legend_size": 14,
+        "button_size": 16,
+        "number_size_desktop": 30,
+        "number_size_mobile": 24,
+        "pill_size": 12,
+        "step_title_size": 18,
+        "step_text_size": 15,
+        "button_padding_y": 16,
+        "button_padding_x": 26,
+        "button_radius": 10,
+        "color_bg": "#1D2E40",
+        "color_eyebrow": "#7FC7CF",
+        "color_heading": "#FFFFFF",
+        "color_text": "#C6D6DE",
+        "color_you": "#FFFFFF",
+        "color_docmed": "#7FC7CF",
+        "color_docmed_pill_text": "#1D2E40",
+        "color_row_highlight": "#1D2E40",
+        "color_divider": "#1D2E40",
+        "color_step_title": "#FFFFFF",
+        "color_step_text": "#B8CCD6",
+        "color_btn_bg": "#7FC7CF",
+        "color_btn_text": "#1D2E40",
+        "color_btn_hover": "#7FC7CF"
       }
     }
   },
   "order": [
     "cca77815-1089-4a83-a9c7-cb60f7be82d2",
     "header",
-    "kostencheck_hero_F4UFbp"
+    "kostencheck_hero_F4UFbp",
+    "kostencheck_ablauf_cLtJCH"
   ]
 }
