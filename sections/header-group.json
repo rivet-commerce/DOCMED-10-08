@@ -137,7 +137,7 @@
           "type": "item",
           "settings": {
             "icon": "person",
-            "text": "Persönlicher Ansprechpartner aus Bochum"
+            "text": "Persönlicher Ansprechpartner&nbsp;"
           }
         },
         "item_NUBFX8": {
@@ -211,22 +211,22 @@
         "item_gap": 18,
         "icon_size": 22,
         "color_bg": "#FFFFFF",
-        "color_text": "#10283A",
-        "color_text_muted": "#36505F",
-        "color_breadcrumb": "#50687A",
+        "color_text": "#1D2E40",
+        "color_text_muted": "#1D2E40",
+        "color_breadcrumb": "#1D2E40",
         "color_badge_bg": "#E3F2F2",
-        "color_badge_text": "#0B5A62",
-        "color_btn1_bg": "#0B6B74",
+        "color_badge_text": "#1D2E40",
+        "color_btn1_bg": "#7FC7CF",
         "color_btn1_text": "#FFFFFF",
-        "color_btn1_hover": "#084E55",
+        "color_btn1_hover": "#7FC7CF",
         "color_btn2_bg": "#FFFFFF",
-        "color_btn2_text": "#10283A",
+        "color_btn2_text": "#1D2E40",
         "color_btn2_border": "#B9C9D2",
         "color_btn2_hover_bg": "#F4F7F8",
-        "color_card_bg": "#10283A",
+        "color_card_bg": "#1D2E40",
         "color_card_text": "#FFFFFF",
-        "color_card_icon": "#6FD3D3",
-        "color_card_divider": "#2C4658",
+        "color_card_icon": "#7FC7CF",
+        "color_card_divider": "#1D2E40",
         "color_card_footer": "#B8CCD6"
       }
     }
