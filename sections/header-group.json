@@ -81,6 +81,19 @@
         "#HIER-ID-ODER-KLASSE {display: none !important;}"
       ],
       "settings": {
+        "dm_search_terms": "Nitrilhandschuhe\nDesinfektionsmittel\nAlkoholtupfer\nWundversorgung",
+        "dm_search_terms_heading": "Beliebte Suchbegriffe",
+        "dm_search_cats": [],
+        "dm_search_cats_heading": "Kategorien",
+        "dm_search_collection": "",
+        "dm_search_count": 5,
+        "dm_search_products_heading": "Beliebte Produkte",
+        "dm_search_show_vendor": true,
+        "dm_search_width": 880,
+        "dm_search_accent": "#1f5fbf",
+        "dm_search_backdrop": true,
+        "dm_search_blur": 8,
+        "dm_search_tint": 55,
         "logo_position": "top-left",
         "color_scheme": "background-2",
         "show_acicon": "show_acicontext",
@@ -102,10 +115,125 @@
         "padding_top": 16,
         "padding_bottom": 16
       }
+    },
+    "kostencheck_hero_F4UFbp": {
+      "type": "kostencheck-hero",
+      "blocks": {
+        "item_fPAF39": {
+          "type": "item",
+          "settings": {
+            "icon": "clock",
+            "text": "Rückmeldung innerhalb von [24 Stunden]"
+          }
+        },
+        "item_VFe8F4": {
+          "type": "item",
+          "settings": {
+            "icon": "document",
+            "text": "Schriftliches Angebot, Position für Position"
+          }
+        },
+        "item_3c8kYY": {
+          "type": "item",
+          "settings": {
+            "icon": "person",
+            "text": "Persönlicher Ansprechpartner aus Bochum"
+          }
+        },
+        "item_NUBFX8": {
+          "type": "item",
+          "settings": {
+            "icon": "check",
+            "text": "Keine Abnahmepflicht – Sie entscheiden"
+          }
+        }
+      },
+      "block_order": [
+        "item_fPAF39",
+        "item_VFe8F4",
+        "item_3c8kYY",
+        "item_NUBFX8"
+      ],
+      "name": "Kostencheck Hero",
+      "settings": {
+        "show_breadcrumb": false,
+        "breadcrumb_middle": "Praxis- & Laborbedarf",
+        "breadcrumb_middle_link": "",
+        "breadcrumb_current": "",
+        "badge": "Für Praxen & Labore · kostenlos",
+        "heading": "Praxis- und Laborbedarf auf dem Prüfstand.",
+        "heading_tag": "h1",
+        "text": "<p>Ob Handschuhe und Kanülen in der Praxis oder Pipettenspitzen und Probenröhrchen im Labor: Viele bestellen seit Jahren beim selben Lieferanten – ohne Vergleich. Schicken Sie uns Ihre Bestellliste, wir prüfen jede Position und senden Ihnen ein schriftliches Angebot.</p>",
+        "button1_label": "Kostencheck anfragen",
+        "button1_link": "#anfrage",
+        "button2_label": "Lieber telefonisch",
+        "button2_link": "#kontakt",
+        "show_card": true,
+        "card_heading": "Das bekommen Sie",
+        "card_footer": "Über 80.000 zufriedene Kunden · Kauf auf Rechnung",
+        "max_width": 1480,
+        "card_width": 38,
+        "gap_desktop": 56,
+        "gap_mobile": 36,
+        "padding_top_desktop": 72,
+        "padding_bottom_desktop": 80,
+        "padding_x_desktop": 24,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 48,
+        "padding_x_mobile": 20,
+        "heading_spacing": 20,
+        "text_spacing": 32,
+        "text_max_width": 600,
+        "card_position_mobile": "below",
+        "buttons_full_width_mobile": true,
+        "hide_breadcrumb_mobile": false,
+        "use_custom_fonts": false,
+        "heading_font": "inter_n7",
+        "body_font": "inter_n4",
+        "heading_size_desktop": 52,
+        "heading_size_mobile": 34,
+        "heading_line_height": 108,
+        "text_size_desktop": 19,
+        "text_size_mobile": 17,
+        "breadcrumb_size": 13,
+        "badge_size": 13,
+        "button_size": 16,
+        "card_heading_size": 22,
+        "card_text_size": 16,
+        "card_footer_size": 14,
+        "button_padding_y": 16,
+        "button_padding_x": 26,
+        "button_radius": 10,
+        "badge_radius": 40,
+        "card_padding_desktop": 36,
+        "card_padding_mobile": 24,
+        "card_radius": 20,
+        "item_gap": 18,
+        "icon_size": 22,
+        "color_bg": "#FFFFFF",
+        "color_text": "#10283A",
+        "color_text_muted": "#36505F",
+        "color_breadcrumb": "#50687A",
+        "color_badge_bg": "#E3F2F2",
+        "color_badge_text": "#0B5A62",
+        "color_btn1_bg": "#0B6B74",
+        "color_btn1_text": "#FFFFFF",
+        "color_btn1_hover": "#084E55",
+        "color_btn2_bg": "#FFFFFF",
+        "color_btn2_text": "#10283A",
+        "color_btn2_border": "#B9C9D2",
+        "color_btn2_hover_bg": "#F4F7F8",
+        "color_card_bg": "#10283A",
+        "color_card_text": "#FFFFFF",
+        "color_card_icon": "#6FD3D3",
+        "color_card_divider": "#2C4658",
+        "color_card_footer": "#B8CCD6"
+      }
     }
   },
   "order": [
     "cca77815-1089-4a83-a9c7-cb60f7be82d2",
-    "header"
+    "header",
+    "kostencheck_hero_F4UFbp"
   ]
 }
