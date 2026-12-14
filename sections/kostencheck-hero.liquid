@@ -1,0 +1,375 @@
+{%- comment -%}
+  DocMed – Kostencheck Hero
+  Datei: sections/kostencheck-hero.liquid
+  Alle Farben, Abstände und Schriftgrößen sind im Theme-Editor einstellbar.
+  Breakpoint Mobil/Desktop: 750 px (wie Dawn & die meisten OS-2.0-Themes).
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign uid = 'kc-hero-' | append: section.id
+-%}
+
+{%- if s.use_custom_fonts -%}
+  {%- style -%}
+    {{ s.heading_font | font_face: font_display: 'swap' }}
+    {{ s.body_font | font_face: font_display: 'swap' }}
+    {%- assign heading_bold = s.heading_font | font_modify: 'weight', 'bold' -%}
+    {{ heading_bold | font_face: font_display: 'swap' }}
+  {%- endstyle -%}
+{%- endif -%}
+
+{%- style -%}
+  #{{ uid }} {
+    /* Farben */
+    --kc-bg: {{ s.color_bg }};
+    --kc-text: {{ s.color_text }};
+    --kc-muted: {{ s.color_text_muted }};
+    --kc-crumb: {{ s.color_breadcrumb }};
+    --kc-badge-bg: {{ s.color_badge_bg }};
+    --kc-badge-text: {{ s.color_badge_text }};
+    --kc-btn1-bg: {{ s.color_btn1_bg }};
+    --kc-btn1-text: {{ s.color_btn1_text }};
+    --kc-btn1-hover: {{ s.color_btn1_hover }};
+    --kc-btn2-bg: {{ s.color_btn2_bg }};
+    --kc-btn2-text: {{ s.color_btn2_text }};
+    --kc-btn2-border: {{ s.color_btn2_border }};
+    --kc-btn2-hover: {{ s.color_btn2_hover_bg }};
+    --kc-card-bg: {{ s.color_card_bg }};
+    --kc-card-text: {{ s.color_card_text }};
+    --kc-card-icon: {{ s.color_card_icon }};
+    --kc-card-divider: {{ s.color_card_divider }};
+    --kc-card-footer: {{ s.color_card_footer }};
+
+    /* Schriften */
+    {%- if s.use_custom_fonts %}
+    --kc-font-heading: {{ s.heading_font.family }}, {{ s.heading_font.fallback_families }};
+    --kc-font-body: {{ s.body_font.family }}, {{ s.body_font.fallback_families }};
+    --kc-heading-weight: {{ heading_bold.weight | default: s.heading_font.weight }};
+    {%- else %}
+    --kc-font-heading: var(--font-heading-family, inherit);
+    --kc-font-body: var(--font-body-family, inherit);
+    --kc-heading-weight: var(--font-heading-weight, 700);
+    {%- endif %}
+
+    /* Mobil (Standard) */
+    --kc-pt: {{ s.padding_top_mobile }}px;
+    --kc-pb: {{ s.padding_bottom_mobile }}px;
+    --kc-px: {{ s.padding_x_mobile }}px;
+    --kc-gap: {{ s.gap_mobile }}px;
+    --kc-h1: {{ s.heading_size_mobile }}px;
+    --kc-text-size: {{ s.text_size_mobile }}px;
+    --kc-card-pad: {{ s.card_padding_mobile }}px;
+
+    /* Allgemein */
+    --kc-max: {{ s.max_width }}px;
+    --kc-h1-lh: {{ s.heading_line_height | divided_by: 100.0 }};
+    --kc-h1-space: {{ s.heading_spacing }}px;
+    --kc-text-space: {{ s.text_spacing }}px;
+    --kc-text-max: {{ s.text_max_width }}px;
+    --kc-crumb-size: {{ s.breadcrumb_size }}px;
+    --kc-badge-size: {{ s.badge_size }}px;
+    --kc-badge-radius: {{ s.badge_radius }}px;
+    --kc-btn-size: {{ s.button_size }}px;
+    --kc-btn-radius: {{ s.button_radius }}px;
+    --kc-btn-py: {{ s.button_padding_y }}px;
+    --kc-btn-px: {{ s.button_padding_x }}px;
+    --kc-card-w: {{ s.card_width }}%;
+    --kc-card-radius: {{ s.card_radius }}px;
+    --kc-card-h-size: {{ s.card_heading_size }}px;
+    --kc-card-text-size: {{ s.card_text_size }}px;
+    --kc-card-footer-size: {{ s.card_footer_size }}px;
+    --kc-item-gap: {{ s.item_gap }}px;
+    --kc-icon: {{ s.icon_size }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #{{ uid }} {
+      --kc-pt: {{ s.padding_top_desktop }}px;
+      --kc-pb: {{ s.padding_bottom_desktop }}px;
+      --kc-px: {{ s.padding_x_desktop }}px;
+      --kc-gap: {{ s.gap_desktop }}px;
+      --kc-h1: {{ s.heading_size_desktop }}px;
+      --kc-text-size: {{ s.text_size_desktop }}px;
+      --kc-card-pad: {{ s.card_padding_desktop }}px;
+    }
+  }
+
+  #{{ uid }}.kc-hero { background: var(--kc-bg); color: var(--kc-text); font-family: var(--kc-font-body); }
+  #{{ uid }} .kc-hero__inner {
+    max-width: var(--kc-max); margin: 0 auto; box-sizing: content-box;
+    padding: var(--kc-pt) var(--kc-px) var(--kc-pb);
+    display: flex; flex-direction: column; gap: var(--kc-gap);
+  }
+  #{{ uid }} .kc-hero__content { min-width: 0; }
+  #{{ uid }} .kc-hero__card { min-width: 0; }
+  {%- if s.card_position_mobile == 'above' %}
+  #{{ uid }} .kc-hero__card { order: -1; }
+  {%- endif %}
+
+  @media screen and (min-width: 750px) {
+    #{{ uid }} .kc-hero__inner { flex-direction: row; align-items: center; }
+    #{{ uid }} .kc-hero__content { flex: 1 1 0; }
+    #{{ uid }} .kc-hero__card { flex: 0 0 var(--kc-card-w); order: 0; }
+  }
+
+  #{{ uid }} .kc-hero__crumbs { margin: 0 0 16px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: var(--kc-crumb-size); color: var(--kc-crumb); }
+  #{{ uid }} .kc-hero__crumbs li + li::before { content: "/"; margin-right: 8px; }
+  #{{ uid }} .kc-hero__crumbs a { color: inherit; text-decoration: none; }
+  #{{ uid }} .kc-hero__crumbs a:hover { text-decoration: underline; }
+  {%- if s.hide_breadcrumb_mobile %}
+  @media screen and (max-width: 749px) { #{{ uid }} .kc-hero__crumbs { display: none; } }
+  {%- endif %}
+
+  #{{ uid }} .kc-hero__badge {
+    display: inline-block; margin: 0 0 14px; padding: 6px 12px;
+    background: var(--kc-badge-bg); color: var(--kc-badge-text);
+    font-size: var(--kc-badge-size); font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+    border-radius: var(--kc-badge-radius);
+  }
+  #{{ uid }} .kc-hero__heading {
+    margin: 0 0 var(--kc-h1-space); color: var(--kc-text);
+    font-family: var(--kc-font-heading); font-weight: var(--kc-heading-weight);
+    font-size: var(--kc-h1); line-height: var(--kc-h1-lh); letter-spacing: -.01em;
+    overflow-wrap: break-word; hyphens: auto;
+  }
+  #{{ uid }} .kc-hero__text { margin: 0 0 var(--kc-text-space); max-width: var(--kc-text-max); color: var(--kc-muted); font-size: var(--kc-text-size); line-height: 1.55; }
+  #{{ uid }} .kc-hero__text p { margin: 0 0 .6em; }
+  #{{ uid }} .kc-hero__text p:last-child { margin-bottom: 0; }
+
+  #{{ uid }} .kc-hero__buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  #{{ uid }} .kc-hero__btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px; box-sizing: border-box;
+    padding: var(--kc-btn-py) var(--kc-btn-px); border-radius: var(--kc-btn-radius);
+    font-family: var(--kc-font-body); font-size: var(--kc-btn-size); font-weight: 600; line-height: 1.2;
+    text-decoration: none; text-align: center; transition: background-color .15s ease, border-color .15s ease;
+  }
+  #{{ uid }} .kc-hero__btn--primary { background: var(--kc-btn1-bg); color: var(--kc-btn1-text); border: 1px solid var(--kc-btn1-bg); }
+  #{{ uid }} .kc-hero__btn--primary:hover { background: var(--kc-btn1-hover); border-color: var(--kc-btn1-hover); }
+  #{{ uid }} .kc-hero__btn--secondary { background: var(--kc-btn2-bg); color: var(--kc-btn2-text); border: 1px solid var(--kc-btn2-border); }
+  #{{ uid }} .kc-hero__btn--secondary:hover { background: var(--kc-btn2-hover); }
+  #{{ uid }} .kc-hero__btn:focus-visible { outline: 2px solid var(--kc-text); outline-offset: 3px; }
+  {%- if s.buttons_full_width_mobile %}
+  @media screen and (max-width: 749px) { #{{ uid }} .kc-hero__btn { flex: 1 1 100%; } }
+  {%- endif %}
+
+  #{{ uid }} .kc-hero__card { background: var(--kc-card-bg); color: var(--kc-card-text); border-radius: var(--kc-card-radius); padding: var(--kc-card-pad); box-sizing: border-box; }
+  #{{ uid }} .kc-hero__card-title { margin: 0 0 22px; font-family: var(--kc-font-heading); font-weight: 600; font-size: var(--kc-card-h-size); line-height: 1.2; color: var(--kc-card-text); }
+  #{{ uid }} .kc-hero__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--kc-item-gap); font-size: var(--kc-card-text-size); line-height: 1.45; }
+  #{{ uid }} .kc-hero__item { display: flex; gap: 14px; align-items: flex-start; }
+  #{{ uid }} .kc-hero__icon { flex: none; width: var(--kc-icon); height: var(--kc-icon); color: var(--kc-card-icon); margin-top: 1px; }
+  #{{ uid }} .kc-hero__card-footer { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--kc-card-divider); color: var(--kc-card-footer); font-size: var(--kc-card-footer-size); line-height: 1.5; }
+  #{{ uid }} .kc-hero__card-footer p { margin: 0; }
+{%- endstyle -%}
+
+<section id="{{ uid }}" class="kc-hero" aria-labelledby="{{ uid }}-heading">
+  <div class="kc-hero__inner">
+    <div class="kc-hero__content">
+      {%- if s.show_breadcrumb -%}
+        <nav aria-label="Breadcrumb">
+          <ol class="kc-hero__crumbs">
+            <li><a href="{{ routes.root_url }}">Startseite</a></li>
+            {%- if s.breadcrumb_middle != blank -%}
+              <li>
+                {%- if s.breadcrumb_middle_link != blank -%}
+                  <a href="{{ s.breadcrumb_middle_link }}">{{ s.breadcrumb_middle | escape }}</a>
+                {%- else -%}
+                  {{ s.breadcrumb_middle | escape }}
+                {%- endif -%}
+              </li>
+            {%- endif -%}
+            <li aria-current="page">{{ s.breadcrumb_current | default: page.title | default: 'Kostencheck' | escape }}</li>
+          </ol>
+        </nav>
+      {%- endif -%}
+
+      {%- if s.badge != blank -%}
+        <p class="kc-hero__badge">{{ s.badge | escape }}</p>
+      {%- endif -%}
+
+      {%- if s.heading != blank -%}
+        <{{ s.heading_tag }} id="{{ uid }}-heading" class="kc-hero__heading">{{ s.heading }}</{{ s.heading_tag }}>
+      {%- endif -%}
+
+      {%- if s.text != blank -%}
+        <div class="kc-hero__text">{{ s.text }}</div>
+      {%- endif -%}
+
+      {%- if s.button1_label != blank or s.button2_label != blank -%}
+        <div class="kc-hero__buttons">
+          {%- if s.button1_label != blank -%}
+            <a class="kc-hero__btn kc-hero__btn--primary" href="{{ s.button1_link | default: '#' | escape }}">{{ s.button1_label | escape }}</a>
+          {%- endif -%}
+          {%- if s.button2_label != blank -%}
+            <a class="kc-hero__btn kc-hero__btn--secondary" href="{{ s.button2_link | default: '#' | escape }}">{{ s.button2_label | escape }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if s.show_card -%}
+      <div class="kc-hero__card">
+        {%- if s.card_heading != blank -%}
+          <p class="kc-hero__card-title">{{ s.card_heading | escape }}</p>
+        {%- endif -%}
+        {%- if section.blocks.size > 0 -%}
+          <ul class="kc-hero__list">
+            {%- for block in section.blocks -%}
+              <li class="kc-hero__item" {{ block.shopify_attributes }}>
+                <svg class="kc-hero__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  {%- case block.settings.icon -%}
+                    {%- when 'clock' -%}<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+                    {%- when 'document' -%}<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>
+                    {%- when 'person' -%}<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>
+                    {%- when 'truck' -%}<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>
+                    {%- when 'shield' -%}<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>
+                    {%- when 'euro' -%}<path d="M17 6a7 7 0 1 0 0 12"/><path d="M4 10h9M4 14h9"/>
+                    {%- when 'phone' -%}<path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/>
+                    {%- else -%}<path d="M5 12l5 5 9-10"/>
+                  {%- endcase -%}
+                </svg>
+                <span>{{ block.settings.text }}</span>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if s.card_footer != blank -%}
+          <div class="kc-hero__card-footer">{{ s.card_footer }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% # theme-check-disable ExcessiveSettingsCount %}
+{% schema %}
+{
+  "name": "Kostencheck Hero",
+  "tag": "div",
+  "class": "section-kostencheck-hero",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "header", "content": "Inhalt" },
+    { "type": "checkbox", "id": "show_breadcrumb", "label": "Breadcrumb anzeigen", "default": true },
+    { "type": "text", "id": "breadcrumb_middle", "label": "Breadcrumb: mittlere Ebene", "default": "Praxis- & Laborbedarf", "info": "Leer lassen, um sie auszublenden." },
+    { "type": "text", "id": "breadcrumb_middle_link", "label": "Breadcrumb: Link der mittleren Ebene", "info": "z. B. /collections/praxisbedarf" },
+    { "type": "text", "id": "breadcrumb_current", "label": "Breadcrumb: aktuelle Seite", "info": "Leer = Titel der Seite" },
+    { "type": "text", "id": "badge", "label": "Badge", "default": "Für Praxen & Labore · kostenlos" },
+    { "type": "inline_richtext", "id": "heading", "label": "Überschrift", "default": "Praxis- und Laborbedarf auf dem Prüfstand." },
+    { "type": "select", "id": "heading_tag", "label": "Überschrift als", "default": "h1", "options": [ { "value": "h1", "label": "H1 (Hauptüberschrift der Seite)" }, { "value": "h2", "label": "H2" } ] },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Ob Handschuhe und Kanülen in der Praxis oder Pipettenspitzen und Probenröhrchen im Labor: Viele bestellen seit Jahren beim selben Lieferanten – ohne Vergleich. Schicken Sie uns Ihre Bestellliste, wir prüfen jede Position und senden Ihnen ein schriftliches Angebot.</p>" },
+    { "type": "text", "id": "button1_label", "label": "Button 1: Text", "default": "Kostencheck anfragen" },
+    { "type": "text", "id": "button1_link", "label": "Button 1: Link", "default": "#anfrage", "info": "Anker (#anfrage), Pfad (/pages/…) oder volle URL" },
+    { "type": "text", "id": "button2_label", "label": "Button 2: Text", "default": "Lieber telefonisch" },
+    { "type": "text", "id": "button2_link", "label": "Button 2: Link", "default": "#kontakt", "info": "z. B. #kontakt oder tel:+49…" },
+
+    { "type": "header", "content": "Infokarte" },
+    { "type": "checkbox", "id": "show_card", "label": "Infokarte anzeigen", "default": true },
+    { "type": "text", "id": "card_heading", "label": "Überschrift der Karte", "default": "Das bekommen Sie" },
+    { "type": "inline_richtext", "id": "card_footer", "label": "Fußzeile der Karte", "default": "Über 80.000 zufriedene Kunden · Kauf auf Rechnung" },
+    { "type": "paragraph", "content": "Die Punkte der Karte fügst du links als Blöcke „Kartenpunkt“ hinzu." },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "max_width", "label": "Maximale Inhaltsbreite", "min": 960, "max": 1600, "step": 20, "unit": "px", "default": 1240 },
+    { "type": "range", "id": "card_width", "label": "Breite der Karte (Desktop)", "min": 25, "max": 50, "step": 1, "unit": "%", "default": 38 },
+    { "type": "range", "id": "gap_desktop", "label": "Abstand Text ↔ Karte (Desktop)", "min": 16, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "gap_mobile", "label": "Abstand Text ↔ Karte (Mobil)", "min": 16, "max": 64, "step": 4, "unit": "px", "default": 36 },
+    { "type": "range", "id": "padding_top_desktop", "label": "Abstand oben (Desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "padding_bottom_desktop", "label": "Abstand unten (Desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_x_desktop", "label": "Seitenrand (Desktop)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Abstand oben (Mobil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Abstand unten (Mobil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_x_mobile", "label": "Seitenrand (Mobil)", "min": 8, "max": 40, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "heading_spacing", "label": "Abstand unter der Überschrift", "min": 0, "max": 48, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "text_spacing", "label": "Abstand unter dem Text", "min": 0, "max": 64, "step": 2, "unit": "px", "default": 32 },
+    { "type": "range", "id": "text_max_width", "label": "Maximale Textbreite", "min": 400, "max": 900, "step": 10, "unit": "px", "default": 600 },
+    { "type": "select", "id": "card_position_mobile", "label": "Karte auf dem Handy", "default": "below", "options": [ { "value": "below", "label": "Unter dem Text" }, { "value": "above", "label": "Über dem Text" } ] },
+    { "type": "checkbox", "id": "buttons_full_width_mobile", "label": "Buttons auf dem Handy volle Breite", "default": true },
+    { "type": "checkbox", "id": "hide_breadcrumb_mobile", "label": "Breadcrumb auf dem Handy ausblenden", "default": false },
+
+    { "type": "header", "content": "Schriften" },
+    { "type": "checkbox", "id": "use_custom_fonts", "label": "Eigene Schriften statt Theme-Schriften", "default": false },
+    { "type": "font_picker", "id": "heading_font", "label": "Schrift Überschriften", "default": "inter_n7" },
+    { "type": "font_picker", "id": "body_font", "label": "Schrift Text & Buttons", "default": "inter_n4" },
+
+    { "type": "header", "content": "Schriftgrößen" },
+    { "type": "range", "id": "heading_size_desktop", "label": "Überschrift (Desktop)", "min": 24, "max": 80, "step": 1, "unit": "px", "default": 52 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Überschrift (Mobil)", "min": 20, "max": 56, "step": 1, "unit": "px", "default": 34 },
+    { "type": "range", "id": "heading_line_height", "label": "Zeilenhöhe Überschrift", "min": 100, "max": 140, "step": 2, "unit": "%", "default": 108 },
+    { "type": "range", "id": "text_size_desktop", "label": "Text (Desktop)", "min": 14, "max": 26, "step": 1, "unit": "px", "default": 19 },
+    { "type": "range", "id": "text_size_mobile", "label": "Text (Mobil)", "min": 14, "max": 22, "step": 1, "unit": "px", "default": 17 },
+    { "type": "range", "id": "breadcrumb_size", "label": "Breadcrumb", "min": 10, "max": 18, "step": 1, "unit": "px", "default": 13 },
+    { "type": "range", "id": "badge_size", "label": "Badge", "min": 10, "max": 18, "step": 1, "unit": "px", "default": 13 },
+    { "type": "range", "id": "button_size", "label": "Buttons", "min": 13, "max": 22, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "card_heading_size", "label": "Karte: Überschrift", "min": 16, "max": 36, "step": 1, "unit": "px", "default": 22 },
+    { "type": "range", "id": "card_text_size", "label": "Karte: Punkte", "min": 13, "max": 22, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "card_footer_size", "label": "Karte: Fußzeile", "min": 11, "max": 18, "step": 1, "unit": "px", "default": 14 },
+
+    { "type": "header", "content": "Buttons, Badge & Karte" },
+    { "type": "range", "id": "button_padding_y", "label": "Button-Innenabstand oben/unten", "min": 8, "max": 24, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "button_padding_x", "label": "Button-Innenabstand links/rechts", "min": 12, "max": 48, "step": 2, "unit": "px", "default": 26 },
+    { "type": "range", "id": "button_radius", "label": "Button-Eckenradius", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 10 },
+    { "type": "range", "id": "badge_radius", "label": "Badge-Eckenradius", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 40 },
+    { "type": "range", "id": "card_padding_desktop", "label": "Karte: Innenabstand (Desktop)", "min": 16, "max": 64, "step": 2, "unit": "px", "default": 36 },
+    { "type": "range", "id": "card_padding_mobile", "label": "Karte: Innenabstand (Mobil)", "min": 16, "max": 40, "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "card_radius", "label": "Karte: Eckenradius", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "item_gap", "label": "Karte: Abstand zwischen Punkten", "min": 8, "max": 32, "step": 2, "unit": "px", "default": 18 },
+    { "type": "range", "id": "icon_size", "label": "Karte: Icon-Größe", "min": 16, "max": 36, "step": 1, "unit": "px", "default": 22 },
+
+    { "type": "header", "content": "Farben: Bereich & Text" },
+    { "type": "color", "id": "color_bg", "label": "Hintergrund", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_text", "label": "Überschrift", "default": "#10283A" },
+    { "type": "color", "id": "color_text_muted", "label": "Fließtext", "default": "#36505F" },
+    { "type": "color", "id": "color_breadcrumb", "label": "Breadcrumb", "default": "#50687A" },
+    { "type": "color", "id": "color_badge_bg", "label": "Badge-Hintergrund", "default": "#E3F2F2" },
+    { "type": "color", "id": "color_badge_text", "label": "Badge-Text", "default": "#0B5A62" },
+
+    { "type": "header", "content": "Farben: Buttons" },
+    { "type": "color", "id": "color_btn1_bg", "label": "Button 1: Hintergrund", "default": "#0B6B74" },
+    { "type": "color", "id": "color_btn1_text", "label": "Button 1: Text", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_btn1_hover", "label": "Button 1: Hover", "default": "#084E55" },
+    { "type": "color", "id": "color_btn2_bg", "label": "Button 2: Hintergrund", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_btn2_text", "label": "Button 2: Text", "default": "#10283A" },
+    { "type": "color", "id": "color_btn2_border", "label": "Button 2: Rahmen", "default": "#B9C9D2" },
+    { "type": "color", "id": "color_btn2_hover_bg", "label": "Button 2: Hover", "default": "#F4F7F8" },
+
+    { "type": "header", "content": "Farben: Infokarte" },
+    { "type": "color", "id": "color_card_bg", "label": "Hintergrund", "default": "#10283A" },
+    { "type": "color", "id": "color_card_text", "label": "Text", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_card_icon", "label": "Icons", "default": "#6FD3D3" },
+    { "type": "color", "id": "color_card_divider", "label": "Trennlinie", "default": "#2C4658" },
+    { "type": "color", "id": "color_card_footer", "label": "Fußzeile", "default": "#B8CCD6" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Kartenpunkt",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "check", "options": [
+          { "value": "check", "label": "Haken" },
+          { "value": "clock", "label": "Uhr" },
+          { "value": "document", "label": "Dokument" },
+          { "value": "person", "label": "Person" },
+          { "value": "truck", "label": "Lieferwagen" },
+          { "value": "shield", "label": "Schild" },
+          { "value": "euro", "label": "Euro" },
+          { "value": "phone", "label": "Telefon" }
+        ] },
+        { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Keine Abnahmepflicht – Sie entscheiden" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kostencheck Hero",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "clock", "text": "Rückmeldung innerhalb von [24 Stunden]" } },
+        { "type": "item", "settings": { "icon": "document", "text": "Schriftliches Angebot, Position für Position" } },
+        { "type": "item", "settings": { "icon": "person", "text": "Persönlicher Ansprechpartner aus Bochum" } },
+        { "type": "item", "settings": { "icon": "check", "text": "Keine Abnahmepflicht – Sie entscheiden" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
+{% # theme-check-enable ExcessiveSettingsCount %}
