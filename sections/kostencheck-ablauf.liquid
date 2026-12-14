@@ -99,7 +99,7 @@
   }
 
   #{{ anchor }} .ka__eyebrow { margin: 0 0 10px; color: var(--ka-eyebrow); font-size: var(--ka-eyebrow-size); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
-  #{{ anchor }} .ka__heading { margin: 0 0 20px; color: var(--ka-heading); font-family: var(--ka-font-heading); font-weight: var(--ka-heading-weight); font-style: var(--ka-heading-style); font-size: var(--ka-h2); line-height: var(--ka-h2-lh); overflow-wrap: break-word; hyphens: auto; }
+  #{{ anchor }} .ka__heading { margin: 0 0 20px; color: var(--ka-heading); font-family: var(--ka-font-heading); font-weight: var(--ka-heading-weight); font-style: var(--ka-heading-style); font-size: var(--ka-h2); line-height: var(--ka-h2-lh); overflow-wrap: break-word; hyphens: manual; }
   #{{ anchor }} .ka__text { margin: 0 0 28px; color: var(--ka-text); font-size: var(--ka-intro-size); line-height: 1.55; }
   #{{ anchor }} .ka__text p { margin: 0 0 .6em; }
   #{{ anchor }} .ka__text p:last-child { margin-bottom: 0; }
@@ -147,7 +147,8 @@
         <p class="ka__eyebrow">{{ s.eyebrow | escape }}</p>
       {%- endif -%}
       <h2 id="{{ uid }}-heading" class="ka__heading">{{ s.heading }}</h2>
-      {%- if s.text != blank -%}
+      {%- assign text_check = s.text | strip_html | strip -%}
+      {%- if text_check != blank -%}
         <div class="ka__text">{{ s.text }}</div>
       {%- endif -%}
       {%- if s.show_legend -%}
@@ -211,7 +212,7 @@
     { "type": "text", "id": "anchor_id", "label": "Anker-ID", "default": "ablauf", "info": "Für Sprunglinks, z. B. #ablauf. Nur Kleinbuchstaben und Bindestriche." },
     { "type": "text", "id": "eyebrow", "label": "Dachzeile", "default": "So funktioniert's" },
     { "type": "inline_richtext", "id": "heading", "label": "Überschrift", "default": "Sie schicken die Liste, wir machen den Rest" },
-    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Fünf Schritte – die Arbeit in zweien davon liegt bei uns. Sie bleiben bis zum Schluss frei in Ihrer Entscheidung.</p>" },
+    { "type": "richtext", "id": "text", "label": "Text (optional)", "info": "Leer lassen = kein Text und keine Lücke." },
     { "type": "checkbox", "id": "show_legend", "label": "Legende anzeigen", "default": true },
     { "type": "checkbox", "id": "show_pills", "label": "Markierung „Sie / DocMed“ an den Schritten", "default": true },
     { "type": "text", "id": "label_you", "label": "Bezeichnung Kunde", "default": "Sie" },
@@ -260,20 +261,20 @@
     { "type": "range", "id": "button_radius", "label": "Eckenradius", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 10 },
 
     { "type": "header", "content": "Farben" },
-    { "type": "color", "id": "color_bg", "label": "Hintergrund", "default": "#10283A" },
-    { "type": "color", "id": "color_eyebrow", "label": "Dachzeile", "default": "#6FD3D3" },
+    { "type": "color", "id": "color_bg", "label": "Hintergrund", "default": "#1D2E40" },
+    { "type": "color", "id": "color_eyebrow", "label": "Dachzeile", "default": "#7FC7CF" },
     { "type": "color", "id": "color_heading", "label": "Überschrift & Legende", "default": "#FFFFFF" },
     { "type": "color", "id": "color_text", "label": "Text", "default": "#C6D6DE" },
     { "type": "color", "id": "color_you", "label": "Farbe „Sie“ (Nummer, Markierung, Punkt)", "default": "#FFFFFF" },
-    { "type": "color", "id": "color_docmed", "label": "Farbe „DocMed“ (Nummer, Markierung, Punkt)", "default": "#6FD3D3" },
-    { "type": "color", "id": "color_docmed_pill_text", "label": "Text in der DocMed-Markierung", "default": "#10283A" },
-    { "type": "color", "id": "color_row_highlight", "label": "Hintergrund DocMed-Schritte", "default": "#163447" },
-    { "type": "color", "id": "color_divider", "label": "Trennlinien", "default": "#2C4658" },
+    { "type": "color", "id": "color_docmed", "label": "Farbe „DocMed“ (Nummer, Markierung, Punkt)", "default": "#7FC7CF" },
+    { "type": "color", "id": "color_docmed_pill_text", "label": "Text in der DocMed-Markierung", "default": "#1D2E40" },
+    { "type": "color", "id": "color_row_highlight", "label": "Hintergrund DocMed-Schritte", "default": "#1D2E40" },
+    { "type": "color", "id": "color_divider", "label": "Trennlinien", "default": "#1D2E40" },
     { "type": "color", "id": "color_step_title", "label": "Schritt-Titel", "default": "#FFFFFF" },
     { "type": "color", "id": "color_step_text", "label": "Schritt-Text", "default": "#B8CCD6" },
-    { "type": "color", "id": "color_btn_bg", "label": "Button: Hintergrund", "default": "#6FD3D3" },
-    { "type": "color", "id": "color_btn_text", "label": "Button: Text", "default": "#10283A" },
-    { "type": "color", "id": "color_btn_hover", "label": "Button: Hover", "default": "#9BE2E2" }
+    { "type": "color", "id": "color_btn_bg", "label": "Button: Hintergrund", "default": "#7FC7CF" },
+    { "type": "color", "id": "color_btn_text", "label": "Button: Text", "default": "#1D2E40" },
+    { "type": "color", "id": "color_btn_hover", "label": "Button: Hover", "default": "#7FC7CF" }
   ],
   "blocks": [
     {
