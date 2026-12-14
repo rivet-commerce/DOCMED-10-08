@@ -20,9 +20,127 @@
         "padding_top": 0,
         "padding_bottom": 60
       }
+    },
+    "kostencheck_ablauf_3Pc6F9": {
+      "type": "kostencheck-ablauf",
+      "blocks": {
+        "step_V4gKPJ": {
+          "type": "step",
+          "settings": {
+            "title": "Liste zusammenstellen",
+            "text": "Artikel, Menge, bisheriger Preis. Ein Export oder die letzte Rechnung reicht.",
+            "owner": "you",
+            "number": ""
+          }
+        },
+        "step_JHBtfq": {
+          "type": "step",
+          "settings": {
+            "title": "Anfrage senden",
+            "text": "Per Formular mit Upload oder per E-Mail an [E-MAIL-ADRESSE].",
+            "owner": "you",
+            "number": ""
+          }
+        },
+        "step_y7PAGF": {
+          "type": "step",
+          "settings": {
+            "title": "Positionen prüfen",
+            "text": "Abgleich mit über 12.000 Produkten: Preis pro Einheit, Packungsgröße, Lieferbarkeit.",
+            "owner": "docmed",
+            "number": ""
+          }
+        },
+        "step_PWiYcL": {
+          "type": "step",
+          "settings": {
+            "title": "Angebot erstellen",
+            "text": "Schriftlich, Position für Position – auf Wunsch mit gleichwertigen Alternativen.",
+            "owner": "docmed",
+            "number": ""
+          }
+        },
+        "step_yQygG4": {
+          "type": "step",
+          "settings": {
+            "title": "Entscheiden",
+            "text": "Ganz, teilweise oder gar nicht bestellen. Ohne Verpflichtung.",
+            "owner": "you",
+            "number": ""
+          }
+        }
+      },
+      "block_order": [
+        "step_V4gKPJ",
+        "step_JHBtfq",
+        "step_y7PAGF",
+        "step_PWiYcL",
+        "step_yQygG4"
+      ],
+      "name": "Kostencheck Ablauf",
+      "settings": {
+        "anchor_id": "ablauf",
+        "eyebrow": "So funktioniert's",
+        "heading": "Sie schicken die Liste, wir machen den Rest",
+        "text": "<p>Fünf Schritte – die Arbeit in zweien davon liegt bei uns. Sie bleiben bis zum Schluss frei in Ihrer Entscheidung.</p>",
+        "show_legend": true,
+        "show_pills": true,
+        "label_you": "Sie",
+        "label_docmed": "DocMed",
+        "button_label": "Kostencheck anfragen",
+        "button_link": "#anfrage",
+        "max_width": 1240,
+        "left_width": 420,
+        "sticky_intro": false,
+        "gap_desktop": 80,
+        "gap_mobile": 44,
+        "padding_top_desktop": 88,
+        "padding_bottom_desktop": 88,
+        "padding_x_desktop": 24,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 56,
+        "padding_x_mobile": 20,
+        "row_padding": 20,
+        "row_gap_desktop": 24,
+        "row_gap_mobile": 14,
+        "highlight_padding_desktop": 24,
+        "highlight_padding_mobile": 12,
+        "highlight_radius": 12,
+        "button_full_width_mobile": true,
+        "eyebrow_size": 14,
+        "heading_size_desktop": 40,
+        "heading_size_mobile": 28,
+        "heading_line_height": 112,
+        "intro_size": 17,
+        "legend_size": 14,
+        "button_size": 16,
+        "number_size_desktop": 30,
+        "number_size_mobile": 24,
+        "pill_size": 12,
+        "step_title_size": 18,
+        "step_text_size": 15,
+        "button_padding_y": 16,
+        "button_padding_x": 26,
+        "button_radius": 10,
+        "color_bg": "#10283A",
+        "color_eyebrow": "#6FD3D3",
+        "color_heading": "#FFFFFF",
+        "color_text": "#C6D6DE",
+        "color_you": "#FFFFFF",
+        "color_docmed": "#6FD3D3",
+        "color_docmed_pill_text": "#10283A",
+        "color_row_highlight": "#163447",
+        "color_divider": "#2C4658",
+        "color_step_title": "#FFFFFF",
+        "color_step_text": "#B8CCD6",
+        "color_btn_bg": "#6FD3D3",
+        "color_btn_text": "#10283A",
+        "color_btn_hover": "#9BE2E2"
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "kostencheck_ablauf_3Pc6F9"
   ]
 }
