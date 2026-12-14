@@ -2,6 +2,7 @@
   DocMed – Kostencheck Ablauf („Sie schicken die Liste, wir machen den Rest“)
   Datei: sections/kostencheck-ablauf.liquid
   Alle Farben, Abstände und Schriftgrößen sind im Theme-Editor einstellbar.
+  Schriftarten kommen immer aus dem Theme (Theme-Einstellungen → Typografie).
   Zweispaltig ab 990 px, darunter untereinander.
 {%- endcomment -%}
 
@@ -13,13 +14,6 @@
     assign anchor = uid
   endif
 -%}
-
-{%- if s.use_custom_fonts -%}
-  {%- style -%}
-    {{ s.heading_font | font_face: font_display: 'swap' }}
-    {{ s.body_font | font_face: font_display: 'swap' }}
-  {%- endstyle -%}
-{%- endif -%}
 
 {%- style -%}
   #{{ anchor }} {
@@ -39,16 +33,11 @@
     --ka-btn-text: {{ s.color_btn_text }};
     --ka-btn-hover: {{ s.color_btn_hover }};
 
-    /* Schriften */
-    {%- if s.use_custom_fonts %}
-    --ka-font-heading: {{ s.heading_font.family }}, {{ s.heading_font.fallback_families }};
-    --ka-font-body: {{ s.body_font.family }}, {{ s.body_font.fallback_families }};
-    --ka-heading-weight: {{ s.heading_font.weight }};
-    {%- else %}
+    /* Schriften: immer die des Themes */
     --ka-font-heading: var(--font-heading-family, inherit);
     --ka-font-body: var(--font-body-family, inherit);
     --ka-heading-weight: var(--font-heading-weight, 700);
-    {%- endif %}
+    --ka-heading-style: var(--font-heading-style, normal);
 
     /* Mobil (Standard) */
     --ka-pt: {{ s.padding_top_mobile }}px;
@@ -110,7 +99,7 @@
   }
 
   #{{ anchor }} .ka__eyebrow { margin: 0 0 10px; color: var(--ka-eyebrow); font-size: var(--ka-eyebrow-size); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
-  #{{ anchor }} .ka__heading { margin: 0 0 20px; color: var(--ka-heading); font-family: var(--ka-font-heading); font-weight: var(--ka-heading-weight); font-size: var(--ka-h2); line-height: var(--ka-h2-lh); overflow-wrap: break-word; hyphens: auto; }
+  #{{ anchor }} .ka__heading { margin: 0 0 20px; color: var(--ka-heading); font-family: var(--ka-font-heading); font-weight: var(--ka-heading-weight); font-style: var(--ka-heading-style); font-size: var(--ka-h2); line-height: var(--ka-h2-lh); overflow-wrap: break-word; hyphens: auto; }
   #{{ anchor }} .ka__text { margin: 0 0 28px; color: var(--ka-text); font-size: var(--ka-intro-size); line-height: 1.55; }
   #{{ anchor }} .ka__text p { margin: 0 0 .6em; }
   #{{ anchor }} .ka__text p:last-child { margin-bottom: 0; }
@@ -250,11 +239,6 @@
     { "type": "range", "id": "highlight_padding_mobile", "label": "DocMed-Schritte: Innenabstand seitlich (Mobil)", "min": 0, "max": 24, "step": 2, "unit": "px", "default": 12 },
     { "type": "range", "id": "highlight_radius", "label": "DocMed-Schritte: Eckenradius", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 12 },
     { "type": "checkbox", "id": "button_full_width_mobile", "label": "Button auf dem Handy volle Breite", "default": true },
-
-    { "type": "header", "content": "Schriften" },
-    { "type": "checkbox", "id": "use_custom_fonts", "label": "Eigene Schriften statt Theme-Schriften", "default": false },
-    { "type": "font_picker", "id": "heading_font", "label": "Schrift Überschrift & Nummern", "default": "inter_n7" },
-    { "type": "font_picker", "id": "body_font", "label": "Schrift Text & Button", "default": "inter_n4" },
 
     { "type": "header", "content": "Schriftgrößen" },
     { "type": "range", "id": "eyebrow_size", "label": "Dachzeile", "min": 10, "max": 20, "step": 1, "unit": "px", "default": 14 },
