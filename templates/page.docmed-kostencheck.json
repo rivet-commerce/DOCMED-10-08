@@ -242,13 +242,13 @@
         "color_text": "#c6d6de",
         "color_you": "#ffffff",
         "color_docmed": "#7FC7CF",
-        "color_docmed_pill_text": "#1D2E40",
+        "color_docmed_pill_text": "#FFFFFF",
         "color_row_highlight": "#163447",
         "color_divider": "#1D2E40",
         "color_step_title": "#ffffff",
         "color_step_text": "#b8ccd6",
         "color_btn_bg": "#7FC7CF",
-        "color_btn_text": "#1D2E40",
+        "color_btn_text": "#FFFFFF",
         "color_btn_hover": "#7FC7CF"
       }
     }
