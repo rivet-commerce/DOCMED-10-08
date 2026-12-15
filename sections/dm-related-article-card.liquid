@@ -1,0 +1,29 @@
+{%- comment -%} Karte für "DocMed Ähnliche Artikel" | a = Artikel, s = section.settings {%- endcomment -%}
+<article>
+  <a class="dmra__link" href="{{ a.url }}">
+    <div class="dmra__media">
+      {%- if a.image -%}
+        {%- assign img_alt = a.image.alt | default: a.title -%}
+        {{ a.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '240, 360, 480, 640, 900', sizes: '(max-width: 749px) 104px, (max-width: 989px) 50vw, 33vw', alt: img_alt }}
+      {%- endif -%}
+    </div>
+    <div class="dmra__body">
+      {%- liquid
+        assign has_tag = false
+        if s.show_tag and a.tags.size > 0
+          assign has_tag = true
+        endif
+      -%}
+      {%- if has_tag or s.show_date -%}
+        <div class="dmra__meta">
+          {%- if has_tag -%}<span>{{ a.tags.first | escape }}</span>{%- endif -%}
+          {%- if s.show_date -%}{{ a.published_at | time_tag: format: 'date' }}{%- endif -%}
+        </div>
+      {%- endif -%}
+      <h3 class="dmra__h">{{ a.title | escape }}</h3>
+      {%- if s.show_excerpt -%}
+        <p class="dmra__ex">{{ a.excerpt_or_content | strip_html | truncatewords: 22 }}</p>
+      {%- endif -%}
+    </div>
+  </a>
+</article>
