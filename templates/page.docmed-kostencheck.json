@@ -365,22 +365,22 @@
         "color_dm_icon": "#7fc7cf"
       }
     },
-    "kostencheck_anfrage_kmqLWH": {
+    "kostencheck_anfrage_9wLRYw": {
       "type": "kostencheck-anfrage",
       "blocks": {
-        "benefit_8DHGHM": {
+        "benefit_7KmY8d": {
           "type": "benefit",
           "settings": {
             "text": "Antwort innerhalb von [24 Stunden]"
           }
         },
-        "benefit_VAhNVg": {
+        "benefit_VxNrCk": {
           "type": "benefit",
           "settings": {
             "text": "Unverbindliches Angebot"
           }
         },
-        "benefit_h68GnG": {
+        "benefit_TCKYTc": {
           "type": "benefit",
           "settings": {
             "text": "Persönlicher Ansprechpartner"
@@ -388,9 +388,9 @@
         }
       },
       "block_order": [
-        "benefit_8DHGHM",
-        "benefit_VAhNVg",
-        "benefit_h68GnG"
+        "benefit_7KmY8d",
+        "benefit_VxNrCk",
+        "benefit_TCKYTc"
       ],
       "name": "Kostencheck Anfrage",
       "settings": {
@@ -426,9 +426,9 @@
         "hint_text": "Schicken Sie Excel, CSV, PDF oder ein Foto einfach an",
         "hint_button": "Liste per E-Mail senden",
         "success_heading": "Vielen Dank – Ihre Anfrage ist eingegangen.",
-        "success_text": "<p>Wir melden uns in der Regel innerhalb von 24 Stunden. Falls noch nicht geschehen, schicken Sie uns jetzt Ihre Bestellliste per E-Mail.</p>",
+        "success_text": "<p>Wir melden uns in der Regel innerhalb von [24 Stunden]. Falls noch nicht geschehen, schicken Sie uns jetzt Ihre Bestellliste per E-Mail.</p>",
         "success_button": "Bestellliste per E-Mail senden",
-        "max_width": 1240,
+        "max_width": 1500,
         "left_width": 340,
         "gap_desktop": 56,
         "gap_mobile": 32,
@@ -470,7 +470,7 @@
         "color_hint_text": "#46596B",
         "color_btn_bg": "#1D2E40",
         "color_btn_text": "#FFFFFF",
-        "color_btn_hover": "#1D2E40",
+        "color_btn_hover": "#2B4157",
         "color_error": "#B42318",
         "color_success": "#2E7D5B"
       }
@@ -569,7 +569,7 @@
     "kostencheck_hero_wxBYKw",
     "kostencheck_ablauf_3Pc6F9",
     "kostencheck_vergleich_h9bTWa",
-    "kostencheck_anfrage_kmqLWH",
+    "kostencheck_anfrage_9wLRYw",
     "kostencheck_faq_UK33Yy"
   ]
 }
