@@ -1,0 +1,274 @@
+{%- comment -%}
+  DocMed – Kostencheck Vergleich („Mehr als ein Preisvergleich“)
+  Datei: sections/kostencheck-vergleich.liquid
+  Alle Farben, Abstände und Schriftgrößen sind im Theme-Editor einstellbar.
+  Schriftarten kommen immer aus dem Theme (Theme-Einstellungen → Typografie).
+  Die Tabelle bleibt auch auf dem Handy eine Tabelle: Die Haken-Spalten werden schmal.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign uid = 'kc-vgl-' | append: section.id
+  assign anchor = s.anchor_id | strip | handleize
+  if anchor == blank
+    assign anchor = uid
+  endif
+  assign row_count = section.blocks.size
+-%}
+
+{%- style -%}
+  #{{ anchor }} {
+    /* Farben */
+    --kv-bg: {{ s.color_bg }};
+    --kv-eyebrow: {{ s.color_eyebrow }};
+    --kv-heading: {{ s.color_heading }};
+    --kv-intro: {{ s.color_intro }};
+    --kv-head-label: {{ s.color_head_label }};
+    --kv-row-title: {{ s.color_row_title }};
+    --kv-row-sub: {{ s.color_row_sub }};
+    --kv-divider: {{ s.color_divider }};
+    --kv-cmp-yes: {{ s.color_cmp_yes }};
+    --kv-cmp-no: {{ s.color_cmp_no }};
+    --kv-dm-bg: {{ s.color_dm_bg }};
+    --kv-dm-head: {{ s.color_dm_head }};
+    --kv-dm-divider: {{ s.color_dm_divider }};
+    --kv-dm-icon: {{ s.color_dm_icon }};
+
+    /* Schriften: immer die des Themes */
+    --kv-font-heading: var(--font-heading-family, inherit);
+    --kv-font-body: var(--font-body-family, inherit);
+    --kv-heading-weight: var(--font-heading-weight, 700);
+    --kv-heading-style: var(--font-heading-style, normal);
+
+    /* Mobil (Standard) */
+    --kv-pt: {{ s.padding_top_mobile }}px;
+    --kv-pb: {{ s.padding_bottom_mobile }}px;
+    --kv-px: {{ s.padding_x_mobile }}px;
+    --kv-h2: {{ s.heading_size_mobile }}px;
+    --kv-intro-size: {{ s.intro_size_mobile }}px;
+    --kv-intro-space: {{ s.intro_spacing_mobile }}px;
+    --kv-col-w: {{ s.col_width_mobile }}px;
+    --kv-cell-py: {{ s.cell_padding_y_mobile }}px;
+    --kv-cell-px: {{ s.cell_padding_x_mobile }}px;
+    --kv-row-title-size: {{ s.row_title_size_mobile }}px;
+
+    /* Allgemein */
+    --kv-max: {{ s.max_width }}px;
+    --kv-eyebrow-size: {{ s.eyebrow_size }}px;
+    --kv-h2-lh: {{ s.heading_line_height | divided_by: 100.0 }};
+    --kv-intro-max: {{ s.intro_max_width }}px;
+    --kv-head-size: {{ s.head_label_size }}px;
+    --kv-dm-head-size: {{ s.dm_head_size }}px;
+    --kv-row-sub-size: {{ s.row_sub_size }}px;
+    --kv-icon: {{ s.icon_size }}px;
+    --kv-radius: {{ s.dm_radius }}px;
+    --kv-align: {{ s.text_align }};
+  }
+
+  @media screen and (min-width: 750px) {
+    #{{ anchor }} {
+      --kv-pt: {{ s.padding_top_desktop }}px;
+      --kv-pb: {{ s.padding_bottom_desktop }}px;
+      --kv-px: {{ s.padding_x_desktop }}px;
+      --kv-h2: {{ s.heading_size_desktop }}px;
+      --kv-intro-size: {{ s.intro_size_desktop }}px;
+      --kv-intro-space: {{ s.intro_spacing_desktop }}px;
+      --kv-col-w: {{ s.col_width_desktop }}px;
+      --kv-cell-py: {{ s.cell_padding_y_desktop }}px;
+      --kv-cell-px: {{ s.cell_padding_x_desktop }}px;
+      --kv-row-title-size: {{ s.row_title_size_desktop }}px;
+    }
+  }
+
+  #{{ anchor }}.kv { background: var(--kv-bg); color: var(--kv-heading); font-family: var(--kv-font-body); scroll-margin-top: 80px; }
+  #{{ anchor }} .kv__inner { max-width: var(--kv-max); margin: 0 auto; box-sizing: content-box; padding: var(--kv-pt) var(--kv-px) var(--kv-pb); }
+  #{{ anchor }} .kv__head { text-align: var(--kv-align); }
+  #{{ anchor }} .kv__eyebrow { margin: 0 0 10px; color: var(--kv-eyebrow); font-size: var(--kv-eyebrow-size); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  #{{ anchor }} .kv__heading { margin: 0 0 14px; color: var(--kv-heading); font-family: var(--kv-font-heading); font-weight: var(--kv-heading-weight); font-style: var(--kv-heading-style); font-size: var(--kv-h2); line-height: var(--kv-h2-lh); overflow-wrap: break-word; hyphens: manual; }
+  #{{ anchor }} .kv__intro { margin: 0 0 var(--kv-intro-space); max-width: var(--kv-intro-max); color: var(--kv-intro); font-size: var(--kv-intro-size); line-height: 1.55; }
+  {%- if s.text_align == 'center' %}
+  #{{ anchor }} .kv__intro { margin-left: auto; margin-right: auto; }
+  {%- endif %}
+  #{{ anchor }} .kv__intro p { margin: 0 0 .6em; }
+  #{{ anchor }} .kv__intro p:last-child { margin-bottom: 0; }
+
+  #{{ anchor }} .kv__table { width: 100%; border-collapse: separate; border-spacing: 0; }
+  #{{ anchor }} .kv__table th, #{{ anchor }} .kv__table td { padding: var(--kv-cell-py) var(--kv-cell-px); vertical-align: middle; }
+  #{{ anchor }} .kv__col { width: var(--kv-col-w); }
+  #{{ anchor }} .kv__th { text-align: center; font-size: var(--kv-head-size); font-weight: 600; color: var(--kv-head-label); border-bottom: 1px solid var(--kv-divider); line-height: 1.3; }
+  #{{ anchor }} .kv__th--first { text-align: left; }
+  #{{ anchor }} .kv__th--dm { color: var(--kv-dm-head); background: var(--kv-dm-bg); font-size: var(--kv-dm-head-size); font-weight: 700; border-bottom: 0; border-radius: var(--kv-radius) var(--kv-radius) 0 0; }
+  #{{ anchor }} .kv__row-title { text-align: left; color: var(--kv-row-title); font-size: var(--kv-row-title-size); font-weight: 600; line-height: 1.35; border-bottom: 1px solid var(--kv-divider); }
+  #{{ anchor }} .kv__row-sub { display: block; margin-top: 2px; color: var(--kv-row-sub); font-size: var(--kv-row-sub-size); font-weight: 400; }
+  #{{ anchor }} .kv__cell { text-align: center; border-bottom: 1px solid var(--kv-divider); }
+  #{{ anchor }} .kv__cell--dm { background: var(--kv-dm-bg); border-bottom-color: var(--kv-dm-divider); }
+  #{{ anchor }} tbody tr:last-child .kv__row-title,
+  #{{ anchor }} tbody tr:last-child .kv__cell { border-bottom: 0; }
+  #{{ anchor }} tbody tr:last-child .kv__cell--dm { border-radius: 0 0 var(--kv-radius) var(--kv-radius); }
+  #{{ anchor }} .kv__icon { display: inline-block; width: var(--kv-icon); height: var(--kv-icon); vertical-align: middle; }
+  #{{ anchor }} .kv__icon--yes { color: var(--kv-cmp-yes); }
+  #{{ anchor }} .kv__icon--no { color: var(--kv-cmp-no); }
+  #{{ anchor }} .kv__cell--dm .kv__icon { color: var(--kv-dm-icon); }
+  #{{ anchor }} .kv__sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+{%- endstyle -%}
+
+{%- capture icon_yes -%}<svg class="kv__icon kv__icon--yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg><span class="kv__sr">ja</span>{%- endcapture -%}
+{%- capture icon_no -%}<svg class="kv__icon kv__icon--no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg><span class="kv__sr">nein</span>{%- endcapture -%}
+{%- capture icon_partial -%}<svg class="kv__icon kv__icon--no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 12h12"/></svg><span class="kv__sr">teilweise</span>{%- endcapture -%}
+
+<section id="{{ anchor }}" class="kv" aria-labelledby="{{ uid }}-heading">
+  <div class="kv__inner">
+    <div class="kv__head">
+      {%- if s.eyebrow != blank -%}
+        <p class="kv__eyebrow">{{ s.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 id="{{ uid }}-heading" class="kv__heading">{{ s.heading }}</h2>
+      {%- assign intro_check = s.intro | strip_html | strip -%}
+      {%- if intro_check != blank -%}
+        <div class="kv__intro">{{ s.intro }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- if row_count > 0 -%}
+      <table class="kv__table">
+        <thead>
+          <tr>
+            <th scope="col" class="kv__th kv__th--first">{{ s.label_first_col | escape }}</th>
+            <th scope="col" class="kv__th kv__col">{{ s.label_compare_col | escape }}</th>
+            <th scope="col" class="kv__th kv__th--dm kv__col">{{ s.label_docmed_col | escape }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <th scope="row" class="kv__row-title">
+                {{- block.settings.title | escape -}}
+                {%- if block.settings.subtext != blank -%}
+                  <span class="kv__row-sub">{{ block.settings.subtext | escape }}</span>
+                {%- endif -%}
+              </th>
+              <td class="kv__cell">
+                {%- case block.settings.compare -%}
+                  {%- when 'yes' -%}{{ icon_yes }}
+                  {%- when 'partial' -%}{{ icon_partial }}
+                  {%- else -%}{{ icon_no }}
+                {%- endcase -%}
+              </td>
+              <td class="kv__cell kv__cell--dm">
+                {%- case block.settings.docmed -%}
+                  {%- when 'no' -%}{{ icon_no }}
+                  {%- when 'partial' -%}{{ icon_partial }}
+                  {%- else -%}{{ icon_yes }}
+                {%- endcase -%}
+              </td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    {%- endif -%}
+  </div>
+</section>
+
+{% # theme-check-disable ExcessiveSettingsCount %}
+{% schema %}
+{
+  "name": "Kostencheck Vergleich",
+  "tag": "div",
+  "class": "section-kostencheck-vergleich",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "header", "content": "Inhalt" },
+    { "type": "text", "id": "anchor_id", "label": "Anker-ID", "default": "pruefung", "info": "Für Sprunglinks, z. B. #pruefung. Nur Kleinbuchstaben und Bindestriche." },
+    { "type": "text", "id": "eyebrow", "label": "Dachzeile", "default": "Was wir prüfen" },
+    { "type": "inline_richtext", "id": "heading", "label": "Überschrift", "default": "Mehr als ein Preisvergleich" },
+    { "type": "richtext", "id": "intro", "label": "Text (optional)", "default": "<p>Wer nur Listenpreise vergleicht, übersieht oft das Wichtigste. Wir rechnen jede Position sauber um.</p>", "info": "Leer lassen = kein Text und keine Lücke." },
+    { "type": "select", "id": "text_align", "label": "Ausrichtung Überschrift & Text", "default": "center", "options": [ { "value": "center", "label": "Zentriert" }, { "value": "left", "label": "Links" } ] },
+    { "type": "text", "id": "label_first_col", "label": "Spaltenkopf 1", "default": "Geprüft wird" },
+    { "type": "text", "id": "label_compare_col", "label": "Spaltenkopf 2 (Vergleich)", "default": "Einfacher Preisvergleich" },
+    { "type": "text", "id": "label_docmed_col", "label": "Spaltenkopf 3 (hervorgehoben)", "default": "DocMed-Kostencheck" },
+    { "type": "paragraph", "content": "Die Zeilen fügst du links als Blöcke „Zeile“ hinzu." },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "max_width", "label": "Maximale Breite", "min": 640, "max": 1400, "step": 20, "unit": "px", "default": 1000 },
+    { "type": "range", "id": "col_width_desktop", "label": "Breite Haken-Spalten (Desktop)", "min": 120, "max": 320, "step": 10, "unit": "px", "default": 230 },
+    { "type": "range", "id": "col_width_mobile", "label": "Breite Haken-Spalten (Mobil)", "min": 60, "max": 140, "step": 2, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_top_desktop", "label": "Abstand oben (Desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 88 },
+    { "type": "range", "id": "padding_bottom_desktop", "label": "Abstand unten (Desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 88 },
+    { "type": "range", "id": "padding_x_desktop", "label": "Seitenrand (Desktop)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Abstand oben (Mobil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Abstand unten (Mobil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_x_mobile", "label": "Seitenrand (Mobil)", "min": 8, "max": 40, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "intro_spacing_desktop", "label": "Abstand Text ↔ Tabelle (Desktop)", "min": 8, "max": 96, "step": 4, "unit": "px", "default": 44 },
+    { "type": "range", "id": "intro_spacing_mobile", "label": "Abstand Text ↔ Tabelle (Mobil)", "min": 8, "max": 64, "step": 4, "unit": "px", "default": 28 },
+    { "type": "range", "id": "intro_max_width", "label": "Maximale Textbreite", "min": 360, "max": 900, "step": 10, "unit": "px", "default": 640 },
+    { "type": "range", "id": "cell_padding_y_desktop", "label": "Zellen-Innenabstand oben/unten (Desktop)", "min": 6, "max": 32, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "cell_padding_x_desktop", "label": "Zellen-Innenabstand seitlich (Desktop)", "min": 6, "max": 40, "step": 1, "unit": "px", "default": 24 },
+    { "type": "range", "id": "cell_padding_y_mobile", "label": "Zellen-Innenabstand oben/unten (Mobil)", "min": 6, "max": 24, "step": 1, "unit": "px", "default": 14 },
+    { "type": "range", "id": "cell_padding_x_mobile", "label": "Zellen-Innenabstand seitlich (Mobil)", "min": 4, "max": 24, "step": 1, "unit": "px", "default": 8 },
+    { "type": "range", "id": "dm_radius", "label": "Eckenradius hervorgehobene Spalte", "min": 0, "max": 32, "step": 1, "unit": "px", "default": 16 },
+
+    { "type": "header", "content": "Schriftgrößen" },
+    { "type": "range", "id": "eyebrow_size", "label": "Dachzeile", "min": 10, "max": 20, "step": 1, "unit": "px", "default": 14 },
+    { "type": "range", "id": "heading_size_desktop", "label": "Überschrift (Desktop)", "min": 22, "max": 64, "step": 1, "unit": "px", "default": 40 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Überschrift (Mobil)", "min": 20, "max": 44, "step": 1, "unit": "px", "default": 28 },
+    { "type": "range", "id": "heading_line_height", "label": "Zeilenhöhe Überschrift", "min": 100, "max": 140, "step": 2, "unit": "%", "default": 112 },
+    { "type": "range", "id": "intro_size_desktop", "label": "Text (Desktop)", "min": 13, "max": 24, "step": 1, "unit": "px", "default": 17 },
+    { "type": "range", "id": "intro_size_mobile", "label": "Text (Mobil)", "min": 13, "max": 22, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "head_label_size", "label": "Spaltenköpfe", "min": 10, "max": 18, "step": 1, "unit": "px", "default": 13 },
+    { "type": "range", "id": "dm_head_size", "label": "Spaltenkopf hervorgehoben", "min": 10, "max": 20, "step": 1, "unit": "px", "default": 14 },
+    { "type": "range", "id": "row_title_size_desktop", "label": "Zeilen-Titel (Desktop)", "min": 13, "max": 24, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "row_title_size_mobile", "label": "Zeilen-Titel (Mobil)", "min": 12, "max": 20, "step": 1, "unit": "px", "default": 15 },
+    { "type": "range", "id": "row_sub_size", "label": "Zeilen-Zusatztext", "min": 11, "max": 18, "step": 1, "unit": "px", "default": 14 },
+    { "type": "range", "id": "icon_size", "label": "Icons", "min": 14, "max": 36, "step": 1, "unit": "px", "default": 22 },
+
+    { "type": "header", "content": "Farben" },
+    { "type": "color", "id": "color_bg", "label": "Hintergrund", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_eyebrow", "label": "Dachzeile", "default": "#3B7F87" },
+    { "type": "color", "id": "color_heading", "label": "Überschrift", "default": "#1D2E40" },
+    { "type": "color", "id": "color_intro", "label": "Text", "default": "#46596B" },
+    { "type": "color", "id": "color_head_label", "label": "Spaltenköpfe", "default": "#46596B" },
+    { "type": "color", "id": "color_row_title", "label": "Zeilen-Titel", "default": "#1D2E40" },
+    { "type": "color", "id": "color_row_sub", "label": "Zeilen-Zusatztext", "default": "#46596B" },
+    { "type": "color", "id": "color_divider", "label": "Trennlinien", "default": "#E3EAEE" },
+    { "type": "color", "id": "color_cmp_yes", "label": "Vergleich: Haken", "default": "#1D2E40" },
+    { "type": "color", "id": "color_cmp_no", "label": "Vergleich: Kreuz / Strich", "default": "#7D8E9C" },
+    { "type": "color", "id": "color_dm_bg", "label": "Hervorgehobene Spalte: Hintergrund", "default": "#1D2E40" },
+    { "type": "color", "id": "color_dm_head", "label": "Hervorgehobene Spalte: Kopftext", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_dm_divider", "label": "Hervorgehobene Spalte: Trennlinien", "default": "#2B4157" },
+    { "type": "color", "id": "color_dm_icon", "label": "Hervorgehobene Spalte: Icons", "default": "#7FC7CF" }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Zeile",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titel", "default": "Prüfpunkt" },
+        { "type": "text", "id": "subtext", "label": "Zusatztext (optional)" },
+        { "type": "select", "id": "compare", "label": "Spalte 2 (Vergleich)", "default": "no", "options": [
+          { "value": "yes", "label": "Haken" },
+          { "value": "no", "label": "Kreuz" },
+          { "value": "partial", "label": "Strich (teilweise)" }
+        ] },
+        { "type": "select", "id": "docmed", "label": "Spalte 3 (DocMed)", "default": "yes", "options": [
+          { "value": "yes", "label": "Haken" },
+          { "value": "no", "label": "Kreuz" },
+          { "value": "partial", "label": "Strich (teilweise)" }
+        ] }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kostencheck Vergleich",
+      "blocks": [
+        { "type": "row", "settings": { "title": "Listenpreis", "compare": "yes", "docmed": "yes" } },
+        { "type": "row", "settings": { "title": "Preis pro Einheit", "subtext": "pro Stück, Paar, ml oder Test", "compare": "no", "docmed": "yes" } },
+        { "type": "row", "settings": { "title": "Packungsgröße", "subtext": "passend zu Ihrem Verbrauch", "compare": "no", "docmed": "yes" } },
+        { "type": "row", "settings": { "title": "Gleichwertige Alternativen", "subtext": "nur auf Wunsch", "compare": "no", "docmed": "yes" } },
+        { "type": "row", "settings": { "title": "Bestellrhythmus", "subtext": "bündeln, gratis Versand ab 49 €", "compare": "no", "docmed": "yes" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
+{% # theme-check-enable ExcessiveSettingsCount %}
