@@ -1,9 +1,9 @@
 {%- comment -%}
   DocMed – Textspalten / Markenversprechen
   Datei: sections/docmed-text-columns.liquid
-  Ersetzt „SNOCKS Text Columns“. Kopf (Dachzeile, Überschrift, Text), Spalten mit Icon
-  und optional eine Kennzahlen-Leiste sowie ein Link.
-  Blöcke: „Spalte“ (Icon, Titel, Text, Link) und „Kennzahl“ (Wert, Beschriftung).
+  Ersetzt „SNOCKS Text Columns“. Kopf (Dachzeile, Überschrift, Text), Textspalten,
+  optional eine Kennzahlen-Leiste und ein Button „Mehr über uns“.
+  Blöcke: „Spalte“ (Titel, Text, Link) und „Kennzahl“ (Wert, Beschriftung).
   Alle Farben, Abstände und Schriftgrößen sind einstellbar. Schriftarten kommen aus dem Theme.
 {%- endcomment -%}
 
@@ -29,13 +29,15 @@
     --tc-text: {{ s.color_text }};
     --tc-card-bg: {{ s.color_card_bg }};
     --tc-card-border: {{ s.color_card_border }};
-    --tc-icon: {{ s.color_icon }};
-    --tc-icon-bg: {{ s.color_icon_bg }};
     --tc-stat-bg: {{ s.color_stat_bg }};
     --tc-stat-value: {{ s.color_stat_value }};
     --tc-stat-label: {{ s.color_stat_label }};
     --tc-link: {{ s.color_link }};
     --tc-accent: {{ s.color_accent }};
+    --tc-btn-bg: {{ s.color_btn_bg }};
+    --tc-btn-text: {{ s.color_btn_text }};
+    --tc-btn-hover: {{ s.color_btn_hover }};
+    --tc-btn-radius: {{ s.button_radius }}px;
 
     --tc-font-heading: var(--font-heading-family, inherit);
     --tc-font-body: var(--font-body-family, inherit);
@@ -76,9 +78,9 @@
   #{{ uid }} .dm-tc__eyebrow { margin: 0 0 10px; color: var(--tc-eyebrow); font-size: var(--tc-eyebrow-size); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
   #{{ uid }} .dm-tc__heading, #{{ uid }} .dm-tc__heading * { margin: 0; color: var(--tc-heading); font-family: var(--tc-font-heading); font-weight: var(--tc-heading-weight); font-style: var(--tc-heading-style); font-size: var(--tc-h2); line-height: 1.15; hyphens: manual; overflow-wrap: break-word; }
   {%- if s.show_underline %}
-  #{{ uid }} .dm-tc__heading::after { content: ""; display: block; width: 48px; height: 3px; margin-top: 16px; border-radius: 3px; background: var(--tc-accent);{% if s.head_align == 'center' %} margin-left: auto; margin-right: auto;{% endif %} }
+  #{{ uid }} .dm-tc__heading::after { content: ""; display: block; width: 48px; height: 3px; margin-top: 12px; border-radius: 3px; background: var(--tc-accent);{% if s.head_align == 'center' %} margin-left: auto; margin-right: auto;{% endif %} }
   {%- endif %}
-  #{{ uid }} .dm-tc__intro, #{{ uid }} .dm-tc__intro p { margin: 16px 0 0; max-width: 760px; color: var(--tc-text); font-size: var(--tc-intro); line-height: 1.6; }
+  #{{ uid }} .dm-tc__intro, #{{ uid }} .dm-tc__intro p { margin: 12px 0 0; max-width: 760px; color: var(--tc-text); font-size: var(--tc-intro); line-height: 1.6; }
   {%- if s.head_align == 'center' %}
   #{{ uid }} .dm-tc__intro, #{{ uid }} .dm-tc__intro p { margin-left: auto; margin-right: auto; }
   {%- endif %}
@@ -87,7 +89,7 @@
   @media screen and (min-width: 750px) { #{{ uid }} .dm-tc__grid { grid-template-columns: repeat({% if s.columns_desktop > 1 %}2{% else %}1{% endif %}, minmax(0, 1fr)); } }
   @media screen and (min-width: 990px) { #{{ uid }} .dm-tc__grid { grid-template-columns: repeat({{ s.columns_desktop }}, minmax(0, 1fr)); } }
 
-  #{{ uid }} .dm-tc__col { display: flex; flex-direction: column; gap: 12px; text-align: {{ s.text_align }};
+  #{{ uid }} .dm-tc__col { display: flex; flex-direction: column; gap: 8px; text-align: {{ s.text_align }};
     {%- case s.card_style -%}
       {%- when 'border' -%} background: var(--tc-card-bg); border: 1px solid var(--tc-card-border); border-radius: var(--tc-radius); padding: var(--tc-card-pad);
       {%- when 'filled' -%} background: var(--tc-card-bg); border-radius: var(--tc-radius); padding: var(--tc-card-pad);
@@ -97,9 +99,7 @@
   {%- if s.text_align == 'center' %}
   #{{ uid }} .dm-tc__col { align-items: center; }
   {%- endif %}
-  #{{ uid }} .dm-tc__icon { width: 52px; height: 52px; border-radius: 14px; background: var(--tc-icon-bg); color: var(--tc-icon); display: inline-flex; align-items: center; justify-content: center; flex: none; }
-  #{{ uid }} .dm-tc__icon svg, #{{ uid }} .dm-tc__icon img { width: 26px; height: 26px; object-fit: contain; }
-  #{{ uid }} .dm-tc__col-title { margin: 4px 0 0; color: var(--tc-heading); font-family: var(--tc-font-body); font-weight: 800; font-size: var(--tc-col-title); line-height: 1.3; }
+  #{{ uid }} .dm-tc__col-title { margin: 0; color: var(--tc-heading); font-family: var(--tc-font-body); font-weight: 800; font-size: var(--tc-col-title); line-height: 1.3; }
   #{{ uid }} .dm-tc__col-text, #{{ uid }} .dm-tc__col-text p, #{{ uid }} .dm-tc__col-text li { margin: 0; color: var(--tc-text); font-size: var(--tc-col-text); line-height: 1.65; }
   #{{ uid }} .dm-tc__col-text p + p { margin-top: .7em; }
   #{{ uid }} .dm-tc__col-text strong { color: var(--tc-heading); }
@@ -108,12 +108,15 @@
 
   #{{ uid }} .dm-tc__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: var(--tc-head-space) 0 0; padding: 0; list-style: none; }
   @media screen and (min-width: 750px) { #{{ uid }} .dm-tc__stats { grid-template-columns: repeat({{ stat_count | at_most: 4 | at_least: 1 }}, minmax(0, 1fr)); } }
-  #{{ uid }} .dm-tc__stat { background: var(--tc-stat-bg); border-radius: var(--tc-radius); padding: 18px 20px; text-align: center; }
+  #{{ uid }} .dm-tc__stat { background: var(--tc-stat-bg); border-radius: var(--tc-radius); padding: 12px 16px; text-align: center; }
   #{{ uid }} .dm-tc__stat-value { display: block; color: var(--tc-stat-value); font-family: var(--tc-font-heading); font-weight: var(--tc-heading-weight); font-size: var(--tc-stat-size); line-height: 1.1; }
-  #{{ uid }} .dm-tc__stat-label { display: block; margin-top: 6px; color: var(--tc-stat-label); font-size: 14px; line-height: 1.4; }
+  #{{ uid }} .dm-tc__stat-label { display: block; margin-top: 4px; color: var(--tc-stat-label); font-size: 14px; line-height: 1.4; }
 
   #{{ uid }} .dm-tc__cta { margin-top: var(--tc-head-space); text-align: {{ s.head_align }}; }
-  #{{ uid }} .dm-tc__cta a { display: inline-flex; align-items: center; min-height: 44px; color: var(--tc-link); font-weight: 800; font-size: 16px; text-decoration: none; border-bottom: 2px solid var(--tc-accent); }
+  #{{ uid }} .dm-tc__btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 26px; border-radius: var(--tc-btn-radius); background: var(--tc-btn-bg); color: var(--tc-btn-text); font-family: var(--tc-font-body); font-weight: 700; font-size: 16px; line-height: 1.2; text-decoration: none; transition: background-color .15s ease; }
+  #{{ uid }} .dm-tc__btn:hover { background: var(--tc-btn-hover); }
+  #{{ uid }} .dm-tc__btn:focus-visible { outline: 2px solid var(--tc-accent); outline-offset: 3px; }
+  @media screen and (max-width: 749px) { #{{ uid }} .dm-tc__btn { width: 100%; } }
 {%- endstyle -%}
 
 <section id="{{ uid }}" class="dm-tc"{% if s.heading != blank %} aria-labelledby="{{ uid }}-heading"{% endif %}>
@@ -133,26 +136,6 @@
           {%- if block.type == 'column' -%}
             {%- assign b = block.settings -%}
             <li class="dm-tc__col" {{ block.shopify_attributes }}>
-              {%- if b.icon_image != blank or b.icon != 'none' -%}
-                <span class="dm-tc__icon" aria-hidden="true">
-                  {%- if b.icon_image != blank -%}
-                    {{ b.icon_image | image_url: width: 64 | image_tag: alt: '', loading: 'lazy' }}
-                  {%- else -%}
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-                      {%- case b.icon -%}
-                        {%- when 'heart' -%}<path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/>
-                        {%- when 'shield' -%}<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>
-                        {%- when 'globe' -%}<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
-                        {%- when 'box' -%}<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>
-                        {%- when 'person' -%}<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>
-                        {%- when 'truck' -%}<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>
-                        {%- when 'search' -%}<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>
-                        {%- else -%}<path d="M5 12l5 5 9-10"/>
-                      {%- endcase -%}
-                    </svg>
-                  {%- endif -%}
-                </span>
-              {%- endif -%}
               {%- if b.heading != blank -%}<h3 class="dm-tc__col-title">{{ b.heading | escape }}</h3>{%- endif -%}
               {%- if b.text != blank -%}<div class="dm-tc__col-text">{{ b.text }}</div>{%- endif -%}
               {%- if b.link_label != blank and b.link != blank -%}
@@ -177,8 +160,8 @@
       </ul>
     {%- endif -%}
 
-    {%- if s.cta_label != blank and s.cta_link != blank -%}
-      <div class="dm-tc__cta"><a href="{{ s.cta_link }}">{{ s.cta_label | escape }} →</a></div>
+    {%- if s.cta_label != blank -%}
+      <div class="dm-tc__cta"><a class="dm-tc__btn" href="{{ s.cta_link | default: '/pages/about-us' | escape }}">{{ s.cta_label | escape }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     {%- endif -%}
   </div>
 </section>
@@ -191,79 +174,447 @@
   "class": "section-docmed-text-columns",
   "max_blocks": 10,
   "settings": [
-    { "type": "header", "content": "Inhalt" },
-    { "type": "text", "id": "eyebrow", "label": "Dachzeile", "default": "Über DocMed" },
-    { "type": "inline_richtext", "id": "heading", "label": "Überschrift", "default": "Im Dienste Ihrer Gesundheit" },
-    { "type": "checkbox", "id": "show_underline", "label": "Akzentlinie unter der Überschrift", "default": true },
-    { "type": "richtext", "id": "intro", "label": "Einleitung (optional)", "default": "<p>Von unserem Hauptsitz in Bochum beliefern wir Kliniken, Arztpraxen, Apotheken, Distributoren und Privatkunden in mehr als 50 Ländern – mit der Reichweite eines internationalen Anbieters und der Nähe eines persönlichen Partners.</p>" },
-    { "type": "text", "id": "cta_label", "label": "Link unten: Text", "default": "Mehr über DocMed" },
-    { "type": "url", "id": "cta_link", "label": "Link unten: Ziel" },
-    { "type": "paragraph", "content": "Spalten und Kennzahlen fügst du links als Blöcke hinzu." },
-
-    { "type": "header", "content": "Layout" },
-    { "type": "range", "id": "columns_desktop", "label": "Spalten (Desktop)", "min": 1, "max": 4, "step": 1, "default": 3 },
-    { "type": "select", "id": "card_style", "label": "Spalten-Stil", "default": "border", "options": [ { "value": "none", "label": "Ohne Rahmen" }, { "value": "border", "label": "Karte mit Rahmen" }, { "value": "filled", "label": "Karte mit Hintergrund" } ] },
-    { "type": "select", "id": "head_align", "label": "Ausrichtung Kopfbereich", "default": "left", "options": [ { "value": "left", "label": "Links" }, { "value": "center", "label": "Zentriert" } ] },
-    { "type": "select", "id": "text_align", "label": "Ausrichtung Spaltentext", "default": "left", "options": [ { "value": "left", "label": "Links" }, { "value": "center", "label": "Zentriert" } ], "info": "Blocksatz ist bewusst nicht dabei – er erschwert das Lesen, gerade auf dem Handy." },
-    { "type": "range", "id": "max_width", "label": "Maximale Breite", "min": 960, "max": 1600, "step": 20, "unit": "px", "default": 1240 },
-    { "type": "range", "id": "column_gap", "label": "Abstand zwischen Spalten", "min": 12, "max": 64, "step": 4, "unit": "px", "default": 20 },
-    { "type": "range", "id": "heading_spacing", "label": "Abstand Kopf ↔ Spalten", "min": 16, "max": 80, "step": 4, "unit": "px", "default": 40 },
-    { "type": "range", "id": "card_padding", "label": "Innenabstand Karten", "min": 12, "max": 48, "step": 2, "unit": "px", "default": 28 },
-    { "type": "range", "id": "card_radius", "label": "Eckenradius", "min": 0, "max": 32, "step": 1, "unit": "px", "default": 16 },
-    { "type": "range", "id": "padding_top_desktop", "label": "Abstand oben (Desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 },
-    { "type": "range", "id": "padding_bottom_desktop", "label": "Abstand unten (Desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 },
-    { "type": "range", "id": "padding_x_desktop", "label": "Seitenrand (Desktop)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
-    { "type": "range", "id": "padding_top_mobile", "label": "Abstand oben (Mobil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
-    { "type": "range", "id": "padding_bottom_mobile", "label": "Abstand unten (Mobil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
-    { "type": "range", "id": "padding_x_mobile", "label": "Seitenrand (Mobil)", "min": 8, "max": 40, "step": 2, "unit": "px", "default": 20 },
-
-    { "type": "header", "content": "Schriftgrößen" },
-    { "type": "range", "id": "eyebrow_size", "label": "Dachzeile", "min": 10, "max": 20, "step": 1, "unit": "px", "default": 14 },
-    { "type": "range", "id": "heading_size_desktop", "label": "Überschrift (Desktop)", "min": 22, "max": 64, "step": 1, "unit": "px", "default": 40 },
-    { "type": "range", "id": "heading_size_mobile", "label": "Überschrift (Mobil)", "min": 20, "max": 44, "step": 1, "unit": "px", "default": 28 },
-    { "type": "range", "id": "intro_size_desktop", "label": "Einleitung (Desktop)", "min": 14, "max": 24, "step": 1, "unit": "px", "default": 18 },
-    { "type": "range", "id": "intro_size_mobile", "label": "Einleitung (Mobil)", "min": 14, "max": 20, "step": 1, "unit": "px", "default": 16 },
-    { "type": "range", "id": "column_title_size", "label": "Spalten-Titel", "min": 14, "max": 26, "step": 1, "unit": "px", "default": 19 },
-    { "type": "range", "id": "column_text_size", "label": "Spalten-Text", "min": 13, "max": 20, "step": 1, "unit": "px", "default": 16 },
-    { "type": "range", "id": "stat_value_size_desktop", "label": "Kennzahl (Desktop)", "min": 18, "max": 56, "step": 1, "unit": "px", "default": 34 },
-    { "type": "range", "id": "stat_value_size_mobile", "label": "Kennzahl (Mobil)", "min": 16, "max": 40, "step": 1, "unit": "px", "default": 26 },
-
-    { "type": "header", "content": "Farben" },
-    { "type": "color", "id": "color_bg", "label": "Hintergrund", "default": "#FFFFFF" },
-    { "type": "color", "id": "color_eyebrow", "label": "Dachzeile", "default": "#3B7F87" },
-    { "type": "color", "id": "color_heading", "label": "Überschriften", "default": "#1D2E40" },
-    { "type": "color", "id": "color_text", "label": "Text", "default": "#4A5868" },
-    { "type": "color", "id": "color_accent", "label": "Akzent (Linien)", "default": "#7FC7CF" },
-    { "type": "color", "id": "color_card_bg", "label": "Karten: Hintergrund", "default": "#FFFFFF" },
-    { "type": "color", "id": "color_card_border", "label": "Karten: Rahmen", "default": "#E4E8ED" },
-    { "type": "color", "id": "color_icon", "label": "Icons", "default": "#1D2E40" },
-    { "type": "color", "id": "color_icon_bg", "label": "Icons: Hintergrund", "default": "#E3F0F2" },
-    { "type": "color", "id": "color_stat_bg", "label": "Kennzahlen: Hintergrund", "default": "#F5F8FB" },
-    { "type": "color", "id": "color_stat_value", "label": "Kennzahlen: Wert", "default": "#1D2E40" },
-    { "type": "color", "id": "color_stat_label", "label": "Kennzahlen: Beschriftung", "default": "#4A5868" },
-    { "type": "color", "id": "color_link", "label": "Links", "default": "#1D2E40" }
+    {
+      "type": "header",
+      "content": "Inhalt"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Dachzeile",
+      "default": "Über DocMed"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Im Dienste Ihrer Gesundheit"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_underline",
+      "label": "Akzentlinie unter der Überschrift",
+      "default": true
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Einleitung (optional)",
+      "default": "<p>Von unserem Hauptsitz in Bochum beliefern wir Kliniken, Arztpraxen, Apotheken, Distributoren und Privatkunden in mehr als 50 Ländern – mit der Reichweite eines internationalen Anbieters und der Nähe eines persönlichen Partners.</p>"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button: Text",
+      "default": "Mehr über uns",
+      "info": "Leer lassen, um den Button auszublenden."
+    },
+    {
+      "type": "text",
+      "id": "cta_link",
+      "label": "Button: Link",
+      "default": "/pages/about-us"
+    },
+    {
+      "type": "paragraph",
+      "content": "Spalten und Kennzahlen fügst du links als Blöcke hinzu."
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Spalten (Desktop)",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "Spalten-Stil",
+      "default": "border",
+      "options": [
+        {
+          "value": "none",
+          "label": "Ohne Rahmen"
+        },
+        {
+          "value": "border",
+          "label": "Karte mit Rahmen"
+        },
+        {
+          "value": "filled",
+          "label": "Karte mit Hintergrund"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "head_align",
+      "label": "Ausrichtung Kopfbereich",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Links"
+        },
+        {
+          "value": "center",
+          "label": "Zentriert"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Ausrichtung Spaltentext",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Links"
+        },
+        {
+          "value": "center",
+          "label": "Zentriert"
+        }
+      ],
+      "info": "Blocksatz ist bewusst nicht dabei – er erschwert das Lesen, gerade auf dem Handy."
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximale Breite",
+      "min": 960,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1240
+    },
+    {
+      "type": "range",
+      "id": "column_gap",
+      "label": "Abstand zwischen Spalten",
+      "min": 12,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "heading_spacing",
+      "label": "Abstand Kopf ↔ Spalten",
+      "min": 16,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "card_padding",
+      "label": "Innenabstand Karten",
+      "min": 12,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Eckenradius",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "button_radius",
+      "label": "Eckenradius Button",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "padding_top_desktop",
+      "label": "Abstand oben (Desktop)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_desktop",
+      "label": "Abstand unten (Desktop)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_x_desktop",
+      "label": "Seitenrand (Desktop)",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Abstand oben (Mobil)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Abstand unten (Mobil)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_x_mobile",
+      "label": "Seitenrand (Mobil)",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Schriftgrößen"
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_size",
+      "label": "Dachzeile",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Überschrift (Desktop)",
+      "min": 22,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Überschrift (Mobil)",
+      "min": 20,
+      "max": 44,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "intro_size_desktop",
+      "label": "Einleitung (Desktop)",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "intro_size_mobile",
+      "label": "Einleitung (Mobil)",
+      "min": 14,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "column_title_size",
+      "label": "Spalten-Titel",
+      "min": 14,
+      "max": 26,
+      "step": 1,
+      "unit": "px",
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "column_text_size",
+      "label": "Spalten-Text",
+      "min": 13,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "range",
+      "id": "stat_value_size_desktop",
+      "label": "Kennzahl (Desktop)",
+      "min": 18,
+      "max": 56,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "stat_value_size_mobile",
+      "label": "Kennzahl (Mobil)",
+      "min": 16,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Farben"
+    },
+    {
+      "type": "color",
+      "id": "color_bg",
+      "label": "Hintergrund",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "color_eyebrow",
+      "label": "Dachzeile",
+      "default": "#3B7F87"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Überschriften",
+      "default": "#1D2E40"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text",
+      "default": "#4A5868"
+    },
+    {
+      "type": "color",
+      "id": "color_accent",
+      "label": "Akzent (Linien)",
+      "default": "#7FC7CF"
+    },
+    {
+      "type": "color",
+      "id": "color_card_bg",
+      "label": "Karten: Hintergrund",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "color_card_border",
+      "label": "Karten: Rahmen",
+      "default": "#E4E8ED"
+    },
+    {
+      "type": "color",
+      "id": "color_stat_bg",
+      "label": "Kennzahlen: Hintergrund",
+      "default": "#F5F8FB"
+    },
+    {
+      "type": "color",
+      "id": "color_stat_value",
+      "label": "Kennzahlen: Wert",
+      "default": "#1D2E40"
+    },
+    {
+      "type": "color",
+      "id": "color_stat_label",
+      "label": "Kennzahlen: Beschriftung",
+      "default": "#4A5868"
+    },
+    {
+      "type": "color",
+      "id": "color_link",
+      "label": "Links in den Spalten",
+      "default": "#1D2E40"
+    },
+    {
+      "type": "color",
+      "id": "color_btn_bg",
+      "label": "Button: Hintergrund",
+      "default": "#1D2E40"
+    },
+    {
+      "type": "color",
+      "id": "color_btn_text",
+      "label": "Button: Text",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "color_btn_hover",
+      "label": "Button: Hover",
+      "default": "#2B4157"
+    }
   ],
   "blocks": [
     {
       "type": "column",
       "name": "Spalte",
       "settings": [
-        { "type": "select", "id": "icon", "label": "Icon", "default": "check", "options": [
-          { "value": "none", "label": "Kein Icon" },
-          { "value": "check", "label": "Haken" },
-          { "value": "heart", "label": "Herz" },
-          { "value": "shield", "label": "Schild" },
-          { "value": "globe", "label": "Weltkugel" },
-          { "value": "box", "label": "Paket" },
-          { "value": "person", "label": "Person" },
-          { "value": "truck", "label": "Lieferwagen" },
-          { "value": "search", "label": "Lupe" }
-        ] },
-        { "type": "image_picker", "id": "icon_image", "label": "Eigenes Icon (optional)" },
-        { "type": "text", "id": "heading", "label": "Titel", "default": "Titel" },
-        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Text</p>" },
-        { "type": "text", "id": "link_label", "label": "Link: Text (optional)" },
-        { "type": "url", "id": "link", "label": "Link: Ziel" }
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Titel",
+          "default": "Titel"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Text</p>"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link: Text (optional)"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link: Ziel"
+        }
       ]
     },
     {
@@ -271,8 +622,18 @@
       "name": "Kennzahl",
       "limit": 4,
       "settings": [
-        { "type": "text", "id": "value", "label": "Wert", "default": "50+" },
-        { "type": "text", "id": "label", "label": "Beschriftung", "default": "Länder" }
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Wert",
+          "default": "50+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Beschriftung",
+          "default": "Länder"
+        }
       ]
     }
   ],
@@ -280,13 +641,55 @@
     {
       "name": "DocMed Textspalten",
       "blocks": [
-        { "type": "column", "settings": { "icon": "shield", "heading": "Geprüfte Sicherheit", "text": "<p>DocMed ist beim <strong>Bundesministerium für Gesundheit zertifiziert</strong>. Prozesse, Lagerung und Produkte erfüllen die Anforderungen, die das Gesundheitswesen verlangt – denn hier ist Vertrauen das Fundament unserer Arbeit.</p>" } },
-        { "type": "column", "settings": { "icon": "box", "heading": "Breites Portfolio, flexible Beschaffung", "text": "<p>Von Hygiene und Diagnostik bis Labor-, Praxis- und Krankenhausbedarf. Und wenn Standardlösungen nicht reichen, schauen wir weiter: Wir finden Spezialartikel, liefern größere Mengen und lösen komplexe Beschaffungsanfragen.</p>" } },
-        { "type": "column", "settings": { "icon": "person", "heading": "International – und trotzdem persönlich", "text": "<p>Ob Klinik, Arztpraxis oder Privatkunde, ob Großbestellung oder Einzelstück: Digitale Prozesse machen uns schnell, unser persönlicher Ansatz sorgt dafür, dass sich bei uns niemand wie eine Bestellnummer fühlt.</p>" } },
-        { "type": "stat", "settings": { "value": "Bochum", "label": "Hauptsitz in Deutschland" } },
-        { "type": "stat", "settings": { "value": "50+", "label": "Länder, in die wir liefern" } },
-        { "type": "stat", "settings": { "value": "12.000+", "label": "Produkte im Sortiment" } },
-        { "type": "stat", "settings": { "value": "BMG", "label": "zertifiziert beim Bundesministerium für Gesundheit" } }
+        {
+          "type": "column",
+          "settings": {
+            "heading": "Geprüfte Sicherheit",
+            "text": "<p>DocMed ist beim <strong>Bundesministerium für Gesundheit zertifiziert</strong>. Prozesse, Lagerung und Produkte erfüllen die Anforderungen, die das Gesundheitswesen verlangt – denn hier ist Vertrauen das Fundament unserer Arbeit.</p>"
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "heading": "Breites Portfolio, flexible Beschaffung",
+            "text": "<p>Von Hygiene und Diagnostik bis Labor-, Praxis- und Krankenhausbedarf. Und wenn Standardlösungen nicht reichen, schauen wir weiter: Wir finden Spezialartikel, liefern größere Mengen und lösen komplexe Beschaffungsanfragen.</p>"
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "heading": "International – und trotzdem persönlich",
+            "text": "<p>Ob Klinik, Arztpraxis oder Privatkunde, ob Großbestellung oder Einzelstück: Digitale Prozesse machen uns schnell, unser persönlicher Ansatz sorgt dafür, dass sich bei uns niemand wie eine Bestellnummer fühlt.</p>"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "Bochum",
+            "label": "Hauptsitz in Deutschland"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "50+",
+            "label": "Länder, in die wir liefern"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "12.000+",
+            "label": "Produkte im Sortiment"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "BMG",
+            "label": "zertifiziert beim Bundesministerium für Gesundheit"
+          }
+        }
       ]
     }
   ]
