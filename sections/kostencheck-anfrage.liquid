@@ -1,0 +1,420 @@
+{%- comment -%}
+  DocMed – Kostencheck-Anfrage (Formular)
+  Datei: sections/kostencheck-anfrage.liquid
+
+  Versand: Shopify-Kontaktformular ({% form 'contact' %}).
+  Shopify schickt jede Einsendung an die „Absender-E-Mail“ des Shops
+  (Einstellungen → Benachrichtigungen). Dort muss shop@docmed.de eingetragen sein.
+  Jede Anfrage enthält das Feld „Formular: Kostencheck-Anfrage“, damit sie im Postfach
+  von anderen Kontaktanfragen unterschieden werden kann.
+
+  Das Kontaktformular kann keine Dateien versenden. Statt eines Uploads gibt es einen
+  E-Mail-Button, über den Kunden ihre Liste an die eingestellte Adresse schicken.
+
+  Alle Farben, Abstände und Schriftgrößen sind im Theme-Editor einstellbar.
+  Schriftarten kommen immer aus dem Theme (Theme-Einstellungen → Typografie).
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign uid = 'kc-anf-' | append: section.id
+  assign anchor = s.anchor_id | strip | handleize
+  if anchor == blank
+    assign anchor = uid
+  endif
+  assign form_id = anchor | append: '-form'
+
+  assign facility_options = s.facility_options | newline_to_br | split: '<br />'
+  assign volume_options = s.volume_options | newline_to_br | split: '<br />'
+
+  assign mail_subject = s.mail_subject | url_escape
+  assign mail_href = 'mailto:' | append: s.list_email | append: '?subject=' | append: mail_subject
+-%}
+
+{%- style -%}
+  #{{ anchor }} {
+    /* Farben */
+    --ka2-bg: {{ s.color_bg }};
+    --ka2-eyebrow: {{ s.color_eyebrow }};
+    --ka2-heading: {{ s.color_heading }};
+    --ka2-text: {{ s.color_text }};
+    --ka2-check: {{ s.color_check }};
+    --ka2-card-bg: {{ s.color_card_bg }};
+    --ka2-label: {{ s.color_label }};
+    --ka2-input-bg: {{ s.color_input_bg }};
+    --ka2-input-text: {{ s.color_input_text }};
+    --ka2-input-border: {{ s.color_input_border }};
+    --ka2-focus: {{ s.color_focus }};
+    --ka2-hint-bg: {{ s.color_hint_bg }};
+    --ka2-hint-border: {{ s.color_hint_border }};
+    --ka2-hint-text: {{ s.color_hint_text }};
+    --ka2-btn-bg: {{ s.color_btn_bg }};
+    --ka2-btn-text: {{ s.color_btn_text }};
+    --ka2-btn-hover: {{ s.color_btn_hover }};
+    --ka2-error: {{ s.color_error }};
+    --ka2-success: {{ s.color_success }};
+
+    /* Schriften: immer die des Themes */
+    --ka2-font-heading: var(--font-heading-family, inherit);
+    --ka2-font-body: var(--font-body-family, inherit);
+    --ka2-heading-weight: var(--font-heading-weight, 700);
+    --ka2-heading-style: var(--font-heading-style, normal);
+
+    /* Mobil (Standard) */
+    --ka2-pt: {{ s.padding_top_mobile }}px;
+    --ka2-pb: {{ s.padding_bottom_mobile }}px;
+    --ka2-px: {{ s.padding_x_mobile }}px;
+    --ka2-gap: {{ s.gap_mobile }}px;
+    --ka2-h2: {{ s.heading_size_mobile }}px;
+    --ka2-card-pad: {{ s.card_padding_mobile }}px;
+
+    /* Allgemein */
+    --ka2-max: {{ s.max_width }}px;
+    --ka2-left-w: {{ s.left_width }}px;
+    --ka2-eyebrow-size: {{ s.eyebrow_size }}px;
+    --ka2-h2-lh: {{ s.heading_line_height | divided_by: 100.0 }};
+    --ka2-text-size: {{ s.text_size }}px;
+    --ka2-check-size: {{ s.check_size }}px;
+    --ka2-label-size: {{ s.label_size }}px;
+    --ka2-input-size: {{ s.input_size }}px;
+    --ka2-hint-size: {{ s.hint_size }}px;
+    --ka2-btn-size: {{ s.button_size }}px;
+    --ka2-card-radius: {{ s.card_radius }}px;
+    --ka2-input-radius: {{ s.input_radius }}px;
+    --ka2-btn-radius: {{ s.button_radius }}px;
+    --ka2-field-gap: {{ s.field_gap }}px;
+  }
+
+  @media screen and (min-width: 990px) {
+    #{{ anchor }} {
+      --ka2-pt: {{ s.padding_top_desktop }}px;
+      --ka2-pb: {{ s.padding_bottom_desktop }}px;
+      --ka2-px: {{ s.padding_x_desktop }}px;
+      --ka2-gap: {{ s.gap_desktop }}px;
+      --ka2-h2: {{ s.heading_size_desktop }}px;
+      --ka2-card-pad: {{ s.card_padding_desktop }}px;
+    }
+  }
+
+  #{{ anchor }}.ka2 { background: var(--ka2-bg); color: var(--ka2-heading); font-family: var(--ka2-font-body); scroll-margin-top: 80px; }
+  #{{ anchor }} *, #{{ anchor }} *::before, #{{ anchor }} *::after { box-sizing: border-box; }
+  #{{ anchor }} .ka2__inner { max-width: var(--ka2-max); margin: 0 auto; box-sizing: content-box; padding: var(--ka2-pt) var(--ka2-px) var(--ka2-pb); display: flex; flex-direction: column; gap: var(--ka2-gap); }
+  #{{ anchor }} .ka2__intro, #{{ anchor }} .ka2__card { min-width: 0; }
+  @media screen and (min-width: 990px) {
+    #{{ anchor }} .ka2__inner { flex-direction: row; align-items: flex-start; }
+    #{{ anchor }} .ka2__intro { flex: 0 0 var(--ka2-left-w); position: sticky; top: 100px; }
+    #{{ anchor }} .ka2__card { flex: 1 1 0; }
+  }
+
+  #{{ anchor }} .ka2__eyebrow { margin: 0 0 10px; color: var(--ka2-eyebrow); font-size: var(--ka2-eyebrow-size); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  #{{ anchor }} .ka2__heading { margin: 0 0 18px; color: var(--ka2-heading); font-family: var(--ka2-font-heading); font-weight: var(--ka2-heading-weight); font-style: var(--ka2-heading-style); font-size: var(--ka2-h2); line-height: var(--ka2-h2-lh); overflow-wrap: break-word; hyphens: manual; }
+  #{{ anchor }} .ka2__text { margin: 0 0 24px; color: var(--ka2-text); font-size: var(--ka2-text-size); line-height: 1.55; }
+  #{{ anchor }} .ka2__text p { margin: 0 0 .6em; }
+  #{{ anchor }} .ka2__text p:last-child { margin-bottom: 0; }
+  #{{ anchor }} .ka2__checks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: var(--ka2-check-size); font-weight: 600; color: var(--ka2-heading); }
+  #{{ anchor }} .ka2__checks li { display: flex; gap: 10px; align-items: flex-start; line-height: 1.4; }
+  #{{ anchor }} .ka2__checks svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--ka2-check); }
+
+  #{{ anchor }} .ka2__card { background: var(--ka2-card-bg); border-radius: var(--ka2-card-radius); padding: var(--ka2-card-pad); color: var(--ka2-label); }
+  #{{ anchor }} .ka2__fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ka2-field-gap); }
+  @media screen and (min-width: 600px) { #{{ anchor }} .ka2__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media screen and (min-width: 1200px) { #{{ anchor }} .ka2__fields { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  #{{ anchor }} .ka2__full { grid-column: 1 / -1; }
+
+  #{{ anchor }} .ka2__field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  #{{ anchor }} .ka2__label { font-size: var(--ka2-label-size); font-weight: 600; color: var(--ka2-label); }
+  #{{ anchor }} .ka2__req { color: var(--ka2-error); }
+  #{{ anchor }} .ka2__input {
+    width: 100%; min-height: 46px; margin: 0; padding: 12px 14px;
+    background: var(--ka2-input-bg); color: var(--ka2-input-text);
+    border: 1px solid var(--ka2-input-border); border-radius: var(--ka2-input-radius);
+    font-family: var(--ka2-font-body); font-size: var(--ka2-input-size); line-height: 1.4;
+    box-shadow: none; outline: none; -webkit-appearance: none; appearance: none;
+  }
+  #{{ anchor }} select.ka2__input {
+    padding-right: 40px; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%2346596B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center;
+  }
+  #{{ anchor }} textarea.ka2__input { min-height: 120px; resize: vertical; }
+  #{{ anchor }} .ka2__input:focus { border-color: var(--ka2-focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ka2-focus) 25%, transparent); }
+  #{{ anchor }} .ka2__input::placeholder { color: var(--ka2-input-text); opacity: .5; }
+
+  #{{ anchor }} .ka2__hint {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
+    padding: 18px 20px; background: var(--ka2-hint-bg); border: 2px dashed var(--ka2-hint-border); border-radius: calc(var(--ka2-input-radius) + 4px);
+    color: var(--ka2-hint-text); font-size: var(--ka2-hint-size); line-height: 1.5;
+  }
+  #{{ anchor }} .ka2__hint-text { display: flex; gap: 12px; align-items: flex-start; flex: 1 1 280px; min-width: 0; }
+  #{{ anchor }} .ka2__hint-text svg { flex: none; width: 24px; height: 24px; color: var(--ka2-focus); margin-top: 1px; }
+  #{{ anchor }} .ka2__hint-text strong { display: block; color: var(--ka2-label); }
+  #{{ anchor }} .ka2__hint a.ka2__mail { overflow-wrap: anywhere; }
+
+  #{{ anchor }} .ka2__consent { display: flex; gap: 12px; align-items: flex-start; font-size: var(--ka2-hint-size); line-height: 1.5; color: var(--ka2-hint-text); cursor: pointer; }
+  #{{ anchor }} .ka2__consent input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--ka2-btn-bg); cursor: pointer; }
+  #{{ anchor }} .ka2__consent a, #{{ anchor }} .ka2__hint a, #{{ anchor }} .ka2__success a:not(.ka2__btn) { color: var(--ka2-label); text-decoration: underline; text-decoration-color: var(--ka2-focus); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+  #{{ anchor }} .ka2__btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 50px;
+    padding: 16px 24px; border: 0; border-radius: var(--ka2-btn-radius);
+    background: var(--ka2-btn-bg); color: var(--ka2-btn-text);
+    font-family: var(--ka2-font-body); font-size: var(--ka2-btn-size); font-weight: 700; line-height: 1.2;
+    text-decoration: none; text-align: center; cursor: pointer; transition: background-color .15s ease;
+  }
+  #{{ anchor }} .ka2__btn:hover { background: var(--ka2-btn-hover); }
+  #{{ anchor }} .ka2__btn:focus-visible { outline: 2px solid var(--ka2-focus); outline-offset: 3px; }
+  #{{ anchor }} .ka2__btn--ghost { width: auto; min-height: 44px; padding: 11px 18px; background: transparent; color: var(--ka2-label); border: 1px solid var(--ka2-hint-border); font-size: calc(var(--ka2-btn-size) - 1px); }
+  #{{ anchor }} .ka2__btn--ghost:hover { background: var(--ka2-card-bg); }
+
+  #{{ anchor }} .ka2__errors { margin: 0 0 var(--ka2-field-gap); padding: 14px 16px; border-radius: var(--ka2-input-radius); background: color-mix(in srgb, var(--ka2-error) 10%, transparent); color: var(--ka2-error); font-size: var(--ka2-hint-size); }
+  #{{ anchor }} .ka2__errors ul { margin: 4px 0 0; padding-left: 1.2em; }
+  #{{ anchor }} .ka2__success { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; color: var(--ka2-label); }
+  #{{ anchor }} .ka2__success-icon { width: 52px; height: 52px; border-radius: 50%; background: color-mix(in srgb, var(--ka2-success) 18%, transparent); color: var(--ka2-success); display: flex; align-items: center; justify-content: center; }
+  #{{ anchor }} .ka2__success-icon svg { width: 26px; height: 26px; }
+  #{{ anchor }} .ka2__success-title { margin: 0; font-family: var(--ka2-font-heading); font-weight: var(--ka2-heading-weight); font-size: calc(var(--ka2-h2) * .7); line-height: 1.2; color: var(--ka2-label); }
+  #{{ anchor }} .ka2__success-text { margin: 0; font-size: var(--ka2-input-size); line-height: 1.6; color: var(--ka2-hint-text); }
+  #{{ anchor }} .ka2__success .ka2__btn { width: auto; }
+  #{{ anchor }} .ka2__sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+{%- endstyle -%}
+
+<section id="{{ anchor }}" class="ka2" aria-labelledby="{{ uid }}-heading">
+  <div class="ka2__inner">
+    <div class="ka2__intro">
+      {%- if s.eyebrow != blank -%}
+        <p class="ka2__eyebrow">{{ s.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 id="{{ uid }}-heading" class="ka2__heading">{{ s.heading }}</h2>
+      {%- assign text_check = s.text | strip_html | strip -%}
+      {%- if text_check != blank -%}
+        <div class="ka2__text">{{ s.text }}</div>
+      {%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        <ul class="ka2__checks">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-10"/></svg>
+              <span>{{ block.settings.text | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="ka2__card">
+      {%- form 'contact', id: form_id, class: 'ka2__form' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="ka2__success" role="status">
+            <span class="ka2__success-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12l5 5 9-10"/></svg></span>
+            <p class="ka2__success-title">{{ s.success_heading | escape }}</p>
+            <div class="ka2__success-text">{{ s.success_text }}</div>
+            {%- if s.show_mail_hint and s.list_email != blank -%}
+              <a class="ka2__btn" href="{{ mail_href }}">{{ s.success_button | escape }}</a>
+            {%- endif -%}
+          </div>
+        {%- else -%}
+          {%- if form.errors -%}
+            <div class="ka2__errors" role="alert">
+              <strong>{{ s.error_heading | escape }}</strong>
+              {{ form.errors | default_errors }}
+            </div>
+          {%- endif -%}
+
+          <input type="hidden" name="contact[Formular]" value="{{ s.form_label | escape }}">
+
+          <div class="ka2__fields">
+            <div class="ka2__field">
+              <label class="ka2__label" for="{{ uid }}-org">{{ s.label_org | escape }} <span class="ka2__req" aria-hidden="true">*</span></label>
+              <input class="ka2__input" type="text" id="{{ uid }}-org" name="contact[Praxis oder Labor]" autocomplete="organization" placeholder="{{ s.placeholder_org | escape }}" required>
+            </div>
+            <div class="ka2__field">
+              <label class="ka2__label" for="{{ uid }}-name">{{ s.label_name | escape }} <span class="ka2__req" aria-hidden="true">*</span></label>
+              <input class="ka2__input" type="text" id="{{ uid }}-name" name="contact[Ansprechpartner]" autocomplete="name" required>
+            </div>
+            <div class="ka2__field">
+              <label class="ka2__label" for="{{ uid }}-email">{{ s.label_email | escape }} <span class="ka2__req" aria-hidden="true">*</span></label>
+              <input class="ka2__input" type="email" id="{{ uid }}-email" name="contact[email]" autocomplete="email" spellcheck="false" autocapitalize="off" value="{{ form.email | escape }}" required{% if form.errors contains 'email' %} aria-invalid="true"{% endif %}>
+            </div>
+            <div class="ka2__field">
+              <label class="ka2__label" for="{{ uid }}-phone">{{ s.label_phone | escape }}{% if s.phone_required %} <span class="ka2__req" aria-hidden="true">*</span>{% endif %}</label>
+              <input class="ka2__input" type="tel" id="{{ uid }}-phone" name="contact[Telefon]" autocomplete="tel"{% if s.phone_required %} required{% endif %}>
+            </div>
+            <div class="ka2__field">
+              <label class="ka2__label" for="{{ uid }}-type">{{ s.label_facility | escape }} <span class="ka2__req" aria-hidden="true">*</span></label>
+              <select class="ka2__input" id="{{ uid }}-type" name="contact[Art der Einrichtung]" required>
+                <option value="">{{ s.select_placeholder | escape }}</option>
+                {%- for opt in facility_options -%}
+                  {%- assign o = opt | strip -%}
+                  {%- if o != blank -%}<option value="{{ o | escape }}">{{ o | escape }}</option>{%- endif -%}
+                {%- endfor -%}
+              </select>
+            </div>
+            {%- if s.show_volume -%}
+              <div class="ka2__field">
+                <label class="ka2__label" for="{{ uid }}-volume">{{ s.label_volume | escape }}</label>
+                <select class="ka2__input" id="{{ uid }}-volume" name="contact[Bestellvolumen pro Monat]">
+                  <option value="">{{ s.select_placeholder | escape }}</option>
+                  {%- for opt in volume_options -%}
+                    {%- assign o = opt | strip -%}
+                    {%- if o != blank -%}<option value="{{ o | escape }}">{{ o | escape }}</option>{%- endif -%}
+                  {%- endfor -%}
+                </select>
+              </div>
+            {%- endif -%}
+            <div class="ka2__field ka2__full">
+              <label class="ka2__label" for="{{ uid }}-msg">{{ s.label_message | escape }} <span class="ka2__req" aria-hidden="true">*</span></label>
+              <textarea class="ka2__input" id="{{ uid }}-msg" name="contact[body]" rows="4" placeholder="{{ s.placeholder_message | escape }}" required>{{ form.body }}</textarea>
+            </div>
+
+            {%- if s.show_mail_hint and s.list_email != blank -%}
+              <div class="ka2__hint ka2__full">
+                <div class="ka2__hint-text">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg>
+                  <span>
+                    <strong>{{ s.hint_heading | escape }}</strong>
+                    {{ s.hint_text | escape }} <a class="ka2__mail" href="{{ mail_href }}">{{ s.list_email | escape }}</a>
+                  </span>
+                </div>
+                <a class="ka2__btn ka2__btn--ghost" href="{{ mail_href }}">{{ s.hint_button | escape }}</a>
+              </div>
+            {%- endif -%}
+
+            <label class="ka2__consent ka2__full" for="{{ uid }}-consent">
+              <input type="checkbox" id="{{ uid }}-consent" name="contact[Datenschutz]" value="akzeptiert" required>
+              <span>{{ s.consent_text_before | escape }} <a href="{{ s.privacy_url | default: '/policies/privacy-policy' }}" target="_blank" rel="noopener">{{ s.consent_link_text | escape }}<span class="ka2__sr"> (öffnet in neuem Tab)</span></a> {{ s.consent_text_after | escape }}</span>
+            </label>
+
+            <button type="submit" class="ka2__btn ka2__full">{{ s.button_label | escape }}</button>
+          </div>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% # theme-check-disable ExcessiveSettingsCount %}
+{% schema %}
+{
+  "name": "Kostencheck Anfrage",
+  "tag": "div",
+  "class": "section-kostencheck-anfrage",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "paragraph", "content": "Anfragen gehen an die Absender-E-Mail des Shops (Einstellungen → Benachrichtigungen). Dort muss shop@docmed.de eingetragen sein." },
+    { "type": "header", "content": "Inhalt links" },
+    { "type": "text", "id": "anchor_id", "label": "Anker-ID", "default": "anfrage", "info": "Für Sprunglinks, z. B. #anfrage. Nur Kleinbuchstaben und Bindestriche." },
+    { "type": "text", "id": "eyebrow", "label": "Dachzeile", "default": "Anfrage" },
+    { "type": "inline_richtext", "id": "heading", "label": "Überschrift", "default": "Jetzt Kostencheck anfragen" },
+    { "type": "richtext", "id": "text", "label": "Text (optional)", "default": "<p>Beschreiben Sie kurz Ihre Praxis oder Ihr Labor. Ihre Bestellliste schicken Sie uns einfach per E-Mail – als Excel, CSV, PDF oder Foto der letzten Rechnung.</p>" },
+    { "type": "paragraph", "content": "Die Vorteile mit Haken fügst du links als Blöcke „Vorteil“ hinzu." },
+
+    { "type": "header", "content": "Formular" },
+    { "type": "text", "id": "form_label", "label": "Kennung in der E-Mail", "default": "Kostencheck-Anfrage", "info": "Steht als „Formular: …“ in jeder Anfrage – praktisch für Filterregeln im Postfach." },
+    { "type": "text", "id": "label_org", "label": "Feld: Praxis / Labor", "default": "Name der Praxis / des Labors" },
+    { "type": "text", "id": "placeholder_org", "label": "Platzhalter: Praxis / Labor", "default": "z. B. Hausarztpraxis Dr. Muster" },
+    { "type": "text", "id": "label_name", "label": "Feld: Ansprechpartner", "default": "Ansprechpartner" },
+    { "type": "text", "id": "label_email", "label": "Feld: E-Mail", "default": "E-Mail" },
+    { "type": "text", "id": "label_phone", "label": "Feld: Telefon", "default": "Telefon" },
+    { "type": "checkbox", "id": "phone_required", "label": "Telefon ist Pflichtfeld", "default": true },
+    { "type": "text", "id": "label_facility", "label": "Feld: Art der Einrichtung", "default": "Art der Einrichtung" },
+    { "type": "textarea", "id": "facility_options", "label": "Auswahl: Art der Einrichtung", "default": "Allgemeinarztpraxis\nFacharztpraxis\nMVZ / Gemeinschaftspraxis\nMedizinisches Labor\nPraxislabor\nAndere", "info": "Eine Option pro Zeile." },
+    { "type": "checkbox", "id": "show_volume", "label": "Feld „Bestellvolumen“ anzeigen", "default": true },
+    { "type": "text", "id": "label_volume", "label": "Feld: Bestellvolumen", "default": "Bestellvolumen / Monat" },
+    { "type": "textarea", "id": "volume_options", "label": "Auswahl: Bestellvolumen", "default": "bis 500 €\n500 – 2.000 €\nüber 2.000 €", "info": "Eine Option pro Zeile." },
+    { "type": "text", "id": "select_placeholder", "label": "Text für leere Auswahl", "default": "Bitte wählen" },
+    { "type": "text", "id": "label_message", "label": "Feld: Nachricht", "default": "Nachricht" },
+    { "type": "text", "id": "placeholder_message", "label": "Platzhalter: Nachricht", "default": "Was bestellen Sie regelmäßig? Bei welchem Lieferanten?" },
+    { "type": "text", "id": "consent_text_before", "label": "Datenschutz: Text vor dem Link", "default": "Ich habe die" },
+    { "type": "text", "id": "consent_link_text", "label": "Datenschutz: Linktext", "default": "Datenschutzerklärung" },
+    { "type": "text", "id": "consent_text_after", "label": "Datenschutz: Text nach dem Link", "default": "gelesen. Meine Daten werden nur zur Bearbeitung der Anfrage genutzt und nicht an Dritte weitergegeben." },
+    { "type": "url", "id": "privacy_url", "label": "Link zur Datenschutzerklärung", "info": "Leer = /policies/privacy-policy" },
+    { "type": "text", "id": "button_label", "label": "Button-Text", "default": "Kostencheck kostenlos anfragen" },
+    { "type": "text", "id": "error_heading", "label": "Fehlermeldung: Überschrift", "default": "Bitte prüfen Sie Ihre Angaben:" },
+
+    { "type": "header", "content": "Bestellliste per E-Mail" },
+    { "type": "checkbox", "id": "show_mail_hint", "label": "Hinweis „Liste per E-Mail senden“ anzeigen", "default": true },
+    { "type": "text", "id": "list_email", "label": "E-Mail-Adresse für Listen", "default": "shop@docmed.de" },
+    { "type": "text", "id": "mail_subject", "label": "Betreff der E-Mail", "default": "Kostencheck – Bestellliste" },
+    { "type": "text", "id": "hint_heading", "label": "Hinweis: Überschrift", "default": "Bestellliste als Datei?" },
+    { "type": "text", "id": "hint_text", "label": "Hinweis: Text", "default": "Schicken Sie Excel, CSV, PDF oder ein Foto einfach an" },
+    { "type": "text", "id": "hint_button", "label": "Hinweis: Button", "default": "Liste per E-Mail senden" },
+
+    { "type": "header", "content": "Nach dem Absenden" },
+    { "type": "text", "id": "success_heading", "label": "Überschrift", "default": "Vielen Dank – Ihre Anfrage ist eingegangen." },
+    { "type": "richtext", "id": "success_text", "label": "Text", "default": "<p>Wir melden uns in der Regel innerhalb von [24 Stunden]. Falls noch nicht geschehen, schicken Sie uns jetzt Ihre Bestellliste per E-Mail.</p>" },
+    { "type": "text", "id": "success_button", "label": "Button", "default": "Bestellliste per E-Mail senden" },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "max_width", "label": "Maximale Breite", "min": 960, "max": 1600, "step": 20, "unit": "px", "default": 1240 },
+    { "type": "range", "id": "left_width", "label": "Breite linke Spalte (Desktop)", "min": 240, "max": 520, "step": 10, "unit": "px", "default": 340 },
+    { "type": "range", "id": "gap_desktop", "label": "Abstand zwischen Spalten (Desktop)", "min": 24, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "gap_mobile", "label": "Abstand Text ↔ Formular (Mobil)", "min": 16, "max": 64, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_top_desktop", "label": "Abstand oben (Desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 88 },
+    { "type": "range", "id": "padding_bottom_desktop", "label": "Abstand unten (Desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 88 },
+    { "type": "range", "id": "padding_x_desktop", "label": "Seitenrand (Desktop)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Abstand oben (Mobil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Abstand unten (Mobil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_x_mobile", "label": "Seitenrand (Mobil)", "min": 8, "max": 40, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "card_padding_desktop", "label": "Formular-Box: Innenabstand (Desktop)", "min": 16, "max": 64, "step": 2, "unit": "px", "default": 36 },
+    { "type": "range", "id": "card_padding_mobile", "label": "Formular-Box: Innenabstand (Mobil)", "min": 12, "max": 40, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "card_radius", "label": "Formular-Box: Eckenradius", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 20 },
+    { "type": "range", "id": "field_gap", "label": "Abstand zwischen Feldern", "min": 8, "max": 32, "step": 2, "unit": "px", "default": 18 },
+    { "type": "range", "id": "input_radius", "label": "Eckenradius Felder", "min": 0, "max": 20, "step": 1, "unit": "px", "default": 8 },
+    { "type": "range", "id": "button_radius", "label": "Eckenradius Buttons", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 10 },
+
+    { "type": "header", "content": "Schriftgrößen" },
+    { "type": "range", "id": "eyebrow_size", "label": "Dachzeile", "min": 10, "max": 20, "step": 1, "unit": "px", "default": 14 },
+    { "type": "range", "id": "heading_size_desktop", "label": "Überschrift (Desktop)", "min": 22, "max": 64, "step": 1, "unit": "px", "default": 40 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Überschrift (Mobil)", "min": 20, "max": 44, "step": 1, "unit": "px", "default": 28 },
+    { "type": "range", "id": "heading_line_height", "label": "Zeilenhöhe Überschrift", "min": 100, "max": 140, "step": 2, "unit": "%", "default": 112 },
+    { "type": "range", "id": "text_size", "label": "Text links", "min": 13, "max": 22, "step": 1, "unit": "px", "default": 17 },
+    { "type": "range", "id": "check_size", "label": "Vorteile", "min": 12, "max": 20, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "label_size", "label": "Feldbeschriftungen", "min": 11, "max": 18, "step": 1, "unit": "px", "default": 14 },
+    { "type": "range", "id": "input_size", "label": "Eingabefelder", "min": 14, "max": 20, "step": 1, "unit": "px", "default": 16, "info": "Mindestens 16 px verhindert das automatische Zoomen auf dem iPhone." },
+    { "type": "range", "id": "hint_size", "label": "Hinweise & Datenschutz", "min": 11, "max": 18, "step": 1, "unit": "px", "default": 14 },
+    { "type": "range", "id": "button_size", "label": "Buttons", "min": 13, "max": 22, "step": 1, "unit": "px", "default": 17 },
+
+    { "type": "header", "content": "Farben: Bereich links" },
+    { "type": "color", "id": "color_bg", "label": "Hintergrund", "default": "#1D2E40" },
+    { "type": "color", "id": "color_eyebrow", "label": "Dachzeile", "default": "#7FC7CF" },
+    { "type": "color", "id": "color_heading", "label": "Überschrift & Vorteile", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_text", "label": "Text", "default": "#C6D6DE" },
+    { "type": "color", "id": "color_check", "label": "Haken", "default": "#7FC7CF" },
+
+    { "type": "header", "content": "Farben: Formular" },
+    { "type": "color", "id": "color_card_bg", "label": "Formular-Box", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_label", "label": "Beschriftungen", "default": "#1D2E40" },
+    { "type": "color", "id": "color_input_bg", "label": "Felder: Hintergrund", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_input_text", "label": "Felder: Text", "default": "#1D2E40" },
+    { "type": "color", "id": "color_input_border", "label": "Felder: Rahmen", "default": "#B9C9D2" },
+    { "type": "color", "id": "color_focus", "label": "Felder: Fokus & Akzent", "default": "#3B7F87" },
+    { "type": "color", "id": "color_hint_bg", "label": "Hinweisbox: Hintergrund", "default": "#F4F7F8" },
+    { "type": "color", "id": "color_hint_border", "label": "Hinweisbox: Rahmen", "default": "#9FB7C3" },
+    { "type": "color", "id": "color_hint_text", "label": "Hinweise & Datenschutz: Text", "default": "#46596B" },
+    { "type": "color", "id": "color_btn_bg", "label": "Button: Hintergrund", "default": "#1D2E40" },
+    { "type": "color", "id": "color_btn_text", "label": "Button: Text", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_btn_hover", "label": "Button: Hover", "default": "#2B4157" },
+    { "type": "color", "id": "color_error", "label": "Fehler & Pflichtfeld-Stern", "default": "#B42318" },
+    { "type": "color", "id": "color_success", "label": "Erfolgsmeldung: Icon", "default": "#2E7D5B" }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Vorteil",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Unverbindliches Angebot" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kostencheck Anfrage",
+      "blocks": [
+        { "type": "benefit", "settings": { "text": "Antwort innerhalb von [24 Stunden]" } },
+        { "type": "benefit", "settings": { "text": "Unverbindliches Angebot" } },
+        { "type": "benefit", "settings": { "text": "Persönlicher Ansprechpartner" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
+{% # theme-check-enable ExcessiveSettingsCount %}
