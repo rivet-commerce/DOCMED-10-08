@@ -1,0 +1,523 @@
+{%- comment -%}
+  DocMed – Angebot anfordern (Variante A: Positionsliste)
+  Datei: sections/angebot-anfordern.liquid
+
+  Versand: Shopify-Kontaktformular ({% form 'contact' %}).
+  Shopify schickt jede Einsendung an die „Absender-E-Mail“ des Shops
+  (Einstellungen → Benachrichtigungen) – dort muss shop@docmed.de stehen.
+  Jede Anfrage enthält „Formular: Angebotsanfrage“ zum Filtern im Postfach.
+
+  Positionen: Kunden fügen Zeilen per „+ Weitere Position“ hinzu (JavaScript).
+  Ohne JavaScript werden die eingestellten Start-Zeilen angezeigt.
+
+  Alternative: Wird links ein App-Block (z. B. Shopify Forms) hinzugefügt,
+  erscheint er anstelle des eigenen Formulars – das Design drumherum bleibt.
+
+  Schriftarten kommen immer aus dem Theme (Theme-Einstellungen → Typografie).
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign uid = 'kc-ang-' | append: section.id
+  assign anchor = s.anchor_id | strip | handleize
+  if anchor == blank
+    assign anchor = uid
+  endif
+  assign form_id = anchor | append: '-form'
+
+  assign has_app_block = false
+  for block in section.blocks
+    if block.type == '@app'
+      assign has_app_block = true
+    endif
+  endfor
+
+  assign reason_lines = s.reason_options | newline_to_br | split: '<br />'
+  assign phone_href = s.contact_phone | remove: ' ' | remove: '-' | remove: '/' | remove: '(' | remove: ')'
+-%}
+
+{%- style -%}
+  #{{ anchor }} {
+    --ang-bg: {{ s.color_bg }};
+    --ang-hero-bg: {{ s.color_hero_bg }};
+    --ang-hero-text: {{ s.color_hero_text }};
+    --ang-hero-muted: {{ s.color_hero_muted }};
+    --ang-card-bg: {{ s.color_card_bg }};
+    --ang-text: {{ s.color_text }};
+    --ang-muted: {{ s.color_muted }};
+    --ang-border: {{ s.color_border }};
+    --ang-accent: {{ s.color_accent }};
+    --ang-accent-soft: {{ s.color_accent | color_modify: 'alpha', 0.18 }};
+    --ang-btn-bg: {{ s.color_btn_bg }};
+    --ang-btn-text: {{ s.color_btn_text }};
+    --ang-btn-hover: {{ s.color_btn_hover }};
+    --ang-contact-bg: {{ s.color_contact_bg }};
+    --ang-contact-text: {{ s.color_contact_text }};
+    --ang-error: {{ s.color_error }};
+
+    --ang-font-heading: var(--font-heading-family, inherit);
+    --ang-font-body: var(--font-body-family, inherit);
+    --ang-heading-weight: var(--font-heading-weight, 400);
+    --ang-heading-style: var(--font-heading-style, normal);
+
+    --ang-max: {{ s.max_width }}px;
+    --ang-h1: {{ s.heading_size_mobile }}px;
+    --ang-intro: {{ s.intro_size_mobile }}px;
+    --ang-step: {{ s.step_heading_size }}px;
+    --ang-label: {{ s.label_size }}px;
+    --ang-input: {{ s.input_size }}px;
+    --ang-small: {{ s.small_size }}px;
+    --ang-btn-size: {{ s.button_size }}px;
+    --ang-hero-pt: {{ s.hero_padding_top_mobile }}px;
+    --ang-hero-pb: {{ s.hero_padding_bottom_mobile }}px;
+    --ang-overlap: {{ s.overlap_mobile }}px;
+    --ang-px: {{ s.padding_x_mobile }}px;
+    --ang-pb: {{ s.padding_bottom_mobile }}px;
+    --ang-card-pad: {{ s.card_padding_mobile }}px;
+    --ang-gap: {{ s.column_gap }}px;
+    --ang-aside-w: {{ s.aside_width }}px;
+    --ang-radius: {{ s.card_radius }}px;
+    --ang-input-radius: {{ s.input_radius }}px;
+    --ang-btn-radius: {{ s.button_radius }}px;
+  }
+  @media screen and (min-width: 990px) {
+    #{{ anchor }} {
+      --ang-h1: {{ s.heading_size_desktop }}px;
+      --ang-intro: {{ s.intro_size_desktop }}px;
+      --ang-hero-pt: {{ s.hero_padding_top_desktop }}px;
+      --ang-hero-pb: {{ s.hero_padding_bottom_desktop }}px;
+      --ang-overlap: {{ s.overlap_desktop }}px;
+      --ang-px: {{ s.padding_x_desktop }}px;
+      --ang-pb: {{ s.padding_bottom_desktop }}px;
+      --ang-card-pad: {{ s.card_padding_desktop }}px;
+    }
+  }
+
+  #{{ anchor }}.ang { background: var(--ang-bg); color: var(--ang-text); font-family: var(--ang-font-body); scroll-margin-top: 80px; }
+  #{{ anchor }} *, #{{ anchor }} *::before, #{{ anchor }} *::after { box-sizing: border-box; }
+
+  #{{ anchor }} .ang__hero { background: var(--ang-hero-bg); color: var(--ang-hero-text); }
+  #{{ anchor }} .ang__hero-inner { max-width: var(--ang-max); margin: 0 auto; box-sizing: content-box; padding: var(--ang-hero-pt) var(--ang-px) calc(var(--ang-hero-pb) + var(--ang-overlap)); }
+  #{{ anchor }} .ang__crumbs { margin: 0 0 12px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 8px; font-size: var(--ang-small); color: var(--ang-hero-muted); }
+  #{{ anchor }} .ang__crumbs li + li::before { content: "/"; margin-right: 8px; }
+  #{{ anchor }} .ang__crumbs a { color: inherit; text-decoration: none; }
+  #{{ anchor }} .ang__h1, #{{ anchor }} .ang__h1 * { margin: 0 0 14px; color: var(--ang-hero-text); font-family: var(--ang-font-heading); font-weight: var(--ang-heading-weight); font-style: var(--ang-heading-style); font-size: var(--ang-h1); line-height: 1.12; hyphens: manual; overflow-wrap: break-word; }
+  #{{ anchor }} .ang__intro, #{{ anchor }} .ang__intro p { margin: 0; max-width: 660px; color: var(--ang-hero-muted); font-size: var(--ang-intro); line-height: 1.55; }
+
+  #{{ anchor }} .ang__body { max-width: var(--ang-max); margin: calc(var(--ang-overlap) * -1) auto 0; box-sizing: content-box; padding: 0 var(--ang-px) var(--ang-pb); display: flex; flex-direction: column; gap: var(--ang-gap); }
+  @media screen and (min-width: 990px) {
+    #{{ anchor }} .ang__body { flex-direction: row; align-items: flex-start; }
+    #{{ anchor }} .ang__main { flex: 1 1 0; min-width: 0; }
+    #{{ anchor }} .ang__aside { flex: 0 0 var(--ang-aside-w); position: sticky; top: 100px; }
+  }
+
+  #{{ anchor }} .ang__card { background: var(--ang-card-bg); border-radius: var(--ang-radius); padding: var(--ang-card-pad); box-shadow: 0 1px 2px rgba(29,46,64,.06), 0 16px 40px rgba(29,46,64,.08); }
+  #{{ anchor }} .ang__step-title { margin: 0 0 4px; font-family: var(--ang-font-heading); font-weight: var(--ang-heading-weight); font-size: var(--ang-step); line-height: 1.25; color: var(--ang-text); }
+  #{{ anchor }} .ang__step-hint { margin: 0 0 16px; font-size: var(--ang-small); line-height: 1.5; color: var(--ang-muted); }
+  #{{ anchor }} .ang__divider { height: 1px; background: var(--ang-border); margin: 28px 0; border: 0; }
+
+  #{{ anchor }} .ang__rows-head, #{{ anchor }} .ang__row { display: grid; grid-template-columns: minmax(0, 1fr) 96px 44px; gap: 10px; align-items: center; }
+  @media screen and (min-width: 750px) { #{{ anchor }} .ang__rows-head, #{{ anchor }} .ang__row { grid-template-columns: minmax(0, 1fr) 130px 44px; } }
+  #{{ anchor }} .ang__rows-head { font-size: var(--ang-label); font-weight: 700; color: var(--ang-muted); margin-bottom: 8px; }
+  #{{ anchor }} .ang__rows { display: flex; flex-direction: column; gap: 10px; }
+  #{{ anchor }} .ang__remove { width: 44px; height: 44px; border: 0; border-radius: var(--ang-input-radius); background: var(--ang-bg); color: var(--ang-muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  #{{ anchor }} .ang__remove:hover { color: var(--ang-error); }
+  #{{ anchor }} .ang__remove[hidden] { display: inline-flex; visibility: hidden; }
+  #{{ anchor }} .ang__add { margin-top: 12px; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; border: 1px dashed var(--ang-accent); border-radius: var(--ang-input-radius); background: var(--ang-accent-soft); color: var(--ang-text); font-family: var(--ang-font-body); font-weight: 700; font-size: var(--ang-input); cursor: pointer; }
+  #{{ anchor }} .ang__add[hidden] { display: none; }
+  #{{ anchor }} .ang__note { margin: 10px 0 0; font-size: var(--ang-small); line-height: 1.5; color: var(--ang-muted); }
+  #{{ anchor }} .ang__note a, #{{ anchor }} .ang__consent a { color: var(--ang-text); font-weight: 700; text-decoration: underline; text-decoration-color: var(--ang-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+  #{{ anchor }} .ang__input {
+    width: 100%; min-width: 0; min-height: 48px; margin: 0; padding: 12px 14px;
+    border: 1px solid var(--ang-border); border-radius: var(--ang-input-radius);
+    background: #FFFFFF; color: var(--ang-text); font-family: var(--ang-font-body); font-size: var(--ang-input); line-height: 1.4;
+    box-shadow: none; outline: none; -webkit-appearance: none; appearance: none;
+  }
+  #{{ anchor }} textarea.ang__input { min-height: 96px; resize: vertical; }
+  #{{ anchor }} .ang__input:focus { border-color: var(--ang-accent); box-shadow: 0 0 0 3px var(--ang-accent-soft); }
+  #{{ anchor }} .ang__input::placeholder { color: var(--ang-muted); opacity: .7; }
+
+  #{{ anchor }} .ang__reasons { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; border: 0; margin: 0; padding: 0; }
+  #{{ anchor }} .ang__reason { position: relative; display: block; min-height: 64px; padding: 12px 14px; border: 1px solid var(--ang-border); border-radius: calc(var(--ang-input-radius) + 2px); background: #FFFFFF; cursor: pointer; }
+  #{{ anchor }} .ang__reason input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  #{{ anchor }} .ang__reason-title { display: block; font-weight: 700; font-size: var(--ang-input); color: var(--ang-text); }
+  #{{ anchor }} .ang__reason-hint { display: block; margin-top: 2px; font-size: var(--ang-small); color: var(--ang-muted); }
+  #{{ anchor }} .ang__reason:has(input:checked) { border: 2px solid var(--ang-text); padding: 11px 13px; background: var(--ang-accent-soft); }
+  #{{ anchor }} .ang__reason:has(input:focus-visible) { outline: 2px solid var(--ang-accent); outline-offset: 2px; }
+
+  #{{ anchor }} .ang__fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  @media screen and (min-width: 600px) { #{{ anchor }} .ang__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  #{{ anchor }} .ang__full { grid-column: 1 / -1; }
+  #{{ anchor }} .ang__field { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: var(--ang-label); font-weight: 700; color: var(--ang-text); }
+  #{{ anchor }} .ang__req { color: var(--ang-error); }
+
+  #{{ anchor }} .ang__consent { display: flex; gap: 12px; align-items: flex-start; margin-top: 18px; font-size: var(--ang-small); line-height: 1.5; color: var(--ang-muted); cursor: pointer; }
+  #{{ anchor }} .ang__consent input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--ang-btn-bg); }
+
+  #{{ anchor }} .ang__btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; margin-top: 24px; padding: 14px 24px; border: 0; border-radius: var(--ang-btn-radius); background: var(--ang-btn-bg); color: var(--ang-btn-text); font-family: var(--ang-font-body); font-size: var(--ang-btn-size); font-weight: 800; text-decoration: none; cursor: pointer; transition: background-color .15s ease; }
+  #{{ anchor }} .ang__btn:hover { background: var(--ang-btn-hover); }
+  #{{ anchor }} .ang__btn:focus-visible { outline: 2px solid var(--ang-accent); outline-offset: 3px; }
+
+  #{{ anchor }} .ang__errors { margin: 0 0 20px; padding: 14px 16px; border-radius: var(--ang-input-radius); background: color-mix(in srgb, var(--ang-error) 10%, transparent); color: var(--ang-error); font-size: var(--ang-small); }
+  #{{ anchor }} .ang__success { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  #{{ anchor }} .ang__success-icon { width: 52px; height: 52px; border-radius: 50%; background: var(--ang-accent-soft); color: var(--ang-text); display: flex; align-items: center; justify-content: center; }
+  #{{ anchor }} .ang__success-text, #{{ anchor }} .ang__success-text p { margin: 0; font-size: var(--ang-input); line-height: 1.6; color: var(--ang-muted); }
+
+  #{{ anchor }} .ang__aside { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  #{{ anchor }} .ang__box { background: var(--ang-card-bg); border-radius: var(--ang-radius); padding: 28px; box-shadow: 0 1px 2px rgba(29,46,64,.06); }
+  #{{ anchor }} .ang__box-title { margin: 0 0 16px; font-family: var(--ang-font-heading); font-weight: var(--ang-heading-weight); font-size: calc(var(--ang-step) - 2px); color: var(--ang-text); }
+  #{{ anchor }} .ang__benefits { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: var(--ang-input); line-height: 1.45; color: var(--ang-text); }
+  #{{ anchor }} .ang__benefits li { display: flex; gap: 12px; }
+  #{{ anchor }} .ang__benefits p { margin: 0; color: var(--ang-text); }
+  #{{ anchor }} .ang__check { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--ang-accent-soft); display: inline-flex; align-items: center; justify-content: center; color: var(--ang-text); }
+  #{{ anchor }} .ang__contact { background: var(--ang-contact-bg); color: var(--ang-contact-text); border-radius: var(--ang-radius); padding: 28px; }
+  #{{ anchor }} .ang__contact .ang__box-title { color: var(--ang-contact-text); margin-bottom: 6px; }
+  #{{ anchor }} .ang__contact-text { margin: 0 0 14px; font-size: var(--ang-small); line-height: 1.5; color: var(--ang-hero-muted); }
+  #{{ anchor }} .ang__contact a { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ang-contact-text); text-decoration: none; font-weight: 700; font-size: var(--ang-input); overflow-wrap: anywhere; }
+  #{{ anchor }} .ang__contact svg { flex: none; color: var(--ang-accent); }
+  #{{ anchor }} .ang__sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+{%- endstyle -%}
+
+<section id="{{ anchor }}" class="ang" aria-labelledby="{{ uid }}-h1" data-ang data-max-rows="{{ s.max_rows }}">
+  <div class="ang__hero">
+    <div class="ang__hero-inner">
+      {%- if s.show_breadcrumb -%}
+        <nav aria-label="Breadcrumb">
+          <ol class="ang__crumbs">
+            <li><a href="{{ routes.root_url }}">Startseite</a></li>
+            <li aria-current="page">{{ page.title | default: s.heading | strip_html | escape }}</li>
+          </ol>
+        </nav>
+      {%- endif -%}
+      <{{ s.heading_tag }} id="{{ uid }}-h1" class="ang__h1">{{ s.heading }}</{{ s.heading_tag }}>
+      {%- assign intro_check = s.intro | strip_html | strip -%}
+      {%- if intro_check != blank -%}
+        <div class="ang__intro">{{ s.intro }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="ang__body">
+    <div class="ang__main">
+      <div class="ang__card">
+        {%- if has_app_block -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == '@app' -%}{% render block %}{%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- form 'contact', id: form_id, class: 'ang__form' -%}
+            {%- if form.posted_successfully? -%}
+              <div class="ang__success" role="status">
+                <span class="ang__success-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12l5 5 9-10"/></svg></span>
+                <p class="ang__step-title">{{ s.success_heading | escape }}</p>
+                <div class="ang__success-text">{{ s.success_text }}</div>
+              </div>
+            {%- else -%}
+              {%- if form.errors -%}
+                <div class="ang__errors" role="alert">{{ form.errors | default_errors }}</div>
+              {%- endif -%}
+              <input type="hidden" name="contact[Formular]" value="{{ s.form_label | escape }}">
+
+              <h2 class="ang__step-title">{{ s.step1_heading | escape }}</h2>
+              <p class="ang__step-hint">{{ s.step1_hint | escape }}</p>
+              <div class="ang__rows-head" aria-hidden="true">
+                <span>{{ s.label_article | escape }}</span><span>{{ s.label_qty | escape }}</span><span></span>
+              </div>
+              <div class="ang__rows" data-ang-rows>
+                {%- for i in (1..s.start_rows) -%}
+                  <div class="ang__row" data-ang-row>
+                    <input class="ang__input" type="text" name="contact[Position {{ i }} – Artikel]" aria-label="{{ s.label_article | escape }} {{ i }}" placeholder="{{ s.placeholder_article | escape }}"{% if forloop.first %} required{% endif %}>
+                    <input class="ang__input" type="number" min="1" inputmode="numeric" name="contact[Position {{ i }} – Menge]" aria-label="{{ s.label_qty | escape }} {{ i }}" placeholder="{{ s.placeholder_qty | escape }}"{% if forloop.first %} required{% endif %}>
+                    <button type="button" class="ang__remove" data-ang-remove aria-label="Position {{ i }} entfernen"{% if forloop.first %} hidden{% endif %}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                  </div>
+                {%- endfor -%}
+              </div>
+              <button type="button" class="ang__add" data-ang-add hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>{{ s.add_label | escape }}</button>
+              {%- if s.list_email != blank -%}
+                <p class="ang__note">{{ s.list_note | escape }} <a href="mailto:{{ s.list_email }}">{{ s.list_email | escape }}</a>.</p>
+              {%- endif -%}
+
+              <hr class="ang__divider">
+
+              <h2 class="ang__step-title" id="{{ uid }}-reason">{{ s.step2_heading | escape }}</h2>
+              <fieldset class="ang__reasons" aria-labelledby="{{ uid }}-reason" style="margin-top: 14px;">
+                {%- assign r_index = 0 -%}
+                {%- for line in reason_lines -%}
+                  {%- assign l = line | strip -%}
+                  {%- if l != blank -%}
+                    {%- assign parts = l | split: '|' -%}
+                    {%- assign r_title = parts[0] | strip -%}
+                    {%- assign r_hint = parts[1] | strip -%}
+                    {%- assign r_index = r_index | plus: 1 -%}
+                    <label class="ang__reason">
+                      <input type="radio" name="contact[Anlass]" value="{{ r_title | escape }}"{% if r_index == 1 %} checked{% endif %}>
+                      <span class="ang__reason-title">{{ r_title | escape }}</span>
+                      {%- if r_hint != blank -%}<span class="ang__reason-hint">{{ r_hint | escape }}</span>{%- endif -%}
+                    </label>
+                  {%- endif -%}
+                {%- endfor -%}
+              </fieldset>
+
+              <hr class="ang__divider">
+
+              <h2 class="ang__step-title" style="margin-bottom: 16px;">{{ s.step3_heading | escape }}</h2>
+              <div class="ang__fields">
+                <label class="ang__field">{{ s.label_name | escape }} <span class="ang__sr">(Pflichtfeld)</span>
+                  <input class="ang__input" type="text" name="contact[name]" autocomplete="name" required>
+                </label>
+                <label class="ang__field">{{ s.label_company | escape }}
+                  <input class="ang__input" type="text" name="contact[Firma / Einrichtung]" autocomplete="organization">
+                </label>
+                <label class="ang__field">{{ s.label_email | escape }} <span class="ang__sr">(Pflichtfeld)</span>
+                  <input class="ang__input" type="email" name="contact[email]" autocomplete="email" spellcheck="false" autocapitalize="off" value="{{ form.email | escape }}" required>
+                </label>
+                <label class="ang__field">{{ s.label_phone | escape }}
+                  <input class="ang__input" type="tel" name="contact[Telefon]" autocomplete="tel" placeholder="+49">
+                </label>
+                <label class="ang__field ang__full">{{ s.label_notes | escape }}
+                  <textarea class="ang__input" name="contact[body]" rows="3" placeholder="{{ s.placeholder_notes | escape }}">{{ form.body }}</textarea>
+                </label>
+              </div>
+
+              <label class="ang__consent">
+                <input type="checkbox" name="contact[Datenschutz]" value="akzeptiert" required>
+                <span>{{ s.consent_before | escape }} <a href="{{ s.privacy_url | default: '/policies/privacy-policy' }}" target="_blank" rel="noopener">{{ s.consent_link | escape }}<span class="ang__sr"> (öffnet in neuem Tab)</span></a> {{ s.consent_after | escape }}</span>
+              </label>
+              {%- if s.show_newsletter -%}
+                <label class="ang__consent" style="margin-top: 12px;">
+                  <input type="checkbox" name="contact[Newsletter gewünscht]" value="ja">
+                  <span>{{ s.newsletter_text | escape }}</span>
+                </label>
+              {%- endif -%}
+
+              <button type="submit" class="ang__btn">{{ s.button_label | escape }}</button>
+            {%- endif -%}
+          {%- endform -%}
+        {%- endif -%}
+      </div>
+    </div>
+
+    <aside class="ang__aside" aria-label="{{ s.benefits_heading | escape }}">
+      {%- liquid
+        assign benefit_count = 0
+        for block in section.blocks
+          if block.type == 'benefit'
+            assign benefit_count = benefit_count | plus: 1
+          endif
+        endfor
+      -%}
+      {%- if benefit_count > 0 -%}
+        <div class="ang__box">
+          <p class="ang__box-title">{{ s.benefits_heading | escape }}</p>
+          <ul class="ang__benefits">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'benefit' -%}
+                <li {{ block.shopify_attributes }}>
+                  <span class="ang__check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12l5 5 9-10"/></svg></span>
+                  <span>{{ block.settings.text }}</span>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+      {%- if s.show_contact -%}
+        <div class="ang__contact">
+          <p class="ang__box-title">{{ s.contact_heading | escape }}</p>
+          {%- if s.contact_text != blank -%}<p class="ang__contact-text">{{ s.contact_text | escape }}</p>{%- endif -%}
+          {%- if s.contact_phone != blank -%}
+            <a href="tel:{{ phone_href }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>{{ s.contact_phone | escape }}</a>
+          {%- endif -%}
+          {%- if s.list_email != blank -%}
+            <a href="mailto:{{ s.list_email }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>{{ s.list_email | escape }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </aside>
+  </div>
+</section>
+
+<script>
+  (function () {
+    function init(root) {
+      if (!root || root.dataset.angInit === 'true') return;
+      var rows = root.querySelector('[data-ang-rows]');
+      var add = root.querySelector('[data-ang-add]');
+      if (!rows || !add) return;
+      root.dataset.angInit = 'true';
+      var max = parseInt(root.dataset.maxRows, 10) || 30;
+      var template = rows.querySelector('[data-ang-row]').cloneNode(true);
+
+      function renumber() {
+        var list = rows.querySelectorAll('[data-ang-row]');
+        Array.prototype.forEach.call(list, function (row, i) {
+          var n = i + 1;
+          var inputs = row.querySelectorAll('input');
+          inputs[0].name = 'contact[Position ' + n + ' – Artikel]';
+          inputs[1].name = 'contact[Position ' + n + ' – Menge]';
+          inputs[0].setAttribute('aria-label', inputs[0].getAttribute('aria-label').replace(/\d+$/, n));
+          inputs[1].setAttribute('aria-label', inputs[1].getAttribute('aria-label').replace(/\d+$/, n));
+          inputs[0].required = n === 1;
+          inputs[1].required = n === 1;
+          var btn = row.querySelector('[data-ang-remove]');
+          btn.setAttribute('aria-label', 'Position ' + n + ' entfernen');
+          btn.hidden = list.length === 1;
+        });
+        add.hidden = list.length >= max;
+      }
+
+      add.hidden = false;
+      add.addEventListener('click', function () {
+        var row = template.cloneNode(true);
+        Array.prototype.forEach.call(row.querySelectorAll('input'), function (inp) { inp.value = ''; });
+        rows.appendChild(row);
+        renumber();
+        row.querySelector('input').focus();
+      });
+      rows.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-ang-remove]');
+        if (!btn) return;
+        var row = btn.closest('[data-ang-row]');
+        var next = row.nextElementSibling || row.previousElementSibling;
+        row.remove();
+        renumber();
+        if (next) next.querySelector('input').focus();
+      });
+      renumber();
+    }
+    function initAll(scope) { Array.prototype.forEach.call((scope || document).querySelectorAll('[data-ang]'), init); }
+    initAll();
+    document.addEventListener('shopify:section:load', function (e) { initAll(e.target); });
+  })();
+</script>
+
+{% # theme-check-disable ExcessiveSettingsCount %}
+{% schema %}
+{
+  "name": "Angebot anfordern",
+  "tag": "div",
+  "class": "section-angebot-anfordern",
+  "max_blocks": 10,
+  "settings": [
+    { "type": "paragraph", "content": "Anfragen gehen an die Absender-E-Mail des Shops (Einstellungen → Benachrichtigungen). Tipp: Fügst du links einen App-Block hinzu (z. B. Shopify Forms), erscheint dieser statt des eigenen Formulars." },
+    { "type": "header", "content": "Kopfbereich" },
+    { "type": "text", "id": "anchor_id", "label": "Anker-ID", "default": "angebot" },
+    { "type": "checkbox", "id": "show_breadcrumb", "label": "Breadcrumb anzeigen", "default": true },
+    { "type": "inline_richtext", "id": "heading", "label": "Überschrift", "default": "Individuelles Angebot anfordern" },
+    { "type": "select", "id": "heading_tag", "label": "Überschrift als", "default": "h1", "options": [ { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" } ] },
+    { "type": "richtext", "id": "intro", "label": "Text", "default": "<p>Für größere Mengen, regelmäßigen Bedarf oder Ausschreibungen: Nennen Sie uns die Artikel – wir schicken Ihnen ein persönliches Angebot mit Staffelpreisen.</p>" },
+
+    { "type": "header", "content": "Formular: Positionen" },
+    { "type": "text", "id": "form_label", "label": "Kennung in der E-Mail", "default": "Angebotsanfrage" },
+    { "type": "text", "id": "step1_heading", "label": "Überschrift Schritt 1", "default": "1. Welche Artikel benötigen Sie?" },
+    { "type": "text", "id": "step1_hint", "label": "Hinweis Schritt 1", "default": "Artikelname, PZN, EAN oder Artikelnummer – was Ihnen vorliegt." },
+    { "type": "text", "id": "label_article", "label": "Spalte Artikel", "default": "Artikel / PZN / EAN" },
+    { "type": "text", "id": "placeholder_article", "label": "Platzhalter Artikel", "default": "z. B. Nitril-Handschuhe Gr. M oder PZN" },
+    { "type": "text", "id": "label_qty", "label": "Spalte Menge", "default": "Menge" },
+    { "type": "text", "id": "placeholder_qty", "label": "Platzhalter Menge", "default": "z. B. 10" },
+    { "type": "range", "id": "start_rows", "label": "Zeilen zu Beginn", "min": 1, "max": 6, "step": 1, "default": 3 },
+    { "type": "range", "id": "max_rows", "label": "Maximale Zeilen", "min": 5, "max": 50, "step": 1, "default": 30 },
+    { "type": "text", "id": "add_label", "label": "Button „Weitere Position“", "default": "Weitere Position" },
+    { "type": "text", "id": "list_note", "label": "Hinweis lange Liste", "default": "Lange Liste? Schicken Sie sie als Excel oder PDF an" },
+    { "type": "text", "id": "list_email", "label": "E-Mail-Adresse", "default": "shop@docmed.de" },
+
+    { "type": "header", "content": "Formular: Anlass & Kontakt" },
+    { "type": "text", "id": "step2_heading", "label": "Überschrift Schritt 2", "default": "2. Worum geht es?" },
+    { "type": "textarea", "id": "reason_options", "label": "Anlässe", "default": "Größere Menge | Einmalige Bestellung\nRegelmäßiger Bedarf | Monatlich / quartalsweise\nAusschreibung | Öffentliche Einrichtung\nSonderbeschaffung | Artikel nicht im Shop", "info": "Eine Option pro Zeile: Titel | Hinweis" },
+    { "type": "text", "id": "step3_heading", "label": "Überschrift Schritt 3", "default": "3. Ihre Kontaktdaten" },
+    { "type": "text", "id": "label_name", "label": "Feld Name", "default": "Name *" },
+    { "type": "text", "id": "label_company", "label": "Feld Firma", "default": "Firma / Einrichtung" },
+    { "type": "text", "id": "label_email", "label": "Feld E-Mail", "default": "E-Mail *" },
+    { "type": "text", "id": "label_phone", "label": "Feld Telefon", "default": "Telefon" },
+    { "type": "text", "id": "label_notes", "label": "Feld Anmerkungen", "default": "Anmerkungen (optional)" },
+    { "type": "text", "id": "placeholder_notes", "label": "Platzhalter Anmerkungen", "default": "Lieferzeitraum, Lieferadresse, Ausschreibungsnummer …" },
+    { "type": "text", "id": "consent_before", "label": "Datenschutz: Text vor Link", "default": "Ich habe die" },
+    { "type": "text", "id": "consent_link", "label": "Datenschutz: Linktext", "default": "Datenschutzerklärung" },
+    { "type": "text", "id": "consent_after", "label": "Datenschutz: Text nach Link", "default": "gelesen. Meine Daten werden nur zur Bearbeitung der Anfrage genutzt." },
+    { "type": "url", "id": "privacy_url", "label": "Link Datenschutzerklärung", "info": "Leer = /policies/privacy-policy" },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Checkbox „Newsletter gewünscht“ anzeigen", "default": false, "info": "Wird nur als Hinweis in der E-Mail übermittelt – die Person muss manuell eingetragen werden." },
+    { "type": "text", "id": "newsletter_text", "label": "Text Newsletter-Checkbox", "default": "Ich möchte Angebote und Neuigkeiten per E-Mail erhalten (optional, jederzeit abbestellbar)." },
+    { "type": "text", "id": "button_label", "label": "Button-Text", "default": "Angebot anfordern" },
+    { "type": "text", "id": "success_heading", "label": "Erfolg: Überschrift", "default": "Vielen Dank – Ihre Anfrage ist eingegangen." },
+    { "type": "richtext", "id": "success_text", "label": "Erfolg: Text", "default": "<p>Wir melden uns in der Regel innerhalb von [24 Stunden] mit Ihrem Angebot.</p>" },
+
+    { "type": "header", "content": "Seitenleiste" },
+    { "type": "text", "id": "benefits_heading", "label": "Überschrift Vorteile", "default": "Ihre Vorteile" },
+    { "type": "checkbox", "id": "show_contact", "label": "Kontaktbox anzeigen", "default": true },
+    { "type": "text", "id": "contact_heading", "label": "Kontaktbox: Überschrift", "default": "Lieber direkt sprechen?" },
+    { "type": "text", "id": "contact_text", "label": "Kontaktbox: Text", "default": "Unser Team in Bochum hilft Ihnen gern weiter." },
+    { "type": "text", "id": "contact_phone", "label": "Telefonnummer", "default": "+49 234 54573550" },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "max_width", "label": "Maximale Breite", "min": 960, "max": 1600, "step": 20, "unit": "px", "default": 1240 },
+    { "type": "range", "id": "aside_width", "label": "Breite Seitenleiste (Desktop)", "min": 240, "max": 440, "step": 10, "unit": "px", "default": 340 },
+    { "type": "range", "id": "column_gap", "label": "Abstand Formular ↔ Seitenleiste", "min": 12, "max": 64, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "hero_padding_top_desktop", "label": "Kopf: Abstand oben (Desktop)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "hero_padding_bottom_desktop", "label": "Kopf: Abstand unten (Desktop)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "hero_padding_top_mobile", "label": "Kopf: Abstand oben (Mobil)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "hero_padding_bottom_mobile", "label": "Kopf: Abstand unten (Mobil)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "overlap_desktop", "label": "Überlappung Formular (Desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96, "info": "Wie weit das Formular in den dunklen Kopf ragt." },
+    { "type": "range", "id": "overlap_mobile", "label": "Überlappung Formular (Mobil)", "min": 0, "max": 96, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_x_desktop", "label": "Seitenrand (Desktop)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_x_mobile", "label": "Seitenrand (Mobil)", "min": 8, "max": 40, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "padding_bottom_desktop", "label": "Abstand unten (Desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 88 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Abstand unten (Mobil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "card_padding_desktop", "label": "Formular-Box: Innenabstand (Desktop)", "min": 16, "max": 64, "step": 2, "unit": "px", "default": 36 },
+    { "type": "range", "id": "card_padding_mobile", "label": "Formular-Box: Innenabstand (Mobil)", "min": 12, "max": 40, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "card_radius", "label": "Eckenradius Boxen", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 20 },
+    { "type": "range", "id": "input_radius", "label": "Eckenradius Felder", "min": 0, "max": 20, "step": 1, "unit": "px", "default": 8 },
+    { "type": "range", "id": "button_radius", "label": "Eckenradius Button", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 10 },
+
+    { "type": "header", "content": "Schriftgrößen" },
+    { "type": "range", "id": "heading_size_desktop", "label": "Überschrift (Desktop)", "min": 24, "max": 64, "step": 1, "unit": "px", "default": 48 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Überschrift (Mobil)", "min": 22, "max": 44, "step": 1, "unit": "px", "default": 32 },
+    { "type": "range", "id": "intro_size_desktop", "label": "Text Kopf (Desktop)", "min": 14, "max": 24, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "intro_size_mobile", "label": "Text Kopf (Mobil)", "min": 14, "max": 20, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "step_heading_size", "label": "Überschriften im Formular", "min": 16, "max": 30, "step": 1, "unit": "px", "default": 20 },
+    { "type": "range", "id": "label_size", "label": "Feldbeschriftungen", "min": 11, "max": 18, "step": 1, "unit": "px", "default": 14 },
+    { "type": "range", "id": "input_size", "label": "Eingabefelder & Listen", "min": 14, "max": 20, "step": 1, "unit": "px", "default": 16, "info": "Mindestens 16 px verhindert das Zoomen auf dem iPhone." },
+    { "type": "range", "id": "small_size", "label": "Hinweise & Kleingedrucktes", "min": 11, "max": 17, "step": 1, "unit": "px", "default": 14 },
+    { "type": "range", "id": "button_size", "label": "Button", "min": 14, "max": 22, "step": 1, "unit": "px", "default": 17 },
+
+    { "type": "header", "content": "Farben" },
+    { "type": "color", "id": "color_bg", "label": "Seitenhintergrund", "default": "#F5F8FB" },
+    { "type": "color", "id": "color_hero_bg", "label": "Kopf: Hintergrund", "default": "#1D2E40" },
+    { "type": "color", "id": "color_hero_text", "label": "Kopf: Überschrift", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_hero_muted", "label": "Kopf: Text & Breadcrumb", "default": "#C6D6DE" },
+    { "type": "color", "id": "color_card_bg", "label": "Boxen: Hintergrund", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_text", "label": "Text & Überschriften", "default": "#1D2E40" },
+    { "type": "color", "id": "color_muted", "label": "Hinweistexte", "default": "#4A5868" },
+    { "type": "color", "id": "color_border", "label": "Rahmen & Trennlinien", "default": "#C9D4DC" },
+    { "type": "color", "id": "color_accent", "label": "Akzent (Fokus, Auswahl, Icons)", "default": "#7FC7CF" },
+    { "type": "color", "id": "color_btn_bg", "label": "Button: Hintergrund", "default": "#1D2E40" },
+    { "type": "color", "id": "color_btn_text", "label": "Button: Text", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_btn_hover", "label": "Button: Hover", "default": "#2B4157" },
+    { "type": "color", "id": "color_contact_bg", "label": "Kontaktbox: Hintergrund", "default": "#1D2E40" },
+    { "type": "color", "id": "color_contact_text", "label": "Kontaktbox: Text", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_error", "label": "Fehler", "default": "#B42318" }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "benefit",
+      "name": "Vorteil",
+      "settings": [
+        { "type": "inline_richtext", "id": "text", "label": "Text", "default": "<strong>Staffelpreise</strong> ab größeren Mengen" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Angebot anfordern",
+      "blocks": [
+        { "type": "benefit", "settings": { "text": "<strong>Staffelpreise</strong> ab größeren Mengen" } },
+        { "type": "benefit", "settings": { "text": "<strong>Auch Artikel außerhalb des Shops</strong> – wir besorgen sie" } },
+        { "type": "benefit", "settings": { "text": "<strong>Kauf auf Rechnung</strong> für Praxen, Kliniken und Behörden" } },
+        { "type": "benefit", "settings": { "text": "Antwort in der Regel <strong>innerhalb von [24 Stunden]</strong>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
+{% # theme-check-enable ExcessiveSettingsCount %}
