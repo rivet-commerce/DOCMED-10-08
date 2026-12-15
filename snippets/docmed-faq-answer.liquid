@@ -1,0 +1,40 @@
+{% doc %}
+  Links product names inside a collection's plain-text FAQ answer.
+  @param {string} answer_html - Answer from the connected FAQ block.
+  @param {string} question - The question used in the collection's link map.
+{% enddoc %}
+{%- assign entries = collection.metafields.custom.faq_product_links.value[question] -%}
+{%- if entries == blank or answer_html contains '<a ' -%}
+  {{- answer_html -}}
+{%- elsif answer_html contains 'metafield-multi_line_text_field' -%}
+  {%- assign remaining = answer_html | strip_html | strip | escape_once -%}
+  {%- assign other_links = '' -%}
+  <p>
+    {%- for entry in entries -%}
+      {%- assign target = all_products[entry.handle] -%}
+      {%- if target == blank or entry.label == blank -%}{%- continue -%}{%- endif -%}
+      {%- assign href = target.url -%}
+      {%- if entry.url contains '?variant=' -%}
+        {%- assign variant_id = entry.url | split: '?variant=' | last | split: '&' | first | plus: 0 -%}
+        {%- assign variant = target.variants | where: 'id', variant_id | first -%}
+        {%- if variant == blank -%}{%- continue -%}{%- endif -%}
+        {%- assign href = variant.url -%}
+      {%- endif -%}
+      {%- assign phrase = entry.anchor | default: entry.label | escape_once -%}
+      {%- unless remaining contains phrase -%}
+        {%- assign phrase = entry.label | split: ',' | first | strip | escape_once -%}
+      {%- endunless -%}
+      {%- if phrase != blank and remaining contains phrase -%}
+        {%- assign before = remaining | split: phrase | first -%}
+        {{- before | newline_to_br -}}<a href="{{ href | escape }}">{{ phrase }}</a>
+        {%- assign remaining = remaining | remove_first: before | remove_first: phrase -%}
+      {%- else -%}
+        {%- capture other_links -%}{{ other_links }}{% if other_links != blank %} · {% endif %}<a href="{{ href | escape }}">{{ entry.label | escape }}</a>{%- endcapture -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {{- remaining | newline_to_br -}}
+  </p>
+  {%- if other_links != blank -%}<p>{{ other_links }}</p>{%- endif -%}
+{%- else -%}
+  {{- answer_html -}}
+{%- endif -%}

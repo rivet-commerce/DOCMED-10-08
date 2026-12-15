@@ -119,7 +119,7 @@
                 aria-labelledby="DocmedFaqTrigger-{{ section.id }}-{{ i }}"
               >
                 <div class="docmed-faq__panel-inner">
-                  <div class="docmed-faq__answer">{{ a_html }}</div>
+                  <div class="docmed-faq__answer">{% render 'docmed-faq-answer', answer_html: a_html, question: q %}</div>
                 </div>
               </div>
             </div>
