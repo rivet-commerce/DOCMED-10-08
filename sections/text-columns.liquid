@@ -1,693 +1,369 @@
+{% # theme-check-disable ExcessiveSettingsCount %}
 {%- comment -%}
-  DocMed – Textspalten / Markenversprechen
-  Datei: sections/docmed-text-columns.liquid
-  Ersetzt „SNOCKS Text Columns“. Kopf (Dachzeile, Überschrift, Text), Textspalten,
-  optional eine Kennzahlen-Leiste und ein Button „Mehr über uns“.
-  Blöcke: „Spalte“ (Titel, Text, Link) und „Kennzahl“ (Wert, Beschriftung).
-  Alle Farben, Abstände und Schriftgrößen sind einstellbar. Schriftarten kommen aus dem Theme.
+  DocMed – Über uns (Reiter)
+  Alle Texte werden vollständig im HTML ausgegeben (für Google, KI-Crawler und Screenreader).
+  JavaScript schaltet nur die Sichtbarkeit der Panels um.
 {%- endcomment -%}
 
 {%- liquid
-  assign s = section.settings
-  assign uid = 'dm-tc-' | append: section.id
-  assign column_count = 0
-  assign stat_count = 0
-  for block in section.blocks
-    if block.type == 'column'
-      assign column_count = column_count | plus: 1
-    elsif block.type == 'stat'
-      assign stat_count = stat_count | plus: 1
-    endif
-  endfor
+  assign sid = section.id
+  assign tab_blocks = section.blocks | where: 'type', 'tab'
+  assign default_index = section.settings.default_tab | minus: 1
+  if default_index >= tab_blocks.size
+    assign default_index = 0
+  endif
 -%}
 
-{%- style -%}
-  #{{ uid }} {
-    --tc-bg: {{ s.color_bg }};
-    --tc-eyebrow: {{ s.color_eyebrow }};
-    --tc-heading: {{ s.color_heading }};
-    --tc-text: {{ s.color_text }};
-    --tc-card-bg: {{ s.color_card_bg }};
-    --tc-card-border: {{ s.color_card_border }};
-    --tc-stat-bg: {{ s.color_stat_bg }};
-    --tc-stat-value: {{ s.color_stat_value }};
-    --tc-stat-label: {{ s.color_stat_label }};
-    --tc-link: {{ s.color_link }};
-    --tc-accent: {{ s.color_accent }};
-    --tc-btn-bg: {{ s.color_btn_bg }};
-    --tc-btn-text: {{ s.color_btn_text }};
-    --tc-btn-hover: {{ s.color_btn_hover }};
-    --tc-btn-radius: {{ s.button_radius }}px;
+{% style %}
+  #dm-ab-{{ sid }} {
+    --dm-ab-bg: {{ section.settings.color_bg }};
+    --dm-ab-heading: {{ section.settings.color_heading }};
+    --dm-ab-line: {{ section.settings.color_line }};
+    --dm-ab-intro: {{ section.settings.color_intro }};
+    --dm-ab-tab-bg: {{ section.settings.color_tab_bg }};
+    --dm-ab-tab-text: {{ section.settings.color_tab_text }};
+    --dm-ab-tab-num: {{ section.settings.color_tab_num }};
+    --dm-ab-tab-active-bg: {{ section.settings.color_tab_active_bg }};
+    --dm-ab-tab-active-text: {{ section.settings.color_tab_active_text }};
+    --dm-ab-tab-active-num: {{ section.settings.color_tab_active_num }};
+    --dm-ab-panel-bg: {{ section.settings.color_panel_bg }};
+    --dm-ab-panel-border: {{ section.settings.color_panel_border }};
+    --dm-ab-panel-title: {{ section.settings.color_panel_title }};
+    --dm-ab-panel-text: {{ section.settings.color_panel_text }};
+    --dm-ab-link: {{ section.settings.color_link }};
+    --dm-ab-btn-bg: {{ section.settings.btn_bg }};
+    --dm-ab-btn-text: {{ section.settings.btn_text }};
+    --dm-ab-btn-hover-bg: {{ section.settings.btn_hover_bg }};
+    --dm-ab-btn-hover-text: {{ section.settings.btn_hover_text }};
 
-    --tc-font-heading: var(--font-heading-family, inherit);
-    --tc-font-body: var(--font-body-family, inherit);
-    --tc-heading-weight: var(--font-heading-weight, 400);
-    --tc-heading-style: var(--font-heading-style, normal);
+    --dm-ab-max: {{ section.settings.max_width }}px;
+    --dm-ab-side: {{ section.settings.side_padding }}px;
+    --dm-ab-side-m: {{ section.settings.side_padding_mobile }}px;
+    --dm-ab-pt: {{ section.settings.padding_top }}px;
+    --dm-ab-pb: {{ section.settings.padding_bottom }}px;
+    --dm-ab-pt-m: {{ section.settings.padding_top_mobile }}px;
+    --dm-ab-pb-m: {{ section.settings.padding_bottom_mobile }}px;
+    --dm-ab-head-gap: {{ section.settings.head_gap }}px;
+    --dm-ab-tabs-w: {{ section.settings.tabs_width }}px;
+    --dm-ab-col-gap: {{ section.settings.column_gap }}px;
+    --dm-ab-tab-gap: {{ section.settings.tab_gap }}px;
+    --dm-ab-tab-h: {{ section.settings.tab_height }}px;
+    --dm-ab-panel-pad: {{ section.settings.panel_padding }}px;
+    --dm-ab-panel-pad-m: {{ section.settings.panel_padding_mobile }}px;
+    --dm-ab-radius: {{ section.settings.radius }}px;
+    --dm-ab-btn-radius: {{ section.settings.btn_radius }}px;
 
-    --tc-max: {{ s.max_width }}px;
-    --tc-pt: {{ s.padding_top_mobile }}px;
-    --tc-pb: {{ s.padding_bottom_mobile }}px;
-    --tc-px: {{ s.padding_x_mobile }}px;
-    --tc-h2: {{ s.heading_size_mobile }}px;
-    --tc-intro: {{ s.intro_size_mobile }}px;
-    --tc-col-title: {{ s.column_title_size }}px;
-    --tc-col-text: {{ s.column_text_size }}px;
-    --tc-eyebrow-size: {{ s.eyebrow_size }}px;
-    --tc-stat-size: {{ s.stat_value_size_mobile }}px;
-    --tc-gap: {{ s.column_gap }}px;
-    --tc-head-space: {{ s.heading_spacing }}px;
-    --tc-card-pad: {{ s.card_padding }}px;
-    --tc-radius: {{ s.card_radius }}px;
+    --dm-ab-fs-h: {{ section.settings.heading_size }}px;
+    --dm-ab-fs-h-m: {{ section.settings.heading_size_mobile }}px;
+    --dm-ab-fs-intro: {{ section.settings.intro_size }}px;
+    --dm-ab-fs-intro-m: {{ section.settings.intro_size_mobile }}px;
+    --dm-ab-fs-tab: {{ section.settings.tab_size }}px;
+    --dm-ab-fs-ptitle: {{ section.settings.panel_title_size }}px;
+    --dm-ab-fs-ptitle-m: {{ section.settings.panel_title_size_mobile }}px;
+    --dm-ab-fs-ptext: {{ section.settings.panel_text_size }}px;
+    --dm-ab-fs-ptext-m: {{ section.settings.panel_text_size_mobile }}px;
+    --dm-ab-fs-btn: {{ section.settings.btn_size }}px;
   }
-  @media screen and (min-width: 990px) {
-    #{{ uid }} {
-      --tc-pt: {{ s.padding_top_desktop }}px;
-      --tc-pb: {{ s.padding_bottom_desktop }}px;
-      --tc-px: {{ s.padding_x_desktop }}px;
-      --tc-h2: {{ s.heading_size_desktop }}px;
-      --tc-intro: {{ s.intro_size_desktop }}px;
-      --tc-stat-size: {{ s.stat_value_size_desktop }}px;
-    }
+{% endstyle %}
+
+{% stylesheet %}
+  .dm-ab { background: var(--dm-ab-bg); padding: var(--dm-ab-pt) 0 var(--dm-ab-pb); font-family: var(--font-body-family); }
+  .dm-ab__inner { max-width: var(--dm-ab-max); margin: 0 auto; padding: 0 var(--dm-ab-side); box-sizing: border-box; }
+
+  .dm-ab__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; margin-bottom: var(--dm-ab-head-gap); }
+  .dm-ab__head-text { max-width: 760px; min-width: 0; }
+  .dm-ab .dm-ab__heading { margin: 0; font-family: var(--font-heading-family); font-weight: var(--font-heading-weight); font-style: var(--font-heading-style); font-size: var(--dm-ab-fs-h); line-height: 1.15; color: var(--dm-ab-heading); letter-spacing: normal; hyphens: manual; }
+  .dm-ab__line { display: block; width: 48px; height: 3px; margin-top: 14px; border-radius: 3px; background: var(--dm-ab-line); }
+  .dm-ab .dm-ab__intro, .dm-ab .dm-ab__intro p { margin: 16px 0 0; font-size: var(--dm-ab-fs-intro); line-height: 1.6; color: var(--dm-ab-intro); hyphens: manual; }
+  .dm-ab .dm-ab__intro p + p { margin-top: 8px; }
+
+  .dm-ab__btn { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: var(--dm-ab-btn-radius); background: var(--dm-ab-btn-bg); color: var(--dm-ab-btn-text); font-family: var(--font-body-family); font-weight: 700; font-size: var(--dm-ab-fs-btn); text-decoration: none; transition: background .2s, color .2s; box-sizing: border-box; }
+  .dm-ab__btn:hover { background: var(--dm-ab-btn-hover-bg); color: var(--dm-ab-btn-hover-text); }
+  .dm-ab__btn:focus-visible, .dm-ab__tab:focus-visible { outline: 2px solid var(--dm-ab-line); outline-offset: 3px; }
+  .dm-ab__btn svg { width: 16px; height: 16px; flex: none; }
+  .dm-ab__btn--mobile { display: none; }
+
+  .dm-ab__body { display: flex; gap: var(--dm-ab-col-gap); align-items: stretch; }
+  .dm-ab__tabs { flex: 0 0 var(--dm-ab-tabs-w); display: flex; flex-direction: column; gap: var(--dm-ab-tab-gap); }
+  .dm-ab__tab { display: flex; align-items: center; gap: 14px; width: 100%; min-height: var(--dm-ab-tab-h); padding: 12px 22px; border: 0; border-radius: calc(var(--dm-ab-radius) * .75); background: var(--dm-ab-tab-bg); color: var(--dm-ab-tab-text); font-family: var(--font-body-family); font-size: var(--dm-ab-fs-tab); font-weight: 800; line-height: 1.3; text-align: left; cursor: pointer; transition: background .2s, color .2s; box-sizing: border-box; }
+  .dm-ab__tab-num { flex: none; font-family: var(--font-heading-family); font-weight: var(--font-heading-weight); font-size: 15px; color: var(--dm-ab-tab-num); }
+  .dm-ab__tab[aria-selected="true"] { background: var(--dm-ab-tab-active-bg); color: var(--dm-ab-tab-active-text); }
+  .dm-ab__tab[aria-selected="true"] .dm-ab__tab-num { color: var(--dm-ab-tab-active-num); }
+
+  .dm-ab__panels { flex: 1 1 0; min-width: 0; }
+  .dm-ab__panel { height: 100%; background: var(--dm-ab-panel-bg); border: 1px solid var(--dm-ab-panel-border); border-radius: var(--dm-ab-radius); padding: var(--dm-ab-panel-pad); box-sizing: border-box; }
+  .dm-ab__panel[hidden] { display: none; }
+  .dm-ab .dm-ab__panel-title { margin: 0 0 14px; font-family: var(--font-body-family); font-weight: 800; font-size: var(--dm-ab-fs-ptitle); line-height: 1.3; color: var(--dm-ab-panel-title); letter-spacing: normal; hyphens: manual; }
+  .dm-ab .dm-ab__panel-text, .dm-ab .dm-ab__panel-text p, .dm-ab .dm-ab__panel-text li { font-size: var(--dm-ab-fs-ptext); line-height: 1.75; color: var(--dm-ab-panel-text); hyphens: manual; }
+  .dm-ab .dm-ab__panel-text p { margin: 0; }
+  .dm-ab .dm-ab__panel-text p + p, .dm-ab .dm-ab__panel-text p + ul, .dm-ab .dm-ab__panel-text ul + p { margin-top: 12px; }
+  .dm-ab .dm-ab__panel-text ul { margin: 0; padding-left: 20px; }
+  .dm-ab .dm-ab__panel-text strong { color: var(--dm-ab-panel-title); }
+  .dm-ab .dm-ab__panel-text a { color: var(--dm-ab-link); text-decoration: underline; text-underline-offset: 2px; }
+
+  @media screen and (max-width: 989px) {
+    .dm-ab__tabs { flex-basis: 260px; }
   }
 
-  #{{ uid }}.dm-tc { background: var(--tc-bg); color: var(--tc-text); font-family: var(--tc-font-body); }
-  #{{ uid }} *, #{{ uid }} *::before, #{{ uid }} *::after { box-sizing: border-box; }
-  #{{ uid }} .dm-tc__inner { max-width: var(--tc-max); margin: 0 auto; box-sizing: content-box; padding: var(--tc-pt) var(--tc-px) var(--tc-pb); }
+  @media screen and (max-width: 749px) {
+    .dm-ab { padding: var(--dm-ab-pt-m) 0 var(--dm-ab-pb-m); }
+    .dm-ab__inner { padding: 0 var(--dm-ab-side-m); }
+    .dm-ab__head { display: block; }
+    .dm-ab .dm-ab__heading { font-size: var(--dm-ab-fs-h-m); }
+    .dm-ab .dm-ab__intro, .dm-ab .dm-ab__intro p { font-size: var(--dm-ab-fs-intro-m); }
+    .dm-ab__btn--desktop { display: none; }
+    .dm-ab__btn--mobile { display: flex; justify-content: center; width: 100%; margin-top: 24px; }
+    .dm-ab__body { display: block; }
+    .dm-ab__panel { padding: var(--dm-ab-panel-pad-m); }
+    .dm-ab .dm-ab__panel-title { font-size: var(--dm-ab-fs-ptitle-m); }
+    .dm-ab .dm-ab__panel-text, .dm-ab .dm-ab__panel-text p, .dm-ab .dm-ab__panel-text li { font-size: var(--dm-ab-fs-ptext-m); }
 
-  #{{ uid }} .dm-tc__head { margin-bottom: var(--tc-head-space); text-align: {{ s.head_align }}; }
-  #{{ uid }} .dm-tc__eyebrow { margin: 0 0 10px; color: var(--tc-eyebrow); font-size: var(--tc-eyebrow-size); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-  #{{ uid }} .dm-tc__heading, #{{ uid }} .dm-tc__heading * { margin: 0; color: var(--tc-heading); font-family: var(--tc-font-heading); font-weight: var(--tc-heading-weight); font-style: var(--tc-heading-style); font-size: var(--tc-h2); line-height: 1.15; hyphens: manual; overflow-wrap: break-word; }
-  {%- if s.show_underline %}
-  #{{ uid }} .dm-tc__heading::after { content: ""; display: block; width: 48px; height: 3px; margin-top: 12px; border-radius: 3px; background: var(--tc-accent);{% if s.head_align == 'center' %} margin-left: auto; margin-right: auto;{% endif %} }
-  {%- endif %}
-  #{{ uid }} .dm-tc__intro, #{{ uid }} .dm-tc__intro p { margin: 12px 0 0; max-width: 760px; color: var(--tc-text); font-size: var(--tc-intro); line-height: 1.6; }
-  {%- if s.head_align == 'center' %}
-  #{{ uid }} .dm-tc__intro, #{{ uid }} .dm-tc__intro p { margin-left: auto; margin-right: auto; }
-  {%- endif %}
+    /* Mobil: Reiter horizontal scrollbar */
+    .dm-ab--m-tabs .dm-ab__tabs { flex-direction: row; overflow-x: auto; margin: 0 calc(var(--dm-ab-side-m) * -1) 12px; padding: 0 var(--dm-ab-side-m) 4px; scrollbar-width: none; }
+    .dm-ab--m-tabs .dm-ab__tabs::-webkit-scrollbar { display: none; }
+    .dm-ab--m-tabs .dm-ab__tab { flex: none; width: auto; min-height: 48px; padding: 10px 16px; white-space: nowrap; }
 
-  #{{ uid }} .dm-tc__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--tc-gap); margin: 0; padding: 0; list-style: none; }
-  @media screen and (min-width: 750px) { #{{ uid }} .dm-tc__grid { grid-template-columns: repeat({% if s.columns_desktop > 1 %}2{% else %}1{% endif %}, minmax(0, 1fr)); } }
-  @media screen and (min-width: 990px) { #{{ uid }} .dm-tc__grid { grid-template-columns: repeat({{ s.columns_desktop }}, minmax(0, 1fr)); } }
-
-  #{{ uid }} .dm-tc__col { display: flex; flex-direction: column; gap: 8px; text-align: {{ s.text_align }};
-    {%- case s.card_style -%}
-      {%- when 'border' -%} background: var(--tc-card-bg); border: 1px solid var(--tc-card-border); border-radius: var(--tc-radius); padding: var(--tc-card-pad);
-      {%- when 'filled' -%} background: var(--tc-card-bg); border-radius: var(--tc-radius); padding: var(--tc-card-pad);
-      {%- else -%} padding: 0;
-    {%- endcase -%}
+    /* Mobil: alle Punkte offen untereinander */
+    .dm-ab--m-stack .dm-ab__tabs { display: none; }
+    .dm-ab--m-stack .dm-ab__panel[hidden] { display: block; }
+    .dm-ab--m-stack .dm-ab__panel + .dm-ab__panel { margin-top: 12px; }
+    .dm-ab--m-stack .dm-ab__panel-num { display: block; }
   }
-  {%- if s.text_align == 'center' %}
-  #{{ uid }} .dm-tc__col { align-items: center; }
-  {%- endif %}
-  #{{ uid }} .dm-tc__col-title { margin: 0; color: var(--tc-heading); font-family: var(--tc-font-body); font-weight: 800; font-size: var(--tc-col-title); line-height: 1.3; }
-  #{{ uid }} .dm-tc__col-text, #{{ uid }} .dm-tc__col-text p, #{{ uid }} .dm-tc__col-text li { margin: 0; color: var(--tc-text); font-size: var(--tc-col-text); line-height: 1.65; }
-  #{{ uid }} .dm-tc__col-text p + p { margin-top: .7em; }
-  #{{ uid }} .dm-tc__col-text strong { color: var(--tc-heading); }
-  #{{ uid }} .dm-tc__col-link { margin-top: auto; padding-top: 4px; color: var(--tc-link); font-weight: 700; font-size: var(--tc-col-text); text-decoration: none; }
-  #{{ uid }} .dm-tc__col-link:hover { text-decoration: underline; text-decoration-color: var(--tc-accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
-  #{{ uid }} .dm-tc__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: var(--tc-head-space) 0 0; padding: 0; list-style: none; }
-  @media screen and (min-width: 750px) { #{{ uid }} .dm-tc__stats { grid-template-columns: repeat({{ stat_count | at_most: 4 | at_least: 1 }}, minmax(0, 1fr)); } }
-  #{{ uid }} .dm-tc__stat { background: var(--tc-stat-bg); border-radius: var(--tc-radius); padding: 12px 16px; text-align: center; }
-  #{{ uid }} .dm-tc__stat-value { display: block; color: var(--tc-stat-value); font-family: var(--tc-font-heading); font-weight: var(--tc-heading-weight); font-size: var(--tc-stat-size); line-height: 1.1; }
-  #{{ uid }} .dm-tc__stat-label { display: block; margin-top: 4px; color: var(--tc-stat-label); font-size: 14px; line-height: 1.4; }
+  .dm-ab__panel-num { display: none; margin: 0 0 6px; font-family: var(--font-heading-family); font-weight: var(--font-heading-weight); font-size: 15px; color: var(--dm-ab-tab-num); }
+{% endstylesheet %}
 
-  #{{ uid }} .dm-tc__cta { margin-top: var(--tc-head-space); text-align: {{ s.head_align }}; }
-  #{{ uid }} .dm-tc__btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 26px; border-radius: var(--tc-btn-radius); background: var(--tc-btn-bg); color: var(--tc-btn-text); font-family: var(--tc-font-body); font-weight: 700; font-size: 16px; line-height: 1.2; text-decoration: none; transition: background-color .15s ease; }
-  #{{ uid }} .dm-tc__btn:hover { background: var(--tc-btn-hover); }
-  #{{ uid }} .dm-tc__btn:focus-visible { outline: 2px solid var(--tc-accent); outline-offset: 3px; }
-  @media screen and (max-width: 749px) { #{{ uid }} .dm-tc__btn { width: 100%; } }
-{%- endstyle -%}
+{%- capture btn_inner -%}
+  {{ section.settings.button_label | escape }}
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+{%- endcapture -%}
 
-<section id="{{ uid }}" class="dm-tc"{% if s.heading != blank %} aria-labelledby="{{ uid }}-heading"{% endif %}>
-  <div class="dm-tc__inner">
-    {%- assign intro_check = s.intro | strip_html | strip -%}
-    {%- if s.eyebrow != blank or s.heading != blank or intro_check != blank -%}
-      <div class="dm-tc__head">
-        {%- if s.eyebrow != blank -%}<p class="dm-tc__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
-        {%- if s.heading != blank -%}<h2 id="{{ uid }}-heading" class="dm-tc__heading">{{ s.heading }}</h2>{%- endif -%}
-        {%- if intro_check != blank -%}<div class="dm-tc__intro">{{ s.intro }}</div>{%- endif -%}
+<section
+  id="dm-ab-{{ sid }}"
+  class="dm-ab dm-ab--m-{{ section.settings.mobile_layout }}"
+  {% if section.settings.heading != blank %}aria-labelledby="dm-ab-h-{{ sid }}"{% endif %}
+  data-dm-ab
+>
+  <div class="dm-ab__inner">
+    <div class="dm-ab__head">
+      <div class="dm-ab__head-text">
+        {%- if section.settings.heading != blank -%}
+          <h2 id="dm-ab-h-{{ sid }}" class="dm-ab__heading">{{ section.settings.heading | escape }}</h2>
+          {%- if section.settings.show_line -%}<span class="dm-ab__line" aria-hidden="true"></span>{%- endif -%}
+        {%- endif -%}
+        {%- assign intro_check = section.settings.intro | strip_html | strip -%}
+        {%- if intro_check != blank -%}
+          <div class="dm-ab__intro">{{ section.settings.intro }}</div>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+        <a class="dm-ab__btn dm-ab__btn--desktop" href="{{ section.settings.button_link | escape }}">{{ btn_inner }}</a>
+      {%- endif -%}
+    </div>
+
+    {%- if tab_blocks.size > 0 -%}
+      <div class="dm-ab__body">
+        <div class="dm-ab__tabs" role="tablist" aria-label="{{ section.settings.tablist_label | escape }}">
+          {%- for block in tab_blocks -%}
+            {%- assign idx = forloop.index0 -%}
+            {%- assign label = block.settings.tab_label | default: block.settings.title -%}
+            <button
+              type="button"
+              class="dm-ab__tab"
+              role="tab"
+              id="dm-ab-tab-{{ block.id }}"
+              aria-controls="dm-ab-panel-{{ block.id }}"
+              aria-selected="{% if idx == default_index %}true{% else %}false{% endif %}"
+              tabindex="{% if idx == default_index %}0{% else %}-1{% endif %}"
+              {{ block.shopify_attributes }}
+            >
+              {%- if section.settings.show_numbers -%}<span class="dm-ab__tab-num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{%- endif -%}
+              <span>{{ label | escape }}</span>
+            </button>
+          {%- endfor -%}
+        </div>
+
+        <div class="dm-ab__panels">
+          {%- for block in tab_blocks -%}
+            {%- assign idx = forloop.index0 -%}
+            <div
+              class="dm-ab__panel"
+              role="tabpanel"
+              id="dm-ab-panel-{{ block.id }}"
+              aria-labelledby="dm-ab-tab-{{ block.id }}"
+              tabindex="0"
+              {% unless idx == default_index %}hidden{% endunless %}
+            >
+              {%- if section.settings.show_numbers -%}<p class="dm-ab__panel-num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</p>{%- endif -%}
+              {%- if block.settings.title != blank -%}
+                <h3 class="dm-ab__panel-title">{{ block.settings.title | escape }}</h3>
+              {%- endif -%}
+              <div class="dm-ab__panel-text">{{ block.settings.text }}</div>
+            </div>
+          {%- endfor -%}
+        </div>
       </div>
     {%- endif -%}
 
-    {%- if column_count > 0 -%}
-      <ul class="dm-tc__grid">
-        {%- for block in section.blocks -%}
-          {%- if block.type == 'column' -%}
-            {%- assign b = block.settings -%}
-            <li class="dm-tc__col" {{ block.shopify_attributes }}>
-              {%- if b.heading != blank -%}<h3 class="dm-tc__col-title">{{ b.heading | escape }}</h3>{%- endif -%}
-              {%- if b.text != blank -%}<div class="dm-tc__col-text">{{ b.text }}</div>{%- endif -%}
-              {%- if b.link_label != blank and b.link != blank -%}
-                <a class="dm-tc__col-link" href="{{ b.link }}">{{ b.link_label | escape }} →</a>
-              {%- endif -%}
-            </li>
-          {%- endif -%}
-        {%- endfor -%}
-      </ul>
-    {%- endif -%}
-
-    {%- if stat_count > 0 -%}
-      <ul class="dm-tc__stats">
-        {%- for block in section.blocks -%}
-          {%- if block.type == 'stat' -%}
-            <li class="dm-tc__stat" {{ block.shopify_attributes }}>
-              <span class="dm-tc__stat-value">{{ block.settings.value | escape }}</span>
-              <span class="dm-tc__stat-label">{{ block.settings.label | escape }}</span>
-            </li>
-          {%- endif -%}
-        {%- endfor -%}
-      </ul>
-    {%- endif -%}
-
-    {%- if s.cta_label != blank -%}
-      <div class="dm-tc__cta"><a class="dm-tc__btn" href="{{ s.cta_link | default: '/pages/about-us' | escape }}">{{ s.cta_label | escape }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+      <a class="dm-ab__btn dm-ab__btn--mobile" href="{{ section.settings.button_link | escape }}">{{ btn_inner }}</a>
     {%- endif -%}
   </div>
 </section>
 
-{% # theme-check-disable ExcessiveSettingsCount %}
+<script>
+  (function () {
+    var root = document.getElementById('dm-ab-{{ sid }}');
+    if (!root || root.dataset.dmAbInit) return;
+    root.dataset.dmAbInit = '1';
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    function select(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab, false); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); select(next, true); }
+      });
+    });
+    if (window.Shopify && Shopify.designMode) {
+      document.addEventListener('shopify:block:select', function (e) {
+        var tab = root.querySelector('#dm-ab-tab-' + e.detail.blockId);
+        if (tab) select(tab, false);
+      });
+    }
+  })();
+</script>
+
 {% schema %}
 {
-  "name": "DocMed Textspalten",
+  "name": "DocMed Über uns (Reiter)",
   "tag": "div",
-  "class": "section-docmed-text-columns",
-  "max_blocks": 10,
+  "class": "section-dm-about-tabs",
+  "max_blocks": 6,
   "settings": [
-    {
-      "type": "header",
-      "content": "Inhalt"
-    },
-    {
-      "type": "text",
-      "id": "eyebrow",
-      "label": "Dachzeile",
-      "default": "Über DocMed"
-    },
-    {
-      "type": "inline_richtext",
-      "id": "heading",
-      "label": "Überschrift",
-      "default": "Im Dienste Ihrer Gesundheit"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_underline",
-      "label": "Akzentlinie unter der Überschrift",
-      "default": true
-    },
-    {
-      "type": "richtext",
-      "id": "intro",
-      "label": "Einleitung (optional)",
-      "default": "<p>Von unserem Hauptsitz in Bochum beliefern wir Kliniken, Arztpraxen, Apotheken, Distributoren und Privatkunden in mehr als 50 Ländern – mit der Reichweite eines internationalen Anbieters und der Nähe eines persönlichen Partners.</p>"
-    },
-    {
-      "type": "text",
-      "id": "cta_label",
-      "label": "Button: Text",
-      "default": "Mehr über uns",
-      "info": "Leer lassen, um den Button auszublenden."
-    },
-    {
-      "type": "text",
-      "id": "cta_link",
-      "label": "Button: Link",
-      "default": "/pages/about-us"
-    },
-    {
-      "type": "paragraph",
-      "content": "Spalten und Kennzahlen fügst du links als Blöcke hinzu."
-    },
-    {
-      "type": "header",
-      "content": "Layout"
-    },
-    {
-      "type": "range",
-      "id": "columns_desktop",
-      "label": "Spalten (Desktop)",
-      "min": 1,
-      "max": 4,
-      "step": 1,
-      "default": 3
-    },
+    { "type": "header", "content": "Inhalt" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Über DocMed" },
+    { "type": "checkbox", "id": "show_line", "label": "Linie unter der Überschrift", "default": true },
+    { "type": "richtext", "id": "intro", "label": "Einleitung", "default": "<p>DocMed ist ein Anbieter für Medizin- und Gesundheitsbedarf mit Sitz in Bochum. Wir beliefern Fachkunden und Privatkunden im In- und Ausland.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button-Text", "default": "Mehr über DocMed" },
+    { "type": "text", "id": "button_link", "label": "Button-Link", "default": "/pages/about-us", "info": "Pfad, z. B. /pages/about-us" },
+    { "type": "text", "id": "tablist_label", "label": "Bezeichnung der Reiter (für Screenreader)", "default": "Themen" },
+    { "type": "range", "id": "default_tab", "label": "Anfangs geöffneter Reiter", "min": 1, "max": 6, "step": 1, "default": 1 },
+    { "type": "checkbox", "id": "show_numbers", "label": "Nummern anzeigen", "default": true },
     {
       "type": "select",
-      "id": "card_style",
-      "label": "Spalten-Stil",
-      "default": "border",
+      "id": "mobile_layout",
+      "label": "Darstellung auf dem Handy",
       "options": [
-        {
-          "value": "none",
-          "label": "Ohne Rahmen"
-        },
-        {
-          "value": "border",
-          "label": "Karte mit Rahmen"
-        },
-        {
-          "value": "filled",
-          "label": "Karte mit Hintergrund"
-        }
-      ]
-    },
-    {
-      "type": "select",
-      "id": "head_align",
-      "label": "Ausrichtung Kopfbereich",
-      "default": "left",
-      "options": [
-        {
-          "value": "left",
-          "label": "Links"
-        },
-        {
-          "value": "center",
-          "label": "Zentriert"
-        }
-      ]
-    },
-    {
-      "type": "select",
-      "id": "text_align",
-      "label": "Ausrichtung Spaltentext",
-      "default": "left",
-      "options": [
-        {
-          "value": "left",
-          "label": "Links"
-        },
-        {
-          "value": "center",
-          "label": "Zentriert"
-        }
+        { "value": "stack", "label": "Alle Punkte offen untereinander" },
+        { "value": "tabs", "label": "Reiter (wischbar)" }
       ],
-      "info": "Blocksatz ist bewusst nicht dabei – er erschwert das Lesen, gerade auf dem Handy."
+      "default": "stack",
+      "info": "„Alle Punkte offen“ empfohlen: Google bewertet die Handy-Ansicht."
     },
-    {
-      "type": "range",
-      "id": "max_width",
-      "label": "Maximale Breite",
-      "min": 960,
-      "max": 1600,
-      "step": 20,
-      "unit": "px",
-      "default": 1240
-    },
-    {
-      "type": "range",
-      "id": "column_gap",
-      "label": "Abstand zwischen Spalten",
-      "min": 12,
-      "max": 64,
-      "step": 4,
-      "unit": "px",
-      "default": 16
-    },
-    {
-      "type": "range",
-      "id": "heading_spacing",
-      "label": "Abstand Kopf ↔ Spalten",
-      "min": 16,
-      "max": 80,
-      "step": 4,
-      "unit": "px",
-      "default": 24
-    },
-    {
-      "type": "range",
-      "id": "card_padding",
-      "label": "Innenabstand Karten",
-      "min": 12,
-      "max": 48,
-      "step": 2,
-      "unit": "px",
-      "default": 20
-    },
-    {
-      "type": "range",
-      "id": "card_radius",
-      "label": "Eckenradius",
-      "min": 0,
-      "max": 32,
-      "step": 1,
-      "unit": "px",
-      "default": 16
-    },
-    {
-      "type": "range",
-      "id": "button_radius",
-      "label": "Eckenradius Button",
-      "min": 0,
-      "max": 40,
-      "step": 1,
-      "unit": "px",
-      "default": 10
-    },
-    {
-      "type": "range",
-      "id": "padding_top_desktop",
-      "label": "Abstand oben (Desktop)",
-      "min": 0,
-      "max": 160,
-      "step": 4,
-      "unit": "px",
-      "default": 48
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom_desktop",
-      "label": "Abstand unten (Desktop)",
-      "min": 0,
-      "max": 160,
-      "step": 4,
-      "unit": "px",
-      "default": 48
-    },
-    {
-      "type": "range",
-      "id": "padding_x_desktop",
-      "label": "Seitenrand (Desktop)",
-      "min": 0,
-      "max": 80,
-      "step": 4,
-      "unit": "px",
-      "default": 24
-    },
-    {
-      "type": "range",
-      "id": "padding_top_mobile",
-      "label": "Abstand oben (Mobil)",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "unit": "px",
-      "default": 32
-    },
-    {
-      "type": "range",
-      "id": "padding_bottom_mobile",
-      "label": "Abstand unten (Mobil)",
-      "min": 0,
-      "max": 120,
-      "step": 4,
-      "unit": "px",
-      "default": 32
-    },
-    {
-      "type": "range",
-      "id": "padding_x_mobile",
-      "label": "Seitenrand (Mobil)",
-      "min": 8,
-      "max": 40,
-      "step": 2,
-      "unit": "px",
-      "default": 20
-    },
-    {
-      "type": "header",
-      "content": "Schriftgrößen"
-    },
-    {
-      "type": "range",
-      "id": "eyebrow_size",
-      "label": "Dachzeile",
-      "min": 10,
-      "max": 20,
-      "step": 1,
-      "unit": "px",
-      "default": 14
-    },
-    {
-      "type": "range",
-      "id": "heading_size_desktop",
-      "label": "Überschrift (Desktop)",
-      "min": 22,
-      "max": 64,
-      "step": 1,
-      "unit": "px",
-      "default": 32
-    },
-    {
-      "type": "range",
-      "id": "heading_size_mobile",
-      "label": "Überschrift (Mobil)",
-      "min": 20,
-      "max": 44,
-      "step": 1,
-      "unit": "px",
-      "default": 24
-    },
-    {
-      "type": "range",
-      "id": "intro_size_desktop",
-      "label": "Einleitung (Desktop)",
-      "min": 14,
-      "max": 24,
-      "step": 1,
-      "unit": "px",
-      "default": 16
-    },
-    {
-      "type": "range",
-      "id": "intro_size_mobile",
-      "label": "Einleitung (Mobil)",
-      "min": 14,
-      "max": 20,
-      "step": 1,
-      "unit": "px",
-      "default": 16
-    },
-    {
-      "type": "range",
-      "id": "column_title_size",
-      "label": "Spalten-Titel",
-      "min": 14,
-      "max": 26,
-      "step": 1,
-      "unit": "px",
-      "default": 17
-    },
-    {
-      "type": "range",
-      "id": "column_text_size",
-      "label": "Spalten-Text",
-      "min": 13,
-      "max": 20,
-      "step": 1,
-      "unit": "px",
-      "default": 15
-    },
-    {
-      "type": "range",
-      "id": "stat_value_size_desktop",
-      "label": "Kennzahl (Desktop)",
-      "min": 18,
-      "max": 56,
-      "step": 1,
-      "unit": "px",
-      "default": 24
-    },
-    {
-      "type": "range",
-      "id": "stat_value_size_mobile",
-      "label": "Kennzahl (Mobil)",
-      "min": 16,
-      "max": 40,
-      "step": 1,
-      "unit": "px",
-      "default": 20
-    },
-    {
-      "type": "header",
-      "content": "Farben"
-    },
-    {
-      "type": "color",
-      "id": "color_bg",
-      "label": "Hintergrund",
-      "default": "#FFFFFF"
-    },
-    {
-      "type": "color",
-      "id": "color_eyebrow",
-      "label": "Dachzeile",
-      "default": "#3B7F87"
-    },
-    {
-      "type": "color",
-      "id": "color_heading",
-      "label": "Überschriften",
-      "default": "#1D2E40"
-    },
-    {
-      "type": "color",
-      "id": "color_text",
-      "label": "Text",
-      "default": "#4A5868"
-    },
-    {
-      "type": "color",
-      "id": "color_accent",
-      "label": "Akzent (Linien)",
-      "default": "#7FC7CF"
-    },
-    {
-      "type": "color",
-      "id": "color_card_bg",
-      "label": "Karten: Hintergrund",
-      "default": "#FFFFFF"
-    },
-    {
-      "type": "color",
-      "id": "color_card_border",
-      "label": "Karten: Rahmen",
-      "default": "#E4E8ED"
-    },
-    {
-      "type": "color",
-      "id": "color_stat_bg",
-      "label": "Kennzahlen: Hintergrund",
-      "default": "#F5F8FB"
-    },
-    {
-      "type": "color",
-      "id": "color_stat_value",
-      "label": "Kennzahlen: Wert",
-      "default": "#1D2E40"
-    },
-    {
-      "type": "color",
-      "id": "color_stat_label",
-      "label": "Kennzahlen: Beschriftung",
-      "default": "#4A5868"
-    },
-    {
-      "type": "color",
-      "id": "color_link",
-      "label": "Links in den Spalten",
-      "default": "#1D2E40"
-    },
-    {
-      "type": "color",
-      "id": "color_btn_bg",
-      "label": "Button: Hintergrund",
-      "default": "#1D2E40"
-    },
-    {
-      "type": "color",
-      "id": "color_btn_text",
-      "label": "Button: Text",
-      "default": "#FFFFFF"
-    },
-    {
-      "type": "color",
-      "id": "color_btn_hover",
-      "label": "Button: Hover",
-      "default": "#2B4157"
-    }
+
+    { "type": "header", "content": "Farben" },
+    { "type": "color", "id": "color_bg", "label": "Hintergrund", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_heading", "label": "Überschrift", "default": "#1D2E40" },
+    { "type": "color", "id": "color_line", "label": "Linie und Fokusrahmen", "default": "#7FC7CF" },
+    { "type": "color", "id": "color_intro", "label": "Einleitung", "default": "#4A5868" },
+    { "type": "color", "id": "color_tab_bg", "label": "Reiter – Hintergrund", "default": "#F5F8FB" },
+    { "type": "color", "id": "color_tab_text", "label": "Reiter – Text", "default": "#1D2E40" },
+    { "type": "color", "id": "color_tab_num", "label": "Reiter – Nummer", "default": "#3B7F87" },
+    { "type": "color", "id": "color_tab_active_bg", "label": "Aktiver Reiter – Hintergrund", "default": "#1D2E40" },
+    { "type": "color", "id": "color_tab_active_text", "label": "Aktiver Reiter – Text", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_tab_active_num", "label": "Aktiver Reiter – Nummer", "default": "#7FC7CF" },
+    { "type": "color", "id": "color_panel_bg", "label": "Textfeld – Hintergrund", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_panel_border", "label": "Textfeld – Rahmen", "default": "#E4E8ED" },
+    { "type": "color", "id": "color_panel_title", "label": "Textfeld – Titel", "default": "#1D2E40" },
+    { "type": "color", "id": "color_panel_text", "label": "Textfeld – Text", "default": "#4A5868" },
+    { "type": "color", "id": "color_link", "label": "Links im Text", "default": "#3B7F87" },
+    { "type": "color", "id": "btn_bg", "label": "Button – Hintergrund", "default": "#1D2E40" },
+    { "type": "color", "id": "btn_text", "label": "Button – Text", "default": "#FFFFFF" },
+    { "type": "color", "id": "btn_hover_bg", "label": "Button – Hintergrund (Hover)", "default": "#7FC7CF" },
+    { "type": "color", "id": "btn_hover_text", "label": "Button – Text (Hover)", "default": "#1D2E40" },
+
+    { "type": "header", "content": "Abstände" },
+    { "type": "range", "id": "max_width", "label": "Maximale Breite", "min": 900, "max": 1600, "step": 10, "unit": "px", "default": 1440 },
+    { "type": "range", "id": "side_padding", "label": "Seitenabstand (Desktop)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "side_padding_mobile", "label": "Seitenabstand (Handy)", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "padding_top", "label": "Abstand oben (Desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Abstand unten (Desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Abstand oben (Handy)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Abstand unten (Handy)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "head_gap", "label": "Abstand Kopfbereich zu Reitern", "min": 8, "max": 80, "step": 4, "unit": "px", "default": 36 },
+    { "type": "range", "id": "tabs_width", "label": "Breite der Reiter-Spalte", "min": 220, "max": 460, "step": 10, "unit": "px", "default": 340 },
+    { "type": "range", "id": "column_gap", "label": "Abstand Reiter zu Textfeld", "min": 8, "max": 80, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "tab_gap", "label": "Abstand zwischen Reitern", "min": 0, "max": 24, "step": 2, "unit": "px", "default": 10 },
+    { "type": "range", "id": "tab_height", "label": "Mindesthöhe der Reiter", "min": 44, "max": 96, "step": 2, "unit": "px", "default": 64 },
+    { "type": "range", "id": "panel_padding", "label": "Innenabstand Textfeld (Desktop)", "min": 12, "max": 64, "step": 2, "unit": "px", "default": 34 },
+    { "type": "range", "id": "panel_padding_mobile", "label": "Innenabstand Textfeld (Handy)", "min": 8, "max": 40, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "radius", "label": "Eckenradius", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "btn_radius", "label": "Eckenradius Button", "min": 0, "max": 30, "step": 1, "unit": "px", "default": 10 },
+
+    { "type": "header", "content": "Schriftgrößen" },
+    { "type": "paragraph", "content": "Die Schriftarten kommen immer aus dem Theme." },
+    { "type": "range", "id": "heading_size", "label": "Überschrift (Desktop)", "min": 20, "max": 64, "step": 1, "unit": "px", "default": 40 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Überschrift (Handy)", "min": 18, "max": 44, "step": 1, "unit": "px", "default": 28 },
+    { "type": "range", "id": "intro_size", "label": "Einleitung (Desktop)", "min": 12, "max": 24, "step": 1, "unit": "px", "default": 17 },
+    { "type": "range", "id": "intro_size_mobile", "label": "Einleitung (Handy)", "min": 12, "max": 22, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "tab_size", "label": "Reiter", "min": 12, "max": 24, "step": 1, "unit": "px", "default": 17 },
+    { "type": "range", "id": "panel_title_size", "label": "Textfeld-Titel (Desktop)", "min": 14, "max": 34, "step": 1, "unit": "px", "default": 22 },
+    { "type": "range", "id": "panel_title_size_mobile", "label": "Textfeld-Titel (Handy)", "min": 14, "max": 28, "step": 1, "unit": "px", "default": 19 },
+    { "type": "range", "id": "panel_text_size", "label": "Textfeld-Text (Desktop)", "min": 12, "max": 22, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "panel_text_size_mobile", "label": "Textfeld-Text (Handy)", "min": 12, "max": 20, "step": 1, "unit": "px", "default": 15 },
+    { "type": "range", "id": "btn_size", "label": "Button", "min": 12, "max": 22, "step": 1, "unit": "px", "default": 16 }
   ],
   "blocks": [
     {
-      "type": "column",
-      "name": "Spalte",
+      "type": "tab",
+      "name": "Reiter",
       "settings": [
-        {
-          "type": "text",
-          "id": "heading",
-          "label": "Titel",
-          "default": "Titel"
-        },
-        {
-          "type": "richtext",
-          "id": "text",
-          "label": "Text",
-          "default": "<p>Text</p>"
-        },
-        {
-          "type": "text",
-          "id": "link_label",
-          "label": "Link: Text (optional)"
-        },
-        {
-          "type": "url",
-          "id": "link",
-          "label": "Link: Ziel"
-        }
-      ]
-    },
-    {
-      "type": "stat",
-      "name": "Kennzahl",
-      "limit": 4,
-      "settings": [
-        {
-          "type": "text",
-          "id": "value",
-          "label": "Wert",
-          "default": "50+"
-        },
-        {
-          "type": "text",
-          "id": "label",
-          "label": "Beschriftung",
-          "default": "Länder"
-        }
+        { "type": "text", "id": "tab_label", "label": "Reiter-Beschriftung (kurz)", "info": "Leer = Titel wird verwendet." },
+        { "type": "text", "id": "title", "label": "Titel im Textfeld" },
+        { "type": "richtext", "id": "text", "label": "Text" }
       ]
     }
   ],
   "presets": [
     {
-      "name": "DocMed Textspalten",
+      "name": "DocMed Über uns (Reiter)",
       "blocks": [
         {
-          "type": "column",
+          "type": "tab",
           "settings": {
-            "heading": "Geprüfte Sicherheit",
-            "text": "<p>DocMed ist beim <strong>Bundesministerium für Gesundheit zertifiziert</strong>. Prozesse, Lagerung und Produkte erfüllen die Anforderungen, die das Gesundheitswesen verlangt – denn hier ist Vertrauen das Fundament unserer Arbeit.</p>"
+            "tab_label": "Standort & Kunden",
+            "title": "Aus Bochum in mehr als 50 Länder",
+            "text": "<p>Die DocMed GmbH hat ihren Hauptsitz in Bochum. Von hier aus beliefern wir Kunden in mehr als 50 Ländern.</p><p>Zu unseren Kunden gehören Krankenhäuser, Arztpraxen, Apotheken, Distributoren und Gesundheitsorganisationen ebenso wie Privatkunden. Fachkunden und Privatkunden bestellen über denselben Shop. Für größere Mengen erstellen wir auf Anfrage ein individuelles Angebot.</p>"
           }
         },
         {
-          "type": "column",
+          "type": "tab",
           "settings": {
-            "heading": "Breites Portfolio, flexible Beschaffung",
-            "text": "<p>Von Hygiene und Diagnostik bis Labor-, Praxis- und Krankenhausbedarf. Und wenn Standardlösungen nicht reichen, schauen wir weiter: Wir finden Spezialartikel, liefern größere Mengen und lösen komplexe Beschaffungsanfragen.</p>"
+            "tab_label": "Sortiment",
+            "title": "Arzneimittel, Medizinprodukte und Gesundheitsbedarf",
+            "text": "<p>Unser Sortiment umfasst freiverkäufliche Arzneimittel (OTC), Medizinprodukte und weitere Gesundheitsprodukte. Es ist in diese Bereiche gegliedert:</p><ul><li>Hygiene und Desinfektion</li><li>Diagnostik</li><li>Wundversorgung</li><li>Krankenhaus- und Praxisbedarf</li><li>Laborbedarf</li><li>Notfallmedizin</li><li>Medizintechnik</li><li>Gesundheit und Wohlbefinden</li></ul>"
           }
         },
         {
-          "type": "column",
+          "type": "tab",
           "settings": {
-            "heading": "International – und trotzdem persönlich",
-            "text": "<p>Ob Klinik, Arztpraxis oder Privatkunde, ob Großbestellung oder Einzelstück: Digitale Prozesse machen uns schnell, unser persönlicher Ansatz sorgt dafür, dass sich bei uns niemand wie eine Bestellnummer fühlt.</p>"
-          }
-        },
-        {
-          "type": "stat",
-          "settings": {
-            "value": "Bochum",
-            "label": "Hauptsitz in Deutschland"
-          }
-        },
-        {
-          "type": "stat",
-          "settings": {
-            "value": "50+",
-            "label": "Länder, in die wir liefern"
-          }
-        },
-        {
-          "type": "stat",
-          "settings": {
-            "value": "12.000+",
-            "label": "Produkte im Sortiment"
-          }
-        },
-        {
-          "type": "stat",
-          "settings": {
-            "value": "BMG",
-            "label": "zertifiziert beim Bundesministerium für Gesundheit"
+            "tab_label": "Beschaffung & Versand",
+            "title": "Beschaffung nach Bedarf",
+            "text": "<p>Neben dem Standardsortiment unterstützen wir bei der Suche nach bestimmten Produkten, bei der Lieferung größerer Mengen und bei komplexeren Beschaffungsanforderungen. Den Bedarf klären wir vorher gemeinsam mit unseren Kunden. Produkte, die nicht im Shop gelistet sind, besorgen wir auf Anfrage.</p><p>Wir versenden mit DHL, Deutscher Post, UPS und trans-o-flex. Erreichbar sind wir telefonisch unter +49 234 54573550 und per E-Mail an shop@docmed.de.</p>"
           }
         }
       ]
@@ -695,4 +371,3 @@
   ]
 }
 {% endschema %}
-{% # theme-check-enable ExcessiveSettingsCount %}
