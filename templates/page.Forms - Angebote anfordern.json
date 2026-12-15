@@ -21,39 +21,129 @@
         "padding_bottom": 60
       }
     },
-    "forms": {
-      "type": "apps",
+    "angebot_anfordern_k8EztG": {
+      "type": "angebot-anfordern",
       "blocks": {
-        "d61df77f-2c65-4ffd-b5f0-0594e2e2b794": {
-          "type": "shopify://apps/forms/blocks/inline/8744a304-fcb1-4347-b211-bb6b4759a76a",
+        "benefit_QzkgTQ": {
+          "type": "benefit",
           "settings": {
-            "form_id": "837708",
-            "text_color": "#1d2e40",
-            "button_background_color": "#011f2d",
-            "button_label_color": "#ffffff",
-            "links_color": "#7fc7cf",
-            "errors_color": "#e02229",
-            "text_alignment": "center",
-            "form_alignment": "center",
-            "padding_top": 0,
-            "padding_bottom": 24,
-            "padding_right": 0,
-            "padding_left": 0
+            "text": "<strong>Staffelpreise</strong> ab größeren Mengen"
+          }
+        },
+        "benefit_Dh8MFL": {
+          "type": "benefit",
+          "settings": {
+            "text": "<strong>Auch Artikel außerhalb des Shops</strong> – wir besorgen sie"
+          }
+        },
+        "benefit_mjmWew": {
+          "type": "benefit",
+          "settings": {
+            "text": "<strong>Kauf auf Rechnung</strong> für Praxen, Kliniken und Behörden"
+          }
+        },
+        "benefit_wbDnaw": {
+          "type": "benefit",
+          "settings": {
+            "text": "Antwort in der Regel <strong>innerhalb von 24 Stunden</strong>"
           }
         }
       },
       "block_order": [
-        "d61df77f-2c65-4ffd-b5f0-0594e2e2b794"
+        "benefit_QzkgTQ",
+        "benefit_Dh8MFL",
+        "benefit_mjmWew",
+        "benefit_wbDnaw"
       ],
+      "name": "Angebot anfordern",
       "settings": {
-        "include_margins": true,
-        "padding_top": 60,
-        "padding_bottom": 0
+        "anchor_id": "angebot",
+        "show_breadcrumb": false,
+        "heading": "Individuelles Angebot anfordern",
+        "heading_tag": "h1",
+        "intro": "<p>Für größere Mengen, regelmäßigen Bedarf oder Ausschreibungen: Nennen Sie uns die Artikel – wir schicken Ihnen ein persönliches Angebot mit Staffelpreisen.</p>",
+        "form_label": "Angebotsanfrage",
+        "step1_heading": "1. Welche Artikel benötigen Sie?",
+        "step1_hint": "Artikelname, PZN, EAN oder Artikelnummer – was Ihnen vorliegt.",
+        "label_article": "Artikel / PZN / EAN",
+        "placeholder_article": "z. B. Nitril-Handschuhe Gr. M oder PZN",
+        "label_qty": "Menge",
+        "placeholder_qty": "z. B. 10",
+        "start_rows": 3,
+        "max_rows": 30,
+        "add_label": "Weitere Position",
+        "list_note": "Lange Liste? Schicken Sie sie als Excel oder PDF an",
+        "list_email": "shop@docmed.de",
+        "step2_heading": "2. Worum geht es?",
+        "reason_options": "Größere Menge | Einmalige Bestellung\nRegelmäßiger Bedarf | Monatlich / quartalsweise\nAusschreibung | Öffentliche Einrichtung\nSonderbeschaffung | Artikel nicht im Shop",
+        "step3_heading": "3. Ihre Kontaktdaten",
+        "label_name": "Name *",
+        "label_company": "Firma / Einrichtung",
+        "label_email": "E-Mail *",
+        "label_phone": "Telefon",
+        "label_notes": "Anmerkungen (optional)",
+        "placeholder_notes": "Lieferzeitraum, Lieferadresse, Ausschreibungsnummer …",
+        "consent_before": "Ich habe die",
+        "consent_link": "Datenschutzerklärung",
+        "consent_after": "gelesen. Meine Daten werden nur zur Bearbeitung der Anfrage genutzt.",
+        "privacy_url": "",
+        "show_newsletter": false,
+        "newsletter_text": "Ich möchte Angebote und Neuigkeiten per E-Mail erhalten (optional, jederzeit abbestellbar).",
+        "button_label": "Angebot anfordern",
+        "success_heading": "Vielen Dank – Ihre Anfrage ist eingegangen.",
+        "success_text": "<p>Wir melden uns in der Regel innerhalb von [24 Stunden] mit Ihrem Angebot.</p>",
+        "benefits_heading": "Ihre Vorteile",
+        "show_contact": true,
+        "contact_heading": "Lieber direkt sprechen?",
+        "contact_text": "Unser Team in Bochum hilft Ihnen gern weiter.",
+        "contact_phone": "+49 234 54573550",
+        "max_width": 1240,
+        "aside_width": 340,
+        "column_gap": 24,
+        "hero_padding_top_desktop": 64,
+        "hero_padding_bottom_desktop": 32,
+        "hero_padding_top_mobile": 40,
+        "hero_padding_bottom_mobile": 24,
+        "overlap_desktop": 96,
+        "overlap_mobile": 48,
+        "padding_x_desktop": 24,
+        "padding_x_mobile": 20,
+        "padding_bottom_desktop": 88,
+        "padding_bottom_mobile": 56,
+        "card_padding_desktop": 36,
+        "card_padding_mobile": 20,
+        "card_radius": 20,
+        "input_radius": 8,
+        "button_radius": 10,
+        "heading_size_desktop": 48,
+        "heading_size_mobile": 32,
+        "intro_size_desktop": 18,
+        "intro_size_mobile": 16,
+        "step_heading_size": 20,
+        "label_size": 14,
+        "input_size": 16,
+        "small_size": 14,
+        "button_size": 17,
+        "color_bg": "#F5F8FB",
+        "color_hero_bg": "#1D2E40",
+        "color_hero_text": "#FFFFFF",
+        "color_hero_muted": "#C6D6DE",
+        "color_card_bg": "#FFFFFF",
+        "color_text": "#1D2E40",
+        "color_muted": "#4A5868",
+        "color_border": "#C9D4DC",
+        "color_accent": "#7FC7CF",
+        "color_btn_bg": "#1D2E40",
+        "color_btn_text": "#FFFFFF",
+        "color_btn_hover": "#2B4157",
+        "color_contact_bg": "#1D2E40",
+        "color_contact_text": "#FFFFFF",
+        "color_error": "#B42318"
       }
     }
   },
   "order": [
     "720d3b9a-9fed-4142-8a21-21aa925c711e",
-    "forms"
+    "angebot_anfordern_k8EztG"
   ]
 }
