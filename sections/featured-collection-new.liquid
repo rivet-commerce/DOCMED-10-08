@@ -204,21 +204,17 @@
   color: #000;
 }
 
-/* Warenkorb-Buttons in den Produktkarten: Farbe #7FC7CF, Einkaufswagen statt + */
-.section-featured-collection-new .card-wrapper .card :is(.product-form__submit, .add-to-cart__submit).button.button--primary {
-  background: #7FC7CF !important;
-  color: #1D2E40 !important;
-  border: 0;
-  box-shadow: none;
-  transition: background-color .2s ease, color .2s ease;
-}
+/* Warenkorb-Buttons in den Produktkarten: dunkelblau mit weißem Einkaufswagen statt +, ohne Hover-Wechsel */
+.section-featured-collection-new .card-wrapper .card :is(.product-form__submit, .add-to-cart__submit).button.button--primary,
 .section-featured-collection-new .card-wrapper .card :is(.product-form__submit, .add-to-cart__submit).button.button--primary:hover,
 .section-featured-collection-new .card-wrapper .card :is(.product-form__submit, .add-to-cart__submit).button.button--primary:focus-visible {
   background: #1D2E40 !important;
   color: #FFFFFF !important;
+  border: 0;
+  box-shadow: none;
 }
 .section-featured-collection-new .card-wrapper .card :is(.product-form__submit, .add-to-cart__submit).button.button--primary:focus-visible {
-  outline: 2px solid #1D2E40;
+  outline: 2px solid #7FC7CF;
   outline-offset: 2px;
 }
 .section-featured-collection-new .card-wrapper .card :is(.product-form__submit, .add-to-cart__submit).button.button--primary .button-icon--plus {
