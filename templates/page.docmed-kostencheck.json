@@ -115,24 +115,24 @@
         "card_radius": 20,
         "item_gap": 18,
         "icon_size": 22,
-        "color_bg": "#FFFFFF",
-        "color_text": "#1D2E40",
-        "color_text_muted": "#1D2E40",
-        "color_breadcrumb": "#50687A",
-        "color_badge_bg": "#E3F2F2",
-        "color_badge_text": "#1D2E40",
-        "color_btn1_bg": "#7FC7CF",
-        "color_btn1_text": "#FFFFFF",
-        "color_btn1_hover": "#7FC7CF",
-        "color_btn2_bg": "#FFFFFF",
-        "color_btn2_text": "#1D2E40",
-        "color_btn2_border": "#B9C9D2",
-        "color_btn2_hover_bg": "#F4F7F8",
-        "color_card_bg": "#10283A",
-        "color_card_text": "#FFFFFF",
-        "color_card_icon": "#7FC7CF",
-        "color_card_divider": "#1D2E40",
-        "color_card_footer": "#B8CCD6"
+        "color_bg": "#ffffff",
+        "color_text": "#1d2e40",
+        "color_text_muted": "#1d2e40",
+        "color_breadcrumb": "#50687a",
+        "color_badge_bg": "#e3f2f2",
+        "color_badge_text": "#1d2e40",
+        "color_btn1_bg": "#7fc7cf",
+        "color_btn1_text": "#ffffff",
+        "color_btn1_hover": "#7fc7cf",
+        "color_btn2_bg": "#ffffff",
+        "color_btn2_text": "#1d2e40",
+        "color_btn2_border": "#b9c9d2",
+        "color_btn2_hover_bg": "#f4f7f8",
+        "color_card_bg": "#10283a",
+        "color_card_text": "#ffffff",
+        "color_card_icon": "#7fc7cf",
+        "color_card_divider": "#1d2e40",
+        "color_card_footer": "#b8ccd6"
       }
     },
     "kostencheck_ablauf_3Pc6F9": {
@@ -236,26 +236,138 @@
         "button_padding_y": 16,
         "button_padding_x": 26,
         "button_radius": 10,
-        "color_bg": "#1D2E40",
-        "color_eyebrow": "#7FC7CF",
+        "color_bg": "#1d2e40",
+        "color_eyebrow": "#7fc7cf",
         "color_heading": "#ffffff",
         "color_text": "#c6d6de",
         "color_you": "#ffffff",
-        "color_docmed": "#7FC7CF",
-        "color_docmed_pill_text": "#FFFFFF",
+        "color_docmed": "#7fc7cf",
+        "color_docmed_pill_text": "#ffffff",
         "color_row_highlight": "#163447",
-        "color_divider": "#1D2E40",
+        "color_divider": "#1d2e40",
         "color_step_title": "#ffffff",
         "color_step_text": "#b8ccd6",
-        "color_btn_bg": "#7FC7CF",
-        "color_btn_text": "#FFFFFF",
-        "color_btn_hover": "#7FC7CF"
+        "color_btn_bg": "#7fc7cf",
+        "color_btn_text": "#ffffff",
+        "color_btn_hover": "#7fc7cf"
+      }
+    },
+    "kostencheck_vergleich_h9bTWa": {
+      "type": "kostencheck-vergleich",
+      "blocks": {
+        "row_k3yFr4": {
+          "type": "row",
+          "settings": {
+            "title": "Listenpreis",
+            "subtext": "",
+            "compare": "yes",
+            "docmed": "yes"
+          }
+        },
+        "row_Cjgjnt": {
+          "type": "row",
+          "settings": {
+            "title": "Preis pro Einheit",
+            "subtext": "pro Stück, Paar, ml oder Test",
+            "compare": "no",
+            "docmed": "yes"
+          }
+        },
+        "row_jnrVNK": {
+          "type": "row",
+          "settings": {
+            "title": "Packungsgröße",
+            "subtext": "passend zu Ihrem Verbrauch",
+            "compare": "no",
+            "docmed": "yes"
+          }
+        },
+        "row_eHUjVQ": {
+          "type": "row",
+          "settings": {
+            "title": "Gleichwertige Alternativen",
+            "subtext": "nur auf Wunsch",
+            "compare": "no",
+            "docmed": "yes"
+          }
+        },
+        "row_rB39tc": {
+          "type": "row",
+          "settings": {
+            "title": "Bestellrhythmus",
+            "subtext": "bündeln, gratis Versand ab 49 €",
+            "compare": "no",
+            "docmed": "yes"
+          }
+        }
+      },
+      "block_order": [
+        "row_k3yFr4",
+        "row_Cjgjnt",
+        "row_jnrVNK",
+        "row_eHUjVQ",
+        "row_rB39tc"
+      ],
+      "name": "Kostencheck Vergleich",
+      "settings": {
+        "anchor_id": "pruefung",
+        "eyebrow": "Was wir prüfen",
+        "heading": "Mehr als ein Preisvergleich",
+        "intro": "<p>Wer nur Listenpreise vergleicht, übersieht oft das Wichtigste. Wir rechnen jede Position sauber um.</p>",
+        "text_align": "center",
+        "label_first_col": "Geprüft wird",
+        "label_compare_col": "Einfacher Preisvergleich",
+        "label_docmed_col": "DocMed-Kostencheck",
+        "max_width": 1400,
+        "col_width_desktop": 230,
+        "col_width_mobile": 80,
+        "padding_top_desktop": 88,
+        "padding_bottom_desktop": 88,
+        "padding_x_desktop": 24,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 56,
+        "padding_x_mobile": 16,
+        "intro_spacing_desktop": 44,
+        "intro_spacing_mobile": 28,
+        "intro_max_width": 640,
+        "cell_padding_y_desktop": 18,
+        "cell_padding_x_desktop": 24,
+        "cell_padding_y_mobile": 14,
+        "cell_padding_x_mobile": 8,
+        "dm_radius": 16,
+        "eyebrow_size": 14,
+        "heading_size_desktop": 40,
+        "heading_size_mobile": 28,
+        "heading_line_height": 112,
+        "intro_size_desktop": 17,
+        "intro_size_mobile": 16,
+        "head_label_size": 13,
+        "dm_head_size": 14,
+        "row_title_size_desktop": 16,
+        "row_title_size_mobile": 15,
+        "row_sub_size": 14,
+        "icon_size": 22,
+        "color_bg": "#FFFFFF",
+        "color_eyebrow": "#3B7F87",
+        "color_heading": "#1D2E40",
+        "color_intro": "#46596B",
+        "color_head_label": "#46596B",
+        "color_row_title": "#1D2E40",
+        "color_row_sub": "#46596B",
+        "color_divider": "#E3EAEE",
+        "color_cmp_yes": "#1D2E40",
+        "color_cmp_no": "#7D8E9C",
+        "color_dm_bg": "#1D2E40",
+        "color_dm_head": "#FFFFFF",
+        "color_dm_divider": "#2B4157",
+        "color_dm_icon": "#7FC7CF"
       }
     }
   },
   "order": [
     "main",
     "kostencheck_hero_wxBYKw",
-    "kostencheck_ablauf_3Pc6F9"
+    "kostencheck_ablauf_3Pc6F9",
+    "kostencheck_vergleich_h9bTWa"
   ]
 }
