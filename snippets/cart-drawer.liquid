@@ -58,6 +58,34 @@
     flex-shrink: 0;
   }
 
+  /* Button „Sicher zur Kasse“ größer */
+  cart-drawer .cart-drawer .cart__checkout-button.button {
+    min-height: 52px;
+    padding: 8px 20px;
+    border-radius: 8px;
+  }
+  cart-drawer .cart-drawer .cart__checkout-button.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  cart-drawer .cart-drawer .cart__checkout-button .cart__checkout-icon {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+  cart-drawer .cart-drawer .cart__checkout-button .cart__checkout-icon--arrow {
+    width: 16px;
+    height: 16px;
+    margin-left: 2px;
+  }
+  cart-drawer .cart-drawer .cart__checkout-button.button span {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: normal;
+  }
+
   /* Nur Mobil (bis 767 px) */
   @media screen and (max-width: 767px) {
     /* Warenkorb über die ganze Bildschirmbreite und -höhe */
@@ -651,7 +679,9 @@
               disabled
             {% endif %}
           >
+            <svg class="cart__checkout-icon cart__checkout-icon--lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
             <span>{{ 'sections.cart.checkout' | t }}</span>
+            <svg class="cart__checkout-icon cart__checkout-icon--arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
         </div>
         {%- if settings.show_cartpayment -%}
