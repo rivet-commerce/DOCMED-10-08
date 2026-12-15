@@ -365,6 +365,116 @@
         "color_dm_icon": "#7fc7cf"
       }
     },
+    "kostencheck_anfrage_kmqLWH": {
+      "type": "kostencheck-anfrage",
+      "blocks": {
+        "benefit_8DHGHM": {
+          "type": "benefit",
+          "settings": {
+            "text": "Antwort innerhalb von [24 Stunden]"
+          }
+        },
+        "benefit_VAhNVg": {
+          "type": "benefit",
+          "settings": {
+            "text": "Unverbindliches Angebot"
+          }
+        },
+        "benefit_h68GnG": {
+          "type": "benefit",
+          "settings": {
+            "text": "Persönlicher Ansprechpartner"
+          }
+        }
+      },
+      "block_order": [
+        "benefit_8DHGHM",
+        "benefit_VAhNVg",
+        "benefit_h68GnG"
+      ],
+      "name": "Kostencheck Anfrage",
+      "settings": {
+        "anchor_id": "anfrage",
+        "eyebrow": "Anfrage",
+        "heading": "Jetzt Kostencheck anfragen",
+        "text": "<p>Beschreiben Sie kurz Ihre Praxis oder Ihr Labor. Ihre Bestellliste schicken Sie uns einfach per E-Mail – als Excel, CSV, PDF oder Foto der letzten Rechnung.</p>",
+        "form_label": "Kostencheck-Anfrage",
+        "label_org": "Name der Praxis / des Labors",
+        "placeholder_org": "z. B. Hausarztpraxis Dr. Muster",
+        "label_name": "Ansprechpartner",
+        "label_email": "E-Mail",
+        "label_phone": "Telefon",
+        "phone_required": true,
+        "label_facility": "Art der Einrichtung",
+        "facility_options": "Allgemeinarztpraxis\nFacharztpraxis\nMVZ / Gemeinschaftspraxis\nMedizinisches Labor\nPraxislabor\nAndere",
+        "show_volume": true,
+        "label_volume": "Bestellvolumen / Monat",
+        "volume_options": "bis 500 €\n500 – 2.000 €\nüber 2.000 €",
+        "select_placeholder": "Bitte wählen",
+        "label_message": "Nachricht",
+        "placeholder_message": "Was bestellen Sie regelmäßig? Bei welchem Lieferanten?",
+        "consent_text_before": "Ich habe die",
+        "consent_link_text": "Datenschutzerklärung",
+        "consent_text_after": "gelesen. Meine Daten werden nur zur Bearbeitung der Anfrage genutzt und nicht an Dritte weitergegeben.",
+        "privacy_url": "",
+        "button_label": "Kostencheck kostenlos anfragen",
+        "error_heading": "Bitte prüfen Sie Ihre Angaben:",
+        "show_mail_hint": true,
+        "list_email": "shop@docmed.de",
+        "mail_subject": "Kostencheck – Bestellliste",
+        "hint_heading": "Bestellliste als Datei?",
+        "hint_text": "Schicken Sie Excel, CSV, PDF oder ein Foto einfach an",
+        "hint_button": "Liste per E-Mail senden",
+        "success_heading": "Vielen Dank – Ihre Anfrage ist eingegangen.",
+        "success_text": "<p>Wir melden uns in der Regel innerhalb von 24 Stunden. Falls noch nicht geschehen, schicken Sie uns jetzt Ihre Bestellliste per E-Mail.</p>",
+        "success_button": "Bestellliste per E-Mail senden",
+        "max_width": 1240,
+        "left_width": 340,
+        "gap_desktop": 56,
+        "gap_mobile": 32,
+        "padding_top_desktop": 88,
+        "padding_bottom_desktop": 88,
+        "padding_x_desktop": 24,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 56,
+        "padding_x_mobile": 16,
+        "card_padding_desktop": 36,
+        "card_padding_mobile": 20,
+        "card_radius": 20,
+        "field_gap": 18,
+        "input_radius": 8,
+        "button_radius": 10,
+        "eyebrow_size": 14,
+        "heading_size_desktop": 40,
+        "heading_size_mobile": 28,
+        "heading_line_height": 112,
+        "text_size": 17,
+        "check_size": 16,
+        "label_size": 14,
+        "input_size": 16,
+        "hint_size": 14,
+        "button_size": 17,
+        "color_bg": "#1D2E40",
+        "color_eyebrow": "#7FC7CF",
+        "color_heading": "#FFFFFF",
+        "color_text": "#C6D6DE",
+        "color_check": "#7FC7CF",
+        "color_card_bg": "#FFFFFF",
+        "color_label": "#1D2E40",
+        "color_input_bg": "#FFFFFF",
+        "color_input_text": "#1D2E40",
+        "color_input_border": "#B9C9D2",
+        "color_focus": "#7FC7CF",
+        "color_hint_bg": "#F4F7F8",
+        "color_hint_border": "#9FB7C3",
+        "color_hint_text": "#46596B",
+        "color_btn_bg": "#1D2E40",
+        "color_btn_text": "#FFFFFF",
+        "color_btn_hover": "#1D2E40",
+        "color_error": "#B42318",
+        "color_success": "#2E7D5B"
+      }
+    },
     "kostencheck_faq_UK33Yy": {
       "type": "kostencheck-faq",
       "blocks": {
@@ -425,19 +535,32 @@
         "heading": "Häufig gestellte Fragen zum Kostencheck",
         "intro": "",
         "open_first": false,
+        "single_open": false,
+        "enable_schema": false,
+        "columns_desktop": "2",
         "heading_size_desktop": 28,
         "heading_size_mobile": 22,
         "question_size_desktop": 15,
         "question_size_mobile": 15,
         "answer_size_desktop": 15,
         "answer_size_mobile": 15,
-        "color_heading": "#1D2E40",
-        "color_question": "#1D2E40",
+        "color_background": "#ffffff",
+        "color_heading": "#1d2e40",
+        "color_question": "#1d2e40",
+        "color_text": "#4a5868",
+        "color_accent": "#7fc7cf",
+        "color_divider": "#e4e8ed",
+        "color_panel": "#f5f8fb",
+        "color_card": "#ffffff",
         "max_width": 1500,
         "padding_top_desktop": 88,
         "padding_bottom_desktop": 64,
+        "padding_side_desktop": 40,
         "padding_top_mobile": 56,
-        "padding_bottom_mobile": 48
+        "padding_bottom_mobile": 48,
+        "padding_side_mobile": 16,
+        "header_gap": 40,
+        "item_padding": 22
       }
     }
   },
@@ -446,6 +569,7 @@
     "kostencheck_hero_wxBYKw",
     "kostencheck_ablauf_3Pc6F9",
     "kostencheck_vergleich_h9bTWa",
+    "kostencheck_anfrage_kmqLWH",
     "kostencheck_faq_UK33Yy"
   ]
 }
