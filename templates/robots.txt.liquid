@@ -4,10 +4,14 @@
     {{- rule }}
   {% endfor %}
   {%- if group.user_agent.value == '*' %}
-Disallow: /*?sort=
-Disallow: /*?filter=
-Disallow: /*&sort=
-Disallow: /*&filter=
+Disallow: /*?sort_by=
+Disallow: /*&sort_by=
+Disallow: /*?filter.
+Disallow: /*&filter.
+Disallow: /*?pr_prod_strat=
+Disallow: /*&pr_prod_strat=
+Disallow: /*?pr_rec_id=
+Disallow: /*&pr_rec_id=
   {%- endif %}
   {%- if group.sitemap != blank %}
     {{ group.sitemap }}
