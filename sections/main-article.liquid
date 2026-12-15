@@ -168,17 +168,31 @@
 #dmar-{{ sid }} .dmar__rte a[href*="/products/"],#dmar-{{ sid }} .dmar__rte a[href*="/collections/"]{font-weight:600;text-decoration-thickness:2px;text-underline-offset:3px}
 #dmar-{{ sid }} .dmar__ment{padding:20px;border-radius:16px;border:1px solid {{ s.border }};background:#fff}
 #dmar-{{ sid }} .dmar__ment-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
-#dmar-{{ sid }} .dmar__ment-item{display:grid;grid-template-columns:60px minmax(0,1fr);gap:4px 12px;align-items:start;margin:0;padding:0 0 16px;border-bottom:1px solid {{ s.border }}}
-#dmar-{{ sid }} .dmar__ment-item:last-child{padding-bottom:0;border-bottom:0}
-#dmar-{{ sid }} .dmar__ment-img{width:60px;height:60px;border-radius:8px;overflow:hidden;background:#f2f5f9;display:block}
-#dmar-{{ sid }} .dmar__ment-img img{width:100%;height:100%;object-fit:contain;display:block}
-#dmar-{{ sid }} .dmar__ment-name{display:block;font-size:14px;font-weight:600;line-height:1.35;color:{{ s.text }};text-decoration:none}
-#dmar-{{ sid }} .dmar__ment-price{display:block;margin-top:4px;font-size:14px;font-weight:700;color:{{ s.text }}}
-#dmar-{{ sid }} .dmar__ment-price s{font-weight:400;color:{{ s.muted }};margin-left:6px}
-#dmar-{{ sid }} .dmar__ment-form{grid-column:1 / -1;margin:8px 0 0}
-#dmar-{{ sid }} .dmar__ment-select{width:100%;margin:0 0 8px;padding:10px 36px 10px 12px;border:1px solid {{ s.border }};border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231D2E40' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;-webkit-appearance:none;appearance:none;font:inherit;font-size:14px;color:{{ s.text }};cursor:pointer}
 #dmar-{{ sid }} .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#dmar-{{ sid }} .dmar__ment-form .button{width:100%;min-width:0;margin:0}
+#dmar-{{ sid }} .dmar__ment-item{margin:0;padding:0 0 18px;border-bottom:1px solid {{ s.border }};display:flex;flex-direction:column;gap:8px}
+#dmar-{{ sid }} .dmar__ment-item:last-child{padding-bottom:0;border-bottom:0}
+#dmar-{{ sid }} .dmar__ment-top{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
+#dmar-{{ sid }} .dmar__ment-img{width:64px;height:64px;border-radius:8px;overflow:hidden;background:#f5f7fb;display:block}
+#dmar-{{ sid }} .dmar__ment-img img{width:100%;height:100%;object-fit:contain;display:block}
+#dmar-{{ sid }} .dmar__ment-vendor{display:block;margin:0 0 4px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:{{ s.muted }}}
+#dmar-{{ sid }} .dmar__ment-name{display:block;font-size:15px;font-weight:600;line-height:1.35;color:{{ s.text }};text-decoration:none}
+#dmar-{{ sid }} .dmar__ment-facts{margin:0;display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.5;color:{{ s.text }}}
+#dmar-{{ sid }} .dmar__ment-facts div{display:flex;gap:4px}
+#dmar-{{ sid }} .dmar__ment-facts dt{font-weight:700;margin:0}
+#dmar-{{ sid }} .dmar__ment-facts dd{margin:0}
+#dmar-{{ sid }} .dmar__ment-stock{margin:0;display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.4;color:{{ s.text }}}
+#dmar-{{ sid }} .dmar__ment-stock strong{color:#16794a}
+#dmar-{{ sid }} .dmar__dot{width:9px;height:9px;border-radius:50%;background:#22a05b;flex:none}
+#dmar-{{ sid }} .dmar__ment-stock.is-out strong{color:#b42318}
+#dmar-{{ sid }} .dmar__ment-stock.is-out .dmar__dot{background:#d92d20}
+#dmar-{{ sid }} .dmar__ment-select{width:100%;margin:2px 0 0;padding:9px 34px 9px 12px;border:1px solid {{ s.border }};border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231D2E40' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;-webkit-appearance:none;appearance:none;font:inherit;font-size:14px;color:{{ s.text }};cursor:pointer}
+#dmar-{{ sid }} .dmar__ment-buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+#dmar-{{ sid }} .dmar__ment-price{font-size:19px;font-weight:700;color:{{ s.text }}}
+#dmar-{{ sid }} .dmar__ment-price.is-sale{color:{{ s.sale_color }}}
+#dmar-{{ sid }} .dmar__ment-price s{font-size:14px;font-weight:400;color:{{ s.muted }};margin-left:4px}
+#dmar-{{ sid }} .dmar__ment-cart{width:44px;height:44px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:8px;background:{{ s.accent }};color:#fff;cursor:pointer}
+#dmar-{{ sid }} .dmar__ment-cart[aria-disabled="true"]{opacity:.6}
+#dmar-{{ sid }} .dmar__ment-cart.is-added{background:#16794a}
 #dmar-{{ sid }} .dmar__ment-cats{margin:16px 0 0;padding-top:14px;border-top:1px solid {{ s.border }};font-size:14px;line-height:1.6;color:{{ s.muted }}}
 #dmar-{{ sid }} .dmar__ment-cats a{color:{{ s.accent }};font-weight:600}
 {% endstyle %}
@@ -290,42 +304,70 @@
               {%- for h in m_prod_list -%}
                 {%- assign p = all_products[h] -%}
                 {%- assign v = p.selected_or_first_available_variant -%}
+                {%- liquid
+                  assign pzn = blank
+                  assign ve = blank
+                  if s.pzn_key contains '.'
+                    assign k = s.pzn_key | split: '.'
+                    assign pzn = v.metafields[k[0]][k[1]].value | default: p.metafields[k[0]][k[1]].value
+                  endif
+                  if s.ve_key contains '.'
+                    assign k = s.ve_key | split: '.'
+                    assign ve = v.metafields[k[0]][k[1]].value | default: p.metafields[k[0]][k[1]].value
+                  endif
+                  assign on_sale = false
+                  if v.compare_at_price > v.price
+                    assign on_sale = true
+                  endif
+                -%}
                 <li class="dmar__ment-item">
-                  <a class="dmar__ment-img" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
-                    {%- if p.featured_image -%}
-                      {{ p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
-                    {%- endif -%}
-                  </a>
-                  <div>
-                    <a class="dmar__ment-name" href="{{ p.url }}">{{ p.title | escape }}</a>
-                    <span class="dmar__ment-price">
-                      {%- if p.price_varies -%}{{ s.from_label | escape }} {% endif -%}
-                      {{- p.price | money -}}
-                      {%- if p.compare_at_price > p.price -%}<s>{{ p.compare_at_price | money }}</s>{%- endif -%}
-                    </span>
+                  <div class="dmar__ment-top">
+                    <a class="dmar__ment-img" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+                      {%- if p.featured_image -%}
+                        {{ p.featured_image | image_url: width: 180 | image_tag: loading: 'lazy', alt: '' }}
+                      {%- endif -%}
+                    </a>
+                    <div class="dmar__ment-info">
+                      {%- if s.show_vendor and p.vendor != blank -%}<span class="dmar__ment-vendor">{{ p.vendor | escape }}</span>{%- endif -%}
+                      <a class="dmar__ment-name" href="{{ p.url }}">{{ p.title | escape }}</a>
+                    </div>
                   </div>
-                  <div class="dmar__ment-form">
-                    {%- if p.available == false -%}
-                      <button type="button" class="button" disabled><span>{{ s.soldout_label | escape }}</span></button>
-                    {%- else -%}
-                      {%- form 'product', p, class: 'dmar__atc' -%}
-                        {%- if p.has_only_default_variant -%}
-                          <input type="hidden" name="id" value="{{ v.id }}">
-                        {%- else -%}
-                          <label class="visually-hidden" for="dmar-v-{{ sid }}-{{ p.id }}">{{ s.variant_label | escape }}</label>
-                          <select id="dmar-v-{{ sid }}-{{ p.id }}" name="id" class="dmar__ment-select" data-dmar-variant>
-                            {%- for var in p.variants -%}
-                              <option value="{{ var.id }}" data-price="{{ var.price | money | escape }}"{% if var.available == false %} disabled{% endif %}{% if var.id == v.id %} selected{% endif %}>
-                                {{ var.title | escape }} – {{ var.price | money }}{% if var.available == false %} ({{ s.soldout_label | escape }}){% endif %}
-                              </option>
-                            {%- endfor -%}
-                          </select>
-                        {%- endif -%}
-                        <input type="hidden" name="quantity" value="1">
-                        <button type="submit" name="add" class="button"><span>{{ s.atc_label | escape }}</span></button>
-                      {%- endform -%}
-                    {%- endif -%}
-                  </div>
+                  <dl class="dmar__ment-facts">
+                    {%- if s.show_sku and v.sku != blank -%}<div><dt>SKU:</dt><dd>{{ v.sku | escape }}</dd></div>{%- endif -%}
+                    {%- if pzn != blank -%}<div><dt>PZN:</dt><dd>{{ pzn | escape }}</dd></div>{%- endif -%}
+                    {%- if ve != blank -%}<div><dt>VE:</dt><dd>{{ ve | escape }}</dd></div>{%- endif -%}
+                  </dl>
+                  {%- if s.show_stock -%}
+                    <p class="dmar__ment-stock{% unless p.available %} is-out{% endunless %}">
+                      <span class="dmar__dot" aria-hidden="true"></span>
+                      {%- if p.available -%}<strong>{{ s.instock_label | escape }}</strong> {{ s.delivery_label | escape }}{%- else -%}<strong>{{ s.soldout_label | escape }}</strong>{%- endif -%}
+                    </p>
+                  {%- endif -%}
+                  {%- if p.available -%}
+                    {%- form 'product', p, class: 'dmar__atc' -%}
+                      {%- if p.has_only_default_variant -%}
+                        <input type="hidden" name="id" value="{{ v.id }}">
+                      {%- else -%}
+                        <label class="visually-hidden" for="dmar-v-{{ sid }}-{{ p.id }}">{{ s.variant_label | escape }}</label>
+                        <select id="dmar-v-{{ sid }}-{{ p.id }}" name="id" class="dmar__ment-select" data-dmar-variant>
+                          {%- for var in p.variants -%}
+                            <option value="{{ var.id }}" data-price="{{ var.price | money | escape }}" data-compare="{% if var.compare_at_price > var.price %}{{ var.compare_at_price | money | escape }}{% endif %}"{% if var.available == false %} disabled{% endif %}{% if var.id == v.id %} selected{% endif %}>{{ var.title | escape }}{% if var.available == false %} ({{ s.soldout_label | escape }}){% endif %}</option>
+                          {%- endfor -%}
+                        </select>
+                      {%- endif -%}
+                      <input type="hidden" name="quantity" value="1">
+                      <div class="dmar__ment-buy">
+                        <span class="dmar__ment-price{% if on_sale %} is-sale{% endif %}"><span data-dmar-price>{{ v.price | money }}</span> <s data-dmar-compare>{% if on_sale %}{{ v.compare_at_price | money }}{% endif %}</s></span>
+                        <button type="submit" name="add" class="dmar__ment-cart" aria-label="{{ s.atc_label | escape }}: {{ p.title | escape }}">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6.2"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg>
+                        </button>
+                      </div>
+                    {%- endform -%}
+                  {%- else -%}
+                    <div class="dmar__ment-buy">
+                      <span class="dmar__ment-price">{{ v.price | money }}</span>
+                    </div>
+                  {%- endif -%}
                 </li>
               {%- endfor -%}
             </ul>
@@ -362,8 +404,10 @@
   var root=document.getElementById('dmar-{{ section.id }}');if(!root||!window.fetch)return;
   root.addEventListener('change',function(e){
     var sel=e.target.closest('[data-dmar-variant]');if(!sel)return;
-    var opt=sel.options[sel.selectedIndex],item=sel.closest('.dmar__ment-item'),pr=item&&item.querySelector('.dmar__ment-price');
-    if(pr&&opt.dataset.price)pr.innerHTML=opt.dataset.price;
+    var opt=sel.options[sel.selectedIndex],item=sel.closest('li');if(!item)return;
+    var pr=item.querySelector('[data-dmar-price]'),cp=item.querySelector('[data-dmar-compare]'),wrap=pr&&pr.parentNode;
+    if(pr)pr.innerHTML=opt.dataset.price;if(cp)cp.innerHTML=opt.dataset.compare||'';
+    if(wrap)wrap.classList.toggle('is-sale',!!opt.dataset.compare);
   });
   root.addEventListener('submit',function(e){
     var form=e.target.closest('.dmar__atc');if(!form)return;
@@ -376,16 +420,16 @@
     fetch((window.routes&&window.routes.cart_add_url?window.routes.cart_add_url:'{{ routes.cart_add_url }}')+'.js',{method:'POST',headers:{'Accept':'application/json','X-Requested-With':'XMLHttpRequest'},body:fd})
       .then(function(r){return r.json()})
       .then(function(res){
-        if(res.status){btn.innerHTML='<span>'+(res.description||res.message)+'</span>';return;}
+        if(res.status){alert(res.description||res.message);return;}
         if(drawer&&drawer.renderContents){if(drawer.classList.contains('is-empty'))drawer.classList.remove('is-empty');drawer.renderContents(res);}
         else{
-          btn.innerHTML='<span>{{ section.settings.added_label | escape }}</span>';
+          btn.classList.add('is-added');btn.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
           document.dispatchEvent(new CustomEvent('cart:refresh',{bubbles:true}));
           document.dispatchEvent(new CustomEvent('cart:updated',{bubbles:true}));
           fetch('{{ routes.cart_url }}.js').then(function(r){return r.json()}).then(function(c){
             document.querySelectorAll('.cart-count-bubble span[aria-hidden],[data-cart-count]').forEach(function(el){el.textContent=c.item_count});
           });
-          setTimeout(function(){btn.innerHTML=label},2500);
+          setTimeout(function(){btn.innerHTML=label;btn.classList.remove('is-added')},2500);
         }
       })
       .catch(function(){form.submit()})
@@ -719,6 +763,56 @@
       "default": "Passende Kategorien:"
     },
     {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Marke anzeigen",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sku",
+      "label": "SKU anzeigen",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "pzn_key",
+      "label": "Metafeld PZN",
+      "default": "custom.pzn",
+      "info": "Namespace.Schlüssel – leer = ausblenden"
+    },
+    {
+      "type": "text",
+      "id": "ve_key",
+      "label": "Metafeld VE",
+      "default": "custom.ve",
+      "info": "Namespace.Schlüssel – leer = ausblenden"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stock",
+      "label": "Lagerstatus anzeigen",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "instock_label",
+      "label": "Text auf Lager",
+      "default": "Auf Lager:"
+    },
+    {
+      "type": "text",
+      "id": "delivery_label",
+      "label": "Lieferzeit",
+      "default": "In 1–3 Werktagen geliefert"
+    },
+    {
+      "type": "color",
+      "id": "sale_color",
+      "label": "Preisfarbe bei Rabatt",
+      "default": "#D92D20"
+    },
+    {
       "type": "text",
       "id": "variant_label",
       "label": "Beschriftung Variantenauswahl (für Screenreader)",
@@ -732,21 +826,9 @@
     },
     {
       "type": "text",
-      "id": "added_label",
-      "label": "Button: Hinzugefügt",
-      "default": "✓ Hinzugefügt"
-    },
-    {
-      "type": "text",
       "id": "soldout_label",
       "label": "Button: Ausverkauft",
       "default": "Ausverkauft"
-    },
-    {
-      "type": "text",
-      "id": "from_label",
-      "label": "Text vor Preis bei Varianten",
-      "default": "ab"
     },
     {
       "type": "checkbox",
