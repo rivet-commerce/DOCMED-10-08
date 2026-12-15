@@ -846,7 +846,7 @@
         "button_link": "/pages/about-us",
         "tablist_label": "Themen",
         "default_tab": 1,
-        "show_numbers": true,
+        "show_numbers": false,
         "mobile_layout": "stack",
         "color_bg": "#ffffff",
         "color_heading": "#1d2e40",
