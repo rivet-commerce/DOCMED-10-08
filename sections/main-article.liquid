@@ -1,7 +1,7 @@
 {%- comment -%}
   DocMed – Blogartikel (Variante A)
-  Bild → Kategorie, H1, Autor/Datum/Lesezeit → Kurzfassung → Inhalt mit automatischem Inhaltsverzeichnis
-  → FAQ (Metafelder) → Quellen einklappbar. Sidebar: Inhaltsverzeichnis, Kategorie-Box, Beratung.
+  Bild → Kategorie, H1, Autor/Datum/Lesezeit → Kurzfassung → Inhalt mit Sprungmarken
+  → FAQ (Metafelder). Sidebar: Kategorie-Box, Beratung.
 
   Optionale Artikel-Metafelder (Namespace custom):
   autor_name (Text) · autor_rolle (Text) · kurzfassung (mehrzeiliger Text, 1 Punkt pro Zeile)
@@ -29,34 +29,22 @@
     assign hero = article.image
   endif
 
-  assign src_head = s.sources_heading | downcase | strip
 -%}
 
-{%- comment -%} Inhalt aufbereiten: IDs für H2, Inhaltsverzeichnis, Quellen einklappen {%- endcomment -%}
+{%- comment -%} Inhalt aufbereiten: Sprungmarken (IDs) für H2 {%- endcomment -%}
 {%- assign parts = article.content | split: '<h2' -%}
-{%- assign toc = '' -%}
-{%- assign sources_open = false -%}
 {%- capture content_out -%}
   {%- for part in parts -%}
     {%- if forloop.first -%}{{ part }}{%- continue -%}{%- endif -%}
     {%- assign h_inner = part | split: '</h2>' | first -%}
     {%- assign h_text = '<h2' | append: h_inner | append: '</h2>' | strip_html | strip -%}
     {%- assign h_id = h_text | handle | prepend: 'abschnitt-' -%}
-    {%- assign h_low = h_text | downcase -%}
-    {%- if s.collapse_sources and h_low == src_head and sources_open == false -%}
-      {%- assign sources_open = true -%}
-      <details class="dmar-sources"><summary>{{ s.sources_label | escape }}</summary>
-    {%- else -%}
-      {%- capture toc_item -%}<li><a href="#{{ h_id }}">{{ h_text }}</a></li>{%- endcapture -%}
-      {%- assign toc = toc | append: toc_item -%}
-    {%- endif -%}
     {%- if part contains 'id="' and h_inner contains 'id="' -%}
       <h2{{ part }}
     {%- else -%}
       <h2 id="{{ h_id }}"{{ part }}
     {%- endif -%}
   {%- endfor -%}
-  {%- if sources_open -%}</details>{%- endif -%}
 {%- endcapture -%}
 
 {%- liquid
@@ -67,12 +55,6 @@
       assign faq_count = faq_count | plus: 1
     endif
   endfor
-  if faq_count > 0 and s.show_faq
-    capture faq_toc
-      echo '<li><a href="#abschnitt-faq">' | append: s.faq_heading | append: '</a></li>'
-    endcapture
-    assign toc = toc | append: faq_toc
-  endif
 -%}
 
 {% style %}
@@ -100,7 +82,6 @@
 #dmar-{{ sid }} .dmar__label{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:{{ s.accent }}}
 #dmar-{{ sid }} .dmar__box ul{margin:0;padding-left:20px;font-size:16px;line-height:1.7}
 #dmar-{{ sid }} .dmar__box p{margin:0;font-size:16px;line-height:1.7}
-#dmar-{{ sid }} .dmar__toc-m{display:none}
 #dmar-{{ sid }} .dmar__rte{font-size:{{ s.body_size }}px;line-height:1.75;color:{{ s.text }}}
 #dmar-{{ sid }} .dmar__rte h2{font-size:{{ s.h2_size }}px;line-height:1.25;margin:44px 0 12px;scroll-margin-top:{{ s.scroll_offset }}px}
 #dmar-{{ sid }} .dmar__rte h3{font-size:20px;line-height:1.3;margin:28px 0 8px}
@@ -112,13 +93,6 @@
 #dmar-{{ sid }} .dmar__rte table{display:block;overflow-x:auto;border-collapse:collapse;margin:0 0 20px;font-size:15px;line-height:1.5;max-width:100%}
 #dmar-{{ sid }} .dmar__rte th,#dmar-{{ sid }} .dmar__rte td{padding:12px 14px;border-bottom:1px solid {{ s.border }};text-align:left;vertical-align:top}
 #dmar-{{ sid }} .dmar__rte th{background:{{ s.box_bg }};font-weight:700}
-#dmar-{{ sid }} .dmar-sources{margin-top:40px;border-top:1px solid {{ s.border }};padding-top:16px;font-size:14px;color:{{ s.muted }}}
-#dmar-{{ sid }} .dmar-sources summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none}
-#dmar-{{ sid }} .dmar-sources summary::-webkit-details-marker{display:none}
-#dmar-{{ sid }} .dmar-sources summary::after{content:' +'}
-#dmar-{{ sid }} .dmar-sources[open] summary::after{content:' –'}
-#dmar-{{ sid }} .dmar-sources h2{font-size:18px;margin:16px 0 8px}
-#dmar-{{ sid }} .dmar-sources p{margin:0 0 8px}
 #dmar-{{ sid }} .dmar__faq{margin-top:44px}
 #dmar-{{ sid }} .dmar__faq h2{font-size:{{ s.h2_size }}px;line-height:1.25;margin:0 0 16px;scroll-margin-top:{{ s.scroll_offset }}px}
 #dmar-{{ sid }} .dmar__faq details{border:1px solid {{ s.border }};border-radius:12px;margin-bottom:8px;background:#fff}
@@ -127,12 +101,7 @@
 #dmar-{{ sid }} .dmar__faq summary::after{content:'+';font-size:22px;color:{{ s.accent }};flex:none}
 #dmar-{{ sid }} .dmar__faq details[open] summary::after{content:'–'}
 #dmar-{{ sid }} .dmar__faq .dmar__a{padding:0 18px 16px;font-size:15px;line-height:1.65;color:{{ s.muted }}}
-#dmar-{{ sid }} .dmar__back{display:inline-block;margin-top:36px;font-size:15px;font-weight:600;color:{{ s.accent }};text-decoration:none}
 #dmar-{{ sid }} .dmar__side{display:flex;flex-direction:column;gap:20px;position:sticky;top:{{ s.scroll_offset }}px}
-#dmar-{{ sid }} .dmar__toc{padding:22px;border-radius:16px;background:{{ s.box_bg }}}
-#dmar-{{ sid }} .dmar__toc ol{margin:0;padding-left:0;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.4}
-#dmar-{{ sid }} .dmar__toc a{color:{{ s.text }};text-decoration:none}
-#dmar-{{ sid }} .dmar__toc a:hover{color:{{ s.accent }};text-decoration:underline}
 #dmar-{{ sid }} .dmar__cta{padding:22px;border-radius:16px;background:{{ s.accent }};color:#fff}
 #dmar-{{ sid }} .dmar__cta p{margin:0 0 16px;font-size:14px;line-height:1.5;opacity:.85}
 #dmar-{{ sid }} .dmar__cta .dmar__cta-t{margin:0 0 8px;font-size:20px;font-weight:700;line-height:1.3;opacity:1}
@@ -140,24 +109,12 @@
 #dmar-{{ sid }} .dmar__help{padding:22px;border-radius:16px;border:1px solid {{ s.border }};font-size:14px;line-height:1.55;color:{{ s.muted }}}
 #dmar-{{ sid }} .dmar__help strong{color:{{ s.text }}}
 #dmar-{{ sid }} .dmar__help a{color:{{ s.accent }};font-weight:600}
-#dmar-{{ sid }} .dmar__toc ol,#dmar-{{ sid }} .dmar__toc-m ol{list-style:none !important;counter-reset:dmtoc;margin:0 !important}
-#dmar-{{ sid }} .dmar__toc li,#dmar-{{ sid }} .dmar__toc-m li{counter-increment:dmtoc;display:grid !important;grid-template-columns:24px minmax(0,1fr);align-items:start;gap:0;margin:0 !important;padding:0 !important;list-style:none !important;line-height:1.45 !important;text-indent:0 !important}
-#dmar-{{ sid }} .dmar__toc li::before,#dmar-{{ sid }} .dmar__toc-m li::before{content:counter(dmtoc) ".";position:static !important;display:block !important;font-weight:600;color:{{ s.muted }};background:none !important;width:auto !important;height:auto !important;border:0 !important;margin:0 !important}
-#dmar-{{ sid }} .dmar__toc li a,#dmar-{{ sid }} .dmar__toc-m li a{display:block;padding:0 !important;margin:0 !important}
 #dmar-{{ sid }} .dmar__box li{display:list-item !important;margin:0 0 4px !important;padding:0 !important;line-height:1.6 !important}
 @media (max-width:989px){
   #dmar-{{ sid }}{padding-top:{{ s.pt_m }}px;padding-bottom:{{ s.pb_m }}px}
   #dmar-{{ sid }} .dmar__grid{grid-template-columns:1fr;gap:32px}
   #dmar-{{ sid }} .dmar__main{max-width:none}
   #dmar-{{ sid }} .dmar__side{position:static}
-  #dmar-{{ sid }} .dmar__side .dmar__toc{display:none}
-  #dmar-{{ sid }} .dmar__toc-m{display:block;border:1px solid {{ s.border }};border-radius:12px;margin:0 0 20px}
-  #dmar-{{ sid }} .dmar__toc-m summary{list-style:none;display:flex;justify-content:space-between;padding:14px 16px;font-size:15px;font-weight:700;cursor:pointer}
-  #dmar-{{ sid }} .dmar__toc-m summary::-webkit-details-marker{display:none}
-  #dmar-{{ sid }} .dmar__toc-m summary::after{content:'+';color:{{ s.accent }}}
-  #dmar-{{ sid }} .dmar__toc-m[open] summary::after{content:'–'}
-  #dmar-{{ sid }} .dmar__toc-m ol{margin:0;padding:0 16px 16px;display:flex;flex-direction:column;gap:10px;font-size:14px}
-  #dmar-{{ sid }} .dmar__toc-m a{color:{{ s.text }};text-decoration:none}
 }
 @media (max-width:749px){
   #dmar-{{ sid }}{padding-left:16px;padding-right:16px}
@@ -242,12 +199,6 @@
           {%- endif -%}
         {%- endif -%}
 
-        {%- if s.show_toc and toc != blank -%}
-          <details class="dmar__toc-m">
-            <summary>{{ s.toc_heading | escape }}</summary>
-            <ol>{{ toc }}</ol>
-          </details>
-        {%- endif -%}
 
         <div class="dmar__rte rte">
           {{ content_out }}
@@ -269,9 +220,6 @@
           </section>
         {%- endif -%}
 
-        {%- if s.show_back -%}
-          <a class="dmar__back" href="{{ blog.url }}">← {{ s.back_label | escape }}</a>
-        {%- endif -%}
 
         {%- for block in section.blocks -%}
           {%- if block.type == '@app' -%}{% render block %}{%- endif -%}
@@ -279,12 +227,6 @@
       </div>
 
       <aside class="dmar__side" aria-label="Seitenleiste">
-        {%- if s.show_toc and toc != blank -%}
-          <nav class="dmar__toc" aria-label="{{ s.toc_heading | escape }}">
-            <p class="dmar__label" style="color:{{ s.muted }}">{{ s.toc_heading | escape }}</p>
-            <ol>{{ toc }}</ol>
-          </nav>
-        {%- endif -%}
 
         {%- if s.show_cta and cat != blank -%}
           <div class="dmar__cta">
@@ -545,37 +487,6 @@
     },
     {
       "type": "checkbox",
-      "id": "show_toc",
-      "label": "Inhaltsverzeichnis anzeigen",
-      "default": true,
-      "info": "Wird automatisch aus den H2-Überschriften erstellt"
-    },
-    {
-      "type": "text",
-      "id": "toc_heading",
-      "label": "Überschrift Inhaltsverzeichnis",
-      "default": "Inhalt"
-    },
-    {
-      "type": "checkbox",
-      "id": "collapse_sources",
-      "label": "Quellen einklappen",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "sources_heading",
-      "label": "H2 der Quellen im Artikel",
-      "default": "Quellen"
-    },
-    {
-      "type": "text",
-      "id": "sources_label",
-      "label": "Text zum Aufklappen",
-      "default": "Quellen anzeigen"
-    },
-    {
-      "type": "checkbox",
       "id": "show_faq",
       "label": "FAQ anzeigen",
       "default": true,
@@ -586,18 +497,6 @@
       "id": "faq_heading",
       "label": "FAQ-Überschrift",
       "default": "Häufige Fragen"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_back",
-      "label": "Link „Zurück zum Ratgeber“",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "back_label",
-      "label": "Linktext",
-      "default": "Zurück zum Ratgeber"
     },
     {
       "type": "range",
