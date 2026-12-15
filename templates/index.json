@@ -885,100 +885,100 @@
         "padding_bottom": 0
       }
     },
-    "collapsible_content_7yExeM": {
+    "collapsible_content_whK9TT": {
       "type": "collapsible-content",
       "blocks": {
-        "collapsible_row_RmECNq": {
-          "type": "collapsible_row",
+        "question_idUANt": {
+          "type": "question",
           "settings": {
-            "default_open": false,
-            "heading": "Wo kann ich meine Rechnung finden ?",
-            "icon": "none",
-            "custom_image": "shopify://shop_images/receipt-solid-full.svg",
-            "row_content": "<p>Ihre Rechnung finden Sie in Ihrer Bestellbestätigung, Versandbestätigung sowie in der Zustellbestätigung per E-Mail.&nbsp;<br/><br/>In diesen E-Mails befindet sich der Button <strong>„Rechnung herunterladen“</strong>, über den Sie Ihre Rechnung bequem als PDF herunterladen können.</p>",
-            "page": ""
+            "icon": "receipt",
+            "question": "Wo kann ich meine Rechnung finden?",
+            "answer": "<p>Ihre Rechnung finden Sie in Ihrer Bestellbestätigung, Versandbestätigung sowie in der Zustellbestätigung per E-Mail.</p><p>In diesen E-Mails befindet sich der Button <strong>„Rechnung herunterladen“</strong>, über den Sie Ihre Rechnung bequem als PDF herunterladen können.</p>"
           }
         },
-        "collapsible_row_TtCwqK": {
-          "type": "collapsible_row",
+        "question_CdMyFQ": {
+          "type": "question",
           "settings": {
-            "default_open": false,
-            "heading": "Wie kann ich eine Bestellung aufgeben?",
-            "icon": "none",
-            "custom_image": "shopify://shop_images/cart-shopping-solid-full_2.svg",
-            "row_content": "<p>Sie können Ihre Bestellung bequem über unseren Online-Shop aufgeben, indem Sie die gewünschten Produkte in den Warenkorb legen und dem Bestellprozess folgen.<br/><br/>Alternativ haben Sie die Möglichkeit, <strong>ein individuelles Angebot anzufordern</strong> oder Ihre Bestellung <strong>telefonisch oder per E-Mail</strong> bei unserem Team aufzugeben. Wir beraten Sie dabei gerne persönlich und unterstützen Sie bei der Produktauswahl sowie der Abwicklung.</p>",
-            "page": ""
+            "icon": "cart",
+            "question": "Wie kann ich eine Bestellung aufgeben?",
+            "answer": "<p>Sie können Ihre Bestellung bequem über unseren Online-Shop aufgeben, indem Sie die gewünschten Produkte in den Warenkorb legen und dem Bestellprozess folgen.</p><p>Alternativ haben Sie die Möglichkeit, <strong>ein individuelles Angebot anzufordern</strong> oder Ihre Bestellung <strong>telefonisch oder per E-Mail</strong> bei unserem Team aufzugeben. Wir beraten Sie dabei gerne persönlich und unterstützen Sie bei der Produktauswahl sowie der Abwicklung.</p>"
           }
         },
-        "collapsible_row_pMzWYg": {
-          "type": "collapsible_row",
+        "question_jYtNiK": {
+          "type": "question",
           "settings": {
-            "default_open": false,
-            "heading": "Wie lange dauert der Versand?",
-            "icon": "none",
-            "custom_image": "shopify://shop_images/dolly-solid-full.svg",
-            "row_content": "<p>Die Lieferzeit variiert je nach Produktverfügbarkeit. In der Regel erfolgt der Versand innerhalb von <strong>1-3 Werktagen</strong>. Genauere Informationen finden Sie in der Produktbeschreibung oder im Checkout.</p>",
-            "page": ""
+            "icon": "box",
+            "question": "Wie lange dauert der Versand?",
+            "answer": "<p>Die Lieferzeit variiert je nach Produktverfügbarkeit. In der Regel erfolgt der Versand innerhalb von <strong>1–3 Werktagen</strong>. Genauere Informationen finden Sie in der Produktbeschreibung oder im Checkout.</p>"
           }
         },
-        "collapsible_row_b9jDni": {
-          "type": "collapsible_row",
+        "question_b9JkTH": {
+          "type": "question",
           "settings": {
-            "default_open": false,
-            "heading": "Wie hoch sind die Versandkosten?",
-            "icon": "none",
-            "custom_image": "shopify://shop_images/truck-regular-full_1.svg",
-            "row_content": "<p>Alle Informationen zu <strong>Versandkosten und Lieferung</strong> finden Sie unter folgendem Link: <a href=\"/policies/shipping-policy\" title=\"Shipping Policy\"><em><strong>Bestellung & Lieferung </strong></em></a></p>",
-            "page": ""
+            "icon": "truck",
+            "question": "Wie hoch sind die Versandkosten?",
+            "answer": "<p>Alle Informationen zu <strong>Versandkosten und Lieferung</strong> finden Sie unter <a href=\"/policies/shipping-policy\" title=\"Bestellung & Lieferung\"><strong>Bestellung & Lieferung</strong></a>.</p>"
           }
         },
-        "collapsible_row_nNB3gV": {
-          "type": "collapsible_row",
+        "question_QfTbdf": {
+          "type": "question",
           "settings": {
-            "default_open": false,
-            "heading": "Kann ich ein Angebot anfordern & per Rechnung bestellen?",
-            "icon": "none",
-            "custom_image": "shopify://shop_images/receipt-solid-full.svg",
-            "row_content": "<p>Ja, wir bieten unsere Artikel sowohl für <strong>B2B- als auch für B2C-Kunden</strong> an.<br/><br/>Gerne erstellen wir Ihnen ein individuelles Angebot. Nach Bestätigung des Angebots ist eine Bestellung per <strong>Rechnung (Vorkasse)</strong> möglich.<br/><br/>Bitte kontaktieren Sie uns hierzu über unser Kontaktformular oder per E-Mail und teilen Sie uns die gewünschten Artikel, Mengen sowie Ihre Rechnungs- und Lieferadresse mit.</p>",
-            "page": ""
+            "icon": "offer",
+            "question": "Kann ich ein Angebot anfordern & per Rechnung bestellen?",
+            "answer": "<p>Ja, wir bieten unsere Artikel sowohl für <strong>B2B- als auch für B2C-Kunden</strong> an.</p><p>Gerne erstellen wir Ihnen ein individuelles Angebot. Nach Bestätigung des Angebots ist eine Bestellung per <strong>Rechnung (Vorkasse)</strong> möglich.</p><p>Bitte kontaktieren Sie uns hierzu über unser Kontaktformular oder per E-Mail und teilen Sie uns die gewünschten Artikel, Mengen sowie Ihre Rechnungs- und Lieferadresse mit.</p>"
           }
         },
-        "collapsible_row_aKQRid": {
-          "type": "collapsible_row",
+        "question_pf8YeP": {
+          "type": "question",
           "settings": {
-            "default_open": false,
-            "heading": "Wie lange habe ich Zeit, um meine Bestellung zurückzusenden?",
-            "icon": "none",
-            "custom_image": "shopify://shop_images/rotate-left-solid-full.svg",
-            "row_content": "<p><a href=\"/policies/refund-policy\" title=\"Refund Policy\"><em>Rückgabepolitik</em></a> haben ein 30-tägiges Rückgaberecht. Innerhalb dieses Zeitraums können Sie Ihre Bestellung ohne Angabe von Gründen an uns zurücksenden. Weitere Informationen zum Rücksendeprozess finden Sie in unserer <a href=\"/policies/refund-policy\" title=\"Refund Policy\"><em><strong>Rückgabepolitik</strong></em></a><em><strong>.</strong></em></p>",
-            "page": ""
+            "icon": "return",
+            "question": "Wie lange habe ich Zeit, um meine Bestellung zurückzusenden?",
+            "answer": "<p>Sie haben ein <strong>30-tägiges Rückgaberecht</strong>. Innerhalb dieses Zeitraums können Sie Ihre Bestellung ohne Angabe von Gründen an uns zurücksenden. Weitere Informationen zum Rücksendeprozess finden Sie in unserer <a href=\"/policies/refund-policy\" title=\"Rückgabepolitik\"><strong>Rückgabepolitik</strong></a>.</p>"
           }
         }
       },
       "block_order": [
-        "collapsible_row_RmECNq",
-        "collapsible_row_TtCwqK",
-        "collapsible_row_pMzWYg",
-        "collapsible_row_b9jDni",
-        "collapsible_row_nNB3gV",
-        "collapsible_row_aKQRid"
+        "question_idUANt",
+        "question_CdMyFQ",
+        "question_jYtNiK",
+        "question_b9JkTH",
+        "question_QfTbdf",
+        "question_pf8YeP"
       ],
-      "name": "FAQ",
+      "name": "DocMed FAQ",
       "settings": {
+        "anchor_id": "faq",
         "heading": "FAQ",
-        "heading_size": "h0",
-        "head_align": "left",
-        "heading_color_scheme": "background-1",
-        "head_space": false,
-        "description": "<p>Häufig gestellte Fragen</p>",
-        "description_style": "body",
-        "layout": "row",
-        "color_scheme": "",
-        "secondary_background": false,
-        "image_ratio": "adapt",
-        "desktop_layout": "image_second",
-        "padding_top": 40,
-        "padding_bottom": 0
+        "intro": "Häufig gestellte Fragen",
+        "open_first": false,
+        "single_open": false,
+        "enable_schema": false,
+        "columns_desktop": "2",
+        "heading_size_desktop": 36,
+        "heading_size_mobile": 26,
+        "question_size_desktop": 16,
+        "question_size_mobile": 15,
+        "answer_size_desktop": 15,
+        "answer_size_mobile": 15,
+        "color_background": "#FFFFFF",
+        "color_heading": "#1D2E40",
+        "color_question": "#1D2E40",
+        "color_text": "#4A5868",
+        "color_accent": "#7FC7CF",
+        "color_icon": "#1D2E40",
+        "color_divider": "#E4E8ED",
+        "color_panel": "#FFFFFF",
+        "color_card": "#FFFFFF",
+        "max_width": 1500,
+        "padding_top_desktop": 64,
+        "padding_bottom_desktop": 64,
+        "padding_side_desktop": 40,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "padding_side_mobile": 16,
+        "header_gap": 40,
+        "panel_padding": 0,
+        "item_padding": 22
       }
     }
   },
@@ -993,6 +993,6 @@
     "1769257728e37c44bc",
     "17914666578698ff2f",
     "text_columns_tjFfPx",
-    "collapsible_content_7yExeM"
+    "collapsible_content_whK9TT"
   ]
 }
