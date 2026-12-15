@@ -27,9 +27,41 @@
         "padding_top": 0,
         "padding_bottom": 4
       }
+    },
+    "dm_related_articles_c8UYWa": {
+      "type": "dm-related-articles",
+      "name": "DocMed Ähnliche Artikel",
+      "settings": {
+        "heading": "Das könnte Sie auch interessieren",
+        "heading_size": 28,
+        "heading_size_m": 22,
+        "show_all": true,
+        "all_label": "Alle Ratgeber",
+        "count": 3,
+        "cols": "3",
+        "ratio": "16-9",
+        "show_tag": true,
+        "show_date": true,
+        "show_excerpt": false,
+        "mobile_layout": "list",
+        "max_width": 1500,
+        "gap": 24,
+        "radius": 14,
+        "border_top": true,
+        "pt": 64,
+        "pb": 72,
+        "pt_m": 40,
+        "pb_m": 48,
+        "bg": "#ffffff",
+        "text": "#10213a",
+        "muted": "#4d5b6c",
+        "accent": "#1D2E40",
+        "border": "#e3e9f2"
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "dm_related_articles_c8UYWa"
   ]
 }
