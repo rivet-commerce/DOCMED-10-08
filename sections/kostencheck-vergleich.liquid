@@ -92,7 +92,13 @@
   #{{ anchor }} .kv__intro p { margin: 0 0 .6em; }
   #{{ anchor }} .kv__intro p:last-child { margin-bottom: 0; }
 
-  #{{ anchor }} .kv__table { width: 100%; border-collapse: separate; border-spacing: 0; }
+  #{{ anchor }} .kv__table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+  #{{ anchor }} .kv__table th { overflow-wrap: break-word; }
+  #{{ anchor }} .kv__label-desktop { display: none; }
+  @media screen and (min-width: 750px) {
+    #{{ anchor }} .kv__label-desktop { display: inline; }
+    #{{ anchor }} .kv__label-mobile { display: none; }
+  }
   #{{ anchor }} .kv__table th, #{{ anchor }} .kv__table td { padding: var(--kv-cell-py) var(--kv-cell-px); vertical-align: middle; }
   #{{ anchor }} .kv__col { width: var(--kv-col-w); }
   #{{ anchor }} .kv__th { text-align: center; font-size: var(--kv-head-size); font-weight: 600; color: var(--kv-head-label); border-bottom: 1px solid var(--kv-divider); line-height: 1.3; }
@@ -134,8 +140,8 @@
         <thead>
           <tr>
             <th scope="col" class="kv__th kv__th--first">{{ s.label_first_col | escape }}</th>
-            <th scope="col" class="kv__th kv__col">{{ s.label_compare_col | escape }}</th>
-            <th scope="col" class="kv__th kv__th--dm kv__col">{{ s.label_docmed_col | escape }}</th>
+            <th scope="col" class="kv__th kv__col"><span class="kv__label-desktop">{{ s.label_compare_col | escape }}</span><span class="kv__label-mobile">{{ s.label_compare_col_mobile | default: s.label_compare_col | escape }}</span></th>
+            <th scope="col" class="kv__th kv__th--dm kv__col"><span class="kv__label-desktop">{{ s.label_docmed_col | escape }}</span><span class="kv__label-mobile">{{ s.label_docmed_col_mobile | default: s.label_docmed_col | escape }}</span></th>
           </tr>
         </thead>
         <tbody>
@@ -186,6 +192,8 @@
     { "type": "text", "id": "label_first_col", "label": "Spaltenkopf 1", "default": "Geprüft wird" },
     { "type": "text", "id": "label_compare_col", "label": "Spaltenkopf 2 (Vergleich)", "default": "Einfacher Preisvergleich" },
     { "type": "text", "id": "label_docmed_col", "label": "Spaltenkopf 3 (hervorgehoben)", "default": "DocMed-Kostencheck" },
+    { "type": "text", "id": "label_compare_col_mobile", "label": "Spaltenkopf 2 auf dem Handy", "default": "Preis­vergleich", "info": "Kurz halten, die Spalte ist auf dem Handy schmal." },
+    { "type": "text", "id": "label_docmed_col_mobile", "label": "Spaltenkopf 3 auf dem Handy", "default": "DocMed", "info": "Kurz halten, die Spalte ist auf dem Handy schmal." },
     { "type": "paragraph", "content": "Die Zeilen fügst du links als Blöcke „Zeile“ hinzu." },
 
     { "type": "header", "content": "Layout" },
