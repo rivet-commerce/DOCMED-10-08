@@ -145,7 +145,8 @@
 #dmar-{{ sid }} .dmar__cta{padding:22px;border-radius:16px;background:{{ s.accent }};color:#fff}
 #dmar-{{ sid }} .dmar__cta p{margin:0 0 16px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.85) !important}
 #dmar-{{ sid }} .dmar__cta .dmar__cta-t{margin:0 0 8px;font-size:20px;font-weight:700;line-height:1.3;color:#fff !important}
-#dmar-{{ sid }} .dmar__cta a{color:{{ s.accent }} !important;display:block;text-align:center;padding:12px;border-radius:8px;background:#fff;color:{{ s.accent }};font-size:15px;font-weight:700;text-decoration:none}
+#dmar-{{ sid }} .dmar__cta a{color:{{ s.accent }} !important;display:block;text-align:center;padding:12px;border-radius:8px;background:#fff;color:{{ s.accent }};font-size:15px;font-weight:700;text-decoration:none;transition:background-color .2s ease,color .2s ease}
+#dmar-{{ sid }} .dmar__cta a:hover,#dmar-{{ sid }} .dmar__cta a:focus-visible{background:{{ s.cta_hover_bg }};color:#fff !important}
 #dmar-{{ sid }} .dmar__help{padding:22px;border-radius:16px;border:1px solid {{ s.border }};font-size:14px;line-height:1.55;color:{{ s.muted }}}
 #dmar-{{ sid }} .dmar__help strong{color:{{ s.text }}}
 #dmar-{{ sid }} .dmar__help a{color:{{ s.accent }};font-weight:600}
@@ -900,6 +901,12 @@
       "id": "cta_button",
       "label": "Button-Text",
       "default": "Zur Kategorie"
+    },
+    {
+      "type": "color",
+      "id": "cta_hover_bg",
+      "label": "Button-Hover Hintergrund",
+      "default": "#7FC7CF"
     },
     {
       "type": "checkbox",
