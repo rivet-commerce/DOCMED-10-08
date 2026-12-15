@@ -1,0 +1,316 @@
+{%- comment -%}
+  DocMed – Kostencheck FAQ („Gut zu wissen“)
+  Datei: sections/kostencheck-faq.liquid
+  Alle Farben, Abstände und Schriftgrößen sind im Theme-Editor einstellbar.
+  Schriftarten kommen immer aus dem Theme (Theme-Einstellungen → Typografie).
+  Akkordeon ohne JavaScript (<details>), optional mit FAQ-Schema (JSON-LD) für Suchmaschinen.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign uid = 'kc-faq-' | append: section.id
+  assign anchor = s.anchor_id | strip | handleize
+  if anchor == blank
+    assign anchor = uid
+  endif
+-%}
+
+{%- style -%}
+  #{{ anchor }} {
+    /* Farben */
+    --kf-bg: {{ s.color_bg }};
+    --kf-eyebrow: {{ s.color_eyebrow }};
+    --kf-heading: {{ s.color_heading }};
+    --kf-intro: {{ s.color_intro }};
+    --kf-item-bg: {{ s.color_item_bg }};
+    --kf-item-open-bg: {{ s.color_item_open_bg }};
+    --kf-item-border: {{ s.color_item_border }};
+    --kf-question: {{ s.color_question }};
+    --kf-answer: {{ s.color_answer }};
+    --kf-icon: {{ s.color_icon }};
+    --kf-icon-bg: {{ s.color_icon_bg }};
+    --kf-link: {{ s.color_link }};
+    --kf-box-bg: {{ s.color_box_bg }};
+    --kf-underline: {{ s.color_underline }};
+
+    /* Schriften: immer die des Themes */
+    --kf-font-heading: var(--font-heading-family, inherit);
+    --kf-font-body: var(--font-body-family, inherit);
+    --kf-heading-weight: var(--font-heading-weight, 700);
+    --kf-heading-style: var(--font-heading-style, normal);
+
+    /* Mobil (Standard) */
+    --kf-pt: {{ s.padding_top_mobile }}px;
+    --kf-pb: {{ s.padding_bottom_mobile }}px;
+    --kf-px: {{ s.padding_x_mobile }}px;
+    --kf-h2: {{ s.heading_size_mobile }}px;
+    --kf-q-size: {{ s.question_size_mobile }}px;
+    --kf-a-size: {{ s.answer_size_mobile }}px;
+    --kf-item-py: {{ s.item_padding_y_mobile }}px;
+    --kf-item-px: {{ s.item_padding_x_mobile }}px;
+    --kf-head-space: {{ s.heading_spacing_mobile }}px;
+    --kf-box-pad: {{ s.box_padding_mobile }}px;
+
+    /* Allgemein */
+    --kf-max: {{ s.max_width }}px;
+    --kf-head-w: {{ s.heading_column_width }}px;
+    --kf-col-gap: {{ s.column_gap }}px;
+    --kf-eyebrow-size: {{ s.eyebrow_size }}px;
+    --kf-h2-lh: {{ s.heading_line_height | divided_by: 100.0 }};
+    --kf-intro-size: {{ s.intro_size }}px;
+    --kf-item-gap: {{ s.item_gap }}px;
+    --kf-radius: {{ s.item_radius }}px;
+    --kf-border-w: {{ s.item_border_width }}px;
+    --kf-icon-size: {{ s.icon_size }}px;
+    --kf-box-radius: {{ s.box_radius }}px;
+    --kf-ul-w: {{ s.underline_width }}px;
+    --kf-ul-h: {{ s.underline_height }}px;
+    --kf-cols: {{ s.grid_columns }};
+    --kf-col-gap-grid: {{ s.grid_column_gap }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #{{ anchor }} {
+      --kf-pt: {{ s.padding_top_desktop }}px;
+      --kf-pb: {{ s.padding_bottom_desktop }}px;
+      --kf-px: {{ s.padding_x_desktop }}px;
+      --kf-h2: {{ s.heading_size_desktop }}px;
+      --kf-q-size: {{ s.question_size_desktop }}px;
+      --kf-a-size: {{ s.answer_size_desktop }}px;
+      --kf-item-py: {{ s.item_padding_y_desktop }}px;
+      --kf-item-px: {{ s.item_padding_x_desktop }}px;
+      --kf-head-space: {{ s.heading_spacing_desktop }}px;
+      --kf-box-pad: {{ s.box_padding_desktop }}px;
+    }
+  }
+
+  #{{ anchor }}.kf { background: var(--kf-bg); color: var(--kf-heading); font-family: var(--kf-font-body); scroll-margin-top: 80px; }
+  #{{ anchor }} .kf__inner { max-width: var(--kf-max); margin: 0 auto; box-sizing: content-box; padding: var(--kf-pt) var(--kf-px) var(--kf-pb); }
+  #{{ anchor }} .kf__box { display: flex; flex-direction: column; gap: var(--kf-head-space); }
+  {%- if s.show_box %}
+  #{{ anchor }} .kf__box { background: var(--kf-box-bg); border-radius: var(--kf-box-radius); padding: var(--kf-box-pad); }
+  {%- endif %}
+  #{{ anchor }} .kf__head, #{{ anchor }} .kf__list { min-width: 0; }
+  {%- if s.layout == 'grid' %}
+  @media screen and (min-width: 990px) {
+    #{{ anchor }} .kf__list { display: grid; grid-template-columns: repeat(var(--kf-cols), minmax(0, 1fr)); column-gap: var(--kf-col-gap-grid); row-gap: var(--kf-item-gap); align-items: start; }
+  }
+  {%- endif %}
+  {%- if s.layout == 'split' %}
+  @media screen and (min-width: 990px) {
+    #{{ anchor }} .kf__box { flex-direction: row; align-items: flex-start; gap: var(--kf-col-gap); }
+    #{{ anchor }} .kf__head { flex: 0 0 var(--kf-head-w); position: sticky; top: 100px; }
+    #{{ anchor }} .kf__list { flex: 1 1 0; }
+  }
+  {%- elsif s.text_align == 'center' %}
+  #{{ anchor }} .kf__head { text-align: center; }
+  #{{ anchor }} .kf__intro { margin-left: auto; margin-right: auto; }
+  #{{ anchor }} .kf__underline { margin-left: auto; margin-right: auto; }
+  {%- endif %}
+
+  #{{ anchor }} .kf__eyebrow { margin: 0 0 10px; color: var(--kf-eyebrow); font-size: var(--kf-eyebrow-size); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  #{{ anchor }} .kf__heading { margin: 0; color: var(--kf-heading); font-family: var(--kf-font-heading); font-weight: var(--kf-heading-weight); font-style: var(--kf-heading-style); font-size: var(--kf-h2); line-height: var(--kf-h2-lh); overflow-wrap: break-word; hyphens: manual; }
+  #{{ anchor }} .kf__underline { display: block; width: var(--kf-ul-w); height: var(--kf-ul-h); margin-top: 14px; background: var(--kf-underline); border-radius: var(--kf-ul-h); }
+  #{{ anchor }} .kf__intro { margin: 14px 0 0; max-width: 560px; color: var(--kf-intro); font-size: var(--kf-intro-size); line-height: 1.55; }
+  #{{ anchor }} .kf__intro p { margin: 0 0 .6em; }
+  #{{ anchor }} .kf__intro p:last-child { margin-bottom: 0; }
+
+  #{{ anchor }} .kf__list { display: flex; flex-direction: column; gap: var(--kf-item-gap); }
+  #{{ anchor }} .kf__item { background: var(--kf-item-bg); border: var(--kf-border-w) solid var(--kf-item-border); border-radius: var(--kf-radius); transition: background-color .15s ease; }
+  #{{ anchor }} .kf__item[open] { background: var(--kf-item-open-bg); }
+  #{{ anchor }} .kf__q {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    min-height: 44px; padding: var(--kf-item-py) var(--kf-item-px); box-sizing: border-box;
+    color: var(--kf-question); font-size: var(--kf-q-size); font-weight: 600; line-height: 1.35;
+    cursor: pointer; list-style: none;
+  }
+  #{{ anchor }} .kf__q::-webkit-details-marker { display: none; }
+  #{{ anchor }} .kf__q::marker { content: ""; }
+  #{{ anchor }} .kf__q:focus-visible { outline: 2px solid var(--kf-question); outline-offset: 2px; border-radius: var(--kf-radius); }
+  #{{ anchor }} .kf__icon {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: calc(var(--kf-icon-size) + 12px); height: calc(var(--kf-icon-size) + 12px);
+    border-radius: 50%; background: var(--kf-icon-bg); color: var(--kf-icon);
+    transition: transform .2s ease;
+  }
+  #{{ anchor }} .kf__icon svg { width: var(--kf-icon-size); height: var(--kf-icon-size); }
+  #{{ anchor }} .kf__item[open] .kf__icon { transform: rotate({% if s.icon_style == 'chevron' %}180{% else %}45{% endif %}deg); }
+  #{{ anchor }} .kf__a { padding: 0 var(--kf-item-px) var(--kf-item-py); color: var(--kf-answer); font-size: var(--kf-a-size); line-height: 1.6; }
+  #{{ anchor }} .kf__a p { margin: 0 0 .7em; }
+  #{{ anchor }} .kf__a p:last-child { margin-bottom: 0; }
+  #{{ anchor }} .kf__a a { color: var(--kf-link); }
+  @media (prefers-reduced-motion: reduce) { #{{ anchor }} .kf__icon, #{{ anchor }} .kf__item { transition: none; } }
+{%- endstyle -%}
+
+<section id="{{ anchor }}" class="kf" aria-labelledby="{{ uid }}-heading">
+  <div class="kf__inner">
+  <div class="kf__box">
+    <div class="kf__head">
+      {%- if s.eyebrow != blank -%}
+        <p class="kf__eyebrow">{{ s.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 id="{{ uid }}-heading" class="kf__heading">{{ s.heading }}</h2>
+      {%- if s.show_underline -%}
+        <span class="kf__underline" aria-hidden="true"></span>
+      {%- endif -%}
+      {%- assign intro_check = s.intro | strip_html | strip -%}
+      {%- if intro_check != blank -%}
+        <div class="kf__intro">{{ s.intro }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="kf__list">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign is_open = false
+            if s.open_first and forloop.first
+              assign is_open = true
+            endif
+          -%}
+          <details class="kf__item"{% if s.only_one_open %} name="{{ uid }}"{% endif %}{% if is_open %} open{% endif %} {{ block.shopify_attributes }}>
+            <summary class="kf__q">
+              <span>{{ block.settings.question | escape }}</span>
+              <span class="kf__icon" aria-hidden="true">
+                {%- if s.icon_style == 'chevron' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+                {%- else -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+                {%- endif -%}
+              </span>
+            </summary>
+            <div class="kf__a">{{ block.settings.answer }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+  </div>
+</section>
+
+{%- if s.enable_faq_schema and section.blocks.size > 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for block in section.blocks -%}
+          {
+            "@type": "Question",
+            "name": {{ block.settings.question | strip | json }},
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": {{ block.settings.answer | strip_html | strip | json }}
+            }
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{% # theme-check-disable ExcessiveSettingsCount %}
+{% schema %}
+{
+  "name": "Kostencheck FAQ",
+  "tag": "div",
+  "class": "section-kostencheck-faq",
+  "max_blocks": 20,
+  "settings": [
+    { "type": "header", "content": "Inhalt" },
+    { "type": "text", "id": "anchor_id", "label": "Anker-ID", "default": "faq", "info": "Für Sprunglinks, z. B. #faq. Nur Kleinbuchstaben und Bindestriche." },
+    { "type": "text", "id": "eyebrow", "label": "Dachzeile (optional)" },
+    { "type": "inline_richtext", "id": "heading", "label": "Überschrift", "default": "Häufig gestellte Fragen zum Kostencheck" },
+    { "type": "checkbox", "id": "show_underline", "label": "Akzentlinie unter der Überschrift", "default": true },
+    { "type": "richtext", "id": "intro", "label": "Text (optional)", "info": "Leer lassen = kein Text und keine Lücke." },
+    { "type": "paragraph", "content": "Die Fragen fügst du links als Blöcke „Frage“ hinzu." },
+
+    { "type": "header", "content": "Verhalten & SEO" },
+    { "type": "checkbox", "id": "open_first", "label": "Erste Frage geöffnet anzeigen", "default": true },
+    { "type": "checkbox", "id": "only_one_open", "label": "Nur eine Frage gleichzeitig offen", "default": false, "info": "Beim Öffnen einer Frage schließt sich die vorherige." },
+    { "type": "select", "id": "icon_style", "label": "Icon", "default": "plus", "options": [ { "value": "plus", "label": "Plus (dreht sich zum ×)" }, { "value": "chevron", "label": "Pfeil (dreht sich nach oben)" } ] },
+    { "type": "checkbox", "id": "enable_faq_schema", "label": "FAQ-Schema (JSON-LD) ausgeben", "default": false, "info": "Strukturierte Daten (FAQPage). Google zeigt dafür keine FAQ-Snippets mehr an; kann anderen Suchmaschinen und KI-Suchen beim Verstehen helfen. Nur einmal pro Seite aktivieren." },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "select", "id": "layout", "label": "Anordnung (Desktop)", "default": "grid", "options": [ { "value": "grid", "label": "Fragen in Spalten (Raster)" }, { "value": "stacked", "label": "Fragen untereinander" }, { "value": "split", "label": "Überschrift links, Fragen rechts" } ] },
+    { "type": "range", "id": "grid_columns", "label": "Spalten im Raster (Desktop)", "min": 1, "max": 3, "step": 1, "default": 2 },
+    { "type": "range", "id": "grid_column_gap", "label": "Abstand zwischen Spalten im Raster", "min": 8, "max": 64, "step": 2, "unit": "px", "default": 32 },
+    { "type": "checkbox", "id": "show_box", "label": "Fragen in einer Box anzeigen", "default": true },
+    { "type": "range", "id": "box_padding_desktop", "label": "Box: Innenabstand (Desktop)", "min": 16, "max": 96, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "box_padding_mobile", "label": "Box: Innenabstand (Mobil)", "min": 8, "max": 48, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "box_radius", "label": "Box: Eckenradius", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 20 },
+    { "type": "range", "id": "underline_width", "label": "Akzentlinie: Breite", "min": 16, "max": 160, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "underline_height", "label": "Akzentlinie: Stärke", "min": 1, "max": 8, "step": 1, "unit": "px", "default": 3 },
+    { "type": "select", "id": "text_align", "label": "Ausrichtung Überschrift (bei „über den Fragen“)", "default": "left", "options": [ { "value": "left", "label": "Links" }, { "value": "center", "label": "Zentriert" } ] },
+    { "type": "range", "id": "max_width", "label": "Maximale Breite", "min": 560, "max": 1600, "step": 20, "unit": "px", "default": 1500 },
+    { "type": "range", "id": "heading_column_width", "label": "Breite Überschriften-Spalte (bei „links/rechts“)", "min": 240, "max": 520, "step": 10, "unit": "px", "default": 360 },
+    { "type": "range", "id": "column_gap", "label": "Abstand zwischen Spalten (bei „links/rechts“)", "min": 24, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_top_desktop", "label": "Abstand oben (Desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 88 },
+    { "type": "range", "id": "padding_bottom_desktop", "label": "Abstand unten (Desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_x_desktop", "label": "Seitenrand (Desktop)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Abstand oben (Mobil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Abstand unten (Mobil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_x_mobile", "label": "Seitenrand (Mobil)", "min": 8, "max": 40, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "heading_spacing_desktop", "label": "Abstand Überschrift ↔ Fragen (Desktop)", "min": 8, "max": 80, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "heading_spacing_mobile", "label": "Abstand Überschrift ↔ Fragen (Mobil)", "min": 8, "max": 64, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "item_gap", "label": "Abstand zwischen Fragen", "min": 0, "max": 32, "step": 2, "unit": "px", "default": 12 },
+    { "type": "range", "id": "item_padding_y_desktop", "label": "Fragen: Innenabstand oben/unten (Desktop)", "min": 8, "max": 40, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "item_padding_x_desktop", "label": "Fragen: Innenabstand seitlich (Desktop)", "min": 8, "max": 48, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "item_padding_y_mobile", "label": "Fragen: Innenabstand oben/unten (Mobil)", "min": 8, "max": 32, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "item_padding_x_mobile", "label": "Fragen: Innenabstand seitlich (Mobil)", "min": 8, "max": 32, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "item_radius", "label": "Fragen: Eckenradius", "min": 0, "max": 32, "step": 1, "unit": "px", "default": 10 },
+    { "type": "range", "id": "item_border_width", "label": "Fragen: Rahmenstärke", "min": 0, "max": 4, "step": 1, "unit": "px", "default": 1 },
+
+    { "type": "header", "content": "Schriftgrößen" },
+    { "type": "range", "id": "eyebrow_size", "label": "Dachzeile", "min": 10, "max": 20, "step": 1, "unit": "px", "default": 14 },
+    { "type": "range", "id": "heading_size_desktop", "label": "Überschrift (Desktop)", "min": 18, "max": 64, "step": 1, "unit": "px", "default": 28 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Überschrift (Mobil)", "min": 18, "max": 44, "step": 1, "unit": "px", "default": 22 },
+    { "type": "range", "id": "heading_line_height", "label": "Zeilenhöhe Überschrift", "min": 100, "max": 140, "step": 2, "unit": "%", "default": 114 },
+    { "type": "range", "id": "intro_size", "label": "Text", "min": 13, "max": 22, "step": 1, "unit": "px", "default": 17 },
+    { "type": "range", "id": "question_size_desktop", "label": "Fragen (Desktop)", "min": 13, "max": 26, "step": 1, "unit": "px", "default": 15 },
+    { "type": "range", "id": "question_size_mobile", "label": "Fragen (Mobil)", "min": 13, "max": 22, "step": 1, "unit": "px", "default": 15 },
+    { "type": "range", "id": "answer_size_desktop", "label": "Antworten (Desktop)", "min": 12, "max": 22, "step": 1, "unit": "px", "default": 15 },
+    { "type": "range", "id": "answer_size_mobile", "label": "Antworten (Mobil)", "min": 12, "max": 20, "step": 1, "unit": "px", "default": 15 },
+    { "type": "range", "id": "icon_size", "label": "Icon", "min": 12, "max": 28, "step": 1, "unit": "px", "default": 16 },
+
+    { "type": "header", "content": "Farben" },
+    { "type": "color", "id": "color_bg", "label": "Hintergrund (außen)", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_box_bg", "label": "Box: Hintergrund", "default": "#F3F7FA" },
+    { "type": "color", "id": "color_underline", "label": "Akzentlinie", "default": "#7FC7CF" },
+    { "type": "color", "id": "color_eyebrow", "label": "Dachzeile", "default": "#3B7F87" },
+    { "type": "color", "id": "color_heading", "label": "Überschrift", "default": "#1D2E40" },
+    { "type": "color", "id": "color_intro", "label": "Text", "default": "#46596B" },
+    { "type": "color", "id": "color_item_bg", "label": "Fragen: Hintergrund", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_item_open_bg", "label": "Fragen: Hintergrund geöffnet", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_item_border", "label": "Fragen: Rahmen", "default": "#E3E8EC" },
+    { "type": "color", "id": "color_question", "label": "Frage", "default": "#1D2E40" },
+    { "type": "color", "id": "color_answer", "label": "Antwort", "default": "#46596B" },
+    { "type": "color", "id": "color_icon", "label": "Icon", "default": "#1D2E40" },
+    { "type": "color", "id": "color_icon_bg", "label": "Icon: Hintergrund", "default": "#E3F0F2" },
+    { "type": "color", "id": "color_link", "label": "Links in Antworten", "default": "#3B7F87" }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Frage",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Frage", "default": "Frage" },
+        { "type": "richtext", "id": "answer", "label": "Antwort", "default": "<p>Antwort</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kostencheck FAQ",
+      "blocks": [
+        { "type": "question", "settings": { "question": "Was kostet der Kostencheck?", "answer": "<p>Nichts. Der Kostencheck ist kostenlos und unverbindlich.</p>" } },
+        { "type": "question", "settings": { "question": "Welche Unterlagen brauchen Sie?", "answer": "<p>Artikelbezeichnung, Hersteller oder Artikelnummer, Menge und bisheriger Preis. Ein Export aus Ihrem System oder die letzte Rechnung reicht.</p>" } },
+        { "type": "question", "settings": { "question": "Wie schnell bekomme ich eine Antwort?", "answer": "<p>In der Regel innerhalb von [24 Stunden]. Bei sehr langen Listen melden wir uns mit einem Zeitrahmen.</p>" } },
+        { "type": "question", "settings": { "question": "Prüfen Sie auch Laborbedarf?", "answer": "<p>Ja – von Pipettenspitzen und Probenröhrchen bis zur In-vitro-Diagnostik. Bei Reagenzien und Tests vergleichen wir nur gleichwertige Produkte.</p>" } },
+        { "type": "question", "settings": { "question": "Muss ich danach alles bei DocMed kaufen?", "answer": "<p>Nein. Sie entscheiden frei, ob Sie ganz, teilweise oder gar nicht bestellen.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
+{% # theme-check-enable ExcessiveSettingsCount %}
