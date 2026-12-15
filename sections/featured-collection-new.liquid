@@ -1,4 +1,4 @@
- <style>
+<style>
   .aswrq.grid__item.slider__slide{
     {% comment %} height: max-content !important; {% endcomment %}
   }
@@ -86,8 +86,21 @@
     .section-{{ section.id }}-padding .wbproduct-container .wbstockinfo_soon{
         color: {{ section.settings.continue_selling_color }};
     }
-    
-   
+
+    {%- if section.settings.custom_desktop_width %}
+    /* Eigene Desktop-Breite (ab 990 px): Inhaltsbreite + seitlicher Abstand */
+    @media screen and (min-width: 990px) {
+      .collection.section-{{ section.id }}-padding {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: calc({{ section.settings.desktop_width }}px + {{ section.settings.desktop_side_padding }}px * 2);
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: {{ section.settings.desktop_side_padding }}px;
+        padding-right: {{ section.settings.desktop_side_padding }}px;
+      }
+    }
+    {%- endif %}
   {%- endstyle -%}
  <style>
 .heading-description {
@@ -1195,6 +1208,38 @@
       "id": "swipe_on_mobile",
       "default": false,
       "label": "t:sections.featured-collection.settings.swipe_on_mobile.label"
+    },
+    {
+      "type": "header",
+      "content": "Breite (Desktop)"
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_desktop_width",
+      "label": "Eigene Desktop-Breite verwenden",
+      "default": true,
+      "info": "Gilt ab 990 px Bildschirmbreite und hat Vorrang vor „Volle Breite“. Aus = Breite aus dem Theme."
+    },
+    {
+      "type": "range",
+      "id": "desktop_width",
+      "label": "Maximale Inhaltsbreite",
+      "min": 800,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1500,
+      "info": "Wie bei „Über DocMed“ und der FAQ: Breite ohne seitlichen Abstand."
+    },
+    {
+      "type": "range",
+      "id": "desktop_side_padding",
+      "label": "Seitlicher Abstand",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 40
     },
     {
       "type": "header",
