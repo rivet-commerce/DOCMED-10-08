@@ -57,8 +57,8 @@
     --dm-ab-btn-bg: {{ section.settings.button_bg }};
     --dm-ab-btn-text: {{ section.settings.button_text }};
     --dm-ab-btn-border: {{ section.settings.button_border }};
-    --dm-ab-btn-hover-bg: {{ section.settings.button_hover_bg }};
-    --dm-ab-btn-hover-text: {{ section.settings.button_hover_text }};
+    --dm-ab-btn-hover-bg: {{ section.settings.button_hover_background }};
+    --dm-ab-btn-hover-text: {{ section.settings.button_hover_color }};
     --dm-ab-btn-hover-border: {{ section.settings.button_hover_border }};
     --dm-ab-btn-bw: {{ section.settings.button_border_width }}px;
 
@@ -88,7 +88,7 @@
     --dm-ab-fs-ptitle-m: {{ section.settings.panel_title_size_mobile }}px;
     --dm-ab-fs-ptext: {{ section.settings.panel_text_size }}px;
     --dm-ab-fs-ptext-m: {{ section.settings.panel_text_size_mobile }}px;
-    --dm-ab-fs-btn: {{ section.settings.btn_size }}px;
+    --dm-ab-fs-btn: {{ section.settings.button_font_size }}px;
   }
 {% endstyle %}
 
@@ -106,7 +106,7 @@
   .dm-ab.dm-ab .dm-ab__intro p { margin: 0; }
   .dm-ab.dm-ab .dm-ab__intro p + p { margin-top: 8px; }
 
-  .dm-ab__btn { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 22px; border: var(--dm-ab-btn-bw) solid var(--dm-ab-btn-border); border-radius: var(--dm-ab-btn-radius); background: var(--dm-ab-btn-bg); color: var(--dm-ab-btn-text); font-family: var(--font-body-family); font-weight: 700; font-size: var(--dm-ab-fs-btn); line-height: 1.2; letter-spacing: normal; text-decoration: none; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; box-sizing: border-box; }
+  .dm-ab__btn { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 20px; border: var(--dm-ab-btn-bw) solid var(--dm-ab-btn-border); border-radius: var(--dm-ab-btn-radius); background: var(--dm-ab-btn-bg); color: var(--dm-ab-btn-text); font-family: var(--font-body-family); font-weight: 700; font-size: var(--dm-ab-fs-btn); line-height: 1.2; letter-spacing: normal; text-decoration: none; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; box-sizing: border-box; }
   .dm-ab__btn:hover { background: var(--dm-ab-btn-hover-bg); color: var(--dm-ab-btn-hover-text); border-color: var(--dm-ab-btn-hover-border); }
   .dm-ab__btn:focus-visible, .dm-ab__tab:focus-visible { outline: 2px solid var(--dm-ab-line); outline-offset: 3px; }
   .dm-ab__btn-arrow { flex: none; }
@@ -346,8 +346,8 @@
     { "type": "color", "id": "button_bg", "label": "Button – Hintergrund", "default": "#FFFFFF" },
     { "type": "color", "id": "button_text", "label": "Button – Text", "default": "#1D2E40" },
     { "type": "color", "id": "button_border", "label": "Button – Rahmen", "default": "#1D2E40" },
-    { "type": "color", "id": "button_hover_bg", "label": "Button – Hintergrund (Hover)", "default": "#1D2E40" },
-    { "type": "color", "id": "button_hover_text", "label": "Button – Text (Hover)", "default": "#FFFFFF" },
+    { "type": "color", "id": "button_hover_background", "label": "Button – Hintergrund (Hover)", "default": "#EFF8F9" },
+    { "type": "color", "id": "button_hover_color", "label": "Button – Text (Hover)", "default": "#1D2E40" },
     { "type": "color", "id": "button_hover_border", "label": "Button – Rahmen (Hover)", "default": "#1D2E40" },
 
     { "type": "header", "content": "Abstände" },
@@ -380,7 +380,7 @@
     { "type": "range", "id": "panel_title_size_mobile", "label": "Textfeld-Titel (Handy)", "min": 14, "max": 28, "step": 1, "unit": "px", "default": 18 },
     { "type": "range", "id": "panel_text_size", "label": "Textfeld-Text (Desktop)", "min": 12, "max": 22, "step": 1, "unit": "px", "default": 15 },
     { "type": "range", "id": "panel_text_size_mobile", "label": "Textfeld-Text (Handy)", "min": 12, "max": 20, "step": 1, "unit": "px", "default": 15 },
-    { "type": "range", "id": "btn_size", "label": "Button", "min": 12, "max": 22, "step": 1, "unit": "px", "default": 15 }
+    { "type": "range", "id": "button_font_size", "label": "Button", "min": 12, "max": 22, "step": 1, "unit": "px", "default": 14 }
   ],
   "blocks": [
     {
