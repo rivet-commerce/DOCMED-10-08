@@ -204,6 +204,44 @@
   color: #000;
 }
 
+/* Warenkorb-Buttons in den Produktkarten: Farbe #7FC7CF, Einkaufswagen statt + */
+.section-featured-collection-new .card-wrapper .card :is(.product-form__submit, .add-to-cart__submit).button.button--primary {
+  background: #7FC7CF !important;
+  color: #1D2E40 !important;
+  border: 0;
+  box-shadow: none;
+  transition: background-color .2s ease, color .2s ease;
+}
+.section-featured-collection-new .card-wrapper .card :is(.product-form__submit, .add-to-cart__submit).button.button--primary:hover,
+.section-featured-collection-new .card-wrapper .card :is(.product-form__submit, .add-to-cart__submit).button.button--primary:focus-visible {
+  background: #1D2E40 !important;
+  color: #FFFFFF !important;
+}
+.section-featured-collection-new .card-wrapper .card :is(.product-form__submit, .add-to-cart__submit).button.button--primary:focus-visible {
+  outline: 2px solid #1D2E40;
+  outline-offset: 2px;
+}
+.section-featured-collection-new .card-wrapper .card :is(.product-form__submit, .add-to-cart__submit).button.button--primary .button-icon--plus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0 !important;
+  line-height: 0;
+  color: inherit !important;
+}
+.section-featured-collection-new .card-wrapper .card :is(.product-form__submit, .add-to-cart__submit).button.button--primary .button-icon--checkmark {
+  color: inherit !important;
+}
+.section-featured-collection-new .card-wrapper .card :is(.product-form__submit, .add-to-cart__submit).button.button--primary .button-icon--plus::before {
+  content: "";
+  display: block;
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='20' r='1.5'/%3E%3Ccircle cx='18' cy='20' r='1.5'/%3E%3Cpath d='M2 3h3l2.5 12h11l2-8H6.2'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='20' r='1.5'/%3E%3Ccircle cx='18' cy='20' r='1.5'/%3E%3Cpath d='M2 3h3l2.5 12h11l2-8H6.2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
 @media screen and (max-width: 600px) {
   .featured-collection__button .icon.icon-caret{
     color: #fff !important;
