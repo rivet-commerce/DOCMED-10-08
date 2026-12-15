@@ -735,49 +735,6 @@
         "padding_bottom": 36
       }
     },
-    "1769257728e37c44bc": {
-      "type": "apps",
-      "blocks": {
-        "google_reviews_carousel_widget_block_NV3qfY": {
-          "type": "shopify://apps/google-reviews/blocks/carousel-widget-block/8b378e9e-c56d-47ce-a754-feca5e0caf59",
-          "settings": {
-            "variant": "carousel",
-            "themeId": "light",
-            "cardColor": "#f3f6f9",
-            "starsColor": "#fbb000",
-            "textColor": "#404040",
-            "contentIndex": "1",
-            "tag": "",
-            "headerType_rotator": "top",
-            "headerType_carousel": "top",
-            "navigationType": "arrows",
-            "customContentIndex": 31,
-            "font": "default",
-            "ratingType": "stars",
-            "emojiType": "0",
-            "transparent": 1,
-            "solidShadow": false,
-            "hasShadow": false,
-            "autoscroll": true,
-            "fluidScrolling": false,
-            "delay": 5,
-            "reviewPhotosType_carousel": "small",
-            "reviewPhotosType_rotator": "small",
-            "writeReview": true,
-            "writeReview_rotator": true,
-            "fixedReviewsHeight": false
-          }
-        }
-      },
-      "block_order": [
-        "google_reviews_carousel_widget_block_NV3qfY"
-      ],
-      "settings": {
-        "include_margins": true,
-        "padding_top": 16,
-        "padding_bottom": 0
-      }
-    },
     "17914666578698ff2f": {
       "type": "_blocks",
       "blocks": {
@@ -980,6 +937,49 @@
         "panel_padding": 0,
         "item_padding": 22
       }
+    },
+    "1769257728e37c44bc": {
+      "type": "apps",
+      "blocks": {
+        "google_reviews_carousel_widget_block_NV3qfY": {
+          "type": "shopify://apps/google-reviews/blocks/carousel-widget-block/8b378e9e-c56d-47ce-a754-feca5e0caf59",
+          "settings": {
+            "variant": "carousel",
+            "themeId": "light",
+            "cardColor": "#f3f6f9",
+            "starsColor": "#fbb000",
+            "textColor": "#404040",
+            "contentIndex": "1",
+            "tag": "",
+            "headerType_rotator": "top",
+            "headerType_carousel": "top",
+            "navigationType": "arrows",
+            "customContentIndex": 31,
+            "font": "default",
+            "ratingType": "stars",
+            "emojiType": "0",
+            "transparent": 1,
+            "solidShadow": false,
+            "hasShadow": false,
+            "autoscroll": true,
+            "fluidScrolling": false,
+            "delay": 5,
+            "reviewPhotosType_carousel": "small",
+            "reviewPhotosType_rotator": "small",
+            "writeReview": true,
+            "writeReview_rotator": true,
+            "fixedReviewsHeight": false
+          }
+        }
+      },
+      "block_order": [
+        "google_reviews_carousel_widget_block_NV3qfY"
+      ],
+      "settings": {
+        "include_margins": true,
+        "padding_top": 16,
+        "padding_bottom": 0
+      }
     }
   },
   "order": [
@@ -990,9 +990,9 @@
     "cus_new_collectin_list_sec_ftM88k",
     "1784206876eb42a083",
     "featured_collection_new_GrN9My",
-    "1769257728e37c44bc",
     "17914666578698ff2f",
     "text_columns_tjFfPx",
-    "collapsible_content_whK9TT"
+    "collapsible_content_whK9TT",
+    "1769257728e37c44bc"
   ]
 }
