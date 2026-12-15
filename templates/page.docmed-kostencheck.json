@@ -402,6 +402,13 @@
             "question": "Muss ich danach alles bei DocMed kaufen?",
             "answer": "<p>Nein. Sie entscheiden frei, ob Sie ganz, teilweise oder gar nicht bestellen.</p>"
           }
+        },
+        "question_whp7yW": {
+          "type": "question",
+          "settings": {
+            "question": "Kann ich meinen gesamten Bedarf über DocMed beziehen?",
+            "answer": "<p>Ja. Was Sie nicht in unserem Shop finden, besorgen wir für Sie. Schicken Sie uns einfach Ihre komplette Bestellliste, auch mit Artikeln, die wir bisher nicht führen. Wir kümmern uns um die Beschaffung und nehmen sie direkt mit in Ihr Angebot auf. So haben Sie einen Ansprechpartner und eine Rechnung für Ihren gesamten Praxis- und Laborbedarf.</p>"
+          }
         }
       },
       "block_order": [
@@ -409,7 +416,8 @@
         "question_cG7b8J",
         "question_e8Wb6k",
         "question_AQVecr",
-        "question_m8JyDA"
+        "question_m8JyDA",
+        "question_whp7yW"
       ],
       "name": "Kostencheck FAQ",
       "settings": {
