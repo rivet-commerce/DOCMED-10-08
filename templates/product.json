@@ -9,12 +9,35 @@
  */
 {
   "sections": {
-    "breadcrumb_nEM3mG": {
+    "breadcrumb_EkCEjh": {
       "type": "breadcrumb",
       "name": "Breadcrumb",
       "settings": {
-        "show_breadcrumb": false,
-        "breadcrumb_limit": 3
+        "show_breadcrumb": true,
+        "home_label": "Startseite",
+        "home_icon": false,
+        "mobile_compact": false,
+        "enable_schema": true,
+        "skip_collections": "all,frontpage,startseite,neuheiten,angebote,bestseller",
+        "page_parent_label": "",
+        "page_parent_link": "",
+        "label_search": "Suche",
+        "label_cart": "Warenkorb",
+        "label_account": "Kundenkonto",
+        "label_all_collections": "Alle Kategorien",
+        "label_404": "Seite nicht gefunden",
+        "aria_label": "Brotkrümelnavigation",
+        "font_size_desktop": 14,
+        "font_size_mobile": 13,
+        "margin_top_desktop": 16,
+        "margin_bottom_desktop": 0,
+        "margin_top_mobile": 10,
+        "margin_bottom_mobile": 10,
+        "color_link": "#4A5868",
+        "color_hover": "#1D2E40",
+        "color_current": "#1D2E40",
+        "color_separator": "#9AA9B6",
+        "breadcrumb_limit": 5
       }
     },
     "main": {
@@ -271,20 +294,20 @@
         "google_reviews_carousel_widget_block_ABNTGy": {
           "type": "shopify://apps/google-reviews/blocks/carousel-widget-block/8b378e9e-c56d-47ce-a754-feca5e0caf59",
           "settings": {
+            "variant": "carousel",
+            "themeId": "light",
+            "cardColor": "#f3f6f9",
+            "starsColor": "#fbb000",
+            "textColor": "#404040",
             "contentIndex": "1",
             "tag": "",
-            "variant": "carousel",
             "headerType_rotator": "top",
             "headerType_carousel": "top",
             "navigationType": "arrows",
             "customContentIndex": 31,
             "font": "default",
-            "themeId": "light",
             "ratingType": "stars",
             "emojiType": "0",
-            "cardColor": "#f3f6f9",
-            "starsColor": "#fbb000",
-            "textColor": "#404040",
             "transparent": 1,
             "solidShadow": false,
             "hasShadow": false,
@@ -310,7 +333,7 @@
     }
   },
   "order": [
-    "breadcrumb_nEM3mG",
+    "breadcrumb_EkCEjh",
     "main",
     "docmed_product_tabs",
     "docmed_product_faq_He8UQq",
