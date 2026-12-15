@@ -386,7 +386,7 @@
           "type": "question",
           "settings": {
             "question": "Wie schnell bekomme ich eine Antwort?",
-            "answer": "<p>In der Regel innerhalb von [24 Stunden]. Bei sehr langen Listen melden wir uns mit einem Zeitrahmen.</p>"
+            "answer": "<p>In der Regel innerhalb von 24 Stunden. Bei sehr langen Listen melden wir uns mit einem Zeitrahmen.</p>"
           }
         },
         "question_AQVecr": {
