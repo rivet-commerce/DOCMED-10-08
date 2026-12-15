@@ -21,6 +21,37 @@
         "padding_bottom": 4
       }
     },
+    "breadcrumb_bKENGM": {
+      "type": "breadcrumb",
+      "name": "Breadcrumb",
+      "settings": {
+        "show_breadcrumb": true,
+        "home_label": "Startseite",
+        "home_icon": false,
+        "mobile_compact": false,
+        "enable_schema": true,
+        "skip_collections": "all,frontpage,startseite,neuheiten,angebote,bestseller",
+        "page_parent_label": "",
+        "page_parent_link": "",
+        "label_search": "Suche",
+        "label_cart": "Warenkorb",
+        "label_account": "Kundenkonto",
+        "label_all_collections": "Alle Kategorien",
+        "label_404": "Seite nicht gefunden",
+        "aria_label": "Brotkrümelnavigation",
+        "font_size_desktop": 14,
+        "font_size_mobile": 13,
+        "margin_top_desktop": 16,
+        "margin_bottom_desktop": 0,
+        "margin_top_mobile": 10,
+        "margin_bottom_mobile": 10,
+        "color_link": "#4A5868",
+        "color_hover": "#1D2E40",
+        "color_current": "#1D2E40",
+        "color_separator": "#9AA9B6",
+        "breadcrumb_limit": 5
+      }
+    },
     "178957001005f422cd": {
       "type": "_blocks",
       "blocks": {
@@ -457,6 +488,7 @@
   },
   "order": [
     "main",
+    "breadcrumb_bKENGM",
     "178957001005f422cd",
     "17895699243fe8d158",
     "17896350094c440529",
