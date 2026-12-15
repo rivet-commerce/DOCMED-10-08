@@ -712,7 +712,9 @@
         },
         "unit_price": {
           "per_item": {
-            "single": "{{price}} pro Stück"
+            "single": "{{price}} pro Stück",
+            "one": "{{price}} für {{count}} Stück",
+            "other": "{{price}} für {{count}} Artikel"
           }
         },
         "price_per_item": {
