@@ -156,6 +156,25 @@
       width: calc(12.4% - var(--grid-desktop-horizontal-spacing) * 5 / 6) !important;
     }
   }
+
+  {%- if section.settings.custom_desktop_width %}
+  /* Eigene Desktop-Breite (ab 990 px): Inhaltsbreite + seitlicher Abstand */
+  @media screen and (min-width: 990px) {
+    #logo-bar-{{ section.id }} > .page-width {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: calc({{ section.settings.desktop_width }}px + {{ section.settings.desktop_side_padding }}px * 2);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: {{ section.settings.desktop_side_padding }}px;
+      padding-right: {{ section.settings.desktop_side_padding }}px;
+    }
+    #logo-bar-{{ section.id }} .wblogos-wrapper__container {
+      padding-left: {{ section.settings.desktop_inner_padding }}px;
+      padding-right: {{ section.settings.desktop_inner_padding }}px;
+    }
+  }
+  {%- endif %}
 {%- endstyle -%}
 {%- liquid
   assign show_desktop_slider = false
@@ -443,6 +462,49 @@
       "id": "color_scheme",
       "label": "t:sections.all.colors.label",
       "default": "background-1"
+    },
+    {
+      "type": "header",
+      "content": "Breite (Desktop)"
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_desktop_width",
+      "label": "Eigene Desktop-Breite verwenden",
+      "default": true,
+      "info": "Gilt ab 990 px Bildschirmbreite. Aus = Breite aus dem Theme."
+    },
+    {
+      "type": "range",
+      "id": "desktop_width",
+      "label": "Maximale Inhaltsbreite",
+      "min": 800,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1500,
+      "info": "Wie bei „Über DocMed“ und der FAQ: Breite ohne seitlichen Abstand."
+    },
+    {
+      "type": "range",
+      "id": "desktop_side_padding",
+      "label": "Seitlicher Abstand",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "desktop_inner_padding",
+      "label": "Innenabstand links/rechts (Platz für die Pfeile)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 80,
+      "info": "Die Pfeile sitzen 60 px außerhalb der Logos. Unter 60 px können sie abgeschnitten werden."
     },
     {
       "type": "header",
