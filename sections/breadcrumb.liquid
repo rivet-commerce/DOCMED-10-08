@@ -184,6 +184,9 @@
       max-width: 100%;
     }
     #Breadcrumb-{{ section.id }} .dm-bc__item--current { flex: 0 1 auto; min-width: 0; }
+    @media screen and (max-width: 749px) {
+      .dm-bc-wrap--hide-mobile { display: none; }
+    }
     {%- if s.mobile_compact %}
     @media screen and (max-width: 749px) {
       /* Mobil: nur die Ebene darüber als „‹ Zurück zu …“ */
@@ -203,7 +206,7 @@
     {%- endif %}
   {%- endstyle -%}
 
-  <div class="page-width">
+  <div class="page-width dm-bc-wrap{% if s.hide_mobile %} dm-bc-wrap--hide-mobile{% endif %}">
     <nav id="Breadcrumb-{{ section.id }}" class="dm-bc" aria-label="{{ s.aria_label | default: 'Brotkrümelnavigation' | escape }}">
       <ol class="dm-bc__list">
         <li class="dm-bc__item{% if parent_title == blank %} dm-bc__item--back{% endif %}">
@@ -286,8 +289,15 @@
     },
     {
       "type": "checkbox",
+      "id": "hide_mobile",
+      "label": "Auf dem Handy ausblenden",
+      "default": true,
+      "info": "Gilt für Bildschirme unter 750 px. Die strukturierten Daten für Google bleiben trotzdem erhalten."
+    },
+    {
+      "type": "checkbox",
       "id": "mobile_compact",
-      "label": "Auf dem Handy nur „‹ Zurück zu …“ anzeigen",
+      "label": "Auf dem Handy nur „‹ Zurück zu …“ anzeigen (wenn nicht ausgeblendet)",
       "default": false,
       "info": "Spart Platz bei langen Produktnamen."
     },
