@@ -8,8 +8,31 @@
 {%- liquid
   assign sid = section.id
   assign tab_blocks = section.blocks | where: 'type', 'tab'
+
+  comment
+    Fester Standard-Inhalt: wird angezeigt, solange keine Reiter-Blöcke angelegt sind.
+  endcomment
+  assign d_labels = 'Standort & Kunden|Sortiment|Beschaffung & Versand' | split: '|'
+  assign d_titles = 'Aus Bochum in mehr als 50 Länder|Arzneimittel, Medizinprodukte und Gesundheitsbedarf|Beschaffung nach Bedarf' | split: '|'
+  capture d_text_raw
+    echo '<p>Die DocMed GmbH hat ihren Hauptsitz in Bochum. Von hier aus beliefern wir Kunden in mehr als 50 Ländern.</p><p>Zu unseren Kunden gehören Krankenhäuser, Arztpraxen, Apotheken, Distributoren und Gesundheitsorganisationen ebenso wie Privatkunden. Fachkunden und Privatkunden bestellen über denselben Shop. Für größere Mengen erstellen wir auf Anfrage ein individuelles Angebot.</p>'
+    echo '§§'
+    echo '<p>Unser Sortiment umfasst freiverkäufliche Arzneimittel (OTC), Medizinprodukte und weitere Gesundheitsprodukte. Es ist in diese Bereiche gegliedert:</p><ul><li>Hygiene und Desinfektion</li><li>Diagnostik</li><li>Wundversorgung</li><li>Krankenhaus- und Praxisbedarf</li><li>Laborbedarf</li><li>Notfallmedizin</li><li>Medizintechnik</li><li>Gesundheit und Wohlbefinden</li></ul>'
+    echo '§§'
+    echo '<p>Neben dem Standardsortiment unterstützen wir bei der Suche nach bestimmten Produkten, bei der Lieferung größerer Mengen und bei komplexeren Beschaffungsanforderungen. Den Bedarf klären wir vorher gemeinsam mit unseren Kunden. Produkte, die nicht im Shop gelistet sind, besorgen wir auf Anfrage.</p><p>Wir versenden mit DHL, Deutscher Post, UPS und trans-o-flex. Erreichbar sind wir telefonisch unter +49 234 54573550 und per E-Mail an shop@docmed.de.</p>'
+  endcapture
+  assign d_texts = d_text_raw | split: '§§'
+
+  assign use_default = false
+  assign tab_count = tab_blocks.size
+  if tab_count == 0
+    assign use_default = true
+    assign tab_count = d_labels.size
+  endif
+  assign last_index = tab_count | minus: 1
+
   assign default_index = section.settings.default_tab | minus: 1
-  if default_index >= tab_blocks.size
+  if default_index >= tab_count
     assign default_index = 0
   endif
 -%}
@@ -161,21 +184,32 @@
       {%- endif -%}
     </div>
 
-    {%- if tab_blocks.size > 0 -%}
+    {%- if tab_count > 0 -%}
       <div class="dm-ab__body">
         <div class="dm-ab__tabs" role="tablist" aria-label="{{ section.settings.tablist_label | escape }}">
-          {%- for block in tab_blocks -%}
-            {%- assign idx = forloop.index0 -%}
-            {%- assign label = block.settings.tab_label | default: block.settings.title -%}
+          {%- for idx in (0..last_index) -%}
+            {%- liquid
+              if use_default
+                assign key = 'd' | append: idx
+                assign label = d_labels[idx]
+                assign attrs = ''
+              else
+                assign b = tab_blocks[idx]
+                assign key = b.id
+                assign label = b.settings.tab_label | default: b.settings.title
+                assign attrs = b.shopify_attributes
+              endif
+            -%}
             <button
               type="button"
               class="dm-ab__tab"
               role="tab"
-              id="dm-ab-tab-{{ block.id }}"
-              aria-controls="dm-ab-panel-{{ block.id }}"
+              id="dm-ab-tab-{{ sid }}-{{ key }}"
+              aria-controls="dm-ab-panel-{{ sid }}-{{ key }}"
               aria-selected="{% if idx == default_index %}true{% else %}false{% endif %}"
               tabindex="{% if idx == default_index %}0{% else %}-1{% endif %}"
-              {{ block.shopify_attributes }}
+              data-block-id="{{ key }}"
+              {{ attrs }}
             >
               {%- if section.settings.show_numbers -%}<span class="dm-ab__tab-num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{%- endif -%}
               <span>{{ label | escape }}</span>
@@ -184,21 +218,32 @@
         </div>
 
         <div class="dm-ab__panels">
-          {%- for block in tab_blocks -%}
-            {%- assign idx = forloop.index0 -%}
+          {%- for idx in (0..last_index) -%}
+            {%- liquid
+              if use_default
+                assign key = 'd' | append: idx
+                assign title = d_titles[idx]
+                assign text = d_texts[idx] | strip
+              else
+                assign b = tab_blocks[idx]
+                assign key = b.id
+                assign title = b.settings.title
+                assign text = b.settings.text
+              endif
+            -%}
             <div
               class="dm-ab__panel"
               role="tabpanel"
-              id="dm-ab-panel-{{ block.id }}"
-              aria-labelledby="dm-ab-tab-{{ block.id }}"
+              id="dm-ab-panel-{{ sid }}-{{ key }}"
+              aria-labelledby="dm-ab-tab-{{ sid }}-{{ key }}"
               tabindex="0"
               {% unless idx == default_index %}hidden{% endunless %}
             >
               {%- if section.settings.show_numbers -%}<p class="dm-ab__panel-num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</p>{%- endif -%}
-              {%- if block.settings.title != blank -%}
-                <h3 class="dm-ab__panel-title">{{ block.settings.title | escape }}</h3>
+              {%- if title != blank -%}
+                <h3 class="dm-ab__panel-title">{{ title | escape }}</h3>
               {%- endif -%}
-              <div class="dm-ab__panel-text">{{ block.settings.text }}</div>
+              <div class="dm-ab__panel-text">{{ text }}</div>
             </div>
           {%- endfor -%}
         </div>
@@ -240,7 +285,7 @@
     });
     if (window.Shopify && Shopify.designMode) {
       document.addEventListener('shopify:block:select', function (e) {
-        var tab = root.querySelector('#dm-ab-tab-' + e.detail.blockId);
+        var tab = root.querySelector('[data-block-id="' + e.detail.blockId + '"]');
         if (tab) select(tab, false);
       });
     }
@@ -260,6 +305,7 @@
     { "type": "richtext", "id": "intro", "label": "Einleitung", "default": "<p>DocMed ist ein Anbieter für Medizin- und Gesundheitsbedarf mit Sitz in Bochum. Wir beliefern Fachkunden und Privatkunden im In- und Ausland.</p>" },
     { "type": "text", "id": "button_label", "label": "Button-Text", "default": "Mehr über DocMed" },
     { "type": "text", "id": "button_link", "label": "Button-Link", "default": "/pages/about-us", "info": "Pfad, z. B. /pages/about-us" },
+    { "type": "paragraph", "content": "Solange keine Reiter angelegt sind, zeigt die Section die drei DocMed-Standardtexte. Sobald du einen Reiter hinzufügst, werden nur noch deine Reiter angezeigt." },
     { "type": "text", "id": "tablist_label", "label": "Bezeichnung der Reiter (für Screenreader)", "default": "Themen" },
     { "type": "range", "id": "default_tab", "label": "Anfangs geöffneter Reiter", "min": 1, "max": 6, "step": 1, "default": 1 },
     { "type": "checkbox", "id": "show_numbers", "label": "Nummern anzeigen", "default": true },
