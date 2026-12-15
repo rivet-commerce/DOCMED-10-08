@@ -102,7 +102,6 @@
 #dmar-{{ sid }} .dmar__in{max-width:{{ s.max_width }}px;margin:0 auto}
 #dmar-{{ sid }} .dmar__crumbs{font-size:13px;color:{{ s.muted }};margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px}
 #dmar-{{ sid }} .dmar__crumbs a{color:{{ s.muted }};text-decoration:none}
-#dmar-{{ sid }} .dmar__crumbs a:hover{color:{{ s.accent }};text-decoration:underline}
 #dmar-{{ sid }} .dmar__crumbs [aria-current]{color:{{ s.text }};font-weight:600}
 #dmar-{{ sid }} .dmar__hero{border-radius:{{ s.radius }}px;overflow:hidden;background:#e6eef7;aspect-ratio:{{ s.hero_ratio }}}
 #dmar-{{ sid }} .dmar__hero img{width:100%;height:100%;object-fit:cover;display:block}
@@ -174,10 +173,11 @@
 #dmar-{{ sid }} .dmar__ment-img{width:60px;height:60px;border-radius:8px;overflow:hidden;background:#f2f5f9;display:block}
 #dmar-{{ sid }} .dmar__ment-img img{width:100%;height:100%;object-fit:contain;display:block}
 #dmar-{{ sid }} .dmar__ment-name{display:block;font-size:14px;font-weight:600;line-height:1.35;color:{{ s.text }};text-decoration:none}
-#dmar-{{ sid }} .dmar__ment-name:hover{color:{{ s.accent }};text-decoration:underline}
 #dmar-{{ sid }} .dmar__ment-price{display:block;margin-top:4px;font-size:14px;font-weight:700;color:{{ s.text }}}
 #dmar-{{ sid }} .dmar__ment-price s{font-weight:400;color:{{ s.muted }};margin-left:6px}
 #dmar-{{ sid }} .dmar__ment-form{grid-column:1 / -1;margin:8px 0 0}
+#dmar-{{ sid }} .dmar__ment-select{width:100%;margin:0 0 8px;padding:10px 36px 10px 12px;border:1px solid {{ s.border }};border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231D2E40' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 12px center;-webkit-appearance:none;appearance:none;font:inherit;font-size:14px;color:{{ s.text }};cursor:pointer}
+#dmar-{{ sid }} .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #dmar-{{ sid }} .dmar__ment-form .button{width:100%;min-width:0;margin:0}
 #dmar-{{ sid }} .dmar__ment-cats{margin:16px 0 0;padding-top:14px;border-top:1px solid {{ s.border }};font-size:14px;line-height:1.6;color:{{ s.muted }}}
 #dmar-{{ sid }} .dmar__ment-cats a{color:{{ s.accent }};font-weight:600}
@@ -307,14 +307,23 @@
                   <div class="dmar__ment-form">
                     {%- if p.available == false -%}
                       <button type="button" class="button" disabled><span>{{ s.soldout_label | escape }}</span></button>
-                    {%- elsif p.has_only_default_variant -%}
-                      {%- form 'product', p, class: 'dmar__atc', data-dmar-atc: '' -%}
-                        <input type="hidden" name="id" value="{{ v.id }}">
+                    {%- else -%}
+                      {%- form 'product', p, class: 'dmar__atc' -%}
+                        {%- if p.has_only_default_variant -%}
+                          <input type="hidden" name="id" value="{{ v.id }}">
+                        {%- else -%}
+                          <label class="visually-hidden" for="dmar-v-{{ sid }}-{{ p.id }}">{{ s.variant_label | escape }}</label>
+                          <select id="dmar-v-{{ sid }}-{{ p.id }}" name="id" class="dmar__ment-select" data-dmar-variant>
+                            {%- for var in p.variants -%}
+                              <option value="{{ var.id }}" data-price="{{ var.price | money | escape }}"{% if var.available == false %} disabled{% endif %}{% if var.id == v.id %} selected{% endif %}>
+                                {{ var.title | escape }} – {{ var.price | money }}{% if var.available == false %} ({{ s.soldout_label | escape }}){% endif %}
+                              </option>
+                            {%- endfor -%}
+                          </select>
+                        {%- endif -%}
                         <input type="hidden" name="quantity" value="1">
                         <button type="submit" name="add" class="button"><span>{{ s.atc_label | escape }}</span></button>
                       {%- endform -%}
-                    {%- else -%}
-                      <a class="button" href="{{ p.url }}"><span>{{ s.options_label | escape }}</span></a>
                     {%- endif -%}
                   </div>
                 </li>
@@ -351,6 +360,11 @@
 <script>
 (function(){
   var root=document.getElementById('dmar-{{ section.id }}');if(!root||!window.fetch)return;
+  root.addEventListener('change',function(e){
+    var sel=e.target.closest('[data-dmar-variant]');if(!sel)return;
+    var opt=sel.options[sel.selectedIndex],item=sel.closest('.dmar__ment-item'),pr=item&&item.querySelector('.dmar__ment-price');
+    if(pr&&opt.dataset.price)pr.innerHTML=opt.dataset.price;
+  });
   root.addEventListener('submit',function(e){
     var form=e.target.closest('.dmar__atc');if(!form)return;
     e.preventDefault();
@@ -706,6 +720,12 @@
     },
     {
       "type": "text",
+      "id": "variant_label",
+      "label": "Beschriftung Variantenauswahl (für Screenreader)",
+      "default": "Variante wählen"
+    },
+    {
+      "type": "text",
       "id": "atc_label",
       "label": "Button: In den Warenkorb",
       "default": "In den Warenkorb"
@@ -715,12 +735,6 @@
       "id": "added_label",
       "label": "Button: Hinzugefügt",
       "default": "✓ Hinzugefügt"
-    },
-    {
-      "type": "text",
-      "id": "options_label",
-      "label": "Button: Varianten",
-      "default": "Optionen wählen"
     },
     {
       "type": "text",
