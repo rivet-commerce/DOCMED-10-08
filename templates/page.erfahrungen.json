@@ -21,6 +21,37 @@
         "padding_bottom": 60
       }
     },
+    "breadcrumb_6a6ddG": {
+      "type": "breadcrumb",
+      "name": "Breadcrumb",
+      "settings": {
+        "show_breadcrumb": true,
+        "home_label": "Startseite",
+        "home_icon": false,
+        "mobile_compact": false,
+        "enable_schema": true,
+        "skip_collections": "all,frontpage,startseite,neuheiten,angebote,bestseller",
+        "page_parent_label": "",
+        "page_parent_link": "",
+        "label_search": "Suche",
+        "label_cart": "Warenkorb",
+        "label_account": "Kundenkonto",
+        "label_all_collections": "Alle Kategorien",
+        "label_404": "Seite nicht gefunden",
+        "aria_label": "Brotkrümelnavigation",
+        "font_size_desktop": 14,
+        "font_size_mobile": 13,
+        "margin_top_desktop": 16,
+        "margin_bottom_desktop": 0,
+        "margin_top_mobile": 10,
+        "margin_bottom_mobile": 10,
+        "color_link": "#4A5868",
+        "color_hover": "#1D2E40",
+        "color_current": "#1D2E40",
+        "color_separator": "#9AA9B6",
+        "breadcrumb_limit": 5
+      }
+    },
     "rich_text_EFCLPq": {
       "type": "rich-text",
       "blocks": {
@@ -65,18 +96,20 @@
         "google_reviews_masonry_widget_block_8kkmgD": {
           "type": "shopify://apps/google-reviews/blocks/masonry-widget-block/8b378e9e-c56d-47ce-a754-feca5e0caf59",
           "settings": {
-            "contentIndex": "1",
-            "customContentIndex": 31,
-            "font": "default",
             "themeId": "light",
-            "ratingType": "stars",
-            "emojiType": "0",
             "cardColor": "#f3f6f9",
             "starsColor": "#fbb000",
             "textColor": "#404040",
+            "contentIndex": "1",
+            "tag": "",
+            "customContentIndex": 31,
+            "font": "default",
+            "ratingType": "stars",
+            "emojiType": "0",
             "transparent": 1,
             "solidShadow": false,
             "reviewPhotosType": "small",
+            "showHeader": true,
             "writeReview": true,
             "numberOfRowsMobile": 3,
             "numberOfRowsDesktop": 2
@@ -85,18 +118,20 @@
         "google_reviews_locations_widget_block_YArMYj": {
           "type": "shopify://apps/google-reviews/blocks/locations-widget-block/8b378e9e-c56d-47ce-a754-feca5e0caf59",
           "settings": {
-            "contentIndex": "all",
-            "customContentIndex": 31,
-            "font": "default",
             "themeId": "light",
-            "ratingType": "stars",
-            "emojiType": "0",
             "cardColor": "#f3f6f9",
             "starsColor": "#fbb000",
             "textColor": "#404040",
+            "contentIndex": "all",
+            "customContentIndex": 31,
+            "font": "default",
+            "ratingType": "stars",
+            "emojiType": "0",
             "transparent": 1,
             "solidShadow": false,
-            "photoType": "large"
+            "photoType": "large",
+            "numberOfRowsMobile": 4,
+            "numberOfRowsDesktop": 4
           }
         }
       },
@@ -113,6 +148,7 @@
   },
   "order": [
     "main",
+    "breadcrumb_6a6ddG",
     "rich_text_EFCLPq",
     "17699777244131dbe0"
   ]
