@@ -1,573 +1,832 @@
-{{ 'section-featured-blog.css' | asset_url | stylesheet_tag }}
-{{ 'section-blog-post.css' | asset_url | stylesheet_tag }}
-{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
-{%- style -%}
-{% if section.settings.blog_space %}
-  .section-{{ section.id }}-padding .blogspace {
-    padding: 15px;
-  }
-{% endif %}
-.section-{{ section.id }}-padding {
-  padding-top: {{ section.settings.padding_top }}px;
-  padding-bottom: {{ section.settings.padding_bottom }}px;
+{%- comment -%}
+  DocMed – Blogartikel (Variante A)
+  Bild → Kategorie, H1, Autor/Datum/Lesezeit → Kurzfassung → Inhalt mit automatischem Inhaltsverzeichnis
+  → FAQ (Metafelder) → Quellen einklappbar. Sidebar: Inhaltsverzeichnis, Kategorie-Box, Beratung.
+
+  Optionale Artikel-Metafelder (Namespace custom):
+  autor_name (Text) · autor_rolle (Text) · kurzfassung (mehrzeiliger Text, 1 Punkt pro Zeile)
+  kategorie (Kollektion) · faq_1_question … faq_6_question (Text) · faq_1_answer … faq_6_answer (mehrzeiliger Text)
+{%- endcomment -%}
+{%- liquid
+  assign sid = section.id
+  assign s = section.settings
+  assign mf = article.metafields.custom
+
+  assign author_name = mf.autor_name.value | default: article.author
+  assign author_role = mf.autor_rolle.value
+
+  assign words = article.content | strip_html | split: ' ' | size
+  assign read_min = words | divided_by: 200.0 | ceil | at_least: 1
+
+  assign pub_day = article.published_at | date: '%Y%m%d'
+  assign upd_day = article.updated_at | date: '%Y%m%d'
+
+  assign cat = mf.kategorie.value | default: s.fallback_collection
+
+  if s.article_img != blank
+    assign hero = s.article_img
+  else
+    assign hero = article.image
+  endif
+
+  assign src_head = s.sources_heading | downcase | strip
+-%}
+
+{%- comment -%} Inhalt aufbereiten: IDs für H2, Inhaltsverzeichnis, Quellen einklappen {%- endcomment -%}
+{%- assign parts = article.content | split: '<h2' -%}
+{%- assign toc = '' -%}
+{%- assign sources_open = false -%}
+{%- capture content_out -%}
+  {%- for part in parts -%}
+    {%- if forloop.first -%}{{ part }}{%- continue -%}{%- endif -%}
+    {%- assign h_inner = part | split: '</h2>' | first -%}
+    {%- assign h_text = '<h2' | append: h_inner | append: '</h2>' | strip_html | strip -%}
+    {%- assign h_id = h_text | handle | prepend: 'abschnitt-' -%}
+    {%- assign h_low = h_text | downcase -%}
+    {%- if s.collapse_sources and h_low == src_head and sources_open == false -%}
+      {%- assign sources_open = true -%}
+      <details class="dmar-sources"><summary>{{ s.sources_label | escape }}</summary>
+    {%- else -%}
+      {%- capture toc_item -%}<li><a href="#{{ h_id }}">{{ h_text }}</a></li>{%- endcapture -%}
+      {%- assign toc = toc | append: toc_item -%}
+    {%- endif -%}
+    {%- if part contains 'id="' and h_inner contains 'id="' -%}
+      <h2{{ part }}
+    {%- else -%}
+      <h2 id="{{ h_id }}"{{ part }}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if sources_open -%}</details>{%- endif -%}
+{%- endcapture -%}
+
+{%- liquid
+  assign faq_count = 0
+  for i in (1..6)
+    assign qk = 'faq_' | append: i | append: '_question'
+    if mf[qk] != blank
+      assign faq_count = faq_count | plus: 1
+    endif
+  endfor
+  if faq_count > 0 and s.show_faq
+    capture faq_toc
+      echo '<li><a href="#abschnitt-faq">' | append: s.faq_heading | append: '</a></li>'
+    endcapture
+    assign toc = toc | append: faq_toc
+  endif
+-%}
+
+{% style %}
+#dmar-{{ sid }}{background:{{ s.bg }};color:{{ s.text }};padding:{{ s.pt }}px 20px {{ s.pb }}px}
+#dmar-{{ sid }} .dmar__in{max-width:{{ s.max_width }}px;margin:0 auto}
+#dmar-{{ sid }} .dmar__crumbs{font-size:13px;color:{{ s.muted }};margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px}
+#dmar-{{ sid }} .dmar__crumbs a{color:{{ s.muted }};text-decoration:none}
+#dmar-{{ sid }} .dmar__crumbs a:hover{color:{{ s.accent }};text-decoration:underline}
+#dmar-{{ sid }} .dmar__crumbs [aria-current]{color:{{ s.text }};font-weight:600}
+#dmar-{{ sid }} .dmar__hero{border-radius:{{ s.radius }}px;overflow:hidden;background:#e6eef7;aspect-ratio:{{ s.hero_ratio }}}
+#dmar-{{ sid }} .dmar__hero img{width:100%;height:100%;object-fit:cover;display:block}
+#dmar-{{ sid }} .dmar__header{max-width:980px;margin:{{ s.header_gap }}px 0 40px}
+#dmar-{{ sid }} .dmar__tags{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+#dmar-{{ sid }} .dmar__tags a{display:inline-block;padding:6px 14px;border-radius:999px;background:#eef2f7;color:{{ s.text }};font-size:13px;font-weight:600;text-decoration:none}
+#dmar-{{ sid }} .dmar__tags li:first-child a{background:{{ s.accent }};color:#fff}
+#dmar-{{ sid }} .dmar__h1{margin:0 0 18px;font-size:{{ s.h1_size }}px;line-height:1.15;color:{{ s.text }}}
+#dmar-{{ sid }} .dmar__meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:14px;color:{{ s.muted }}}
+#dmar-{{ sid }} .dmar__author{display:flex;align-items:center;gap:10px}
+#dmar-{{ sid }} .dmar__author img,#dmar-{{ sid }} .dmar__avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}
+#dmar-{{ sid }} .dmar__avatar{display:inline-flex;align-items:center;justify-content:center;background:#dbe3ee;color:{{ s.accent }};font-weight:700;font-size:13px}
+#dmar-{{ sid }} .dmar__author strong{color:{{ s.text }}}
+#dmar-{{ sid }} .dmar__grid{display:grid;grid-template-columns:minmax(0,1fr) {{ s.sidebar_width }}px;gap:72px;align-items:start}
+#dmar-{{ sid }} .dmar__main{max-width:{{ s.content_width }}px;min-width:0}
+#dmar-{{ sid }} .dmar__box{padding:22px 24px;border-radius:14px;background:{{ s.box_bg }};margin:0 0 36px}
+#dmar-{{ sid }} .dmar__label{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:{{ s.accent }}}
+#dmar-{{ sid }} .dmar__box ul{margin:0;padding-left:20px;font-size:16px;line-height:1.7}
+#dmar-{{ sid }} .dmar__box p{margin:0;font-size:16px;line-height:1.7}
+#dmar-{{ sid }} .dmar__toc-m{display:none}
+#dmar-{{ sid }} .dmar__rte{font-size:{{ s.body_size }}px;line-height:1.75;color:{{ s.text }}}
+#dmar-{{ sid }} .dmar__rte h2{font-size:{{ s.h2_size }}px;line-height:1.25;margin:44px 0 12px;scroll-margin-top:{{ s.scroll_offset }}px}
+#dmar-{{ sid }} .dmar__rte h3{font-size:20px;line-height:1.3;margin:28px 0 8px}
+#dmar-{{ sid }} .dmar__rte p{margin:0 0 20px}
+#dmar-{{ sid }} .dmar__rte ul,#dmar-{{ sid }} .dmar__rte ol{margin:0 0 20px;padding-left:22px}
+#dmar-{{ sid }} .dmar__rte li{margin-bottom:6px}
+#dmar-{{ sid }} .dmar__rte a{color:{{ s.accent }};text-decoration:underline;text-underline-offset:2px}
+#dmar-{{ sid }} .dmar__rte img{max-width:100%;height:auto;border-radius:12px}
+#dmar-{{ sid }} .dmar__rte table{display:block;overflow-x:auto;border-collapse:collapse;margin:0 0 20px;font-size:15px;line-height:1.5;max-width:100%}
+#dmar-{{ sid }} .dmar__rte th,#dmar-{{ sid }} .dmar__rte td{padding:12px 14px;border-bottom:1px solid {{ s.border }};text-align:left;vertical-align:top}
+#dmar-{{ sid }} .dmar__rte th{background:{{ s.box_bg }};font-weight:700}
+#dmar-{{ sid }} .dmar-sources{margin-top:40px;border-top:1px solid {{ s.border }};padding-top:16px;font-size:14px;color:{{ s.muted }}}
+#dmar-{{ sid }} .dmar-sources summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none}
+#dmar-{{ sid }} .dmar-sources summary::-webkit-details-marker{display:none}
+#dmar-{{ sid }} .dmar-sources summary::after{content:' +'}
+#dmar-{{ sid }} .dmar-sources[open] summary::after{content:' –'}
+#dmar-{{ sid }} .dmar-sources h2{font-size:18px;margin:16px 0 8px}
+#dmar-{{ sid }} .dmar-sources p{margin:0 0 8px}
+#dmar-{{ sid }} .dmar__faq{margin-top:44px}
+#dmar-{{ sid }} .dmar__faq h2{font-size:{{ s.h2_size }}px;line-height:1.25;margin:0 0 16px;scroll-margin-top:{{ s.scroll_offset }}px}
+#dmar-{{ sid }} .dmar__faq details{border:1px solid {{ s.border }};border-radius:12px;margin-bottom:8px;background:#fff}
+#dmar-{{ sid }} .dmar__faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 18px;font-size:16px;font-weight:600;cursor:pointer}
+#dmar-{{ sid }} .dmar__faq summary::-webkit-details-marker{display:none}
+#dmar-{{ sid }} .dmar__faq summary::after{content:'+';font-size:22px;color:{{ s.accent }};flex:none}
+#dmar-{{ sid }} .dmar__faq details[open] summary::after{content:'–'}
+#dmar-{{ sid }} .dmar__faq .dmar__a{padding:0 18px 16px;font-size:15px;line-height:1.65;color:{{ s.muted }}}
+#dmar-{{ sid }} .dmar__back{display:inline-block;margin-top:36px;font-size:15px;font-weight:600;color:{{ s.accent }};text-decoration:none}
+#dmar-{{ sid }} .dmar__side{display:flex;flex-direction:column;gap:20px;position:sticky;top:{{ s.scroll_offset }}px}
+#dmar-{{ sid }} .dmar__toc{padding:22px;border-radius:16px;background:{{ s.box_bg }}}
+#dmar-{{ sid }} .dmar__toc ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.4}
+#dmar-{{ sid }} .dmar__toc a{color:{{ s.text }};text-decoration:none}
+#dmar-{{ sid }} .dmar__toc a:hover{color:{{ s.accent }};text-decoration:underline}
+#dmar-{{ sid }} .dmar__cta{padding:22px;border-radius:16px;background:{{ s.accent }};color:#fff}
+#dmar-{{ sid }} .dmar__cta p{margin:0 0 16px;font-size:14px;line-height:1.5;opacity:.85}
+#dmar-{{ sid }} .dmar__cta .dmar__cta-t{margin:0 0 8px;font-size:20px;font-weight:700;line-height:1.3;opacity:1}
+#dmar-{{ sid }} .dmar__cta a{display:block;text-align:center;padding:12px;border-radius:8px;background:#fff;color:{{ s.accent }};font-size:15px;font-weight:700;text-decoration:none}
+#dmar-{{ sid }} .dmar__help{padding:22px;border-radius:16px;border:1px solid {{ s.border }};font-size:14px;line-height:1.55;color:{{ s.muted }}}
+#dmar-{{ sid }} .dmar__help strong{color:{{ s.text }}}
+#dmar-{{ sid }} .dmar__help a{color:{{ s.accent }};font-weight:600}
+@media (max-width:989px){
+  #dmar-{{ sid }}{padding-top:{{ s.pt_m }}px;padding-bottom:{{ s.pb_m }}px}
+  #dmar-{{ sid }} .dmar__grid{grid-template-columns:1fr;gap:32px}
+  #dmar-{{ sid }} .dmar__main{max-width:none}
+  #dmar-{{ sid }} .dmar__side{position:static}
+  #dmar-{{ sid }} .dmar__side .dmar__toc{display:none}
+  #dmar-{{ sid }} .dmar__toc-m{display:block;border:1px solid {{ s.border }};border-radius:12px;margin:0 0 20px}
+  #dmar-{{ sid }} .dmar__toc-m summary{list-style:none;display:flex;justify-content:space-between;padding:14px 16px;font-size:15px;font-weight:700;cursor:pointer}
+  #dmar-{{ sid }} .dmar__toc-m summary::-webkit-details-marker{display:none}
+  #dmar-{{ sid }} .dmar__toc-m summary::after{content:'+';color:{{ s.accent }}}
+  #dmar-{{ sid }} .dmar__toc-m[open] summary::after{content:'–'}
+  #dmar-{{ sid }} .dmar__toc-m ol{margin:0;padding:0 16px 16px 34px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+  #dmar-{{ sid }} .dmar__toc-m a{color:{{ s.text }};text-decoration:none}
 }
-@media screen and (max-width: 991px) {
-  .section-{{ section.id }}-padding {
-    padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
-  }
+@media (max-width:749px){
+  #dmar-{{ sid }}{padding-left:16px;padding-right:16px}
+  #dmar-{{ sid }} .dmar__hero{aspect-ratio:4 / 3;border-radius:{{ s.radius | at_most: 14 }}px}
+  #dmar-{{ sid }} .dmar__header{margin:20px 0 22px}
+  #dmar-{{ sid }} .dmar__h1{font-size:{{ s.h1_size_m }}px;line-height:1.2}
+  #dmar-{{ sid }} .dmar__meta{font-size:13px;gap:6px 14px}
+  #dmar-{{ sid }} .dmar__rte{font-size:16px;line-height:1.7}
+  #dmar-{{ sid }} .dmar__rte h2,#dmar-{{ sid }} .dmar__faq h2{font-size:{{ s.h2_size_m }}px;margin-top:32px}
+  #dmar-{{ sid }} .dmar__box{padding:18px;margin-bottom:24px}
 }
-{%- endstyle -%}
-<article class="article-template section-{{ section.id }}-padding " itemscope itemtype="http://schema.org/BlogPosting">
-  <div class="page-width">
-    <div class="mainblogs{% if section.settings.show_sidebar == true %} mainsidebar{% endif %}{% if section.settings.show_sidebar == true and section.blocks.size == 0 %} without_blog{% endif %}">
-      {% if section.settings.show_sidebar == true %}
-        <article-toggle class="blog-sildebar {{ section.settings.sidebar_position }}">
-          <button class="toggle-button" type="button" aria-label=""><span>{% render 'icon-sidebar' %}</span></button>
-          <div class="sidebar">
-            {%- render 'article-sildebar' -%}
-          </div>
-          <div class="blog_slidebar_overlay"></div>
-        </article-toggle>
-      {% endif %}
-    <div class="block_wrapper">
-      <div class="page-width">
-        {% render block %}
-      </div>
-      <div class="blogspace color-{{ section.settings.color_scheme }} article_content" {{ section.shopify_attributes }}>
-        <div class="article_header_info color-{{ section.settings.heading_color_scheme }} content-container">
-          <h1 class="article-template__title" itemprop="headline">{{ article.title | escape }}</h1>
-        </div>
-        {% if section.settings.article_img != blank or article.image != blank %}
-        <div class="article_header_wrapper">
-          <div class="article-template__hero-{{ section.settings.image_height }} media global-media-settings" itemprop="image"{% if section.settings.image_height == 'adapt' and article.image %} style="padding-bottom: {{ 1 | divided_by: article.image.aspect_ratio | times: 100 }}%;"{% endif %}>
-            {% if section.settings.article_img != blank %}
-            <img srcset="
-              {% if section.settings.article_img.width >= 350 %}{{ section.settings.article_img | image_url: width: 350 }} 350w,{% endif %}
-              {% if section.settings.article_img.width >= 750 %}{{ section.settings.article_img | image_url: width: 750 }} 750w,{% endif %}
-              {% if section.settings.article_img.width >= 1100 %}{{ section.settings.article_img | image_url: width: 1100 }} 1100w,{% endif %}
-              {% if section.settings.article_img.width >= 1500 %}{{ section.settings.article_img | image_url: width: 1500 }} 1500w,{% endif %}
-              {% if section.settings.article_img.width >= 2200 %}{{ section.settings.article_img | image_url: width: 2200 }} 2200w,{% endif %}
-              {% if section.settings.article_img.width >= 3000 %}{{ section.settings.article_img | image_url: width: 3000 }} 3000w,{% endif %}
-              {{ section.settings.article_img | image_url }} {{ section.settings.article_img.width }}w
-              "sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 }}px, (min-width: 768px) calc(100vw - 10rem), 100vw" src="{{ section.settings.article_img | image_url: width: 1100 }}" loading="eager" fetchpriority="high" width="{{ section.settings.article_img.width }}" height="{{ section.settings.article_img.height }}" alt="{{ section.settings.article_img.alt | escape }}">
-              {% elsif article.image != blank %}
-            <img srcset=" 
-              {% if article.image.width >= 350 %}{{ article.image | image_url: width: 350 }} 350w,{% endif %}
-              {% if article.image.width >= 750 %}{{ article.image | image_url: width: 750 }} 750w,{% endif %}
-              {% if article.image.width >= 1100 %}{{ article.image | image_url: width: 1100 }} 1100w,{% endif %}
-              {% if article.image.width >= 1500 %}{{ article.image | image_url: width: 1500 }} 1500w,{% endif %}
-              {% if article.image.width >= 2200 %}{{ article.image | image_url: width: 2200 }} 2200w,{% endif %}
-              {% if article.image.width >= 3000 %}{{ article.image | image_url: width: 3000 }} 3000w,{% endif %}
-              {{ article.image | image_url }} {{ article.image.width }}w
-              "sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 }}px, (min-width: 768px) calc(100vw - 10rem), 100vw" src="{{ article.image | image_url: width: 1100 }}" loading="eager" fetchpriority="high" width="{{ article.image.width }}" height="{{ article.image.height }}" alt="{{ article.image.alt | escape }}">
-            {% endif %}
-          </div>
-        </div>
-      {% endif %}
-      {% if section.settings.show_tag or section.settings.blog_show_author or section.settings.blog_show_date %}
-        <div class="main-blogdate">
-          {% if section.settings.show_tag and article.tags.size > 0 %}
-            <ul class="article_tags_wrapper">
-              {% for tag in article.tags %}
-                <li>
-                  <a class="button" href="{{ blog.url }}/tagged/{{ tag | handle }}">
-                    <span title="{{ tag }}">{{ tag }}</span>
-                  </a>
-                </li>
-              {% endfor %}
-            </ul>
-          {% endif %}
-          {%- if section.settings.blog_show_author or section.settings.blog_show_date -%}
-            <div class="article__details">
-              {%- if section.settings.blog_show_author -%}
-                {% if section.settings.author_img %}
-                <div class="{{ section.settings.image_corners }}">
-                    <img src="{{ section.settings.author_img | image_url: width: 30, height: 30 }}" height="30" width="30" alt="{{ section.settings.author_img.alt | escape }}" loading="lazy"/>
-                  </div>
-                {% endif %}
-                <span>{{ article.author }}</span>
-              {%- endif -%}
-              {%- if section.settings.blog_show_date and section.settings.blog_show_author -%} | {%- endif -%}
-              {%- if section.settings.blog_show_date -%}
-                <span class="circle-divider caption-with-letter-spacing wb_date" itemprop="dateCreated pubdate datePublished">
-                  {{- article.published_at | time_tag: format: 'date' -}}
-                </span>
-              {%- endif -%}
-            </div>
-          {%- endif -%}
-        </div>
-      {% endif %}
-      {% if article.excerpt != blank %}
-        <div class="excerpt">{{ article.excerpt | strip_html }}</div>
-      {% endif %}
-    <div class="article-template__content rte" itemprop="articleBody">
-      {{ article.content }}
-    </div>
-    <div class="article-template_author_social">
-      {% if section.settings.show_social %}
-        <div class="social__items">
-        {%- render 'social-icons' -%}
-        </div>
-      {% endif %}
-      <div class="social__items article-template__social-sharing " {{ section.shopify_attributes }}>
-        {% assign share_url = request.origin | append: article.url %}
-        {% render 'share-button', section: section, share_link: share_url %}
-      </div>
-    </div>
-    <div class="previous_next_buttons content-container {% if blog.next_article and blog.previous_article %} justify-space-between{% endif %}{% unless blog.previous_article %} justify-content-start{% endunless %}{% unless blog.next_article %} justify-content-end{% endunless %} color-{{ section.settings.heading_color_scheme }}">
-      {% if blog.next_article %}
-        <div class="article">
-          <a href="{{ blog.next_article }}" class="article_arrow justify-content-start">
-            {% if blog.next_article.image != blank %}
-            <img src="{{ blog.next_article.image | image_url: width: 80, height: 80 }}" height="80" width="80" alt="{{ blog.prev_article.image.alt | escape }}" loading="lazy"/>
-            {% else %}
-              <div class="article-dummy-image">
-                {%- assign placeholder_image_index = forloop.index0 | modulo: 3 | plus: 1 -%}
-                {%- assign placeholder_image = 'blog-apparel-' | append: placeholder_image_index -%}
-                {{ placeholder_image | placeholder_svg_tag: 'placeholder-svg' }}
-              </div>
-            {% endif %}
-            <span class="article_arrow_content">  
-              <span class="slider-button--prev left">
-                {% render 'icon-caret' %}
-                {{- 'general.pagination.prev_article' | t -}}
-              </span>
-              <h4 class="left">
-                {{ blog.next_article.title }}
-              </h4>
-            </span>
-          </a>
-      </div>
-      {% endif %}
-      {% if blog.next_article and blog.previous_article %}
-        <div class="saprater-main">
-          <span class="saprater"></span>
-        </div>
-      {% endif %}
-      {% if blog.previous_article %}
-        <div class="article">
-        <a href="{{ blog.previous_article }}" class="article_arrow justify-content-end">
-          <span class="article_arrow_content">  
-            <span class="slider-button--next right">
-              {{- 'general.pagination.next_article' | t -}}
-                {% render 'icon-caret' %}
-            </span>
-            <h4 class="right">
-              {{ blog.previous_article.title }}
-            </h4>
-          </span>
-          {% if blog.previous_article.image != blank %}
-            <img src="{{ blog.previous_article.image | image_url: width: 80, height: 80 }}" height="80" width="80" alt="{{ blog.previous_article.image.alt | escape }}" loading="lazy">
-          {% else %}
-            <div class="article-dummy-image">
-              {%- assign placeholder_image_index = forloop.index0 | modulo: 3 | plus: 1 -%}
-              {%- assign placeholder_image = 'blog-apparel-' | append: placeholder_image_index -%}
-              {{ placeholder_image | placeholder_svg_tag: 'placeholder-svg' }}
-            </div>
-          {% endif %}
-          </a>
-      </div>
-      {% endif %}
-    </div> 
-      <div class="article-template__back element-margin-top center">
-        <a href="{{ blog.url }}" class="article-template__link link animate-arrow">
-          <span class="icon-wrap">{% render 'icon-arrow' %}</span>
-          {{ 'blogs.article.back_to_blog' | t: title: blog.title }}
-        </a>
-      </div>
-    </div>
-    {%- if blog.comments_enabled? -%}
-      <div class="blogspace color-{{ section.settings.color_scheme }}">
-        <div class="article-template__comment-wrapper background-secondary">
-          <div id="comments">
-            {%- if article.comments_count > 0 -%}
-              {%- assign anchorId = '#Comments-' | append: article.id -%}
-              <h2 id="Comments-{{ article.id }}" tabindex="-1">
-                {{ 'blogs.article.comments' | t: count: article.comments_count }}
-              </h2>
-              {% paginate article.comments by 5 %}
-                <div class="article-template__comments">
-                  {%- if comment.status == 'pending' and comment.content -%}
-                    <article id="{{ comment.id }}" class="article-template__comments-comment">
-                      {{ comment.content }}
-                      <footer>
-                        <span class="circle-divider caption-with-letter-spacing">{{ comment.author }}</span>
-                      </footer>
-                    </article>
-                  {%- endif -%}
-                  {%- for comment in article.comments -%}
-                    <article id="{{ comment.id }}" class="article-template__comments-comment">
-                      {{ comment.content }}
-                      <footer>
-                        <div class="article__details">
-                          <div>
-                            {% render 'icon--avatar' %}
-                            </div>
-                              <div class="comment_info">
-                                <span>{{ comment.author }}</span>
-                                <span class="wb_date" itemprop="dateCreated pubdate datePublished">
-                                  {{- comment.created_at | time_tag: format: 'date' -}}
-                                </span> 
-                              </div>
-                        </div>
-                      </footer>
-                    </article>
-                  {%- endfor -%}
-                  {% render 'pagination', paginate: paginate, anchor: anchorId %}
-                </div>
-              {% endpaginate %}
-            {%- endif -%}
-            {% form 'new_comment', article %}
-              {%- liquid
-                assign post_message = 'blogs.article.success'
-                if blog.moderated? and comment.status == 'unapproved'
-                  assign post_message = 'blogs.article.success_moderated'
-                endif
-              -%}
-              <h2>{{ 'blogs.article.comment_form_title' | t }}</h2>
-              {%- if form.errors -%}
-                <div class="form__message" role="alert">
-                  <h3 class="form-status caption-large text-body" tabindex="-1" autofocus>
-                    {% render 'icon-error' %}
-                    {{ 'templates.contact.form.error_heading' | t }}
-                  </h3>
-                </div>
-                <ul class="form-status-list caption-large">
-                  {%- for field in form.errors -%}
-                    <li>
-                      <a href="#CommentForm-{{ field }}" class="link">
-                        {%- if form.errors.translated_fields[field] contains 'author' -%}
-                          {{ 'blogs.article.name' | t }}
-                        {%- elsif form.errors.translated_fields[field] contains 'body' -%}
-                          {{ 'blogs.article.message' | t }}
-                        {%- else -%}
-                          {{ form.errors.translated_fields[field] }}
-                        {%- endif -%}
-                        {{ form.errors.messages[field] }}
-                      </a>
-                    </li>
-                  {%- endfor -%}
-                </ul>
-              {%- elsif form.posted_successfully? -%}
-                <div class="form-status-list form__message" role="status">
-                  <h3 class="form-status" tabindex="-1" autofocus>
-                    {% render 'icon-success' %}
-                    {{ post_message | t }}
-                  </h3>
-                </div>
-              {%- endif -%}
-              <div
-                {% if blog.moderated? == false %}
-                  class="article-template__comments-fields"
-                {% endif %}
-              >
-                <div class="article-template__comment-fields">
-                  <div class="field field--with-error">
-                    <input
-                      type="text"
-                      name="comment[author]"
-                      id="CommentForm-author"
-                      class="field__input"
-                      autocomplete="name"
-                      value="{{ form.author }}"
-                      aria-required="true"
-                      required
-                      {% if form.errors contains 'author' %}
-                        aria-invalid="true"
-                        aria-describedby="CommentForm-author-error"
-                      {% endif %}
-                      placeholder="{{ 'blogs.article.name' | t }}"
-                    >
-                    <label class="field__label" for="CommentForm-author">
-                      {{- 'blogs.article.name' | t }}
-                      <span aria-hidden="true">*</span></label
-                    >
-                    {%- if form.errors contains 'author' -%}
-                      <small id="CommentForm-author-error">
-                        <span class="form__message">
-                          {%- render 'icon-error' -%}
-                          {{- 'blogs.article.name' | t }}
-                          {{ form.errors.messages.author }}.</span
-                        >
-                      </small>
-                    {%- endif -%}
-                  </div>
-                  <div class="field field--with-error">
-                    <input
-                      type="email"
-                      name="comment[email]"
-                      pattern="^([a-zA-Z0-9_\-\.]+)@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.)|(([a-zA-Z0-9\-]+\.)+))([a-zA-Z]{2,4}|[0-9]{1,3})(\]?)$"
-                      id="CommentForm-email"
-                      autocomplete="email"
-                      class="field__input"
-                      value="{{ form.email }}"
-                      autocapitalize="off"
-                      aria-required="true"
-                      required
-                      {% if form.errors contains 'email' %}
-                        aria-invalid="true"
-                        aria-describedby="CommentForm-email-error"
-                      {% endif %}
-                      placeholder="{{ 'blogs.article.email' | t }}"
-                    >
-                    <label class="field__label" for="CommentForm-email">
-                      {{- 'blogs.article.email' | t }}
-                      <span aria-hidden="true">*</span></label
-                    >
-                    {%- if form.errors contains 'email' -%}
-                      <small id="CommentForm-email-error">
-                        <span class="form__message">
-                          {%- render 'icon-error' -%}
-                          {{- 'blogs.article.email' | t }}
-                          {{ form.errors.messages.email }}.</span
-                        >
-                      </small>
-                    {%- endif -%}
-                  </div>
-                </div>
-                <div class="field field--with-error">
-                  <textarea
-                    rows="5"
-                    name="comment[body]"
-                    id="CommentForm-body"
-                    class="text-area field__input"
-                    aria-required="true"
-                    required
-                    {% if form.errors contains 'body' %}
-                      aria-invalid="true"
-                      aria-describedby="CommentForm-body-error"
-                    {% endif %}
-                    placeholder="{{ 'blogs.article.message' | t }}"
-                  >{{ form.body }}</textarea>
-                  <label class="form__label field__label" for="CommentForm-body">
-                    {{- 'blogs.article.message' | t }}
-                    <span aria-hidden="true">*</span></label
-                  >
-                </div>
-                {%- if form.errors contains 'body' -%}
-                  <small id="CommentForm-body-error">
-                    <span class="form__message">
-                      {%- render 'icon-error' -%}
-                      {{- 'blogs.article.message' | t }}
-                      {{ form.errors.messages.body }}.</span
-                    >
-                  </small>
-                {%- endif -%}
-              </div>
-              {%- if blog.moderated? -%}
-                <p class="article-template__comment-warning caption">{{ 'blogs.article.moderated' | t }}</p>
-              {%- endif -%} 
-              <button class="button"><span>{{ 'blogs.article.post' | t }}</span></button>
-              {% comment %} <input type="submit" class="button" value="{{ 'blogs.article.post' | t }}"> {% endcomment %}
-            {% endform %}
-          </div>
-        </div>
+{% endstyle %}
+
+<div id="dmar-{{ sid }}" class="dmar">
+  <article class="dmar__in">
+
+    {%- if s.show_breadcrumbs -%}
+      <nav class="dmar__crumbs" aria-label="Brotkrumen">
+        <a href="{{ routes.root_url }}">{{ s.home_label | escape }}</a><span aria-hidden="true">›</span>
+        <a href="{{ blog.url }}">{{ blog.title | escape }}</a><span aria-hidden="true">›</span>
+        {%- if article.tags.size > 0 -%}
+          <a href="{{ blog.url }}/tagged/{{ article.tags.first | handle }}">{{ article.tags.first | escape }}</a><span aria-hidden="true">›</span>
+        {%- endif -%}
+        <span aria-current="page">{{ article.title | truncate: 60 | escape }}</span>
+      </nav>
+    {%- endif -%}
+
+    {%- if hero != blank -%}
+      <div class="dmar__hero">
+        {%- assign hero_alt = hero.alt | default: article.title -%}
+        {{ hero | image_url: width: 2200 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '400, 750, 1100, 1500, 2200', sizes: '(min-width: 1540px) 1500px, calc(100vw - 40px)', alt: hero_alt }}
       </div>
     {%- endif -%}
+
+    <header class="dmar__header">
+      {%- if s.show_tag and article.tags.size > 0 -%}
+        <ul class="dmar__tags" role="list">
+          {%- for tag in article.tags limit: s.tag_limit -%}
+            <li><a href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      <h1 class="dmar__h1">{{ article.title | escape }}</h1>
+      <div class="dmar__meta">
+        {%- if s.show_author -%}
+          <span class="dmar__author">
+            {%- if s.author_img != blank -%}
+              {{ s.author_img | image_url: width: 72, height: 72 | image_tag: loading: 'lazy', alt: '' }}
+            {%- else -%}
+              <span class="dmar__avatar" aria-hidden="true">{{ author_name | slice: 0, 2 | upcase }}</span>
+            {%- endif -%}
+            <span><strong>{{ author_name | escape }}</strong>{% if author_role != blank %} · {{ author_role | escape }}{% endif %}</span>
+          </span>
+        {%- endif -%}
+        {%- if s.show_date -%}
+          <span>{{ s.published_label | escape }} {{ article.published_at | time_tag: format: 'date' }}</span>
+          {%- if s.show_updated and upd_day > pub_day -%}
+            <span>{{ s.updated_label | escape }} {{ article.updated_at | time_tag: format: 'date' }}</span>
+          {%- endif -%}
+        {%- endif -%}
+        {%- if s.show_read_time -%}<span>{{ read_min }} {{ s.read_label | escape }}</span>{%- endif -%}
+      </div>
+    </header>
+
+    <div class="dmar__grid">
+      <div class="dmar__main">
+
+        {%- if s.show_summary -%}
+          {%- if mf.kurzfassung != blank -%}
+            {%- assign lines = mf.kurzfassung.value | newline_to_br | split: '<br />' -%}
+            <div class="dmar__box">
+              <p class="dmar__label">{{ s.summary_heading | escape }}</p>
+              <ul>
+                {%- for l in lines -%}{%- assign lt = l | strip -%}{%- if lt != blank -%}<li>{{ lt }}</li>{%- endif -%}{%- endfor -%}
+              </ul>
+            </div>
+          {%- elsif article.excerpt != blank -%}
+            <div class="dmar__box">
+              <p class="dmar__label">{{ s.summary_heading | escape }}</p>
+              <p>{{ article.excerpt | strip_html }}</p>
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+
+        {%- if s.show_toc and toc != blank -%}
+          <details class="dmar__toc-m">
+            <summary>{{ s.toc_heading | escape }}</summary>
+            <ol>{{ toc }}</ol>
+          </details>
+        {%- endif -%}
+
+        <div class="dmar__rte rte">
+          {{ content_out }}
+        </div>
+
+        {%- if s.show_faq and faq_count > 0 -%}
+          <section class="dmar__faq" aria-labelledby="abschnitt-faq">
+            <h2 id="abschnitt-faq">{{ s.faq_heading | escape }}</h2>
+            {%- for i in (1..6) -%}
+              {%- assign qk = 'faq_' | append: i | append: '_question' -%}
+              {%- assign ak = 'faq_' | append: i | append: '_answer' -%}
+              {%- if mf[qk] != blank -%}
+                <details>
+                  <summary>{{ mf[qk].value | escape }}</summary>
+                  <div class="dmar__a">{{ mf[ak].value | newline_to_br }}</div>
+                </details>
+              {%- endif -%}
+            {%- endfor -%}
+          </section>
+        {%- endif -%}
+
+        {%- if s.show_back -%}
+          <a class="dmar__back" href="{{ blog.url }}">← {{ s.back_label | escape }}</a>
+        {%- endif -%}
+
+        {%- for block in section.blocks -%}
+          {%- if block.type == '@app' -%}{% render block %}{%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <aside class="dmar__side" aria-label="Seitenleiste">
+        {%- if s.show_toc and toc != blank -%}
+          <nav class="dmar__toc" aria-label="{{ s.toc_heading | escape }}">
+            <p class="dmar__label" style="color:{{ s.muted }}">{{ s.toc_heading | escape }}</p>
+            <ol>{{ toc }}</ol>
+          </nav>
+        {%- endif -%}
+
+        {%- if s.show_cta and cat != blank -%}
+          <div class="dmar__cta">
+            <p class="dmar__cta-t">{{ s.cta_heading | replace: '[kategorie]', cat.title | escape }}</p>
+            {%- if s.cta_text != blank -%}<p>{{ s.cta_text | replace: '[kategorie]', cat.title | escape }}</p>{%- endif -%}
+            <a href="{{ cat.url }}">{{ s.cta_button | escape }}</a>
+          </div>
+        {%- endif -%}
+
+        {%- if s.show_help -%}
+          <div class="dmar__help">
+            <strong>{{ s.help_heading | escape }}</strong><br>
+            {{ s.help_text | escape }}
+            {%- if s.help_phone != blank -%} <a href="tel:{{ s.help_phone | remove: ' ' | remove: '/' }}">{{ s.help_phone }}</a>{%- endif -%}
+          </div>
+        {%- endif -%}
+      </aside>
     </div>
-    </div>
-  </div>
-</article>
+  </article>
+</div>
+
+{%- if s.output_schema -%}
 <script type="application/ld+json">
-  {
-    "@context": "http://schema.org",
-    "@type": "Article",
-    "articleBody": {{ article.content | strip_html | json }},
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": {{ request.origin | append: page.url | json }}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": {{ canonical_url | append: '#article' | json }},
+      "mainEntityOfPage": {{ canonical_url | json }},
+      "headline": {{ article.title | truncate: 110 | json }},
+      {%- if article.excerpt != blank %}
+      "description": {{ article.excerpt | strip_html | strip_newlines | truncate: 300 | json }},
+      {%- endif %}
+      {%- if hero != blank %}
+      "image": [{{ hero | image_url: width: 1920 | prepend: 'https:' | json }}],
+      {%- endif %}
+      "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},
+      "dateModified": {{ article.updated_at | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},
+      "inLanguage": {{ request.locale.iso_code | json }},
+      "wordCount": {{ words }},
+      {%- if article.tags.size > 0 %}
+      "keywords": {{ article.tags | join: ', ' | json }},
+      {%- endif %}
+      "author": {
+        {%- if mf.autor_name != blank %}
+        "@type": "Person", "name": {{ author_name | json }}{% if author_role != blank %}, "jobTitle": {{ author_role | json }}{% endif %}
+        {%- else %}
+        "@type": "Organization", "name": {{ shop.name | json }}, "url": {{ shop.url | json }}
+        {%- endif %}
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": {{ shop.name | json }},
+        "url": {{ shop.url | json }}
+        {%- if shop.brand.logo %},
+        "logo": { "@type": "ImageObject", "url": {{ shop.brand.logo | image_url: width: 600 | prepend: 'https:' | json }} }
+        {%- endif %}
+      }
     },
-    "headline": {{ article.title | json }},
-    {% if article.excerpt != blank %}
-      "description": {{ article.excerpt | strip_html | json }},
-    {% endif %}
-    {% if article.image %}
-      "image": [
-        {{ article | image_url: width: 1920 | prepend: "https:" | json }}
-      ],
-    {% endif %}
-    "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
-    "dateCreated": {{ article.created_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
-    "author": {
-      "@type": "Person",
-      "name": {{ article.author | json }}
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": {{ shop.name | json }}
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": {{ s.home_label | json }}, "item": {{ shop.url | append: routes.root_url | json }} },
+        { "@type": "ListItem", "position": 2, "name": {{ blog.title | json }}, "item": {{ shop.url | append: blog.url | json }} },
+        { "@type": "ListItem", "position": 3, "name": {{ article.title | json }}, "item": {{ canonical_url | json }} }
+      ]
     }
-  }
+    {%- if s.show_faq and faq_count > 0 -%},
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- assign first = true -%}
+        {%- for i in (1..6) -%}
+          {%- assign qk = 'faq_' | append: i | append: '_question' -%}
+          {%- assign ak = 'faq_' | append: i | append: '_answer' -%}
+          {%- if mf[qk] != blank -%}
+            {%- unless first -%},{%- endunless -%}
+            { "@type": "Question", "name": {{ mf[qk].value | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ mf[ak].value | strip_newlines | json }} } }
+            {%- assign first = false -%}
+          {%- endif -%}
+        {%- endfor -%}
+      ]
+    }
+    {%- endif %}
+  ]
+}
 </script>
+{%- endif -%}
+
 {% schema %}
 {
-  "name": "t:sections.main-article.name",
+  "name": "DocMed Blogartikel",
   "tag": "section",
-  "class": "section",
+  "class": "section section-dm-article",
   "settings": [
     {
+      "type": "header",
+      "content": "Kopfbereich"
+    },
+    {
       "type": "checkbox",
-      "id": "show_sidebar",
-      "default": true,
-      "label": "t:sections.main-blog.settings.sidebar.label"
+      "id": "show_breadcrumbs",
+      "label": "Brotkrumen anzeigen",
+      "default": true
     },
     {
-      "type": "select",
-      "id": "sidebar_position",
-      "label": "t:sections.main-blog.settings.sidebar-position.label",
-      "info": "t:sections.main-blog.settings.sidebar-position.info",
-      "options": [
-        {
-          "value": "left",
-          "label": "t:sections.featured-collection.settings.banner_position.options__1.label"
-        },
-        {
-          "value": "right",
-          "label": "t:sections.featured-collection.settings.banner_position.options__2.label"
-        }
-      ],
-      "default": "left"
-    },
-    {
-      "type": "color_scheme",
-      "id": "heading_color_scheme",
-      "label": "t:sections.all.heading_color_scheme.label",
-      "default": "scheme-abe3bc68-5409-41dd-abcf-8f9ac474947a"
+      "type": "text",
+      "id": "home_label",
+      "label": "Brotkrumen: Startseite",
+      "default": "Startseite"
     },
     {
       "type": "image_picker",
       "id": "article_img",
-      "label": "t:sections.main-article.blocks.featured_image.settings.article_image.label"
+      "label": "Beitragsbild überschreiben",
+      "info": "Leer = Bild des Artikels"
     },
     {
       "type": "select",
-      "id": "image_height",
+      "id": "hero_ratio",
+      "label": "Bildformat Desktop",
+      "default": "21 / 8",
       "options": [
         {
-          "value": "adapt",
-          "label": "t:sections.main-article.blocks.featured_image.settings.image_height.options__1.label"
+          "value": "21 / 8",
+          "label": "Breit (21:8)"
         },
         {
-          "value": "small",
-          "label": "t:sections.main-article.blocks.featured_image.settings.image_height.options__2.label"
+          "value": "16 / 9",
+          "label": "16:9"
         },
         {
-          "value": "medium",
-          "label": "t:sections.main-article.blocks.featured_image.settings.image_height.options__3.label"
-        },
-        {
-          "value": "large",
-          "label": "t:sections.main-article.blocks.featured_image.settings.image_height.options__4.label"
+          "value": "3 / 1",
+          "label": "Sehr breit (3:1)"
         }
-      ],
-      "default": "medium",
-      "label": "t:sections.main-article.blocks.featured_image.settings.image_height.label",
-      "info": "t:sections.main-article.blocks.featured_image.settings.image_height.info"
+      ]
     },
     {
-      "type": "checkbox",
-      "id": "blog_show_date",
-      "default": true,
-      "label": "t:sections.main-article.blocks.title.settings.blog_show_date.label"
+      "type": "range",
+      "id": "radius",
+      "label": "Bild-Eckenradius",
+      "min": 0,
+      "max": 32,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "header_gap",
+      "label": "Abstand Bild → Titel",
+      "min": 12,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 36
     },
     {
       "type": "checkbox",
       "id": "show_tag",
-      "default": true,
-      "label": "t:sections.main-article.blocks.title.settings.show_tag.label"
+      "label": "Tags (Kategorie) anzeigen",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "tag_limit",
+      "label": "Max. Tags",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "h1_size",
+      "label": "Titel Größe Desktop",
+      "min": 28,
+      "max": 56,
+      "step": 1,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "h1_size_m",
+      "label": "Titel Größe Mobil",
+      "min": 22,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "default": 27
     },
     {
       "type": "checkbox",
-      "id": "blog_show_author",
-      "default": false,
-      "label": "t:sections.main-article.blocks.title.settings.blog_show_author.label"
+      "id": "show_author",
+      "label": "Autor anzeigen",
+      "default": true,
+      "info": "Name aus Metafeld custom.autor_name, sonst Shopify-Autor"
     },
     {
       "type": "image_picker",
       "id": "author_img",
-      "label": "t:sections.main-article.blocks.title.settings.author_img.label"
-    },
-    {
-      "type": "select",
-      "id": "image_corners",
-      "label": "t:sections.testimonial.settings.image_corners.label",
-      "options": [
-        {
-          "value": "original",
-          "label": "t:sections.testimonial.settings.image_corners.options__1.label"
-        },
-        {
-          "value": "circle",
-          "label": "t:sections.testimonial.settings.image_corners.options__2.label"
-        },
-        {
-          "value": "rounded",
-          "label": "t:sections.testimonial.settings.image_corners.options__3.label"
-        }
-      ],
-      "default": "circle"
-    },
-    {
-      "type": "text",
-      "id": "share_label",
-      "label": "t:sections.main-article.blocks.share.settings.text.label",
-      "default": "Share"
-    },
-    {
-      "type": "paragraph",
-      "content": "t:sections.main-article.blocks.share.settings.featured_image_info.content"
-    },
-    {
-      "type": "paragraph",
-      "content": "t:sections.main-article.blocks.share.settings.title_info.content"
+      "label": "Autorenbild"
     },
     {
       "type": "checkbox",
-      "id": "show_social",
-      "label": "t:sections.main-article.blocks.share.settings.show_social.label",
+      "id": "show_date",
+      "label": "Datum anzeigen",
       "default": true
     },
     {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "t:sections.all.colors.label",
-      "default": "background-1"
+      "type": "checkbox",
+      "id": "show_updated",
+      "label": "„Aktualisiert“-Datum anzeigen",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "published_label",
+      "label": "Text vor Datum",
+      "default": "Veröffentlicht:"
+    },
+    {
+      "type": "text",
+      "id": "updated_label",
+      "label": "Text vor Aktualisierung",
+      "default": "Aktualisiert:"
     },
     {
       "type": "checkbox",
-      "id": "blog_space",
-      "default": true,
-      "label": "Enable spacing around blog and comment section"
+      "id": "show_read_time",
+      "label": "Lesezeit anzeigen",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "read_label",
+      "label": "Lesezeit-Text",
+      "default": "Min. Lesezeit"
     },
     {
       "type": "header",
-      "content": "t:sections.all.padding.section_padding_heading"
+      "content": "Inhalt"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_summary",
+      "label": "„Das Wichtigste in Kürze“ anzeigen",
+      "default": true,
+      "info": "Aus Metafeld custom.kurzfassung (1 Punkt pro Zeile), sonst Auszug des Artikels"
+    },
+    {
+      "type": "text",
+      "id": "summary_heading",
+      "label": "Überschrift Kurzfassung",
+      "default": "Das Wichtigste in Kürze"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_toc",
+      "label": "Inhaltsverzeichnis anzeigen",
+      "default": true,
+      "info": "Wird automatisch aus den H2-Überschriften erstellt"
+    },
+    {
+      "type": "text",
+      "id": "toc_heading",
+      "label": "Überschrift Inhaltsverzeichnis",
+      "default": "Inhalt"
+    },
+    {
+      "type": "checkbox",
+      "id": "collapse_sources",
+      "label": "Quellen einklappen",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "sources_heading",
+      "label": "H2 der Quellen im Artikel",
+      "default": "Quellen"
+    },
+    {
+      "type": "text",
+      "id": "sources_label",
+      "label": "Text zum Aufklappen",
+      "default": "Quellen anzeigen"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_faq",
+      "label": "FAQ anzeigen",
+      "default": true,
+      "info": "Aus Metafeldern custom.faq_1_question … faq_6_answer"
+    },
+    {
+      "type": "text",
+      "id": "faq_heading",
+      "label": "FAQ-Überschrift",
+      "default": "Häufige Fragen"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_back",
+      "label": "Link „Zurück zum Ratgeber“",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "back_label",
+      "label": "Linktext",
+      "default": "Zurück zum Ratgeber"
     },
     {
       "type": "range",
-      "id": "padding_top",
+      "id": "body_size",
+      "label": "Textgröße Desktop",
+      "min": 15,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 17
+    },
+    {
+      "type": "range",
+      "id": "h2_size",
+      "label": "H2 Größe Desktop",
+      "min": 20,
+      "max": 36,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "h2_size_m",
+      "label": "H2 Größe Mobil",
+      "min": 18,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "default": 22
+    },
+    {
+      "type": "header",
+      "content": "Seitenleiste"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta",
+      "label": "Kategorie-Box anzeigen",
+      "default": true
+    },
+    {
+      "type": "collection",
+      "id": "fallback_collection",
+      "label": "Kategorie (Standard)",
+      "info": "Pro Artikel über Metafeld custom.kategorie überschreibbar"
+    },
+    {
+      "type": "text",
+      "id": "cta_heading",
+      "label": "Box-Überschrift",
+      "default": "Alles für [kategorie]",
+      "info": "[kategorie] = Name der Kollektion"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "Box-Text",
+      "default": "Direkt bei DocMed bestellen – schnell geliefert."
+    },
+    {
+      "type": "text",
+      "id": "cta_button",
+      "label": "Button-Text",
+      "default": "Zur Kategorie"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_help",
+      "label": "Beratungs-Box anzeigen",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "help_heading",
+      "label": "Beratung Überschrift",
+      "default": "Fragen zur Ausstattung?"
+    },
+    {
+      "type": "text",
+      "id": "help_text",
+      "label": "Beratung Text",
+      "default": "Wir beraten Sie persönlich:"
+    },
+    {
+      "type": "text",
+      "id": "help_phone",
+      "label": "Telefonnummer",
+      "default": "+49 234 54573550"
+    },
+    {
+      "type": "range",
+      "id": "sidebar_width",
+      "label": "Breite Seitenleiste",
+      "min": 280,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "default": 340
+    },
+    {
+      "type": "range",
+      "id": "scroll_offset",
+      "label": "Abstand oben (Sticky / Sprungmarken)",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 120,
+      "info": "Höhe des festen Headers"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Abstände"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximale Breite",
+      "min": 1000,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1500
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Max. Textbreite",
+      "min": 640,
+      "max": 960,
+      "step": 20,
+      "unit": "px",
+      "default": 820
+    },
+    {
+      "type": "range",
+      "id": "pt",
+      "label": "Abstand oben Desktop",
       "min": 0,
       "max": 100,
       "step": 4,
       "unit": "px",
-      "label": "t:sections.all.padding.padding_top",
-      "default": 60
+      "default": 24
     },
     {
       "type": "range",
-      "id": "padding_bottom",
+      "id": "pb",
+      "label": "Abstand unten Desktop",
       "min": 0,
       "max": 100,
       "step": 4,
       "unit": "px",
-      "label": "t:sections.all.padding.padding_bottom",
-      "default": 60
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "pt_m",
+      "label": "Abstand oben Mobil",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "pb_m",
+      "label": "Abstand unten Mobil",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "header",
+      "content": "Farben"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Hintergrund",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text",
+      "label": "Text",
+      "default": "#10213a"
+    },
+    {
+      "type": "color",
+      "id": "muted",
+      "label": "Text hell",
+      "default": "#4d5b6c"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Akzent",
+      "default": "#1D2E40"
+    },
+    {
+      "type": "color",
+      "id": "box_bg",
+      "label": "Box-Hintergrund",
+      "default": "#f5f7fb"
+    },
+    {
+      "type": "color",
+      "id": "border",
+      "label": "Linien",
+      "default": "#e3e9f2"
+    },
+    {
+      "type": "header",
+      "content": "SEO"
+    },
+    {
+      "type": "checkbox",
+      "id": "output_schema",
+      "label": "Strukturierte Daten ausgeben",
+      "default": true,
+      "info": "BlogPosting, Breadcrumbs und FAQ. Ausschalten, falls dm-blog-schema bereits Artikel-Daten ausgibt."
     }
   ],
   "blocks": [
     {
+      "type": "@app"
+    },
+    {
       "type": "categories",
-      "name": "t:sections.main-blog.settings.categories.label",
+      "name": "Alt: Kategorien",
       "settings": [
         {
           "type": "inline_richtext",
@@ -585,7 +844,7 @@
     },
     {
       "type": "Banner",
-      "name": "t:sections.main-blog.settings.Image-banner.label",
+      "name": "Alt: Banner",
       "settings": [
         {
           "type": "inline_richtext",
@@ -608,7 +867,7 @@
     },
     {
       "type": "Products",
-      "name": "t:sections.main-blog.settings.Products.label",
+      "name": "Alt: Produkte",
       "settings": [
         {
           "type": "inline_richtext",
@@ -625,7 +884,7 @@
     },
     {
       "type": "Tag",
-      "name": "t:sections.main-blog.settings.Tag.label",
+      "name": "Alt: Tags",
       "settings": [
         {
           "type": "inline_richtext",
@@ -637,7 +896,7 @@
     },
     {
       "type": "recentpost",
-      "name": "t:sections.main-blog.settings.recent-post.label",
+      "name": "Alt: Neueste Beiträge",
       "settings": [
         {
           "type": "inline_richtext",
@@ -653,9 +912,6 @@
           "default": "headphone"
         }
       ]
-    },
-    {
-      "type": "@app"
     }
   ]
 }
