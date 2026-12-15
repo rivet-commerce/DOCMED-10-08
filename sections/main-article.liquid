@@ -140,9 +140,7 @@
 #dmar-{{ sid }} .dmar__faq summary::after{content:'+';font-size:22px;color:{{ s.accent }};flex:none}
 #dmar-{{ sid }} .dmar__faq details[open] summary::after{content:'–'}
 #dmar-{{ sid }} .dmar__faq .dmar__a{padding:0 18px 16px;font-size:15px;line-height:1.65;color:{{ s.muted }}}
-#dmar-{{ sid }} .dmar__side{display:flex;flex-direction:column;gap:20px;position:sticky;top:{{ s.scroll_offset }}px;max-height:calc(100vh - {{ s.scroll_offset | plus: 24 }}px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:{{ s.border }} transparent;padding-right:6px;margin-right:-6px}
-#dmar-{{ sid }} .dmar__side::-webkit-scrollbar{width:6px}
-#dmar-{{ sid }} .dmar__side::-webkit-scrollbar-thumb{background:{{ s.border }};border-radius:3px}
+#dmar-{{ sid }} .dmar__side{display:flex;flex-direction:column;gap:20px;position:sticky;top:{{ s.scroll_offset }}px}
 #dmar-{{ sid }} .dmar__side > *{flex:none}
 #dmar-{{ sid }} .dmar__cta{padding:22px;border-radius:16px;background:{{ s.accent }};color:#fff}
 #dmar-{{ sid }} .dmar__cta p{margin:0 0 16px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.85) !important}
@@ -156,7 +154,7 @@
   #dmar-{{ sid }}{padding-top:{{ s.pt_m }}px;padding-bottom:{{ s.pb_m }}px}
   #dmar-{{ sid }} .dmar__grid{grid-template-columns:1fr;gap:32px}
   #dmar-{{ sid }} .dmar__main{max-width:none}
-  #dmar-{{ sid }} .dmar__side{position:static;max-height:none;overflow:visible;padding-right:0;margin-right:0}
+  #dmar-{{ sid }} .dmar__side{position:static;top:auto !important}
 }
 @media (max-width:749px){
   #dmar-{{ sid }}{padding-left:16px;padding-right:16px}
@@ -404,7 +402,17 @@
 
 <script>
 (function(){
-  var root=document.getElementById('dmar-{{ section.id }}');if(!root||!window.fetch)return;
+  var root=document.getElementById('dmar-{{ section.id }}');if(!root)return;
+  // Seitenleiste: scrollt mit, bis ihr Ende sichtbar ist, und bleibt dann stehen
+  var side=root.querySelector('.dmar__side'),off={{ section.settings.scroll_offset }};
+  function fit(){
+    if(!side)return;
+    if(window.innerWidth<990){side.style.top='';return;}
+    var h=side.offsetHeight,vh=window.innerHeight;
+    side.style.top=(h+off+24>vh?(vh-h-24):off)+'px';
+  }
+  fit();window.addEventListener('resize',fit);window.addEventListener('load',fit);
+  if(window.ResizeObserver&&side)new ResizeObserver(fit).observe(side);
   root.addEventListener('change',function(e){
     var sel=e.target.closest('[data-dmar-variant]');if(!sel)return;
     var opt=sel.options[sel.selectedIndex],item=sel.closest('li');if(!item)return;
@@ -413,6 +421,7 @@
     if(wrap)wrap.classList.toggle('is-sale',!!opt.dataset.compare);
   });
   root.addEventListener('submit',function(e){
+    if(!window.fetch)return;
     var form=e.target.closest('.dmar__atc');if(!form)return;
     e.preventDefault();
     var btn=form.querySelector('[type="submit"]'),label=btn.innerHTML;
