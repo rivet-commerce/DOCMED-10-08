@@ -364,12 +364,80 @@
         "color_dm_divider": "#2b4157",
         "color_dm_icon": "#7fc7cf"
       }
+    },
+    "kostencheck_faq_UK33Yy": {
+      "type": "kostencheck-faq",
+      "blocks": {
+        "question_wcfpYW": {
+          "type": "question",
+          "settings": {
+            "question": "Was kostet der Kostencheck?",
+            "answer": "<p>Nichts. Der Kostencheck ist kostenlos und unverbindlich.</p>"
+          }
+        },
+        "question_cG7b8J": {
+          "type": "question",
+          "settings": {
+            "question": "Welche Unterlagen brauchen Sie?",
+            "answer": "<p>Artikelbezeichnung, Hersteller oder Artikelnummer, Menge und bisheriger Preis. Ein Export aus Ihrem System oder die letzte Rechnung reicht.</p>"
+          }
+        },
+        "question_e8Wb6k": {
+          "type": "question",
+          "settings": {
+            "question": "Wie schnell bekomme ich eine Antwort?",
+            "answer": "<p>In der Regel innerhalb von [24 Stunden]. Bei sehr langen Listen melden wir uns mit einem Zeitrahmen.</p>"
+          }
+        },
+        "question_AQVecr": {
+          "type": "question",
+          "settings": {
+            "question": "Prüfen Sie auch Laborbedarf?",
+            "answer": "<p>Ja – von Pipettenspitzen und Probenröhrchen bis zur In-vitro-Diagnostik. Bei Reagenzien und Tests vergleichen wir nur gleichwertige Produkte.</p>"
+          }
+        },
+        "question_m8JyDA": {
+          "type": "question",
+          "settings": {
+            "question": "Muss ich danach alles bei DocMed kaufen?",
+            "answer": "<p>Nein. Sie entscheiden frei, ob Sie ganz, teilweise oder gar nicht bestellen.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_wcfpYW",
+        "question_cG7b8J",
+        "question_e8Wb6k",
+        "question_AQVecr",
+        "question_m8JyDA"
+      ],
+      "name": "Kostencheck FAQ",
+      "settings": {
+        "anchor_id": "faq",
+        "heading": "Häufig gestellte Fragen zum Kostencheck",
+        "intro": "",
+        "open_first": true,
+        "heading_size_desktop": 28,
+        "heading_size_mobile": 22,
+        "question_size_desktop": 15,
+        "question_size_mobile": 15,
+        "answer_size_desktop": 15,
+        "answer_size_mobile": 15,
+        "color_heading": "#1D2E40",
+        "color_question": "#1D2E40",
+        "max_width": 1500,
+        "padding_top_desktop": 88,
+        "padding_bottom_desktop": 64,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 48
+      }
     }
   },
   "order": [
     "main",
     "kostencheck_hero_wxBYKw",
     "kostencheck_ablauf_3Pc6F9",
-    "kostencheck_vergleich_h9bTWa"
+    "kostencheck_vergleich_h9bTWa",
+    "kostencheck_faq_UK33Yy"
   ]
 }
