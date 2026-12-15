@@ -2,6 +2,7 @@
   DocMed – Ähnliche Artikel ("Das könnte Sie auch interessieren")
   Für das Artikel-Template. Automatisch: zuerst Artikel mit gleichem Tag, dann die neuesten.
   Manuell: Blöcke "Artikel" hinzufügen – dann werden nur diese gezeigt.
+  Eigenständige Datei – kein Snippet nötig.
 {%- endcomment -%}
 {%- liquid
   assign sid = section.id
@@ -76,7 +77,34 @@
           {%- if a == blank or a.id == article.id -%}{%- continue -%}{%- endif -%}
           {%- if shown >= max -%}{%- break -%}{%- endif -%}
           <li class="dmra__card" {{ block.shopify_attributes }}>
-            {%- render 'dm-related-article-card', a: a, s: section.settings -%}
+            <article>
+              <a class="dmra__link" href="{{ a.url }}">
+                <div class="dmra__media">
+                  {%- if a.image -%}
+                    {%- assign img_alt = a.image.alt | default: a.title -%}
+                    {{ a.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '240, 360, 480, 640, 900', sizes: '(max-width: 749px) 104px, (max-width: 989px) 50vw, 33vw', alt: img_alt }}
+                  {%- endif -%}
+                </div>
+                <div class="dmra__body">
+                  {%- liquid
+                    assign has_tag = false
+                    if section.settings.show_tag and a.tags.size > 0
+                      assign has_tag = true
+                    endif
+                  -%}
+                  {%- if has_tag or section.settings.show_date -%}
+                    <div class="dmra__meta">
+                      {%- if has_tag -%}<span>{{ a.tags.first | escape }}</span>{%- endif -%}
+                      {%- if section.settings.show_date -%}{{ a.published_at | time_tag: format: 'date' }}{%- endif -%}
+                    </div>
+                  {%- endif -%}
+                  <h3 class="dmra__h">{{ a.title | escape }}</h3>
+                  {%- if section.settings.show_excerpt -%}
+                    <p class="dmra__ex">{{ a.excerpt_or_content | strip_html | truncatewords: 22 }}</p>
+                  {%- endif -%}
+                </div>
+              </a>
+            </article>
           </li>
           {%- assign shown = shown | plus: 1 -%}
         {%- endfor -%}
@@ -95,7 +123,34 @@
               {%- unless match -%}{%- continue -%}{%- endunless -%}
             {%- endif -%}
             <li class="dmra__card">
-              {%- render 'dm-related-article-card', a: a, s: section.settings -%}
+              <article>
+              <a class="dmra__link" href="{{ a.url }}">
+                <div class="dmra__media">
+                  {%- if a.image -%}
+                    {%- assign img_alt = a.image.alt | default: a.title -%}
+                    {{ a.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '240, 360, 480, 640, 900', sizes: '(max-width: 749px) 104px, (max-width: 989px) 50vw, 33vw', alt: img_alt }}
+                  {%- endif -%}
+                </div>
+                <div class="dmra__body">
+                  {%- liquid
+                    assign has_tag = false
+                    if section.settings.show_tag and a.tags.size > 0
+                      assign has_tag = true
+                    endif
+                  -%}
+                  {%- if has_tag or section.settings.show_date -%}
+                    <div class="dmra__meta">
+                      {%- if has_tag -%}<span>{{ a.tags.first | escape }}</span>{%- endif -%}
+                      {%- if section.settings.show_date -%}{{ a.published_at | time_tag: format: 'date' }}{%- endif -%}
+                    </div>
+                  {%- endif -%}
+                  <h3 class="dmra__h">{{ a.title | escape }}</h3>
+                  {%- if section.settings.show_excerpt -%}
+                    <p class="dmra__ex">{{ a.excerpt_or_content | strip_html | truncatewords: 22 }}</p>
+                  {%- endif -%}
+                </div>
+              </a>
+            </article>
             </li>
             {%- assign used = used | append: a.id | append: ',' -%}
             {%- assign shown = shown | plus: 1 -%}
