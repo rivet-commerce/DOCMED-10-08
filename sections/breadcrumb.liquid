@@ -1,278 +1,266 @@
-<style>
-  .breadcrumb_main { margin: 16px auto; }
-  .breadcrumb a { text-decoration: none; }
-  .breadcrumb__sep { display:inline-flex; margin: 0 6px; vertical-align: middle; }
-  .breadcrumb__current { opacity: .85; }
-  .breadcrumb-collection-title { margin: 10px 0 0; font-size: 24px; font-weight: 700; }
+{%- comment -%}
+  DocMed – Breadcrumb (klassisch, nach Shop-Struktur)
+  Datei: sections/breadcrumb.liquid (ersetzt die bisherige Verlaufs-Breadcrumb)
 
-  .breadcrumb-history {
-    margin-bottom: 4px;
-  }
-</style>
+  Pfade:
+  - Produkt:    Startseite › Kollektion › Produkt
+                Kollektion = die, über die der Kunde gekommen ist (/collections/x/products/y),
+                sonst Produkt-Metafeld custom.breadcrumb_collection (optional),
+                sonst die erste passende Kollektion des Produkts.
+  - Kollektion: Startseite › Kollektion (› gefilterte Tags)
+  - Seite:      Startseite › Seite
+  - Blog:       Startseite › Blog (› Tags)
+  - Beitrag:    Startseite › Blog › Beitrag
+  - Suche, Warenkorb, Konto, Alle Kollektionen, 404: Startseite › Bezeichnung
+  Auf der Startseite wird nichts ausgegeben.
+  Optional: strukturierte Daten (BreadcrumbList) für Google.
+{%- endcomment -%}
 
-{% if section.settings.show_breadcrumb %}
-  {%- unless template == 'index' -%}
-  <div class="page-width breadcrumb_main">
+{%- liquid
+  assign s = section.settings
+  assign home_label = s.home_label | default: 'Startseite'
 
-    <nav class="breadcrumb row" aria-label="breadcrumbs">
-      <div class="col-12 breadcrumb_colmun">
+  # Kollektionen, die nie als Elternebene erscheinen sollen
+  assign skip_handles = s.skip_collections | downcase | split: ','
 
-        {%- comment -%}
-          History-based breadcrumb (A -> B -> A)
-        {%- endcomment -%}
-        <div id="BreadcrumbHistory" class="breadcrumb-history"></div>
+  # ---------- Elternebene und aktuelle Seite bestimmen ----------
+  assign parent_title = blank
+  assign parent_url = blank
+  assign current_title = blank
 
-        {%- comment -%}
-          Original fallback breadcrumb (shown if no usable history)
-        {%- endcomment -%}
-        <div id="BreadcrumbDefault">
+  case request.page_type
+    when 'product'
+      assign crumb_collection = nil
+      if collection and collection.handle != 'all'
+        assign crumb_collection = collection
+      endif
+      if crumb_collection == nil and product.metafields.custom.breadcrumb_collection.value
+        assign crumb_collection = product.metafields.custom.breadcrumb_collection.value
+      endif
+      if crumb_collection == nil
+        for c in product.collections
+          assign c_handle = c.handle | downcase
+          if skip_handles contains c_handle or c_handle == 'all' or c_handle == 'frontpage'
+            continue
+          endif
+          assign crumb_collection = c
+          break
+        endfor
+      endif
+      if crumb_collection
+        assign parent_title = crumb_collection.title
+        assign parent_url = crumb_collection.url
+      endif
+      assign current_title = product.title
 
-          <a href="{{ routes.root_url }}" title="{{ 'wbcustomlabel.wballtext.home' | t | default: 'Home' }}">
-            {{ 'wbcustomlabel.wballtext.home' | t | default: 'Home' }}
+    when 'collection'
+      if current_tags
+        assign parent_title = collection.title
+        assign parent_url = collection.url
+        assign current_title = current_tags | join: ' + '
+      else
+        assign current_title = collection.title
+      endif
+
+    when 'page'
+      if s.page_parent_label != blank
+        assign parent_title = s.page_parent_label
+        assign parent_url = s.page_parent_link
+      endif
+      assign current_title = page.title
+
+    when 'blog'
+      if current_tags
+        assign parent_title = blog.title
+        assign parent_url = blog.url
+        assign current_title = current_tags | join: ' + '
+      else
+        assign current_title = blog.title
+      endif
+
+    when 'article'
+      assign parent_title = blog.title
+      assign parent_url = blog.url
+      assign current_title = article.title
+
+    when 'search'
+      assign current_title = s.label_search
+      if search.terms != blank
+        assign current_title = s.label_search | append: ': „' | append: search.terms | append: '“'
+      endif
+
+    when 'cart'
+      assign current_title = s.label_cart
+
+    when 'list-collections'
+      assign current_title = s.label_all_collections
+
+    when '404'
+      assign current_title = s.label_404
+
+    else
+      if template.name == 'customers' or request.page_type contains 'customers'
+        assign current_title = s.label_account
+      else
+        assign current_title = page_title
+      endif
+  endcase
+
+  assign current_title = current_title | strip_html | strip
+-%}
+
+{%- if s.show_breadcrumb and request.page_type != 'index' and current_title != blank -%}
+  {%- style -%}
+    #Breadcrumb-{{ section.id }} {
+      --bc-size: {{ s.font_size_mobile }}px;
+      --bc-color: {{ s.color_link }};
+      --bc-hover: {{ s.color_hover }};
+      --bc-current: {{ s.color_current }};
+      --bc-sep: {{ s.color_separator }};
+      margin-top: {{ s.margin_top_mobile }}px;
+      margin-bottom: {{ s.margin_bottom_mobile }}px;
+      font-family: var(--font-body-family, inherit);
+    }
+    @media screen and (min-width: 750px) {
+      #Breadcrumb-{{ section.id }} {
+        --bc-size: {{ s.font_size_desktop }}px;
+        margin-top: {{ s.margin_top_desktop }}px;
+        margin-bottom: {{ s.margin_bottom_desktop }}px;
+      }
+    }
+    #Breadcrumb-{{ section.id }} .dm-bc__list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: var(--bc-size);
+      line-height: 1.4;
+      color: var(--bc-color);
+    }
+    #Breadcrumb-{{ section.id }} .dm-bc__item {
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+    }
+    #Breadcrumb-{{ section.id }} .dm-bc__item + .dm-bc__item::before {
+      content: "";
+      flex: none;
+      width: 6px;
+      height: 6px;
+      margin: 0 10px 0 7px;
+      border-top: 1.5px solid var(--bc-sep);
+      border-right: 1.5px solid var(--bc-sep);
+      transform: rotate(45deg);
+    }
+    #Breadcrumb-{{ section.id }} .dm-bc__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 32px;
+      color: var(--bc-color);
+      text-decoration: none;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    #Breadcrumb-{{ section.id }} .dm-bc__link:hover {
+      color: var(--bc-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    #Breadcrumb-{{ section.id }} .dm-bc__link:focus-visible {
+      outline: 2px solid var(--bc-hover);
+      outline-offset: 2px;
+    }
+    #Breadcrumb-{{ section.id }} .dm-bc__link svg { width: 15px; height: 15px; flex: none; }
+    #Breadcrumb-{{ section.id }} .dm-bc__current {
+      color: var(--bc-current);
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+    #Breadcrumb-{{ section.id }} .dm-bc__item--current { flex: 0 1 auto; min-width: 0; }
+    {%- if s.mobile_compact %}
+    @media screen and (max-width: 749px) {
+      /* Mobil: nur die Ebene darüber als „‹ Zurück zu …“ */
+      #Breadcrumb-{{ section.id }} .dm-bc__item { display: none; }
+      #Breadcrumb-{{ section.id }} .dm-bc__item--back { display: inline-flex; }
+      #Breadcrumb-{{ section.id }} .dm-bc__item--back::before { display: none; }
+      #Breadcrumb-{{ section.id }} .dm-bc__item--back .dm-bc__link::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        margin-right: 4px;
+        border-bottom: 1.5px solid currentColor;
+        border-left: 1.5px solid currentColor;
+        transform: rotate(45deg);
+      }
+    }
+    {%- endif %}
+  {%- endstyle -%}
+
+  <div class="page-width">
+    <nav id="Breadcrumb-{{ section.id }}" class="dm-bc" aria-label="{{ s.aria_label | default: 'Brotkrümelnavigation' | escape }}">
+      <ol class="dm-bc__list">
+        <li class="dm-bc__item{% if parent_title == blank %} dm-bc__item--back{% endif %}">
+          <a class="dm-bc__link" href="{{ routes.root_url }}">
+            {%- if s.home_icon -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+            {%- endif -%}
+            {{- home_label | escape -}}
           </a>
-
-          {%- comment -%} PRODUCT {%- endcomment -%}
-          {%- if template contains 'product' -%}
-            {%- assign current_collection = collection -%}
-            {%- if current_collection == nil and product.collections and product.collections.size > 0 -%}
-              {%- assign current_collection = product.collections.first -%}
-            {%- endif -%}
-            <span class="breadcrumb__sep" aria-hidden="true">{% render 'icon-arrow-right' %}</span>
-            {%- if current_collection -%}
-              {{ current_collection.title | link_to: current_collection.url }}
-              <span class="breadcrumb__sep" aria-hidden="true">{% render 'icon-arrow-right' %}</span>
-            {%- endif -%}
-            <span class="breadcrumb__current">{{ product.title }}</span>
-
-          {%- comment -%} COLLECTION {%- endcomment -%}
-          {%- elsif template contains 'collection' -%}
-            <span class="breadcrumb__sep" aria-hidden="true">{% render 'icon-arrow-right' %}</span>
-            {%- if current_tags -%}
-              {{ collection.title | link_to: collection.url }}
-              <span class="breadcrumb__sep" aria-hidden="true">{% render 'icon-arrow-right' %}</span>
-              <span class="breadcrumb__current">{{ current_tags | join: " + " }}</span>
+        </li>
+        {%- if parent_title != blank -%}
+          <li class="dm-bc__item dm-bc__item--back">
+            {%- if parent_url != blank -%}
+              <a class="dm-bc__link" href="{{ parent_url }}">{{ parent_title | escape }}</a>
             {%- else -%}
-              <span class="breadcrumb__current">{{ collection.title }}</span>
+              <span>{{ parent_title | escape }}</span>
             {%- endif -%}
-
-          {%- comment -%} PAGE {%- endcomment -%}
-          {%- elsif template contains 'page' -%}
-            <span class="breadcrumb__sep" aria-hidden="true">{% render 'icon-arrow-right' %}</span>
-            <span class="breadcrumb__current">{{ page.title }}</span>
-
-          {%- comment -%} BLOG LIST {%- endcomment -%}
-          {%- elsif template == 'blog' -%}
-            <span class="breadcrumb__sep" aria-hidden="true">{% render 'icon-arrow-right' %}</span>
-            {%- if current_tags -%}
-              {{ blog.title | link_to: blog.url }}
-              <span class="breadcrumb__sep" aria-hidden="true">{% render 'icon-arrow-right' %}</span>
-              <span class="breadcrumb__current">{{ current_tags | join: " + " }}</span>
-            {%- else -%}
-              <span class="breadcrumb__current">{{ blog.title }}</span>
-            {%- endif -%}
-
-          {%- comment -%} ARTICLE {%- endcomment -%}
-          {%- elsif template == 'article' -%}
-            <span class="breadcrumb__sep" aria-hidden="true">{% render 'icon-arrow-right' %}</span>
-            {{ blog.title | link_to: blog.url }}
-            <span class="breadcrumb__sep" aria-hidden="true">{% render 'icon-arrow-right' %}</span>
-            <span class="breadcrumb__current">{{ article.title }}</span>
-
-          {%- comment -%} SEARCH {%- endcomment -%}
-          {%- elsif template contains 'search' -%}
-            <span class="breadcrumb__sep" aria-hidden="true">{% render 'icon-arrow-right' %}</span>
-            {%- assign search_label = 'general.search.search' | t | default: 'Search' -%}
-            <span class="breadcrumb__current">
-              {{ search_label }}{% if search.terms %}: “{{ search.terms }}”{% endif %}
-            </span>
-
-          {%- comment -%} CART {%- endcomment -%}
-          {%- elsif template contains 'cart' -%}
-            <span class="breadcrumb__sep" aria-hidden="true">{% render 'icon-arrow-right' %}</span>
-            <span class="breadcrumb__current">{{ 'templates.cart.cart' | t }}</span>
-
-          {%- comment -%} ACCOUNT / CUSTOMERS {%- endcomment -%}
-          {%- elsif template contains 'customers' -%}
-            <span class="breadcrumb__sep" aria-hidden="true">{% render 'icon-arrow-right' %}</span>
-            {%- assign acct = 'customer.account.title' | t | default: 'Account' -%}
-            <span class="breadcrumb__current">{{ acct }}</span>
-
-          {%- comment -%} ALL COLLECTIONS LIST {%- endcomment -%}
-          {%- elsif template contains 'list-collections' -%}
-            <span class="breadcrumb__sep" aria-hidden="true">{% render 'icon-arrow-right' %}</span>
-            <span class="breadcrumb__current">{{ 'collections.general.all_collections' | t | default: 'Collections' }}</span>
-
-          {%- comment -%} 404 {%- endcomment -%}
-          {%- elsif template contains '404' -%}
-            <span class="breadcrumb__sep" aria-hidden="true">{% render 'icon-arrow-right' %}</span>
-            <span class="breadcrumb__current">{{ 'general.404.title' | t | default: 'Page not found' }}</span>
-
-          {%- else -%}
-            <span class="breadcrumb__sep" aria-hidden="true">{% render 'icon-arrow-right' %}</span>
-            <span class="breadcrumb__current">{{ page_title }}</span>
-          {%- endif -%}
-        </div>
-      </div>
+          </li>
+        {%- endif -%}
+        <li class="dm-bc__item dm-bc__item--current">
+          <span class="dm-bc__current" aria-current="page" title="{{ current_title | escape }}">{{ current_title | escape }}</span>
+        </li>
+      </ol>
     </nav>
-
   </div>
-  {%- endunless -%}
-{% endif %}
 
-<script>
-(function() {
-  var storageKey = 'breadcrumb_history_v1';
-  var maxItems = {{section.settings.breadcrumb_limit}};
-  var homeLabel = {{ 'wbcustomlabel.wballtext.home' | t | default: 'Home' | json }};
-
-  function normalizePath(path) {
-    if (!path) return '/';
-    if (path.length > 1 && path.charAt(path.length - 1) === '/') {
-      path = path.slice(0, -1);
-    }
-    return path;
-  }
-
-  function isRootOrLang(path) {
-    path = normalizePath(path);
-    if (path === '/') return true;               // /
-    return /^\/[a-zA-Z]{2}$/.test(path);         // /en, /it, /de, ...
-  }
-
-  var currentPath = window.location.pathname || '/';
-  var normalizedCurrentPath = normalizePath(currentPath);
-
-  var refPath = '';
-  var refSameOrigin = false;
-
-  try {
-    if (document.referrer) {
-      var refUrl = new URL(document.referrer);
-      if (refUrl.origin === window.location.origin) {
-        refSameOrigin = true;
-        refPath = refUrl.pathname || '';
+  {%- if s.enable_schema -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": {{ home_label | json }},
+            "item": {{ shop.url | append: routes.root_url | json }}
+          }
+          {%- if parent_title != blank and parent_url != blank -%}
+          ,{
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ parent_title | json }},
+            "item": {{ shop.url | append: parent_url | json }}
+          }
+          {%- endif -%}
+          ,{
+            "@type": "ListItem",
+            "position": {% if parent_title != blank and parent_url != blank %}3{% else %}2{% endif %},
+            "name": {{ current_title | json }},
+            "item": {{ canonical_url | json }}
+          }
+        ]
       }
-    }
-  } catch (e) {}
-
-  var normalizedRefPath = normalizePath(refPath);
-
-  var currentIsRootOrLang = isRootOrLang(normalizedCurrentPath);
-  var refIsRootOrLang = refSameOrigin && isRootOrLang(normalizedRefPath);
-
-  var shouldReset = false;
-
-  // Reset if we ARE on / or /en or /it, OR we CAME FROM / or /en or /it
-  if (currentIsRootOrLang || refIsRootOrLang) {
-    shouldReset = true;
-  }
-
-  if (shouldReset) {
-    try { localStorage.removeItem(storageKey); } catch (e) {}
-  }
-
-  // ----- BUILD PAGE LABEL (Liquid → string) -----
-  var label =
-  {% if template contains 'product' %}
-    {{ product.title | json }}
-  {% elsif template contains 'collection' and collection %}
-    {{ collection.title | json }}
-  {% elsif template contains 'page' and page %}
-    {{ page.title | json }}
-  {% elsif template == 'blog' and blog %}
-    {{ blog.title | json }}
-  {% elsif template == 'article' and article %}
-    {{ article.title | json }}
-  {% elsif template contains 'cart' %}
-    {{ 'templates.cart.cart' | t | default: 'Cart' | json }}
-  {% elsif template contains 'search' %}
-    {{ 'general.search.search' | t | default: 'Search' | json }}
-  {% elsif template contains 'customers' %}
-    {{ 'customer.account.title' | t | default: 'Account' | json }}
-  {% elsif template contains 'list-collections' %}
-    {{ 'collections.general.all_collections' | t | default: 'Collections' | json }}
-  {% elsif template contains '404' %}
-    {{ 'general.404.title' | t | default: 'Page not found' | json }}
-  {% else %}
-    {{ page_title | json }}
-  {% endif %};
-
-  var currentUrl = window.location.href;
-  if (!label || !currentUrl) return;
-
-  // ----- LOAD HISTORY -----
-  var history = [];
-  try {
-    var stored = localStorage.getItem(storageKey);
-    if (stored) {
-      history = JSON.parse(stored) || [];
-    }
-  } catch (e) {
-    history = [];
-  }
-
-  // If we just came from Home or /en /it (and history is fresh), seed "Home" as first item
-  if (refIsRootOrLang && !currentIsRootOrLang && history.length === 0) {
-    var homeUrl = window.location.origin + (normalizedRefPath === '/' ? '/' : normalizedRefPath + '/');
-    history.push({
-      label: homeLabel,
-      url: homeUrl
-    });
-  }
-
-  // ----- ADD CURRENT PAGE -----
-  var current = { label: label, url: currentUrl };
-
-  if (history.length === 0) {
-    history.push(current);
-  } else {
-    var last = history[history.length - 1];
-    if (!last || last.url !== current.url) {
-      history.push(current);
-      if (history.length > maxItems) {
-        history = history.slice(history.length - maxItems);
-      }
-    }
-  }
-
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(history));
-  } catch (e) {}
-
-  // ----- RENDER BREADCRUMB -----
-  var historyContainer = document.getElementById('BreadcrumbHistory');
-  var defaultContainer = document.getElementById('BreadcrumbDefault');
-
-  if (!historyContainer) return;
-  if (history.length < 2) return; // needs at least 2 items to replace default
-
-  history.forEach(function(item, index) {
-    if (index > 0) {
-      var sep = document.createElement('span');
-      sep.className = 'breadcrumb__sep';
-      sep.setAttribute('aria-hidden', 'true');
-      sep.innerHTML = '&rsaquo;';
-      historyContainer.appendChild(sep);
-    }
-
-    if (index === history.length - 1) {
-      var span = document.createElement('span');
-      span.className = 'breadcrumb__current';
-      span.textContent = item.label;
-      historyContainer.appendChild(span);
-    } else {
-      var link = document.createElement('a');
-      link.href = item.url;
-      link.textContent = item.label;
-      historyContainer.appendChild(link);
-    }
-  });
-
-  if (defaultContainer) {
-    defaultContainer.style.display = 'none';
-  }
-})();
-</script>
+    </script>
+  {%- endif -%}
+{%- endif -%}
 
 {% schema %}
 {
@@ -282,16 +270,201 @@
       "type": "checkbox",
       "id": "show_breadcrumb",
       "default": true,
-      "label": "Show breadcrumb"
+      "label": "Breadcrumb anzeigen"
+    },
+    {
+      "type": "text",
+      "id": "home_label",
+      "label": "Text für die Startseite",
+      "default": "Startseite"
+    },
+    {
+      "type": "checkbox",
+      "id": "home_icon",
+      "label": "Haus-Icon vor „Startseite“",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_compact",
+      "label": "Auf dem Handy nur „‹ Zurück zu …“ anzeigen",
+      "default": false,
+      "info": "Spart Platz bei langen Produktnamen."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_schema",
+      "label": "Strukturierte Daten (BreadcrumbList) ausgeben",
+      "default": true,
+      "info": "Google kann den Pfad dann in den Suchergebnissen anzeigen. Ausschalten, falls eine SEO-App das schon macht."
+    },
+    {
+      "type": "header",
+      "content": "Produkte"
+    },
+    {
+      "type": "paragraph",
+      "content": "Als Kategorie wird die Kollektion gezeigt, über die der Kunde kam. Sonst das Produkt-Metafeld custom.breadcrumb_collection (Typ: Kollektion), sonst die erste Kollektion des Produkts."
+    },
+    {
+      "type": "text",
+      "id": "skip_collections",
+      "label": "Diese Kollektionen nie als Kategorie zeigen",
+      "default": "all,frontpage,startseite,neuheiten,angebote,bestseller",
+      "info": "Handles mit Komma getrennt, z. B. Sale- oder Startseiten-Kollektionen."
+    },
+    {
+      "type": "header",
+      "content": "Seiten"
+    },
+    {
+      "type": "text",
+      "id": "page_parent_label",
+      "label": "Zwischenebene für Seiten (optional)",
+      "info": "z. B. „Service“. Leer = Startseite › Seite. Gilt für alle Seiten mit dieser Vorlage."
+    },
+    {
+      "type": "url",
+      "id": "page_parent_link",
+      "label": "Link der Zwischenebene (optional)"
+    },
+    {
+      "type": "header",
+      "content": "Bezeichnungen"
+    },
+    {
+      "type": "text",
+      "id": "label_search",
+      "label": "Suche",
+      "default": "Suche"
+    },
+    {
+      "type": "text",
+      "id": "label_cart",
+      "label": "Warenkorb",
+      "default": "Warenkorb"
+    },
+    {
+      "type": "text",
+      "id": "label_account",
+      "label": "Kundenkonto",
+      "default": "Kundenkonto"
+    },
+    {
+      "type": "text",
+      "id": "label_all_collections",
+      "label": "Alle Kategorien",
+      "default": "Alle Kategorien"
+    },
+    {
+      "type": "text",
+      "id": "label_404",
+      "label": "Seite nicht gefunden",
+      "default": "Seite nicht gefunden"
+    },
+    {
+      "type": "text",
+      "id": "aria_label",
+      "label": "Bezeichnung für Screenreader",
+      "default": "Brotkrümelnavigation"
+    },
+    {
+      "type": "header",
+      "content": "Aussehen"
+    },
+    {
+      "type": "range",
+      "id": "font_size_desktop",
+      "label": "Schriftgröße (Desktop)",
+      "min": 11,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "label": "Schriftgröße (Mobil)",
+      "min": 11,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "range",
+      "id": "margin_top_desktop",
+      "label": "Abstand oben (Desktop)",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_desktop",
+      "label": "Abstand unten (Desktop)",
+      "min": 0,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "margin_top_mobile",
+      "label": "Abstand oben (Mobil)",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom_mobile",
+      "label": "Abstand unten (Mobil)",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 10
+    },
+    {
+      "type": "color",
+      "id": "color_link",
+      "label": "Farbe Links",
+      "default": "#4A5868"
+    },
+    {
+      "type": "color",
+      "id": "color_hover",
+      "label": "Farbe Links (Hover)",
+      "default": "#1D2E40"
+    },
+    {
+      "type": "color",
+      "id": "color_current",
+      "label": "Farbe aktuelle Seite",
+      "default": "#1D2E40"
+    },
+    {
+      "type": "color",
+      "id": "color_separator",
+      "label": "Farbe Trennzeichen",
+      "default": "#9AA9B6"
     },
     {
       "type": "range",
       "id": "breadcrumb_limit",
-      "label": "Breadcrumb history limit",
+      "label": "Alte Einstellung (wird nicht mehr genutzt)",
       "default": 5,
       "min": 3,
       "max": 10,
-      "step": 1
+      "step": 1,
+      "info": "Bleibt nur, damit bestehende Vorlagen gültig bleiben."
     }
   ],
   "presets": [
