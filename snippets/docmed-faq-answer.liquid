@@ -24,6 +24,16 @@
       {%- unless remaining contains phrase -%}
         {%- assign phrase = entry.label | split: ',' | first | strip | escape_once -%}
       {%- endunless -%}
+      {%- unless remaining contains phrase -%}
+        {%- assign words = entry.label | split: ',' | first | split: ' ' -%}
+        {%- assign prefix = '' -%}
+        {%- for word in words -%}
+          {%- assign prefix = prefix | append: ' ' | append: word | strip -%}
+          {%- assign candidate = prefix | escape_once -%}
+          {%- unless remaining contains candidate -%}{%- break -%}{%- endunless -%}
+          {%- if forloop.index >= 2 -%}{%- assign phrase = candidate -%}{%- endif -%}
+        {%- endfor -%}
+      {%- endunless -%}
       {%- if phrase != blank and remaining contains phrase -%}
         {%- assign before = remaining | split: phrase | first -%}
         {{- before | newline_to_br -}}<a href="{{ href | escape }}">{{ phrase }}</a>
