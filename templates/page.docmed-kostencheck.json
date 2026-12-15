@@ -416,7 +416,7 @@
         "anchor_id": "faq",
         "heading": "Häufig gestellte Fragen zum Kostencheck",
         "intro": "",
-        "open_first": true,
+        "open_first": false,
         "heading_size_desktop": 28,
         "heading_size_mobile": 22,
         "question_size_desktop": 15,
