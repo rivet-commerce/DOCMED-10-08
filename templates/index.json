@@ -804,62 +804,79 @@
       "name": "Blogs",
       "settings": {}
     },
-    "text_columns_tjFfPx": {
+    "text_columns_mDhDpP": {
       "type": "text-columns",
       "blocks": {
-        "tab_wnDUPm": {
+        "tab_64kBib": {
           "type": "tab",
           "settings": {
-            "tab_label": "",
-            "title": "",
-            "text": ""
+            "tab_label": "Standort & Kunden",
+            "title": "Aus Bochum in mehr als 50 Länder",
+            "text": "<p>Die DocMed GmbH hat ihren Hauptsitz in Bochum. Von hier aus beliefern wir Kunden in mehr als 50 Ländern.</p><p>Zu unseren Kunden gehören Krankenhäuser, Arztpraxen, Apotheken, Distributoren und Gesundheitsorganisationen ebenso wie Privatkunden. Fachkunden und Privatkunden bestellen über denselben Shop. Für größere Mengen erstellen wir auf Anfrage ein individuelles Angebot.</p>"
+          }
+        },
+        "tab_3tza3a": {
+          "type": "tab",
+          "settings": {
+            "tab_label": "Sortiment",
+            "title": "Arzneimittel, Medizinprodukte und Gesundheitsbedarf",
+            "text": "<p>Unser Sortiment umfasst freiverkäufliche Arzneimittel (OTC), Medizinprodukte und weitere Gesundheitsprodukte. Es ist in diese Bereiche gegliedert:</p><ul><li>Hygiene und Desinfektion</li><li>Diagnostik</li><li>Wundversorgung</li><li>Krankenhaus- und Praxisbedarf</li><li>Laborbedarf</li><li>Notfallmedizin</li><li>Medizintechnik</li><li>Gesundheit und Wohlbefinden</li></ul>"
+          }
+        },
+        "tab_Ey3tcm": {
+          "type": "tab",
+          "settings": {
+            "tab_label": "Beschaffung & Versand",
+            "title": "Beschaffung nach Bedarf",
+            "text": "<p>Neben dem Standardsortiment unterstützen wir bei der Suche nach bestimmten Produkten, bei der Lieferung größerer Mengen und bei komplexeren Beschaffungsanforderungen. Den Bedarf klären wir vorher gemeinsam mit unseren Kunden. Produkte, die nicht im Shop gelistet sind, besorgen wir auf Anfrage.</p><p>Wir versenden mit DHL, Deutscher Post, UPS und trans-o-flex. Erreichbar sind wir telefonisch unter +49 234 54573550 und per E-Mail an shop@docmed.de.</p>"
           }
         }
       },
       "block_order": [
-        "tab_wnDUPm"
+        "tab_64kBib",
+        "tab_3tza3a",
+        "tab_Ey3tcm"
       ],
-      "disabled": true,
-      "name": "DocMed Text Columns",
+      "name": "DocMed Über uns (Reiter)",
       "settings": {
-        "heading": "Im Dienste Ihrer Gesundheit",
+        "heading": "Über DocMed",
         "show_line": true,
-        "intro": "<p>Von unserem Hauptsitz in Bochum beliefern wir Kliniken, Arztpraxen, Apotheken, Distributoren und Privatkunden in mehr als 50 Ländern – mit der Reichweite eines internationalen Anbieters und der Nähe eines persönlichen Partners.</p>",
+        "intro": "<p>DocMed ist ein Anbieter für Medizin- und Gesundheitsbedarf mit Sitz in Bochum. Wir beliefern Fachkunden und Privatkunden im In- und Ausland.</p>",
         "button_label": "Mehr über DocMed",
         "button_link": "/pages/about-us",
         "tablist_label": "Themen",
         "default_tab": 1,
         "show_numbers": true,
         "mobile_layout": "stack",
-        "color_bg": "#ffffff",
-        "color_heading": "#1d2e40",
-        "color_line": "#7fc7cf",
-        "color_intro": "#4a5868",
-        "color_tab_bg": "#f5f8fb",
-        "color_tab_text": "#1d2e40",
-        "color_tab_num": "#3b7f87",
-        "color_tab_active_bg": "#1d2e40",
-        "color_tab_active_text": "#ffffff",
-        "color_tab_active_num": "#7fc7cf",
-        "color_panel_bg": "#ffffff",
-        "color_panel_border": "#e4e8ed",
-        "color_panel_title": "#1d2e40",
-        "color_panel_text": "#4a5868",
-        "color_link": "#1d2e40",
-        "btn_bg": "#1d2e40",
-        "btn_text": "#ffffff",
-        "btn_hover_bg": "#7fc7cf",
-        "btn_hover_text": "#1d2e40",
-        "max_width": 1240,
+        "color_bg": "#FFFFFF",
+        "color_heading": "#1D2E40",
+        "color_line": "#7FC7CF",
+        "color_intro": "#4A5868",
+        "color_tab_bg": "#F5F8FB",
+        "color_tab_text": "#1D2E40",
+        "color_tab_num": "#7FC7CF",
+        "color_tab_active_bg": "#1D2E40",
+        "color_tab_active_text": "#FFFFFF",
+        "color_tab_active_num": "#7FC7CF",
+        "color_panel_bg": "#FFFFFF",
+        "color_panel_border": "#E4E8ED",
+        "color_panel_title": "#1D2E40",
+        "color_panel_text": "#4A5868",
+        "color_link": "#7FC7CF",
+        "btn_bg": "#1D2E40",
+        "btn_text": "#FFFFFF",
+        "btn_hover_bg": "#7FC7CF",
+        "btn_hover_text": "#1D2E40",
+        "max_width": 1500,
         "side_padding": 48,
         "side_padding_mobile": 16,
         "padding_top": 56,
         "padding_bottom": 56,
-        "padding_top_mobile": 48,
-        "padding_bottom_mobile": 48,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
         "head_gap": 36,
         "tabs_width": 340,
-        "column_gap": 20,
+        "column_gap": 32,
         "tab_gap": 10,
         "tab_height": 64,
         "panel_padding": 34,
@@ -1027,7 +1044,7 @@
     "1784206876eb42a083",
     "featured_collection_new_GrN9My",
     "17914666578698ff2f",
-    "text_columns_tjFfPx",
+    "text_columns_mDhDpP",
     "collapsible_content_whK9TT",
     "1769257728e37c44bc"
   ]
