@@ -228,7 +228,7 @@
       {%- endif -%}
       <div class="drawer__header">
         <div>
-          <div class="drawer__heading">{{ 'sections.cart.title' | t }} ({{ cart.item_count }})</div>
+          <div class="drawer__heading">{{ 'sections.cart.title' | t }}</div>
           {% if settings.wbenable_ship %}
             {%- liquid
               assign isNumber = settings.wbmin_order | plus: 0
