@@ -47,7 +47,7 @@
         "cta_heading": "Alles für [kategorie]",
         "cta_text": "Direkt bei DocMed bestellen – schnell geliefert.",
         "cta_button": "Zur Kategorie",
-        "show_help": true,
+        "show_help": false,
         "help_heading": "Fragen zur Ausstattung?",
         "help_text": "Wir beraten Sie persönlich:",
         "help_phone": "+49 234 54573550",

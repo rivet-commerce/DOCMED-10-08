@@ -130,7 +130,7 @@
 #dmar-{{ sid }} .dmar__back{display:inline-block;margin-top:36px;font-size:15px;font-weight:600;color:{{ s.accent }};text-decoration:none}
 #dmar-{{ sid }} .dmar__side{display:flex;flex-direction:column;gap:20px;position:sticky;top:{{ s.scroll_offset }}px}
 #dmar-{{ sid }} .dmar__toc{padding:22px;border-radius:16px;background:{{ s.box_bg }}}
-#dmar-{{ sid }} .dmar__toc ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.4}
+#dmar-{{ sid }} .dmar__toc ol{margin:0;padding-left:0;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.4}
 #dmar-{{ sid }} .dmar__toc a{color:{{ s.text }};text-decoration:none}
 #dmar-{{ sid }} .dmar__toc a:hover{color:{{ s.accent }};text-decoration:underline}
 #dmar-{{ sid }} .dmar__cta{padding:22px;border-radius:16px;background:{{ s.accent }};color:#fff}
@@ -140,6 +140,11 @@
 #dmar-{{ sid }} .dmar__help{padding:22px;border-radius:16px;border:1px solid {{ s.border }};font-size:14px;line-height:1.55;color:{{ s.muted }}}
 #dmar-{{ sid }} .dmar__help strong{color:{{ s.text }}}
 #dmar-{{ sid }} .dmar__help a{color:{{ s.accent }};font-weight:600}
+#dmar-{{ sid }} .dmar__toc ol,#dmar-{{ sid }} .dmar__toc-m ol{list-style:none !important;counter-reset:dmtoc;margin:0 !important}
+#dmar-{{ sid }} .dmar__toc li,#dmar-{{ sid }} .dmar__toc-m li{counter-increment:dmtoc;display:grid !important;grid-template-columns:24px minmax(0,1fr);align-items:start;gap:0;margin:0 !important;padding:0 !important;list-style:none !important;line-height:1.45 !important;text-indent:0 !important}
+#dmar-{{ sid }} .dmar__toc li::before,#dmar-{{ sid }} .dmar__toc-m li::before{content:counter(dmtoc) ".";position:static !important;display:block !important;font-weight:600;color:{{ s.muted }};background:none !important;width:auto !important;height:auto !important;border:0 !important;margin:0 !important}
+#dmar-{{ sid }} .dmar__toc li a,#dmar-{{ sid }} .dmar__toc-m li a{display:block;padding:0 !important;margin:0 !important}
+#dmar-{{ sid }} .dmar__box li{display:list-item !important;margin:0 0 4px !important;padding:0 !important;line-height:1.6 !important}
 @media (max-width:989px){
   #dmar-{{ sid }}{padding-top:{{ s.pt_m }}px;padding-bottom:{{ s.pb_m }}px}
   #dmar-{{ sid }} .dmar__grid{grid-template-columns:1fr;gap:32px}
@@ -151,7 +156,7 @@
   #dmar-{{ sid }} .dmar__toc-m summary::-webkit-details-marker{display:none}
   #dmar-{{ sid }} .dmar__toc-m summary::after{content:'+';color:{{ s.accent }}}
   #dmar-{{ sid }} .dmar__toc-m[open] summary::after{content:'–'}
-  #dmar-{{ sid }} .dmar__toc-m ol{margin:0;padding:0 16px 16px 34px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+  #dmar-{{ sid }} .dmar__toc-m ol{margin:0;padding:0 16px 16px;display:flex;flex-direction:column;gap:10px;font-size:14px}
   #dmar-{{ sid }} .dmar__toc-m a{color:{{ s.text }};text-decoration:none}
 }
 @media (max-width:749px){
