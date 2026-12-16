@@ -30,6 +30,673 @@
       }
   }
 {%- endstyle -%}
+{%- capture dm_grid -%}
+      <div
+        class="product-grid-container {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %} {% if section.settings.filter_type == 'vertical' and section.settings.collapse_on_larger_devices %} product-grid-container-vertical{% endif %}"
+        id="ProductGridContainer"
+        {% if settings.animations_reveal_on_scroll %}
+          data-cascade
+        {% endif %}
+      >
+        {%- paginate collection.products by section.settings.products_per_page -%}
+          {%- if collection.products.size == 0 -%}
+            <div class="collection collection--empty page-width" id="product-grid" data-id="{{ section.id }}">
+              <div class="loading-overlay gradient"></div>
+              <div class="title-wrapper center">
+                <h5 class="title title--primary">
+                  {{ 'sections.collection_template.empty' | t -}}
+                  <br>
+                  {{
+                    'sections.collection_template.use_fewer_filters_html'
+                    | t: link: collection.url, class: 'underlined-link link'
+                  }}
+                </h5>
+              </div>
+            </div>
+          {%- else -%}
+            <div class="collection">
+              <div class="loading-overlay gradient"></div>
+              <ul
+                id="product-grid"
+                data-id="{{ section.id }}"
+                class="grid product-grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--3-col-tablet grid--4-col-desktop {% if collection.products_count > 0 %} grid--view-items{% endif %} {% if section.settings.default_grid == 'list_view' %} product-list {% elsif section.settings.default_grid == 'three_col' %} product-gallery {% elsif section.settings.default_grid == 'four_col' %} product-grid {% endif %}"
+                data-next-url="{{ paginate.next.url }}"
+              >
+                {% liquid
+                  assign blockIndex = 0
+                  assign promotionBlock = section.blocks | map: 'settings' | sort: 'img_position'
+                  assign blockSize = section.blocks | size | minus: 1
+                %}
+                {%- for product in collection.products -%}
+                  {% liquid
+                    assign lazy_load = false
+                    if forloop.index > 2
+                      assign lazy_load = true
+                    endif
+                  %}
+                  {% comment %} {%- assign img_position = promotionBlock[blockIndex].img_position | minus: 1 -%} {% endcomment %}
+                  {%- if blockIndex <= blockSize -%}
+                    {%- for idx in (blockIndex..blockSize) -%}
+                      {%- if forloop.parentloop.index == promotionBlock[blockIndex].img_position -%}
+                        {% liquid
+                          assign block = promotionBlock[idx]
+                          assign blockIndex = idx | plus: 1
+                        %}
+                        <li class="grid__item wbimgbnrblock wbbtw_coll wb-{{ idx }} global-media-settings">
+                          {% if block.image != blank %}
+                            {%- assign image_height = block.image.width
+                              | divided_by: block.image.aspect_ratio
+                              | round
+                            -%}
+                            {{
+                              block.image
+                              | image_url: width: 3840 
+                              | image_tag:
+                                loading: 'lazy',
+                                width: block.image.width,
+                                height: image_height,
+                                class: 'zoom_effect',
+                                sizes: '100vw',
+                                widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
+                            }}
+                          {% else %}
+                            {%- assign placeholder_slide = forloop.index | modulo: 2 -%}
+                            {%- if placeholder_slide == 1 -%}
+                              {{ 'hero-apparel-2' | placeholder_svg_tag: 'placeholder-svg' }}
+                            {%- else -%}
+                              {{ 'hero-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                            {%- endif -%}
+                          {% endif %}
+                          <div
+                            class="banner__content banner__content--{{ block.desktop_content_position }} wb_banner_cover banner--content-align-{{ block.desktop_content_alignment }}"
+                            style=""
+                          >
+                            <div class="{% if block.show_text_box == false %} banner--desktop-transparent{% endif %}">
+                              <div class="{% unless block.subheading == blank and block.heading == blank and block.button_label_1 == blank %} banner__box{% endunless %} container-{{ block.id }} {% if block.show_text_box == true %} content-container {% endif %} color-{{ block.color_scheme }} gradient">
+                                {% if block.subheading != blank %}
+                                  <div class="banner__subheading">
+                                    {{ block.subheading }}
+                                  </div>
+                                {% endif %}
+                                {% if block.heading != blank %}
+                                  <h3
+                                    class="banner__heading inline-richtext {{ block.heading_size }}"
+                                    {{ block.shopify_attributes }}
+                                  >
+                                    {{ block.heading }}
+                                  </h3>
+                                {% endif %}
+                                {% if block.text != blank %}
+                                  <div class="banner__text rte {{ block.text_style }}" {{ block.shopify_attributes }}>
+                                    {{ block.text }}
+                                  </div>
+                                {% endif %}
+                                {%- if block.button_label_1 != blank -%}
+                                  <div
+                                    class="banner__buttons{% if block.button_label_1 != blank %} banner__buttons--multiple{% endif %}"
+                                    {{ block.shopify_attributes }}
+                                  >
+                                    {%- if block.button_label_1 != blank -%}
+                                      <a
+                                        {% if block.button_link_1 == blank %}
+                                          role="link" aria-disabled="true"
+                                        {% else %}
+                                          href="{{ block.button_link_1 }}"
+                                        {% endif %}
+                                        {% if block.link_window %}
+                                          target="_blank"
+                                        {% endif %}
+                                        class="{% if block.view_all_style == 'link' %} link underlined-link{% elsif block.view_all_style == 'solid' %}button{% else %}button button--secondary{% endif %}"
+                                      >
+                                        <span>{{- block.button_label_1 | escape -}}</span>
+                                      </a>
+                                    {%- endif -%}
+                                  </div>
+                                {% endif %}
+                              </div>
+                            </div>
+                          </div>
+                          {%- style -%}
+                            .wbbtw_coll.wb-{{ idx }} .wb_banner_cover::after {
+                              opacity: {{ block.image_overlay_opacity | divided_by: 100.0 }};
+                            }
+                            .wbbtw_coll.wb-{{ idx }} .content-container:after {
+                              opacity: {{ block.container_overlay_opacity | divided_by: 100.0 }};
+                            }
+                            .wbimgbnrblock.wb-{{ idx }} .banner__box {
+                              background-color: rgba(var(--color-background),{{ block.container_overlay_opacity | divided_by: 100.0 }});
+                              border-radius: var(--text-boxes-radius);
+                            }
+                            .wbimgbnrblock.wb-{{ idx }} .banner--desktop-transparent .banner__box{
+                              background: transparent;
+                              border: none;
+                              border-radius: 0;
+                              box-shadow: none;
+                            }
+                          {%- endstyle -%}
+                        </li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endif -%}
+                  <li class="grid__item">
+                    {% render 'card-product',
+                      card_product: product,
+                      card_style: section.settings.card_style,
+                      show_quantity: section.settings.show_quantity,
+                      media_aspect_ratio: section.settings.image_ratio,
+                      picker_type: section.settings.picker_type,
+                      show_secondary_image: section.settings.show_secondary_image,
+                      show_vendor: section.settings.show_vendor,
+                      show_rating: section.settings.show_rating,
+                      show_variants: section.settings.show_variants,
+                      show_variant_label: section.settings.show_variant_label,
+                      show_colorswatch: section.settings.show_colorswatch,
+                      enable_listdesc: section.settings.enable_listdesc,
+                      lazy_load: lazy_load,
+                      show_quick_add: section.settings.enable_quick_add,
+                      cardstock_bar: section.settings.cardstock_bar,
+                      show_count_timer: section.settings.show_count_timer,
+                      max_stock: section.settings.max_stock,
+                      limited_stock_cut_off: section.settings.limited_stock_cut_off,
+                      limited_stock_message: section.settings.limited_stock_message,
+                      instock_message: section.settings.instock_message,
+                      continue_selling_message: section.settings.continue_selling_message,
+                      limited_stock_color: section.settings.limited_stock_color,
+                      in_stock_color: section.settings.in_stock_color,
+                      continue_selling_color: section.settings.continue_selling_color,
+                      quicklook_style: section.settings.quicklook_style,
+                      enable_addtocart: section.settings.enable_addtocart,
+                      color_swatchhover: section.settings.color_swatchhover,
+                      stock_inventory: section.settings.stock_inventory,
+                      section_id: section.id
+                    %}
+                  </li>
+                {%- endfor -%}
+              </ul>
+              {% if section.settings.pagination_type == 'load-more' or section.settings.pagination_type == 'infinite' %}
+                {%- if paginate.next.url -%}
+                  <div class="load-more{% if section.settings.pagination_type == 'infinite' %} load-more--infinite{% endif %}">
+                    <load-more{% if section.settings.pagination_type == 'infinite' %} data-infinite="true"{% endif %}>
+                      <div class="button">
+                        <span>{{ 'wbcustomlabel.wballtext.load_more' | t }}</span>
+                      </div>
+                      <div class="load-more_spinner">
+                        <svg
+                          aria-hidden="true"
+                          focusable="false"
+                          class="spinner"
+                          viewBox="0 0 66 66"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                        </svg>
+                      </div>
+                    </load-more>
+                  </div>
+                {%- endif -%}
+              {% else %}
+
+                {%- if paginate.pages > 1 -%}
+                  {% render 'pagination', paginate: paginate, anchor: '' %}
+                {%- endif -%}
+                
+              {% endif %}
+            </div>
+          {%- endif -%}
+        {%- endpaginate -%}
+      </div>
+{%- endcapture -%}
+{%- if section.settings.dm_filter -%}
+{%- liquid
+  assign dmf_active = 0
+  for f in collection.filters
+    assign dmf_active = dmf_active | plus: f.active_values.size
+    if f.type == 'price_range'
+      if f.min_value.value != nil or f.max_value.value != nil
+        assign dmf_active = dmf_active | plus: 1
+      endif
+    endif
+  endfor
+  assign dmf_sort = collection.sort_by | default: collection.default_sort_by
+  capture dmf_clear
+    echo collection.url
+    if collection.sort_by
+      echo '?sort_by=' | append: collection.sort_by
+    endif
+  endcapture
+-%}
+<div class="section-{{ section.id }}-padding">
+  <div class="page-width">
+    <nav class="breadcrumb cus-coll-bread-crub" aria-label="breadcrumbs">
+      <div class="breadcrumb_colmun">
+        <a href="{{ routes.root_url }}" title="{{ 'wbcustomlabel.wballtext.home' | t }}">{{- 'wbcustomlabel.wballtext.home' | t -}}</a>
+        <span aria-hidden="true">{% render 'icon-arrow-right' %}</span>
+        <span>{{ collection.title }}</span>
+      </div>
+    </nav>
+
+    <div
+      class="dmf-root{% if collection.filters.size == 0 %} dmf--nofilter{% endif %}{% unless section.settings.dmf_sticky %} dmf--static{% endunless %}"
+      data-section="{{ section.id }}"
+      style="--dmf-a:{{ section.settings.dmf_accent }};--dmf-h:{{ section.settings.dmf_hover }};--dmf-w:{{ section.settings.dmf_width }}px;"
+    >
+      <div class="dmf-bar">
+        <div class="dmf-bar__l">
+          {%- if collection.filters.size > 0 -%}
+            <button type="button" class="dmf-open" data-dmf-toggle aria-controls="DmfAside-{{ section.id }}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Filter{% if dmf_active > 0 %} <span class="dmf-badge">{{ dmf_active }}</span>{% endif %}
+            </button>
+          {%- endif -%}
+          <p class="dmf-count" role="status">
+            <strong>{{ collection.products_count }}</strong>
+            {% if collection.products_count == 1 %}Produkt{% else %}Produkte{% endif %}
+          </p>
+        </div>
+        {%- if section.settings.enable_sorting -%}
+          <label class="dmf-sort">
+            <span>Sortieren:</span>
+            <select name="sort_by" form="DmfForm-{{ section.id }}" aria-label="Sortieren nach" data-dmf-sort>
+              {%- for option in collection.sort_options -%}
+                <option value="{{ option.value | escape }}"{% if option.value == dmf_sort %} selected{% endif %}>{{ option.name | escape }}</option>
+              {%- endfor -%}
+            </select>
+          </label>
+        {%- endif -%}
+      </div>
+
+      {%- if dmf_active > 0 -%}
+        <div class="dmf-chips">
+          {%- for f in collection.filters -%}
+            {%- if f.type == 'price_range' -%}
+              {%- if f.min_value.value != nil or f.max_value.value != nil -%}
+                <a class="dmf-chip" href="{{ f.url_to_remove }}" data-dmf-link>
+                  {{ f.label | escape }}: {{ f.min_value.value | default: 0 | money_without_trailing_zeros }} –
+                  {% if f.max_value.value %}{{ f.max_value.value | money_without_trailing_zeros }}{% else %}{{ f.range_max | money_without_trailing_zeros }}{% endif %}
+                  <span aria-hidden="true">✕</span>
+                </a>
+              {%- endif -%}
+            {%- else -%}
+              {%- for v in f.active_values -%}
+                <a class="dmf-chip" href="{{ v.url_to_remove }}" data-dmf-link>
+                  {{ f.label | escape }}: {{ v.label | escape }} <span aria-hidden="true">✕</span>
+                </a>
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <a class="dmf-clear" href="{{ dmf_clear }}" data-dmf-link>Alle Filter entfernen</a>
+        </div>
+      {%- endif -%}
+
+      {%- if collection.filters.size > 0 -%}
+        <div class="dmf-ov" data-dmf-toggle></div>
+        <aside class="dmf-aside" id="DmfAside-{{ section.id }}" aria-label="Produktfilter">
+          <div class="dmf-head">
+            <span>Filter</span>
+            <button type="button" data-dmf-toggle aria-label="Filter schließen">✕</button>
+          </div>
+          <form id="DmfForm-{{ section.id }}" class="dmf-form" action="{{ collection.url }}" method="get" data-dmf-form>
+            {%- unless section.settings.enable_sorting -%}
+              {%- if collection.sort_by -%}<input type="hidden" name="sort_by" value="{{ collection.sort_by }}">{%- endif -%}
+            {%- endunless -%}
+            {%- for f in collection.filters -%}
+              {%- liquid
+                assign f_open = false
+                if forloop.index <= section.settings.dmf_open or f.active_values.size > 0
+                  assign f_open = true
+                endif
+                if f.type == 'price_range'
+                  if f.min_value.value != nil or f.max_value.value != nil
+                    assign f_open = true
+                  endif
+                endif
+                assign f_shown = 0
+              -%}
+              {%- if f.type == 'price_range' or f.values.size > 0 -%}
+                <details class="dmf-group" data-key="{{ f.param_name | handle }}"{% if f_open %} open{% endif %}>
+                  <summary>
+                    <span>{{ f.label | escape }}{% if f.active_values.size > 0 %} <span class="dmf-badge">{{ f.active_values.size }}</span>{% endif %}</span>
+                    <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </summary>
+                  <div class="dmf-group__body">
+                    {%- if f.type == 'price_range' -%}
+                      {%- assign p_max = f.range_max | divided_by: 100.0 | ceil -%}
+                      <div class="dmf-price">
+                        <label>
+                          <span>von</span>
+                          <input type="number" inputmode="numeric" min="0" max="{{ p_max }}" name="{{ f.min_value.param_name }}" value="{% if f.min_value.value %}{{ f.min_value.value | divided_by: 100 }}{% endif %}" placeholder="0" data-dmf-price>
+                          <em>€</em>
+                        </label>
+                        <label>
+                          <span>bis</span>
+                          <input type="number" inputmode="numeric" min="0" max="{{ p_max }}" name="{{ f.max_value.param_name }}" value="{% if f.max_value.value %}{{ f.max_value.value | divided_by: 100.0 | ceil }}{% endif %}" placeholder="{{ p_max }}" data-dmf-price>
+                          <em>€</em>
+                        </label>
+                      </div>
+                    {%- else -%}
+                      {%- if f.values.size > 12 -%}
+                        <input type="search" class="dmf-search" placeholder="{{ f.label | escape }} suchen …" aria-label="{{ f.label | escape }} suchen" data-dmf-search>
+                      {%- endif -%}
+                      <ul class="dmf-list">
+                        {%- for v in f.values -%}
+                          {%- if v.count > 0 or v.active -%}
+                            {%- assign f_shown = f_shown | plus: 1 -%}
+                            <li{% if f_shown > section.settings.dmf_limit and v.active == false %} class="dmf-more"{% endif %}>
+                              <label class="dmf-opt">
+                                <input type="checkbox" name="{{ v.param_name }}" value="{{ v.value | escape }}"{% if v.active %} checked{% endif %}>
+                                <span class="dmf-box" aria-hidden="true"></span>
+                                <span class="dmf-txt">{{ v.label | escape }}</span>
+                                <span class="dmf-cnt">{{ v.count }}</span>
+                              </label>
+                            </li>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </ul>
+                      {%- if f_shown > section.settings.dmf_limit -%}
+                        <button type="button" class="dmf-morebtn" data-dmf-more data-less="Weniger anzeigen">Alle {{ f_shown }} anzeigen</button>
+                      {%- endif -%}
+                    {%- endif -%}
+                  </div>
+                </details>
+              {%- endif -%}
+            {%- endfor -%}
+            <noscript><button type="submit" class="dmf-show">Filter anwenden</button></noscript>
+          </form>
+          <div class="dmf-foot">
+            <a href="{{ dmf_clear }}" data-dmf-link>Zurücksetzen</a>
+            <button type="button" class="dmf-show" data-dmf-toggle>{{ collection.products_count }} Produkte anzeigen</button>
+          </div>
+        </aside>
+      {%- elsif request.design_mode -%}
+        <div class="dmf-note">Keine Filter vorhanden: Apps → Search &amp; Discovery → Filter anlegen (z. B. Produktanbieter als „Marke“, Preis, Verfügbarkeit).</div>
+      {%- endif -%}
+
+      <div class="dmf-main">{{ dm_grid }}</div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .dmf-root{--dmf-line:#E3EAEE;--dmf-muted:#5B6B7A;display:grid;grid-template-columns:var(--dmf-w) minmax(0,1fr);column-gap:36px;row-gap:18px;align-items:start;margin-top:8px}
+  .dmf-root.dmf--nofilter{grid-template-columns:minmax(0,1fr)}
+  .dmf-bar,.dmf-chips,.dmf-note{grid-column:1/-1}
+  .dmf-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--dmf-line)}
+  .dmf-bar__l{display:flex;align-items:center;gap:14px}
+  .dmf-count{margin:0;font-size:15px;color:var(--dmf-muted)}
+  .dmf-count strong{color:var(--dmf-a);font-weight:700}
+  .dmf-sort{display:flex;align-items:center;gap:8px;margin:0;font-size:14px;color:var(--dmf-muted)}
+  .dmf-sort select{-webkit-appearance:none;appearance:none;min-height:44px;padding:10px 38px 10px 14px;border:1px solid #D6E0E5;border-radius:10px;font:inherit;font-size:14px;font-weight:600;color:var(--dmf-a);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%231D2E40' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;cursor:pointer}
+  .dmf-sort select:focus-visible{outline:2px solid var(--dmf-h);outline-offset:1px}
+  .dmf-open{display:none;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--dmf-a);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s}
+  .dmf-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--dmf-h);color:var(--dmf-a);font-size:12px;font-weight:700;line-height:1}
+  .dmf-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .dmf-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #D6E7E9;border-radius:99px;background:#EAF3F4;color:var(--dmf-a);font-size:13px;font-weight:600;text-decoration:none}
+  .dmf-chip span{font-size:11px}
+  .dmf-clear{margin-left:4px;font-size:13px;color:var(--dmf-muted)}
+  .dmf-aside{position:sticky;top:110px;max-height:calc(100vh - 130px);overflow:auto;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin}
+  .dmf--static .dmf-aside{position:static;max-height:none;overflow:visible}
+  .dmf-head,.dmf-foot{display:none}
+  .dmf-group{border-bottom:1px solid var(--dmf-line)}
+  .dmf-group summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0;cursor:pointer;font-size:15px;font-weight:700;color:var(--dmf-a)}
+  .dmf-group summary::-webkit-details-marker{display:none}
+  .dmf-group summary svg{flex:0 0 auto;transition:transform .2s}
+  .dmf-group[open] summary svg{transform:rotate(180deg)}
+  .dmf-group__body{padding:0 0 16px}
+  .dmf-list{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+  .dmf-list li{margin:0;padding:0}
+  .dmf-list li::before{display:none}
+  .dmf-more{display:none}
+  .dmf-group.is-expanded .dmf-more,.dmf-group.is-searching .dmf-more{display:block}
+  .dmf-list li.is-hidden{display:none!important}
+  .dmf-opt{position:relative;display:flex;align-items:center;gap:10px;padding:7px 4px;border-radius:8px;cursor:pointer;font-size:14px;line-height:1.3;color:#1D2E40}
+  .dmf-opt input{position:absolute;width:1px;height:1px;opacity:0}
+  .dmf-box{flex:0 0 18px;height:18px;border:1.5px solid #B9C6CE;border-radius:5px;background:#fff;transition:background .15s,border-color .15s}
+  .dmf-opt:hover .dmf-box{border-color:var(--dmf-h)}
+  .dmf-opt input:checked+.dmf-box{border-color:var(--dmf-a);background:var(--dmf-a) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' fill='none'%3E%3Cpath d='M1 5l3.5 3.5L11 1.5' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center}
+  .dmf-opt input:focus-visible+.dmf-box{outline:2px solid var(--dmf-h);outline-offset:2px}
+  .dmf-txt{flex:1;min-width:0}
+  .dmf-opt input:checked~.dmf-txt{font-weight:700}
+  .dmf-cnt{padding:2px 8px;border-radius:99px;background:#F2F5F7;font-size:12px;color:var(--dmf-muted)}
+  .dmf-morebtn{margin-top:6px;padding:6px 4px;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--dmf-a);text-decoration:underline;cursor:pointer}
+  .dmf-search{width:100%;min-height:42px;margin:0 0 10px;padding:10px 12px;border:1px solid #D6E0E5;border-radius:10px;font:inherit;font-size:14px}
+  .dmf-search:focus{outline:2px solid var(--dmf-h);border-color:transparent}
+  .dmf-price{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .dmf-price label{position:relative;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dmf-muted)}
+  .dmf-price input{width:100%;min-height:42px;padding:10px 28px 10px 12px;border:1px solid #D6E0E5;border-radius:10px;font:inherit;font-size:14px;-moz-appearance:textfield}
+  .dmf-price input::-webkit-outer-spin-button,.dmf-price input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .dmf-price em{position:absolute;right:12px;bottom:12px;font-style:normal;font-size:14px}
+  .dmf-note{padding:12px 16px;border-radius:10px;background:#FFF6E5;font-size:14px;color:#7A5200}
+  .dmf-main{min-width:0;transition:opacity .2s}
+  .dmf-root.is-loading .dmf-main{opacity:.4;pointer-events:none}
+  .dmf-ov{display:none}
+  .dmf-show{min-height:48px;padding:0 18px;border:0;border-radius:10px;background:var(--dmf-a);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s}
+  html.dmf-lock{overflow:hidden}
+
+  /* Quick add: Warenkorb-Icon + Animation */
+  .dmf-main .dmf-atc{position:relative;display:inline-flex!important;align-items:center;justify-content:center;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border:0!important;border-radius:10px!important;background:var(--dmf-a)!important;color:#fff!important;box-shadow:none!important;cursor:pointer;overflow:hidden;transition:background .2s}
+  .dmf-main .dmf-atc::before,.dmf-main .dmf-atc::after{display:none!important}
+  .dmf-main .dmf-atc>*:not(.dmf-atc__ui){position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+  .dmf-atc__ui{position:relative;display:block;width:22px;height:22px;pointer-events:none}
+  .dmf-atc__ui svg{position:absolute;inset:0;width:22px;height:22px}
+  .dmf-atc__cart{transition:transform .2s,opacity .2s}
+  .dmf-atc__spin{position:absolute;inset:1px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;opacity:0;animation:dmfSpin .7s linear infinite}
+  .dmf-atc__chk{opacity:0;transform:scale(.4)}
+  .dmf-atc__chk path{stroke-dasharray:24;stroke-dashoffset:24}
+  .dmf-atc.is-loading .dmf-atc__cart,.dmf-atc.is-added .dmf-atc__cart{opacity:0;transform:scale(.5)}
+  .dmf-atc.is-loading .dmf-atc__spin{opacity:1}
+  .dmf-atc.is-added .dmf-atc__chk{animation:dmfPop .35s cubic-bezier(.2,1.4,.4,1) forwards}
+  .dmf-atc.is-added .dmf-atc__chk path{animation:dmfDraw .35s .12s ease forwards}
+  .dmf-atc.is-error{animation:dmfShake .35s}
+  .dmf-main .dmf-atc[disabled]{opacity:.4;cursor:not-allowed}
+  @keyframes dmfSpin{to{transform:rotate(360deg)}}
+  @keyframes dmfPop{to{opacity:1;transform:scale(1)}}
+  @keyframes dmfDraw{to{stroke-dashoffset:0}}
+  @keyframes dmfShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+  @media (hover:hover){
+    .dmf-open:hover,.dmf-show:hover,.dmf-main .dmf-atc:not([disabled]):hover{background:var(--dmf-h)!important;color:#fff!important}
+    .dmf-chip:hover{border-color:var(--dmf-h)}
+  }
+  @media (min-width:990px) and (max-width:1279px){
+    .dmf-main .product-grid.grid--4-col-desktop .grid__item{width:calc(33.33% - var(--grid-desktop-horizontal-spacing) * 2 / 3);max-width:calc(33.33% - var(--grid-desktop-horizontal-spacing) * 2 / 3)}
+  }
+  @media (max-width:989px){
+    .dmf-root{grid-template-columns:minmax(0,1fr)}
+    .dmf-open{display:inline-flex}
+    .dmf-count{font-size:14px}
+    .dmf-sort span{display:none}
+    .dmf-aside{position:fixed;top:0;bottom:0;left:0;z-index:9999;display:flex;flex-direction:column;width:min(380px,90vw);max-height:none;padding:0;background:#fff;box-shadow:0 0 40px rgba(29,46,64,.2);transform:translateX(-105%);transition:transform .28s ease}
+    .dmf-root.is-open .dmf-aside{transform:none}
+    .dmf-ov{display:block;position:fixed;inset:0;z-index:9998;background:rgba(29,46,64,.45);opacity:0;visibility:hidden;transition:opacity .28s}
+    .dmf-root.is-open .dmf-ov{opacity:1;visibility:visible}
+    .dmf-head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--dmf-line);font-size:18px;font-weight:700;color:var(--dmf-a)}
+    .dmf-head button{width:44px;height:44px;border:0;border-radius:10px;background:#F2F5F7;font-size:18px;color:var(--dmf-a);cursor:pointer}
+    .dmf-form{flex:1;overflow:auto;padding:0 20px}
+    .dmf-foot{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;padding:14px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--dmf-line);background:#fff}
+    .dmf-foot a{font-size:14px;color:var(--dmf-muted)}
+  }
+</style>
+
+<script>
+  (function () {
+    if (window.__dmf) return;
+    window.__dmf = true;
+    var ctrl, timer;
+    var CART = '<svg class="dmf-atc__cart" viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17.5" cy="20" r="1.4" fill="currentColor"/></svg>';
+    var CHK = '<svg class="dmf-atc__chk" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    function root() { return document.querySelector('.dmf-root'); }
+    function formOf(el) {
+      var id = el.getAttribute('form');
+      return id ? document.getElementById(id) : el.closest('form[data-dmf-form]');
+    }
+    function qs(form) {
+      var p = new URLSearchParams();
+      new FormData(form).forEach(function (v, k) { if (String(v).trim() !== '') p.append(k, v); });
+      return p.toString();
+    }
+    function lock(on) { document.documentElement.classList.toggle('dmf-lock', on); }
+
+    /* Filter per AJAX laden */
+    function go(url, push) {
+      var r = root();
+      if (!r) { location.href = url; return; }
+      var open = [].map.call(r.querySelectorAll('.dmf-group[open]'), function (d) { return d.dataset.key; });
+      var exp = [].map.call(r.querySelectorAll('.dmf-group.is-expanded'), function (d) { return d.dataset.key; });
+      var drawer = r.classList.contains('is-open');
+      var f = r.querySelector('.dmf-form'), a = r.querySelector('.dmf-aside');
+      var fs = f ? f.scrollTop : 0, as = a ? a.scrollTop : 0;
+      r.classList.add('is-loading');
+      if (ctrl) ctrl.abort();
+      ctrl = new AbortController();
+      fetch(url + (url.indexOf('?') > -1 ? '&' : '?') + 'section_id=' + r.dataset.section, { signal: ctrl.signal })
+        .then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); })
+        .then(function (html) {
+          var n = new DOMParser().parseFromString(html, 'text/html').querySelector('.dmf-root');
+          if (!n) throw new Error('no root');
+          open.forEach(function (k) { var d = n.querySelector('.dmf-group[data-key="' + k + '"]'); if (d) d.setAttribute('open', ''); });
+          exp.forEach(function (k) {
+            var d = n.querySelector('.dmf-group[data-key="' + k + '"]');
+            var b = d && d.querySelector('[data-dmf-more]');
+            if (b) { d.classList.add('is-expanded'); b.dataset.more = b.textContent; b.textContent = b.dataset.less; }
+          });
+          if (drawer) n.classList.add('is-open');
+          r.replaceWith(n);
+          var nf = n.querySelector('.dmf-form'), na = n.querySelector('.dmf-aside');
+          if (nf) nf.scrollTop = fs;
+          if (na) na.scrollTop = as;
+          if (push) history.pushState({ dmf: 1 }, '', url);
+          decorate();
+          var top = n.getBoundingClientRect().top;
+          if (!drawer && top < 0) window.scrollTo({ top: window.scrollY + top - 120, behavior: 'smooth' });
+        })
+        .catch(function (e) { if (e.name !== 'AbortError') location.href = url; });
+    }
+    function submit(form) {
+      var s = qs(form);
+      go(form.getAttribute('action') + (s ? '?' + s : ''), true);
+    }
+
+    document.addEventListener('change', function (e) {
+      var el = e.target;
+      if (!el.closest || !el.closest('.dmf-root')) return;
+      if (el.matches('[data-dmf-price],[data-dmf-search]')) return;
+      if (el.matches('.dmf-form input[type="checkbox"]')) { submit(formOf(el)); return; }
+      if (el.matches('[data-dmf-sort]')) {
+        var form = formOf(el);
+        if (form) { submit(form); return; }
+        var p = new URLSearchParams(location.search);
+        p.set('sort_by', el.value);
+        p.delete('page');
+        go(location.pathname + '?' + p.toString(), true);
+      }
+    });
+
+    document.addEventListener('input', function (e) {
+      var el = e.target;
+      if (el.matches('.dmf-root [data-dmf-price]')) {
+        clearTimeout(timer);
+        var form = formOf(el);
+        timer = setTimeout(function () { submit(form); }, 700);
+      } else if (el.matches('.dmf-root [data-dmf-search]')) {
+        var g = el.closest('.dmf-group'), t = el.value.trim().toLowerCase();
+        g.classList.toggle('is-searching', !!t);
+        g.querySelectorAll('.dmf-list li').forEach(function (li) {
+          var txt = (li.querySelector('.dmf-txt') || li).textContent.toLowerCase();
+          li.classList.toggle('is-hidden', !!t && txt.indexOf(t) === -1);
+        });
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && e.target.matches('.dmf-root [data-dmf-search]')) e.preventDefault();
+      if (e.key === 'Escape') { var r = root(); if (r && r.classList.contains('is-open')) { r.classList.remove('is-open'); lock(false); } }
+    });
+
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('.dmf-root a[data-dmf-link]');
+      if (a) { e.preventDefault(); go(a.href, true); return; }
+      var t = e.target.closest('.dmf-root [data-dmf-toggle]');
+      if (t) {
+        var r = root(), o = !r.classList.contains('is-open');
+        r.classList.toggle('is-open', o);
+        lock(o);
+        return;
+      }
+      var m = e.target.closest('.dmf-root [data-dmf-more]');
+      if (m) {
+        var g = m.closest('.dmf-group'), x = g.classList.toggle('is-expanded');
+        if (!m.dataset.more) m.dataset.more = m.textContent;
+        m.textContent = x ? m.dataset.less : m.dataset.more;
+      }
+    });
+
+    window.addEventListener('popstate', function () { if (root()) go(location.href, false); });
+
+    /* Quick add: Button umbauen */
+    function decorate() {
+      document.querySelectorAll('.dmf-main form[action*="/cart/add"] [type="submit"], .dmf-main button[name="add"]').forEach(function (b) {
+        if (b.classList.contains('dmf-atc')) return;
+        b.classList.add('dmf-atc');
+        if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', 'In den Warenkorb');
+        var ui = document.createElement('span');
+        ui.className = 'dmf-atc__ui';
+        ui.setAttribute('aria-hidden', 'true');
+        ui.innerHTML = CART + '<span class="dmf-atc__spin"></span>' + CHK;
+        b.appendChild(ui);
+      });
+    }
+
+    function refreshCart(json) {
+      var s = json && json.sections;
+      if (s && s['cart-icon-bubble']) {
+        var bubble = document.getElementById('cart-icon-bubble');
+        var src = new DOMParser().parseFromString(s['cart-icon-bubble'], 'text/html').querySelector('.shopify-section');
+        if (bubble && src) bubble.innerHTML = src.innerHTML;
+      }
+      fetch('/cart.js').then(function (r) { return r.json(); }).then(function (cart) {
+        document.querySelectorAll('.cart-count-bubble span:not(.visually-hidden), [data-cart-count]').forEach(function (el) { el.textContent = cart.item_count; });
+        document.dispatchEvent(new CustomEvent('cart:refresh', { detail: cart }));
+      }).catch(function () {});
+    }
+
+    /* Quick add: AJAX + Animation (ersetzt Theme-Handler im Raster) */
+    document.addEventListener('submit', function (e) {
+      var form = e.target;
+      if (form.matches('[data-dmf-form]')) { e.preventDefault(); submit(form); return; }
+      if (!form.closest('.dmf-main') || (form.getAttribute('action') || '').indexOf('/cart/add') === -1) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var btn = (e.submitter && e.submitter.classList.contains('dmf-atc')) ? e.submitter : form.querySelector('.dmf-atc') || document.querySelector('.dmf-atc[form="' + form.id + '"]');
+      if (!btn || btn.classList.contains('is-loading')) return;
+      btn.classList.remove('is-added', 'is-error');
+      btn.classList.add('is-loading');
+      var fd = new FormData(form);
+      fd.append('sections', 'cart-icon-bubble');
+      fd.append('sections_url', location.pathname);
+      fetch('/cart/add.js', { method: 'POST', headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, body: fd })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.status) throw j; return j; }); })
+        .then(function (json) {
+          btn.classList.remove('is-loading');
+          btn.classList.add('is-added');
+          refreshCart(json);
+          setTimeout(function () { btn.classList.remove('is-added'); }, 1800);
+        })
+        .catch(function (err) {
+          btn.classList.remove('is-loading');
+          btn.classList.add('is-error');
+          if (err && err.description) btn.title = err.description;
+          setTimeout(function () { btn.classList.remove('is-error'); }, 600);
+        });
+    }, true);
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', decorate); else decorate();
+    var mo = new MutationObserver(function () { requestAnimationFrame(decorate); });
+    document.addEventListener('DOMContentLoaded', function () { mo.observe(document.body, { childList: true, subtree: true }); });
+    if (document.body) mo.observe(document.body, { childList: true, subtree: true });
+  })();
+</script>
+{%- else -%}
 <div class="section-{{ section.id }}-padding {% if section.settings.enable_sticky == true and section.settings.filter_type == 'vertical'%} vertical_sticky_filter{% endif %}">
   <div class="page-width">
     <nav class="breadcrumb cus-coll-bread-crub" aria-label="breadcrumbs">
@@ -313,220 +980,7 @@
           {%- endif -%}
         </div>
       {%- endif -%}
-      <div
-        class="product-grid-container {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %} {% if section.settings.filter_type == 'vertical' and section.settings.collapse_on_larger_devices %} product-grid-container-vertical{% endif %}"
-        id="ProductGridContainer"
-        {% if settings.animations_reveal_on_scroll %}
-          data-cascade
-        {% endif %}
-      >
-        {%- paginate collection.products by section.settings.products_per_page -%}
-          {%- if collection.products.size == 0 -%}
-            <div class="collection collection--empty page-width" id="product-grid" data-id="{{ section.id }}">
-              <div class="loading-overlay gradient"></div>
-              <div class="title-wrapper center">
-                <h5 class="title title--primary">
-                  {{ 'sections.collection_template.empty' | t -}}
-                  <br>
-                  {{
-                    'sections.collection_template.use_fewer_filters_html'
-                    | t: link: collection.url, class: 'underlined-link link'
-                  }}
-                </h5>
-              </div>
-            </div>
-          {%- else -%}
-            <div class="collection">
-              <div class="loading-overlay gradient"></div>
-              <ul
-                id="product-grid"
-                data-id="{{ section.id }}"
-                class="grid product-grid grid--{{ section.settings.columns_mobile }}-col-tablet-down grid--3-col-tablet grid--4-col-desktop {% if collection.products_count > 0 %} grid--view-items{% endif %} {% if section.settings.default_grid == 'list_view' %} product-list {% elsif section.settings.default_grid == 'three_col' %} product-gallery {% elsif section.settings.default_grid == 'four_col' %} product-grid {% endif %}"
-                data-next-url="{{ paginate.next.url }}"
-              >
-                {% liquid
-                  assign blockIndex = 0
-                  assign promotionBlock = section.blocks | map: 'settings' | sort: 'img_position'
-                  assign blockSize = section.blocks | size | minus: 1
-                %}
-                {%- for product in collection.products -%}
-                  {% liquid
-                    assign lazy_load = false
-                    if forloop.index > 2
-                      assign lazy_load = true
-                    endif
-                  %}
-                  {% comment %} {%- assign img_position = promotionBlock[blockIndex].img_position | minus: 1 -%} {% endcomment %}
-                  {%- if blockIndex <= blockSize -%}
-                    {%- for idx in (blockIndex..blockSize) -%}
-                      {%- if forloop.parentloop.index == promotionBlock[blockIndex].img_position -%}
-                        {% liquid
-                          assign block = promotionBlock[idx]
-                          assign blockIndex = idx | plus: 1
-                        %}
-                        <li class="grid__item wbimgbnrblock wbbtw_coll wb-{{ idx }} global-media-settings">
-                          {% if block.image != blank %}
-                            {%- assign image_height = block.image.width
-                              | divided_by: block.image.aspect_ratio
-                              | round
-                            -%}
-                            {{
-                              block.image
-                              | image_url: width: 3840 
-                              | image_tag:
-                                loading: 'lazy',
-                                width: block.image.width,
-                                height: image_height,
-                                class: 'zoom_effect',
-                                sizes: '100vw',
-                                widths: '375, 550, 750, 1100, 1500, 1780, 2000, 3000, 3840'
-                            }}
-                          {% else %}
-                            {%- assign placeholder_slide = forloop.index | modulo: 2 -%}
-                            {%- if placeholder_slide == 1 -%}
-                              {{ 'hero-apparel-2' | placeholder_svg_tag: 'placeholder-svg' }}
-                            {%- else -%}
-                              {{ 'hero-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
-                            {%- endif -%}
-                          {% endif %}
-                          <div
-                            class="banner__content banner__content--{{ block.desktop_content_position }} wb_banner_cover banner--content-align-{{ block.desktop_content_alignment }}"
-                            style=""
-                          >
-                            <div class="{% if block.show_text_box == false %} banner--desktop-transparent{% endif %}">
-                              <div class="{% unless block.subheading == blank and block.heading == blank and block.button_label_1 == blank %} banner__box{% endunless %} container-{{ block.id }} {% if block.show_text_box == true %} content-container {% endif %} color-{{ block.color_scheme }} gradient">
-                                {% if block.subheading != blank %}
-                                  <div class="banner__subheading">
-                                    {{ block.subheading }}
-                                  </div>
-                                {% endif %}
-                                {% if block.heading != blank %}
-                                  <h3
-                                    class="banner__heading inline-richtext {{ block.heading_size }}"
-                                    {{ block.shopify_attributes }}
-                                  >
-                                    {{ block.heading }}
-                                  </h3>
-                                {% endif %}
-                                {% if block.text != blank %}
-                                  <div class="banner__text rte {{ block.text_style }}" {{ block.shopify_attributes }}>
-                                    {{ block.text }}
-                                  </div>
-                                {% endif %}
-                                {%- if block.button_label_1 != blank -%}
-                                  <div
-                                    class="banner__buttons{% if block.button_label_1 != blank %} banner__buttons--multiple{% endif %}"
-                                    {{ block.shopify_attributes }}
-                                  >
-                                    {%- if block.button_label_1 != blank -%}
-                                      <a
-                                        {% if block.button_link_1 == blank %}
-                                          role="link" aria-disabled="true"
-                                        {% else %}
-                                          href="{{ block.button_link_1 }}"
-                                        {% endif %}
-                                        {% if block.link_window %}
-                                          target="_blank"
-                                        {% endif %}
-                                        class="{% if block.view_all_style == 'link' %} link underlined-link{% elsif block.view_all_style == 'solid' %}button{% else %}button button--secondary{% endif %}"
-                                      >
-                                        <span>{{- block.button_label_1 | escape -}}</span>
-                                      </a>
-                                    {%- endif -%}
-                                  </div>
-                                {% endif %}
-                              </div>
-                            </div>
-                          </div>
-                          {%- style -%}
-                            .wbbtw_coll.wb-{{ idx }} .wb_banner_cover::after {
-                              opacity: {{ block.image_overlay_opacity | divided_by: 100.0 }};
-                            }
-                            .wbbtw_coll.wb-{{ idx }} .content-container:after {
-                              opacity: {{ block.container_overlay_opacity | divided_by: 100.0 }};
-                            }
-                            .wbimgbnrblock.wb-{{ idx }} .banner__box {
-                              background-color: rgba(var(--color-background),{{ block.container_overlay_opacity | divided_by: 100.0 }});
-                              border-radius: var(--text-boxes-radius);
-                            }
-                            .wbimgbnrblock.wb-{{ idx }} .banner--desktop-transparent .banner__box{
-                              background: transparent;
-                              border: none;
-                              border-radius: 0;
-                              box-shadow: none;
-                            }
-                          {%- endstyle -%}
-                        </li>
-                      {%- endif -%}
-                    {%- endfor -%}
-                  {%- endif -%}
-                  <li class="grid__item">
-                    {% render 'card-product',
-                      card_product: product,
-                      card_style: section.settings.card_style,
-                      show_quantity: section.settings.show_quantity,
-                      media_aspect_ratio: section.settings.image_ratio,
-                      picker_type: section.settings.picker_type,
-                      show_secondary_image: section.settings.show_secondary_image,
-                      show_vendor: section.settings.show_vendor,
-                      show_rating: section.settings.show_rating,
-                      show_variants: section.settings.show_variants,
-                      show_variant_label: section.settings.show_variant_label,
-                      show_colorswatch: section.settings.show_colorswatch,
-                      enable_listdesc: section.settings.enable_listdesc,
-                      lazy_load: lazy_load,
-                      show_quick_add: section.settings.enable_quick_add,
-                      cardstock_bar: section.settings.cardstock_bar,
-                      show_count_timer: section.settings.show_count_timer,
-                      max_stock: section.settings.max_stock,
-                      limited_stock_cut_off: section.settings.limited_stock_cut_off,
-                      limited_stock_message: section.settings.limited_stock_message,
-                      instock_message: section.settings.instock_message,
-                      continue_selling_message: section.settings.continue_selling_message,
-                      limited_stock_color: section.settings.limited_stock_color,
-                      in_stock_color: section.settings.in_stock_color,
-                      continue_selling_color: section.settings.continue_selling_color,
-                      quicklook_style: section.settings.quicklook_style,
-                      enable_addtocart: section.settings.enable_addtocart,
-                      color_swatchhover: section.settings.color_swatchhover,
-                      stock_inventory: section.settings.stock_inventory,
-                      section_id: section.id
-                    %}
-                  </li>
-                {%- endfor -%}
-              </ul>
-              {% if section.settings.pagination_type == 'load-more' or section.settings.pagination_type == 'infinite' %}
-                {%- if paginate.next.url -%}
-                  <div class="load-more{% if section.settings.pagination_type == 'infinite' %} load-more--infinite{% endif %}">
-                    <load-more{% if section.settings.pagination_type == 'infinite' %} data-infinite="true"{% endif %}>
-                      <div class="button">
-                        <span>{{ 'wbcustomlabel.wballtext.load_more' | t }}</span>
-                      </div>
-                      <div class="load-more_spinner">
-                        <svg
-                          aria-hidden="true"
-                          focusable="false"
-                          class="spinner"
-                          viewBox="0 0 66 66"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
-                        </svg>
-                      </div>
-                    </load-more>
-                  </div>
-                {%- endif -%}
-              {% else %}
-
-                {%- if paginate.pages > 1 -%}
-                  {% render 'pagination', paginate: paginate, anchor: '' %}
-                {%- endif -%}
-                
-              {% endif %}
-            </div>
-          {%- endif -%}
-        {%- endpaginate -%}
-      </div>
+{{ dm_grid }}
     </div>
   </div>
   {% if section.settings.enable_fill_category == true
@@ -536,6 +990,7 @@
     </div>
   {% endif %}
 </div>
+{%- endif -%}
 {% schema %}
 {
   "name": "t:sections.main-collection-product-grid.name",
@@ -804,6 +1259,63 @@
       "id": "continue_selling_color",
       "label": "t:sections.main-product.blocks.stock_countdown.settings.continue_selling_color.label",
       "default": "#ff0000"
+    },
+    {
+      "type": "header",
+      "content": "DocMed Filter"
+    },
+    {
+      "type": "checkbox",
+      "id": "dm_filter",
+      "default": true,
+      "label": "DocMed Filter verwenden",
+      "info": "Zeigt alle Filter aus Search & Discovery (z. B. Marke, Preis, Verfügbarkeit) als Sidebar + Quick add mit Warenkorb-Icon. Ersetzt die Theme-Filter."
+    },
+    {
+      "type": "checkbox",
+      "id": "dmf_sticky",
+      "default": true,
+      "label": "Filterspalte mitscrollen"
+    },
+    {
+      "type": "range",
+      "id": "dmf_width",
+      "min": 200,
+      "max": 360,
+      "step": 10,
+      "unit": "px",
+      "default": 270,
+      "label": "Breite Filterspalte"
+    },
+    {
+      "type": "range",
+      "id": "dmf_open",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 3,
+      "label": "Offene Filtergruppen"
+    },
+    {
+      "type": "range",
+      "id": "dmf_limit",
+      "min": 4,
+      "max": 20,
+      "step": 1,
+      "default": 8,
+      "label": "Sichtbare Werte pro Filter"
+    },
+    {
+      "type": "color",
+      "id": "dmf_accent",
+      "default": "#1D2E40",
+      "label": "Akzentfarbe"
+    },
+    {
+      "type": "color",
+      "id": "dmf_hover",
+      "default": "#7FC7CF",
+      "label": "Hover-Farbe"
     },
     {
       "type": "header",
