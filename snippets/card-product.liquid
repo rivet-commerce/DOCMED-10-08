@@ -19,14 +19,15 @@
   }
 
   /* DocMed: Titel sauber kürzen, Preis + Button unten bündig */
-  .card_product_infomation .product__vendor{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4;min-height:1.4em}
-  .card_product_infomation .card__heading{max-height:none!important;line-height:1.3!important;min-height:3.9em;margin:2px 0 8px!important}
+  .card_product_infomation .product__vendor{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:1.4;min-height:1.4em;text-transform:uppercase;color:#5B6B7A}
+  .card_product_infomation .card__heading{max-height:none!important;font-size:15px!important;line-height:1.35!important;min-height:2.7em;margin:4px 0 14px!important}
+  @media (max-width:749px){.card_product_infomation .card__heading{font-size:14px!important}}
   .card_product_infomation .card__heading a{line-height:inherit}
   .card_product_infomation .card-product__sku__container{min-height:66px;justify-content:flex-start!important;margin-bottom:6px!important}
   .card_product_infomation .card-product__sku__container p[hidden]{display:none}
   .card_product_infomation .card-product__sku,.card_product_infomation .card-product__pzn,.card_product_infomation .card-product__ve{margin:0!important;line-height:22px}
   .card_product_infomation .wbhrating,.card_product_infomation .jdgm-widget,.card_product_infomation .star-rating{display:none!important}
-  .card_product_infomation .card__heading a{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .card_product_infomation .card__heading a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .card_product_infomation .card-bottom{flex:1;display:flex;flex-direction:column}
   .card_product_infomation .card-bottom > .card-information{flex:1;display:flex;flex-direction:column}
   .price-addtocart__container{margin-top:auto;padding-top:10px;gap:8px}
