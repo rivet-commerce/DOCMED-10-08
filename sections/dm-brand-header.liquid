@@ -1,0 +1,363 @@
+{%- comment -%} DocMed Marken-Kopf: Logo, Name, Beschreibung, Produkttyp-Buttons (filtern das Produktraster), Topseller mit Quick add {%- endcomment -%}
+{%- liquid
+  assign type_filter = nil
+  for f in collection.filters
+    if f.param_name == 'filter.p.product_type'
+      assign type_filter = f
+    endif
+  endfor
+
+  assign mf_parts = section.settings.bestseller_key | split: '.'
+  assign ts_source = nil
+  if mf_parts.size == 2
+    assign ts_source = collection.metafields[mf_parts[0]][mf_parts[1]].value
+  endif
+  if ts_source == blank
+    assign ts_source = collection.products
+  endif
+
+  assign marken_info = collection.metafields.custom.marken_info.value | default: collection.metafields.custom.marken_info
+  assign fallback_delivery = 'products.delivery.default' | t
+  assign ts_heading = section.settings.ts_heading | replace: '{marke}', collection.title
+-%}
+
+{%- style -%}
+  .dmb-{{ section.id }}{padding-top:{{ section.settings.pad_top }}px;padding-bottom:{{ section.settings.pad_bottom }}px}
+  @media (max-width:749px){.dmb-{{ section.id }}{padding-top:{{ section.settings.pad_top_m }}px;padding-bottom:{{ section.settings.pad_bottom_m }}px}}
+  .dmb-{{ section.id }} .dmb-desc{-webkit-line-clamp:{{ section.settings.desc_lines }}}
+  @media (max-width:749px){.dmb-{{ section.id }} .dmb-desc{-webkit-line-clamp:{{ section.settings.desc_lines_m }}}}
+{%- endstyle -%}
+
+<section
+  class="dmb dmb-{{ section.id }}"
+  style="--dmb-bg:{{ section.settings.box_bg }};--dmb-line:{{ section.settings.box_border }};--dmb-r:{{ section.settings.box_radius }}px;--dmb-a:{{ section.settings.accent }};--dmb-h:{{ section.settings.hover }};"
+  aria-labelledby="DmbTitle-{{ section.id }}"
+>
+  <div class="page-width dmb__wrap">
+    <div class="dmb__box{% if section.settings.show_topseller == false %} dmb__box--single{% endif %}">
+      <div class="dmb__main">
+        <div class="dmb__head">
+          <div class="dmb__logo">
+            {%- if collection.image -%}
+              {{
+                collection.image
+                | image_url: width: 240
+                | image_tag: loading: 'eager', fetchpriority: 'high', width: 120, height: 120, alt: collection.title
+              }}
+            {%- else -%}
+              <span aria-hidden="true">{{ collection.title | slice: 0, 2 | upcase }}</span>
+            {%- endif -%}
+          </div>
+          <div class="dmb__titles">
+            {%- if section.settings.label != blank -%}
+              <p class="dmb__label">{{ section.settings.label | escape }}</p>
+            {%- endif -%}
+            <h1 class="dmb__title" id="DmbTitle-{{ section.id }}">{{ collection.title | escape }}</h1>
+            {%- if marken_info != blank -%}
+              <p class="dmb__sub">{{ marken_info | strip_html | escape }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+
+        {%- if collection.description != blank -%}
+          <div class="dmb__descwrap">
+            <div class="dmb-desc rte" data-dmb-desc>{{ collection.description }}</div>
+            <button type="button" class="dmb__more" data-dmb-more hidden>Mehr anzeigen</button>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.show_count -%}
+          <div class="dmb__chips">
+            <span class="dmb__chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              {{ collection.all_products_count }} {% if collection.all_products_count == 1 %}Produkt{% else %}Produkte{% endif %}
+            </span>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.show_types -%}
+          {%- if type_filter and type_filter.values.size > 0 -%}
+            <nav class="dmb__types" aria-label="{{ collection.title | escape }} nach Kategorie">
+              <a
+                href="{{ collection.url }}"
+                class="dmb__type{% if type_filter.active_values.size == 0 %} is-on{% endif %}"
+                data-dmb-type
+                {% if type_filter.active_values.size == 0 %}aria-current="true"{% endif %}
+              >Alle</a>
+              {%- for v in type_filter.values -%}
+                {%- if v.count > 0 or v.active -%}
+                  <a
+                    href="{{ collection.url }}?{{ type_filter.param_name }}={{ v.value | url_encode }}"
+                    class="dmb__type{% if v.active %} is-on{% endif %}"
+                    data-dmb-type
+                    {% if v.active %}aria-current="true"{% endif %}
+                  >{{ v.label | escape }} <span>{{ v.count }}</span></a>
+                {%- endif -%}
+              {%- endfor -%}
+            </nav>
+          {%- elsif request.design_mode -%}
+            <p class="dmb__note">Kategorie-Buttons: In Search &amp; Discovery den Filter „Produkttyp“ aktivieren.</p>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_topseller -%}
+        <div class="dmb__ts">
+          <h2 class="dmb__ts-title">{{ ts_heading | escape }}</h2>
+          <ol class="dmb__ts-list">
+            {%- assign ts_count = 0 -%}
+            {%- for p in ts_source -%}
+              {%- if ts_count >= section.settings.ts_limit -%}{%- break -%}{%- endif -%}
+              {%- unless p.available -%}{%- continue -%}{%- endunless -%}
+              {%- liquid
+                assign ts_count = ts_count | plus: 1
+                assign v = p.selected_or_first_available_variant
+                assign md = p.metafields.custom.delivery_text.value
+                assign delivery = md | default: fallback_delivery
+                if md != blank
+                  assign av_label = 'products.availability.inbound' | t
+                else
+                  assign av_label = 'products.availability.in_stock' | t
+                endif
+                assign has_variants = false
+                if p.has_only_default_variant == false or v.quantity_rule.min > 1 or v.quantity_rule.increment > 1
+                  assign has_variants = true
+                endif
+              -%}
+              <li class="dmb__item">
+                <a href="{{ p.url }}" class="dmb__img" tabindex="-1" aria-hidden="true">
+                  {%- if p.featured_image -%}
+                    {{ p.featured_image | image_url: width: 200 | image_tag: loading: 'lazy', width: 100, height: 100, alt: '' }}
+                  {%- endif -%}
+                  <span class="dmb__rank">{{ ts_count }}</span>
+                </a>
+                <div class="dmb__info">
+                  <a href="{{ p.url }}" class="dmb__name">{{ p.title | escape }}</a>
+                  {%- if p.metafields.custom.ve != blank -%}
+                    <span class="dmb__ve"><b>VE:</b> {{ p.metafields.custom.ve }}</span>
+                  {%- endif -%}
+                  <span class="dmb__price">
+                    <span class="dmb__now{% if p.compare_at_price > p.price %} is-sale{% endif %}">
+                      {%- if p.price_varies -%}ab {% endif -%}{{ p.price | money }}
+                    </span>
+                    {%- if p.compare_at_price > p.price -%}
+                      <s>{{ p.compare_at_price | money }}</s>
+                    {%- endif -%}
+                  </span>
+                </div>
+                {%- if has_variants -%}
+                  <button
+                    type="button"
+                    class="dm-atc dmb__atc"
+                    aria-label="{{ p.title | escape }}: Variante wählen"
+                    data-dm-qa="{{ p.url | split: '?' | first }}"
+                    data-dm-qa-label="{{ av_label | escape }}"
+                    data-dm-qa-delivery="{{ delivery | escape }}"
+                    data-dm-qa-ve="{{ p.metafields.custom.ve | escape }}"
+                    data-dm-qa-pzn="{{ p.metafields.custom.pzn | escape }}"
+                    data-dm-qa-vemap="{%- capture ve_map -%}{ {%- for x in p.variants -%}"{{ x.id }}":{{ x.metafields.custom.unit.value | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} }{%- endcapture -%}{{ ve_map | strip | escape }}"
+                    data-dm-qa-pznmap="{%- capture pzn_map -%}{ {%- for x in p.variants -%}"{{ x.id }}":{{ x.metafields.custom.variant_pzn.value | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} }{%- endcapture -%}{{ pzn_map | strip | escape }}"
+                  >
+                {%- else -%}
+                  <button
+                    type="button"
+                    class="dm-atc dmb__atc fbt-quick-add"
+                    aria-label="{{ p.title | escape }} in den Warenkorb"
+                    data-quick-add-variant="{{ v.id }}"
+                  >
+                {%- endif -%}
+                    <span class="dm-atc__ui" aria-hidden="true">
+                      <svg class="dm-atc__cart" viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17.5" cy="20" r="1.4" fill="currentColor"/></svg>
+                      <span class="dm-atc__spin"></span>
+                      <svg class="dm-atc__chk" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                  </button>
+              </li>
+            {%- endfor -%}
+          </ol>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{%- if section.settings.output_schema -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "name": {{ collection.title | json }},
+          "url": {{ canonical_url | json }},
+          {%- if collection.description != blank -%}
+          "description": {{ collection.description | strip_html | strip_newlines | truncate: 300 | json }},
+          {%- endif -%}
+          "numberOfItems": {{ collection.all_products_count }},
+          "about": {
+            "@type": "Brand",
+            "name": {{ collection.title | json }}
+            {%- if collection.image -%},
+            "logo": {{ collection.image | image_url: width: 400 | prepend: 'https:' | json }}
+            {%- endif -%}
+          },
+          "isPartOf": { "@type": "WebSite", "name": {{ shop.name | json }}, "url": {{ shop.url | json }} }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Startseite", "item": {{ shop.url | json }} },
+            { "@type": "ListItem", "position": 2, "name": {{ collection.title | json }}, "item": {{ canonical_url | json }} }
+          ]
+        }
+      ]
+    }
+  </script>
+{%- endif -%}
+
+<style>
+  .dmb{color:#1D2E40}
+  .dmb__wrap{max-width:1500px}
+  .dmb__box{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;padding:32px;background:var(--dmb-bg);border:1px solid var(--dmb-line);border-radius:var(--dmb-r)}
+  .dmb__box--single{grid-template-columns:minmax(0,1fr)}
+  .dmb__main{min-width:0}
+  .dmb__head{display:flex;align-items:center;gap:18px}
+  .dmb__logo{flex:0 0 96px;width:96px;height:96px;border-radius:50%;background:#fff;border:1px solid var(--dmb-line);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .dmb__logo img{width:100%;height:100%;object-fit:contain;padding:14px}
+  .dmb__logo span{font-size:24px;font-weight:700}
+  .dmb__titles{min-width:0}
+  .dmb__label{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5B6B7A}
+  .dmb__title{margin:2px 0 0;font-size:clamp(26px,2.4vw,34px);line-height:1.15;color:#1D2E40}
+  .dmb__sub{margin:6px 0 0;font-size:14px;color:#5B6B7A}
+  .dmb__descwrap{margin-top:18px}
+  .dmb-desc{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.6;color:#4A5866}
+  .dmb-desc p{margin:0 0 .6em}
+  .dmb-desc.is-open{display:block;-webkit-line-clamp:unset}
+  .dmb__more{margin-top:4px;padding:4px 0;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:#1D2E40;text-decoration:underline;cursor:pointer}
+  .dmb__chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .dmb__chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:#fff;border:1px solid var(--dmb-line);font-size:13px;font-weight:600}
+  .dmb__types{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .dmb__type{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:10px;background:#fff;border:1px solid #D6E0E5;color:#1D2E40;font-size:14px;font-weight:600;text-decoration:none;transition:background .15s,color .15s,border-color .15s}
+  .dmb__type span{font-size:12px;font-weight:500;color:#5B6B7A}
+  .dmb__type.is-on{background:var(--dmb-a);border-color:var(--dmb-a);color:#fff}
+  .dmb__type.is-on span{color:rgba(255,255,255,.75)}
+  .dmb__note{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:#FFF6E5;font-size:13px;color:#7A5200}
+  .dmb__ts{min-width:0;padding:20px;background:#fff;border:1px solid var(--dmb-line);border-radius:calc(var(--dmb-r) - 6px)}
+  .dmb__ts-title{margin:0 0 14px;font-size:17px;line-height:1.3;color:#1D2E40}
+  .dmb__ts-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+  .dmb__item{display:grid;grid-template-columns:76px minmax(0,1fr) 44px;gap:14px;align-items:center;margin:0;padding:10px;border:1px solid #E3EAEE;border-radius:12px}
+  .dmb__item::before{display:none}
+  .dmb__img{position:relative;display:block;width:76px;height:76px;border-radius:10px;background:#fff}
+  .dmb__img img{width:100%;height:100%;object-fit:contain}
+  .dmb__rank{position:absolute;top:-6px;left:-6px;width:24px;height:24px;border-radius:50%;background:var(--dmb-h);color:#1D2E40;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .dmb__info{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .dmb__name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.35;font-weight:600;color:#1D2E40;text-decoration:none}
+  .dmb__ve{font-size:12px;color:#5B6B7A}
+  .dmb__ve b{color:#1D2E40}
+  .dmb__price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+  .dmb__now{font-size:16px;font-weight:700;white-space:nowrap}
+  .dmb__now.is-sale{color:#E60023}
+  .dmb__price s{font-size:12px;color:#5B6B7A}
+  .dmb__atc{justify-self:end}
+  @media (max-width:989px){
+    .dmb__box{grid-template-columns:minmax(0,1fr);gap:22px;padding:22px}
+  }
+  @media (max-width:749px){
+    .dmb__box{padding:18px;gap:18px}
+    .dmb__head{gap:12px}
+    .dmb__logo{flex-basis:64px;width:64px;height:64px}
+    .dmb__logo img{padding:9px}
+    .dmb__title{font-size:24px}
+    .dmb__sub{font-size:13px}
+    .dmb-desc{font-size:14px}
+    .dmb__types{flex-wrap:nowrap;overflow-x:auto;margin-right:-18px;padding-right:18px;scrollbar-width:none}
+    .dmb__types::-webkit-scrollbar{display:none}
+    .dmb__type{flex:0 0 auto;white-space:nowrap;min-height:44px}
+    .dmb__ts{padding:0;background:none;border:0}
+    .dmb__ts-title{font-size:16px;margin-bottom:10px}
+    .dmb__ts-list{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-18px;padding:6px 18px 4px 6px;scrollbar-width:none}
+    .dmb__ts-list::-webkit-scrollbar{display:none}
+    .dmb__item{flex:0 0 168px;scroll-snap-align:start;grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"img img" "info info" "info atc";background:#fff;align-items:end}
+    .dmb__img{grid-area:img;width:100%;height:110px}
+    .dmb__info{grid-area:info}
+    .dmb__atc{grid-area:atc}
+  }
+</style>
+
+<script>
+  (function () {
+    if (window.__dmBrand) return;
+    window.__dmBrand = true;
+
+    /* Produkttyp-Buttons: filtern das Produktraster ohne Neuladen */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-dmb-type]');
+      if (!a) return;
+      var grid = document.querySelector('.dmf-root');
+      if (!window.dmfGo || !grid) return;
+      e.preventDefault();
+      a.closest('.dmb__types').querySelectorAll('[data-dmb-type]').forEach(function (x) {
+        var on = x === a;
+        x.classList.toggle('is-on', on);
+        if (on) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current');
+      });
+      window.dmfGo(a.href, true);
+      var top = grid.getBoundingClientRect().top;
+      if (top > window.innerHeight * 0.55) window.scrollTo({ top: window.scrollY + top - 110, behavior: 'smooth' });
+    });
+
+    /* Beschreibung: „Mehr anzeigen“ nur bei Überlänge */
+    function check() {
+      document.querySelectorAll('[data-dmb-desc]').forEach(function (d) {
+        var b = d.parentNode.querySelector('[data-dmb-more]');
+        if (!b || d.classList.contains('is-open')) return;
+        b.hidden = d.scrollHeight <= d.clientHeight + 2;
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-dmb-more]');
+      if (!b) return;
+      var d = b.parentNode.querySelector('[data-dmb-desc]');
+      var open = d.classList.toggle('is-open');
+      b.textContent = open ? 'Weniger anzeigen' : 'Mehr anzeigen';
+    });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', check); else check();
+    window.addEventListener('resize', check);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "DocMed Marken-Kopf",
+  "tag": "div",
+  "class": "section",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [
+    { "type": "header", "content": "Inhalt" },
+    { "type": "text", "id": "label", "label": "Kleine Überschrift", "default": "Marke" },
+    { "type": "checkbox", "id": "show_count", "label": "Produktanzahl anzeigen", "default": true },
+    { "type": "checkbox", "id": "show_types", "label": "Kategorie-Buttons anzeigen", "default": true, "info": "Nutzt den Filter „Produkttyp“ aus Search & Discovery." },
+    { "type": "range", "id": "desc_lines", "label": "Beschreibung Zeilen (Desktop)", "min": 2, "max": 10, "step": 1, "default": 4 },
+    { "type": "range", "id": "desc_lines_m", "label": "Beschreibung Zeilen (Mobil)", "min": 2, "max": 8, "step": 1, "default": 2 },
+    { "type": "header", "content": "Topseller" },
+    { "type": "checkbox", "id": "show_topseller", "label": "Topseller anzeigen", "default": true },
+    { "type": "text", "id": "ts_heading", "label": "Überschrift", "default": "Topseller von {marke}", "info": "{marke} wird durch den Markennamen ersetzt." },
+    { "type": "range", "id": "ts_limit", "label": "Anzahl Produkte", "min": 2, "max": 6, "step": 1, "default": 3 },
+    { "type": "text", "id": "bestseller_key", "label": "Metafeld für Topseller", "default": "custom.bestseller", "info": "Produktliste an der Kollektion. Leer = erste Produkte der Kollektion (Sortierung „Meistverkauft“ einstellen)." },
+    { "type": "header", "content": "Design" },
+    { "type": "color", "id": "box_bg", "label": "Hintergrund", "default": "#EAF3F4" },
+    { "type": "color", "id": "box_border", "label": "Rahmen", "default": "#D6E7E9" },
+    { "type": "color", "id": "accent", "label": "Akzentfarbe", "default": "#1D2E40" },
+    { "type": "color", "id": "hover", "label": "CI-Türkis", "default": "#7FC7CF" },
+    { "type": "range", "id": "box_radius", "label": "Eckenradius", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 24 },
+    { "type": "header", "content": "Abstände" },
+    { "type": "range", "id": "pad_top", "label": "Abstand oben", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 16 },
+    { "type": "range", "id": "pad_bottom", "label": "Abstand unten", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "pad_top_m", "label": "Abstand oben (Mobil)", "min": 0, "max": 60, "step": 4, "unit": "px", "default": 8 },
+    { "type": "range", "id": "pad_bottom_m", "label": "Abstand unten (Mobil)", "min": 0, "max": 60, "step": 4, "unit": "px", "default": 16 },
+    { "type": "header", "content": "SEO" },
+    { "type": "checkbox", "id": "output_schema", "label": "Strukturierte Daten (Brand, CollectionPage)", "default": true }
+  ],
+  "presets": [{ "name": "DocMed Marken-Kopf" }]
+}
+{% endschema %}
