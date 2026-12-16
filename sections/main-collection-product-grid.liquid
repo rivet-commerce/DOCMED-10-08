@@ -488,6 +488,15 @@
   .dmf-atc.is-added .dmf-atc__chk path{animation:dmfDraw .35s .12s ease forwards}
   .dmf-atc.is-error{animation:dmfShake .35s}
   .dmf-main .dmf-atc[disabled]{opacity:.4;cursor:not-allowed}
+  /* Karten: Titel sauber kürzen, 0 Bewertungen ausblenden */
+  .dmf-main .card__heading{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden!important;height:auto!important;max-height:none!important;margin-bottom:8px!important}
+  .dmf-main .card__heading a{position:static}
+  .dmf-main .jdgm-prev-badge[data-number-of-reviews="0"],
+  .dmf-main .jdgm-widget:has(.jdgm-prev-badge[data-number-of-reviews="0"]),
+  .dmf-main .rating-wrapper:has(.rating-count:empty),
+  .dmf-main .card-information .rating[style*="--rating: 0;"],
+  .dmf-main .card-information .rating[style*="--rating: 0;"] + .rating-text,
+  .dmf-main .card-information .rating[style*="--rating: 0;"] ~ .rating-count{display:none!important}
   @keyframes dmfSpin{to{transform:rotate(360deg)}}
   @keyframes dmfPop{to{opacity:1;transform:scale(1)}}
   @keyframes dmfDraw{to{stroke-dashoffset:0}}
@@ -501,10 +510,22 @@
     .dmf-main .product-grid.grid--4-col-desktop .grid__item{width:calc(33.33% - var(--grid-desktop-horizontal-spacing) * 2 / 3);max-width:calc(33.33% - var(--grid-desktop-horizontal-spacing) * 2 / 3)}
   }
   @media (max-width:989px){
-    .dmf-root{grid-template-columns:minmax(0,1fr)}
-    .dmf-open{display:inline-flex}
-    .dmf-count{font-size:14px}
+    .dmf-root{grid-template-columns:minmax(0,1fr);row-gap:14px}
+    .dmf-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:12px}
+    .dmf-bar__l{display:contents}
+    .dmf-open{display:inline-flex;grid-column:1;grid-row:1;justify-content:center;width:100%;min-height:46px}
+    .dmf-sort{grid-column:2;grid-row:1;min-width:0}
+    .dmf--nofilter .dmf-sort{grid-column:1/-1}
     .dmf-sort span{display:none}
+    .dmf-sort select{width:100%;min-height:46px;text-overflow:ellipsis}
+    .dmf-count{grid-column:1/-1;grid-row:2;font-size:13px}
+    .dmf-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -4px;padding:0 4px 2px;scrollbar-width:none}
+    .dmf-chips::-webkit-scrollbar{display:none}
+    .dmf-chip,.dmf-clear{flex:0 0 auto;white-space:nowrap}
+    .dmf-main .product-grid{column-gap:10px;row-gap:10px}
+    .dmf-main .card__content,.dmf-main .card__information{padding-left:10px!important;padding-right:10px!important}
+    .dmf-main .card__heading{font-size:14px!important;line-height:1.3!important}
+    .dmf-main .price{font-size:15px}
     .dmf-aside{position:fixed;top:0;bottom:0;left:0;z-index:9999;display:flex;flex-direction:column;width:min(380px,90vw);max-height:none;padding:0;background:#fff;box-shadow:0 0 40px rgba(29,46,64,.2);transform:translateX(-105%);transition:transform .28s ease}
     .dmf-root.is-open .dmf-aside{transform:none}
     .dmf-ov{display:block;position:fixed;inset:0;z-index:9998;background:rgba(29,46,64,.45);opacity:0;visibility:hidden;transition:opacity .28s}
@@ -635,7 +656,7 @@
 
     /* Quick add: Button umbauen */
     function decorate() {
-      document.querySelectorAll('.dmf-main form[action*="/cart/add"] [type="submit"], .dmf-main button[name="add"]').forEach(function (b) {
+      document.querySelectorAll('.dmf-main form[action*="/cart/add"] [type="submit"], .dmf-main button[name="add"], .dmf-main .quick-add__submit, .dmf-main modal-opener > button, .dmf-main button[aria-haspopup="dialog"]').forEach(function (b) {
         if (b.classList.contains('dmf-atc')) return;
         b.classList.add('dmf-atc');
         if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', 'In den Warenkorb');
