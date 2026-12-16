@@ -30,7 +30,7 @@
 
 <section
   class="dmb dmb-{{ section.id }}"
-  style="--dmb-bg:{{ section.settings.box_bg }};--dmb-line:{{ section.settings.box_border }};--dmb-r:{{ section.settings.box_radius }}px;--dmb-a:{{ section.settings.accent }};--dmb-h:{{ section.settings.hover }};"
+  style="--dmb-bg:{{ section.settings.box_bg }};--dmb-line:{{ section.settings.box_border }};--dmb-r:{{ section.settings.box_radius }}px;--dmb-a:{{ section.settings.accent }};--dmb-h:{{ section.settings.hover }};--dmb-tsw:{{ section.settings.ts_width }}%;"
   aria-labelledby="DmbTitle-{{ section.id }}"
 >
   <div class="page-width dmb__wrap">
@@ -61,7 +61,7 @@
 
         {%- if collection.description != blank -%}
           <div class="dmb__descwrap">
-            <div class="dmb-desc rte" data-dmb-desc>{{ collection.description }}</div>
+            <div class="dmb-desc rte" data-dmb-desc data-lines="{{ section.settings.desc_lines }}">{{ collection.description }}</div>
             <button type="button" class="dmb__more" data-dmb-more hidden>Mehr anzeigen</button>
           </div>
         {%- endif -%}
@@ -226,9 +226,9 @@
 <style>
   .dmb{color:#1D2E40}
   .dmb__wrap{max-width:1500px}
-  .dmb__box{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;padding:32px;background:var(--dmb-bg);border:1px solid var(--dmb-line);border-radius:var(--dmb-r)}
+  .dmb__box{display:grid;grid-template-columns:minmax(0,1fr) var(--dmb-tsw);gap:32px;padding:32px;background:var(--dmb-bg);border:1px solid var(--dmb-line);border-radius:var(--dmb-r)}
   .dmb__box--single{grid-template-columns:minmax(0,1fr)}
-  .dmb__main{min-width:0}
+  .dmb__main{min-width:0;display:flex;flex-direction:column}
   .dmb__head{display:flex;align-items:center;gap:18px}
   .dmb__logo{flex:0 0 96px;width:96px;height:96px;border-radius:50%;background:#fff;border:1px solid var(--dmb-line);display:flex;align-items:center;justify-content:center;overflow:hidden}
   .dmb__logo img{width:100%;height:100%;object-fit:contain;padding:14px}
@@ -325,8 +325,26 @@
       if (top > window.innerHeight * 0.55) window.scrollTo({ top: window.scrollY + top - 110, behavior: 'smooth' });
     });
 
+    /* Desktop: Beschreibung so lang wie die Topseller-Box hoch ist */
+    function fit() {
+      document.querySelectorAll('.dmb__box').forEach(function (box) {
+        var d = box.querySelector('[data-dmb-desc]'), ts = box.querySelector('.dmb__ts'), main = box.querySelector('.dmb__main');
+        if (!d) return;
+        if (d.classList.contains('is-open')) return;
+        d.style.webkitLineClamp = '';
+        if (!ts || window.innerWidth < 990) return;
+        var lh = parseFloat(getComputedStyle(d).lineHeight) || 24;
+        var other = 0;
+        [].forEach.call(main.children, function (c) { if (!c.contains(d)) other += c.getBoundingClientRect().height; });
+        var gaps = 18 + 16 + 18 + 34;
+        var lines = Math.floor((ts.getBoundingClientRect().height - other - gaps) / lh) - 1;
+        var min = parseInt(d.dataset.lines, 10) || 4;
+        d.style.webkitLineClamp = Math.max(min, lines);
+      });
+    }
     /* Beschreibung: „Mehr anzeigen“ nur bei Überlänge */
     function check() {
+      fit();
       document.querySelectorAll('[data-dmb-desc]').forEach(function (d) {
         var b = d.parentNode.querySelector('[data-dmb-more]');
         if (!b || d.classList.contains('is-open')) return;
@@ -367,6 +385,7 @@
     { "type": "header", "content": "Topseller" },
     { "type": "checkbox", "id": "show_topseller", "label": "Topseller anzeigen", "default": true },
     { "type": "text", "id": "ts_heading", "label": "Überschrift", "default": "Topseller von {marke}", "info": "{marke} wird durch den Markennamen ersetzt." },
+    { "type": "range", "id": "ts_width", "label": "Breite Topseller-Box", "min": 30, "max": 50, "step": 5, "unit": "%", "default": 40 },
     { "type": "range", "id": "ts_limit", "label": "Anzahl Produkte", "min": 2, "max": 6, "step": 1, "default": 3 },
     { "type": "text", "id": "bestseller_key", "label": "Metafeld für Topseller", "default": "custom.bestseller", "info": "Produktliste an der Kollektion. Leer = erste Produkte der Kollektion (Sortierung „Meistverkauft“ einstellen)." },
     { "type": "header", "content": "Design" },
