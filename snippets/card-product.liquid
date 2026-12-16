@@ -62,7 +62,8 @@
   .dmqa__info{padding-right:36px;min-width:0}
   .dmqa__vendor{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#5B6B7A}
   .dmqa__title{margin:4px 0 8px;font-size:22px;line-height:1.25;color:#1D2E40}
-  .dmqa__meta{display:grid;gap:3px;font-size:13px;color:#5B6B7A}
+  .dmqa__meta{display:flex;flex-wrap:wrap;align-items:center;row-gap:4px;font-size:13px;color:#5B6B7A}
+  .dmqa__meta span+span{margin-left:10px;padding-left:10px;border-left:1px solid #D6E0E5}
   .dmqa__meta b{color:#1D2E40}
   .dmqa__price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:14px 0 4px}
   .dmqa__now{font-size:26px;font-weight:700}
@@ -458,7 +459,7 @@
     $('.dmqa__title').textContent = p.title;
     var ve = (st.vemap && st.vemap[v.id]) || st.ve;
     var pzn = (st.pznmap && st.pznmap[v.id]) || st.pzn;
-    $('.dmqa__meta').innerHTML = [v.sku ? '<b>SKU:</b> ' + esc(v.sku) : '', pzn ? '<b>PZN:</b> ' + esc(pzn) : '', ve ? '<b>VE:</b> ' + esc(ve) : ''].filter(Boolean).map(function (x) { return '<div>' + x + '</div>'; }).join('');
+    $('.dmqa__meta').innerHTML = [v.sku ? '<b>SKU:</b> ' + esc(v.sku) : '', pzn ? '<b>PZN:</b> ' + esc(pzn) : '', ve ? '<b>VE:</b> ' + esc(ve) : ''].filter(Boolean).map(function (x) { return '<span>' + x + '</span>'; }).join('');
     var now = $('.dmqa__now'), was = $('.dmqa__was'), sale = v.compare_at_price > v.price;
     now.textContent = money(v.price);
     now.classList.toggle('is-sale', sale);
