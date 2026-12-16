@@ -141,6 +141,9 @@
                     {%- if ts_pzn != blank -%}<span><b>PZN:</b> {{ ts_pzn }}</span>{%- endif -%}
                     {%- if ts_ve != blank -%}<span><b>VE:</b> {{ ts_ve }}</span>{%- endif -%}
                   </span>
+                  <span class="dmb__stock{% if md != blank %} is-inbound{% endif %}">
+                    <i aria-hidden="true"></i><span><b>{{ av_label }}</b><span class="dmb__deliv">: {{ delivery }}</span></span>
+                  </span>
                   <span class="dmb__price">
                     <span class="dmb__now{% if p.compare_at_price > p.price %} is-sale{% endif %}">
                       {%- if p.price_varies -%}ab {% endif -%}{{ p.price | money }}
@@ -259,6 +262,10 @@
   .dmb__meta{display:flex;flex-wrap:wrap;row-gap:2px;margin:2px 0;font-size:12px;color:#5B6B7A}
   .dmb__meta b{color:#1D2E40;font-weight:600}
   .dmb__meta span+span{margin-left:8px;padding-left:8px;border-left:1px solid #D6E0E5}
+  .dmb__stock{display:flex;align-items:center;gap:6px;font-size:12px;color:#4A5866;line-height:1.3}
+  .dmb__stock i{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:#22c55e}
+  .dmb__stock.is-inbound i{background:rgb(251 205 10)}
+  .dmb__stock b{font-weight:600;color:#1D2E40}
   .dmb__price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
   .dmb__now{font-size:16px;font-weight:700;white-space:nowrap}
   .dmb__now.is-sale{color:#E60023}
@@ -282,12 +289,16 @@
     .dmb__ts-title{font-size:16px;margin-bottom:10px}
     .dmb__ts-list{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-18px;padding:6px 18px 4px 6px;scrollbar-width:none}
     .dmb__ts-list::-webkit-scrollbar{display:none}
-    .dmb__item{flex:0 0 168px;scroll-snap-align:start;grid-template-columns:minmax(0,1fr) 44px;grid-template-areas:"img img" "info info" "info atc";background:#fff;align-items:end}
-    .dmb__img{grid-area:img;width:100%;height:110px}
-    .dmb__info{grid-area:info}
-    .dmb__meta{flex-direction:column}
+    .dmb__item{position:relative;flex:0 0 172px;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px;background:#fff;scroll-snap-align:start}
+    .dmb__img{width:100%;height:110px}
+    .dmb__info{gap:4px}
+    .dmb__name{font-size:13px}
+    .dmb__meta{flex-direction:column;font-size:11.5px}
     .dmb__meta span+span{margin-left:0;padding-left:0;border-left:0}
-    .dmb__atc{grid-area:atc}
+    .dmb__deliv{display:none}
+    .dmb__stock b{font-weight:500}
+    .dmb__price{min-height:44px;align-items:center;padding-right:50px}
+    .dmb__atc{position:absolute!important;right:10px;bottom:10px}
   }
 </style>
 
