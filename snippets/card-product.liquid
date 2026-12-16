@@ -474,7 +474,7 @@
         var sel = v.options.slice(); sel[i] = val;
         var m = find(sel) || st.p.variants.filter(function (x) { return x.options[i] === val; })[0];
         var on = v.options[i] === val, out = !m || !m.available;
-        h += '<button type="button" class="dmqa__val' + (on ? ' is-on' : '') + (out ? ' is-out' : '') + '" data-i="' + i + '" data-val="' + esc(val) + '" aria-pressed="' + on + '">' + esc(val) + (single && m ? ' <span>' + money(m.price) + '</span>' : '') + '</button>';
+        h += '<button type="button" class="dmqa__val' + (on ? ' is-on' : '') + (out ? ' is-out' : '') + '" data-i="' + i + '" data-val="' + esc(val) + '" aria-pressed="' + on + '">' + esc(val) + '</button>';
       });
       h += '</div></div>';
     });
