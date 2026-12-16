@@ -48,6 +48,32 @@
         "accent": "#1d2e40"
       }
     },
+    "dm_brand_header_KXkLWg": {
+      "type": "dm-brand-header",
+      "disabled": true,
+      "name": "DocMed Marken-Kopf",
+      "settings": {
+        "label": "Marke",
+        "show_count": true,
+        "show_types": true,
+        "desc_lines": 4,
+        "desc_lines_m": 2,
+        "show_topseller": true,
+        "ts_heading": "Topseller von {marke}",
+        "ts_limit": 3,
+        "bestseller_key": "custom.bestseller",
+        "box_bg": "#EAF3F4",
+        "box_border": "#D6E7E9",
+        "accent": "#1D2E40",
+        "hover": "#7FC7CF",
+        "box_radius": 24,
+        "pad_top": 16,
+        "pad_bottom": 24,
+        "pad_top_m": 8,
+        "pad_bottom_m": 16,
+        "output_schema": true
+      }
+    },
     "product-grid": {
       "type": "main-collection-product-grid",
       "settings": {
@@ -102,6 +128,7 @@
   "order": [
     "cus_bread_crumb_sec_xkKPBR",
     "banner",
+    "dm_brand_header_KXkLWg",
     "product-grid"
   ]
 }
