@@ -62,7 +62,7 @@
   .dmqa__info{padding-right:36px;min-width:0}
   .dmqa__vendor{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#5B6B7A}
   .dmqa__title{margin:4px 0 8px;font-size:22px;line-height:1.25;color:#1D2E40}
-  .dmqa__meta{font-size:13px;color:#5B6B7A}
+  .dmqa__meta{display:grid;gap:3px;font-size:13px;color:#5B6B7A}
   .dmqa__meta b{color:#1D2E40}
   .dmqa__price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:14px 0 4px}
   .dmqa__now{font-size:26px;font-weight:700}
@@ -457,7 +457,8 @@
     $('.dmqa__vendor').textContent = p.vendor || '';
     $('.dmqa__title').textContent = p.title;
     var ve = (st.vemap && st.vemap[v.id]) || st.ve;
-    $('.dmqa__meta').innerHTML = [v.sku ? '<b>SKU:</b> ' + esc(v.sku) : '', ve ? '<b>VE:</b> ' + esc(ve) : ''].filter(Boolean).join(' · ');
+    var pzn = (st.pznmap && st.pznmap[v.id]) || st.pzn;
+    $('.dmqa__meta').innerHTML = [v.sku ? '<b>SKU:</b> ' + esc(v.sku) : '', pzn ? '<b>PZN:</b> ' + esc(pzn) : '', ve ? '<b>VE:</b> ' + esc(ve) : ''].filter(Boolean).map(function (x) { return '<div>' + x + '</div>'; }).join('');
     var now = $('.dmqa__now'), was = $('.dmqa__was'), sale = v.compare_at_price > v.price;
     now.textContent = money(v.price);
     now.classList.toggle('is-sale', sale);
@@ -490,13 +491,16 @@
     var go = cache[url] ? Promise.resolve(cache[url]) : fetch(url + '.js').then(function (r) { if (!r.ok) throw r; return r.json(); });
     go.then(function (p) {
       cache[url] = p;
-      var vm = {};
+      var vm = {}, pm = {};
       try { vm = JSON.parse(btn.getAttribute('data-dm-qa-vemap') || '{}') || {}; } catch (e) {}
+      try { pm = JSON.parse(btn.getAttribute('data-dm-qa-pznmap') || '{}') || {}; } catch (e) {}
       st = {
         p: p, url: url,
         v: p.variants.filter(function (x) { return x.available; })[0] || p.variants[0],
         ve: btn.getAttribute('data-dm-qa-ve') || '',
         vemap: vm,
+        pzn: btn.getAttribute('data-dm-qa-pzn') || '',
+        pznmap: pm,
         label: btn.getAttribute('data-dm-qa-label') || 'Auf Lager',
         delivery: btn.getAttribute('data-dm-qa-delivery') || ''
       };
@@ -1335,6 +1339,8 @@
                       data-dm-qa-label="{{ availability_label | escape }}"
                       data-dm-qa-delivery="{{ delivery_text | escape }}"
                       data-dm-qa-ve="{{ card_product.metafields.custom.ve | escape }}"
+                      data-dm-qa-pzn="{{ card_product.metafields.custom.pzn | escape }}"
+                      data-dm-qa-pznmap="{%- capture dm_pzn_map -%}{ {%- for v in card_product.variants -%}"{{ v.id }}":{{ v.metafields.custom.variant_pzn.value | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} }{%- endcapture -%}{{ dm_pzn_map | strip | escape }}"
                       data-dm-qa-vemap="{%- capture dm_ve_map -%}{ {%- for v in card_product.variants -%}"{{ v.id }}":{{ v.metafields.custom.unit.value | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} }{%- endcapture -%}{{ dm_ve_map | strip | escape }}"
                     {%- endcapture -%}
                     {% if enable_addtocart %}
