@@ -1,1 +1,107 @@
-{"sections":{"cus_bread_crumb_sec_xkKPBR":{"type":"cus-bread-crumb-sec","name":"Cus Breadcrumb","settings":{"show_breadcrumb":false}},"banner":{"type":"main-collection-banner","disabled":true,"settings":{"show_collection_image":true,"show_collection_description":false,"content_alignment":"right","hero_layout":"overlay","coll_bgcolor":"#757575","coll_color":"#ffffff","coll_overlay":54,"padding_top":0,"padding_bottom":0}},"featured_collection_xCNHfp":{"type":"featured-collection","name":"t:sections.featured-collection.presets.name","settings":{"color_scheme":"","collection":"abfallentsorgung","title":"","heading_size":"h1","head_align":"left","heading_color_scheme":"","head_space":true,"description":"","show_description":true,"description_style":"body","products_to_show":4,"columns_desktop":4,"show_row_on_desktop":1,"full_width":false,"show_view_all":false,"view_all_style":"link","view_button_pos":"bottom","enable_desktop_slider":false,"arrow_position":"top","card_style":"card","image_ratio":"square","show_secondary_image":false,"show_quantity":false,"show_vendor":false,"show_rating":false,"enable_quick_add":false,"quicklook_style":"link","show_count_timer":false,"color_swatchhover":false,"enable_addtocart":true,"show_variants":false,"show_variant_label":false,"picker_type":"button","show_colorswatch":false,"cardstock_bar":false,"stock_inventory":false,"max_stock":150,"limited_stock_cut_off":10,"limited_stock_message":"Only {stock_number} units left","instock_message":"{stock_number} in stock","continue_selling_message":"Re-stocking soon","limited_stock_color":"#ff0000","in_stock_color":"#008a00","continue_selling_color":"#ff0000","banner_position":"left","box_align":"top","text_alignment":"center","show_text_box":false,"imgcolor_scheme":"","show_banner_timer":false,"wb_bannerdate":"","text_caption":"Image text","outline_text":false,"heading":"Heading","bnrheading_size":"h1","sub_heading":"Sub Heading","button_label":"Button label","button_link":"","link_window":true,"button_style_secondary":"link","card_color_scheme":"","columns_mobile":"2","swipe_on_mobile":false,"padding_top":0,"padding_bottom":20,"enable_listdesc":true}},"cus_image_product_sec_qTEJYC":{"type":"cus-image-product-sec","blocks":{"product_ajnWDD":{"type":"product","settings":{"product_item":"tubifast-2-way-stretch-malnlycke","badge":"BESTSELLER"}},"product_HWbmNm":{"type":"product","settings":{"product_item":"2-way-stretch-grun","badge":"BESTSELLER"}}},"block_order":["product_ajnWDD","product_HWbmNm"],"name":"Custom Image + Products","settings":{"left_image":"shopify:\/\/shop_images\/Bestsellers-desktop_2x_11ab778c-6fd7-4f2f-856e-65af1cbd3212.webp","left_heading":"Bis zu -20% auf Bestseller","left_text":"Jetzt zum Newsletter anmelden und bis zu 20% Rabatt auf heiß begehrte Lieblingsprodukte sichern.","left_button_label":"Jetzt entdecken und sparen!","left_button_link":"","card_style":"compact","show_quantity":false,"image_ratio":"square","picker_type":"dropdown","show_secondary_image":false,"show_vendor":false,"show_rating":false,"show_variants":false,"show_variant_label":false,"show_colorswatch":false,"enable_listdesc":true,"enable_quick_add":false,"cardstock_bar":false,"show_count_timer":false,"max_stock":100,"limited_stock_cut_off":5,"limited_stock_message":"Only {amount} left in stock!","instock_message":"In stock, ready to ship","continue_selling_message":"Available on backorder","limited_stock_color":"#ff0000","in_stock_color":"#00aa00","continue_selling_color":"#ffa500","quicklook_style":"popup","enable_addtocart":true,"color_swatchhover":false,"stock_inventory":false}},"product-grid":{"type":"main-collection-product-grid","settings":{"products_per_page":24,"default_grid":"four_col","card_style":"card","image_ratio":"square","show_secondary_image":false,"show_quantity":false,"show_vendor":false,"show_rating":false,"enable_quick_add":false,"quicklook_style":"link","show_count_timer":false,"enable_listdesc":true,"color_swatchhover":false,"enable_addtocart":true,"show_variants":false,"show_variant_label":false,"picker_type":"button","show_colorswatch":false,"cardstock_bar":false,"stock_inventory":false,"max_stock":150,"limited_stock_cut_off":10,"limited_stock_message":"Nur noch {stock_number} x auf Lager","instock_message":"{stock_number} x auf Lager","continue_selling_message":"Bald wieder Verfügbar","limited_stock_color":"#ff0000","in_stock_color":"#008a00","continue_selling_color":"#ff0000","enable_filtering":true,"filter_type":"drawer","enable_sticky":true,"enable_sorting":true,"enable_fill_category":true,"menu":"main-menu","pagination_type":"load-more","columns_mobile":"2","padding_top":32,"padding_bottom":60}}},"order":["cus_bread_crumb_sec_xkKPBR","banner","featured_collection_xCNHfp","cus_image_product_sec_qTEJYC","product-grid"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "cus_bread_crumb_sec_xkKPBR": {
+      "type": "cus-bread-crumb-sec",
+      "name": "Cus Breadcrumb",
+      "settings": {
+        "show_breadcrumb": false
+      }
+    },
+    "banner": {
+      "type": "main-collection-banner",
+      "disabled": true,
+      "settings": {
+        "show_breadcrumbs": true,
+        "home_label": "Startseite",
+        "show_description": true,
+        "show_pills": true,
+        "pills_label": "Unterkategorien",
+        "align": "left",
+        "schema_enabled": true,
+        "max_width": 1500,
+        "text_width": 820,
+        "px": 20,
+        "pt": 28,
+        "pb": 32,
+        "h1_size": 40,
+        "body_size": 17,
+        "px_m": 20,
+        "pt_m": 16,
+        "pb_m": 20,
+        "h1_size_m": 28,
+        "body_size_m": 15,
+        "bg": "#f5f7fb",
+        "show_border": true,
+        "border": "#e3e9f2",
+        "text_color": "#10213a",
+        "muted": "#3d4b5c",
+        "pill_bg": "#ffffff",
+        "accent": "#1d2e40"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 24,
+        "default_grid": "four_col",
+        "card_style": "card",
+        "image_ratio": "square",
+        "show_secondary_image": false,
+        "show_quantity": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_quick_add": false,
+        "quicklook_style": "link",
+        "show_count_timer": false,
+        "enable_listdesc": false,
+        "color_swatchhover": false,
+        "enable_addtocart": true,
+        "show_variants": false,
+        "show_variant_label": false,
+        "picker_type": "button",
+        "show_colorswatch": false,
+        "cardstock_bar": false,
+        "stock_inventory": false,
+        "max_stock": 150,
+        "limited_stock_cut_off": 10,
+        "limited_stock_message": "Nur noch {stock_number} x auf Lager",
+        "instock_message": "{stock_number} x auf Lager",
+        "continue_selling_message": "Bald wieder Verfügbar",
+        "limited_stock_color": "#ff0000",
+        "in_stock_color": "#008a00",
+        "continue_selling_color": "#ff0000",
+        "dm_filter": true,
+        "dmf_sticky": true,
+        "dmf_width": 270,
+        "dmf_open": 3,
+        "dmf_limit": 8,
+        "dmf_accent": "#1d2e40",
+        "dmf_hover": "#7fc7cf",
+        "enable_filtering": true,
+        "filter_type": "drawer",
+        "enable_sticky": true,
+        "enable_sorting": true,
+        "enable_fill_category": true,
+        "menu": "main-menu",
+        "pagination_type": "load-more",
+        "columns_mobile": "2",
+        "padding_top": 32,
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": [
+    "cus_bread_crumb_sec_xkKPBR",
+    "banner",
+    "product-grid"
+  ]
+}
