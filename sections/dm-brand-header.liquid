@@ -144,6 +144,8 @@
                   <span class="dmb__stock{% if md != blank %} is-inbound{% endif %}">
                     <i aria-hidden="true"></i><span><b>{{ av_label }}</b><span class="dmb__deliv">: {{ delivery }}</span></span>
                   </span>
+                </div>
+                <div class="dmb__buy">
                   <span class="dmb__price">
                     <span class="dmb__now{% if p.compare_at_price > p.price %} is-sale{% endif %}">
                       {%- if p.price_varies -%}ab {% endif -%}{{ p.price | money }}
@@ -152,7 +154,6 @@
                       <s>{{ p.compare_at_price | money }}</s>
                     {%- endif -%}
                   </span>
-                </div>
                 {%- if has_variants -%}
                   <button
                     type="button"
@@ -180,6 +181,7 @@
                       <svg class="dm-atc__chk" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </span>
                   </button>
+                </div>
               </li>
             {%- endfor -%}
           </ol>
@@ -253,13 +255,15 @@
   .dmb__note{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:#FFF6E5;font-size:13px;color:#7A5200}
   .dmb__ts{min-width:0;padding:20px;background:#fff;border:1px solid var(--dmb-line);border-radius:calc(var(--dmb-r) - 6px)}
   .dmb__ts-title{margin:0 0 14px;font-size:17px;line-height:1.3;color:#1D2E40}
-  .dmb__ts-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-  .dmb__item{display:grid;grid-template-columns:76px minmax(0,1fr) 44px;gap:14px;align-items:center;margin:0;padding:10px;border:1px solid #E3EAEE;border-radius:12px}
+  .dmb__ts-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+  .dmb__item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;margin:0;padding:8px 10px;border:1px solid #E3EAEE;border-radius:12px}
   .dmb__item::before{display:none}
-  .dmb__img{position:relative;display:block;width:76px;height:76px;border-radius:10px;background:#fff}
+  .dmb__img{position:relative;display:block;width:56px;height:56px;border-radius:8px;background:#fff}
   .dmb__img img{width:100%;height:100%;object-fit:contain}
-  .dmb__info{display:flex;flex-direction:column;gap:2px;min-width:0}
-  .dmb__name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.35;font-weight:600;color:#1D2E40;text-decoration:none}
+  .dmb__info{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:2px;min-width:0}
+  .dmb__info .dmb__name{flex-basis:100%}
+  .dmb__deliv{display:none}
+  .dmb__name{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:14px;line-height:1.35;font-weight:600;color:#1D2E40;text-decoration:none}
   .dmb__meta{display:flex;flex-wrap:wrap;row-gap:2px;margin:2px 0;font-size:12px;color:#5B6B7A}
   .dmb__meta b{color:#1D2E40;font-weight:600}
   .dmb__meta span+span{margin-left:8px;padding-left:8px;border-left:1px solid #D6E0E5}
@@ -271,7 +275,9 @@
   .dmb__now{font-size:16px;font-weight:700;white-space:nowrap}
   .dmb__now.is-sale{color:#E60023}
   .dmb__price s{font-size:12px;color:#5B6B7A}
-  .dmb__atc{justify-self:end}
+  .dmb__buy{display:flex;align-items:center;gap:12px}
+  .dmb__price{flex-direction:column;align-items:flex-end;gap:0;text-align:right}
+  .dmb__atc{flex:0 0 44px}
   @media (max-width:989px){
     .dmb__box{grid-template-columns:minmax(0,1fr);gap:22px;padding:22px}
   }
@@ -298,8 +304,11 @@
     .dmb__meta span+span{margin-left:0;padding-left:0;border-left:0}
     .dmb__deliv{display:none}
     .dmb__stock b{font-weight:500}
-    .dmb__price{min-height:44px;align-items:center;padding-right:50px}
-    .dmb__atc{position:absolute!important;right:10px;bottom:10px}
+    .dmb__name{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+    .dmb__info{flex-direction:column;align-items:flex-start;flex-wrap:nowrap}
+    .dmb__img{height:110px}
+    .dmb__buy{justify-content:space-between;margin-top:auto}
+    .dmb__price{align-items:flex-start;text-align:left}
   }
 </style>
 
@@ -385,7 +394,7 @@
     { "type": "header", "content": "Topseller" },
     { "type": "checkbox", "id": "show_topseller", "label": "Topseller anzeigen", "default": true },
     { "type": "text", "id": "ts_heading", "label": "Überschrift", "default": "Topseller von {marke}", "info": "{marke} wird durch den Markennamen ersetzt." },
-    { "type": "range", "id": "ts_width", "label": "Breite Topseller-Box", "min": 30, "max": 50, "step": 5, "unit": "%", "default": 40 },
+    { "type": "range", "id": "ts_width", "label": "Breite Topseller-Box", "min": 30, "max": 50, "step": 5, "unit": "%", "default": 45 },
     { "type": "range", "id": "ts_limit", "label": "Anzahl Produkte", "min": 2, "max": 6, "step": 1, "default": 3 },
     { "type": "text", "id": "bestseller_key", "label": "Metafeld für Topseller", "default": "custom.bestseller", "info": "Produktliste an der Kollektion. Leer = erste Produkte der Kollektion (Sortierung „Meistverkauft“ einstellen)." },
     { "type": "header", "content": "Design" },
