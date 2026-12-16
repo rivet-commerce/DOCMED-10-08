@@ -70,6 +70,9 @@
   .dmqa__now.is-sale{color:#E60023}
   .dmqa__was{font-size:15px;color:#5B6B7A}
   .dmqa__price small{flex-basis:100%;font-size:12px;color:#5B6B7A}
+  .dmqa__unit{font-size:13px!important;color:#1D2E40!important;margin-top:-2px}
+  .dmqa__unit:empty{display:none}
+  .dmqa__tax a{color:inherit;text-decoration:underline}
   .dmqa__stock{display:flex;align-items:center;gap:8px;font-size:13px}
   .dmqa__stock i{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#22c55e}
   .dmqa__stock.is-out i{background:#ef4444}
@@ -417,6 +420,21 @@
   var money = function (c) { return fmt.format(c / 100); };
   var esc = function (t) { var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; };
   var M, st = {}, cache = {}, lastBtn;
+  var SHIP = {{ shop.shipping_policy.url | json }};
+  var UNITS = { item: 'Stück', ml: 'ml', cl: 'cl', l: 'l', g: 'g', kg: 'kg', mg: 'mg', m: 'm', cm: 'cm', mm: 'mm', m2: 'm²', m3: 'm³' };
+  function unitLine(v, ve) {
+    var u = v.unit_price_measurement;
+    if (v.unit_price && u && u.reference_unit) {
+      var ru = UNITS[u.reference_unit] || u.reference_unit;
+      return 'Grundpreis: ' + money(v.unit_price) + ' / ' + (u.reference_value && u.reference_value != 1 ? u.reference_value + ' ' : '') + ru;
+    }
+    var m = String(ve || '').match(/(\d+(?:[.,]\d+)?)\s*(Stück|Stk\.?|Teste|Tests?|Paar|Tupfer|Kompressen|Rollen|Tücher)/i);
+    if (m) {
+      var n = parseFloat(m[1].replace(/\./g, '').replace(',', '.'));
+      if (n > 1) return 'Stückpreis: ' + money(Math.round(v.price / n)) + ' / ' + m[2].replace(/^(Teste|Tests?)$/i, 'Test');
+    }
+    return '';
+  }
 
   function build() {
     M = document.createElement('div');
@@ -430,7 +448,7 @@
           '<div><div class="dmqa__img"><img alt="" width="400" height="400"></div><a class="dmqa__link" href="#">Zum Produkt</a></div>' +
           '<div class="dmqa__info">' +
             '<div class="dmqa__head"><div class="dmqa__vendor"></div><h2 class="dmqa__title" id="DmqaTitle"></h2><div class="dmqa__meta"></div>' +
-            '<div class="dmqa__price"><span class="dmqa__now"></span><s class="dmqa__was"></s><small>inkl. MwSt., zzgl. Versand</small></div>' +
+            '<div class="dmqa__price"><span class="dmqa__now"></span><s class="dmqa__was"></s><small class="dmqa__unit"></small><small class="dmqa__tax">inkl. MwSt. ' + (SHIP ? '<a href="' + SHIP + '">Versand</a>' : 'Versand') + ' wird beim Checkout berechnet</small></div>' +
             '<div class="dmqa__stock"><i></i><span></span></div></div>' +
             '<div class="dmqa__opts"></div>' +
             '<div class="dmqa__buy"><div class="dmqa__qty"><button type="button" data-q="-1" aria-label="Menge verringern">−</button><input type="number" min="1" value="1" aria-label="Menge"><button type="button" data-q="1" aria-label="Menge erhöhen">+</button></div>' +
@@ -464,6 +482,7 @@
     now.textContent = money(v.price);
     now.classList.toggle('is-sale', sale);
     was.textContent = sale ? money(v.compare_at_price) : '';
+    $('.dmqa__unit').textContent = unitLine(v, ve);
     var s = $('.dmqa__stock');
     s.classList.toggle('is-out', !v.available);
     s.querySelector('span').innerHTML = v.available ? '<b>' + esc(st.label) + ':</b> ' + esc(st.delivery) : '<b>Nicht verfügbar</b>';
