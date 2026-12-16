@@ -50,14 +50,13 @@
     },
     "dm_brand_header_KXkLWg": {
       "type": "dm-brand-header",
-      "disabled": true,
       "name": "DocMed Marken-Kopf",
       "settings": {
         "label": "Marke",
-        "show_count": true,
-        "show_types": true,
-        "desc_lines": 4,
-        "desc_lines_m": 2,
+        "show_count": false,
+        "show_types": false,
+        "desc_lines": 10,
+        "desc_lines_m": 8,
         "show_topseller": true,
         "ts_heading": "Topseller von {marke}",
         "ts_limit": 3,
