@@ -48,6 +48,67 @@
   .dm-atc.is-error{animation:dmAtcShake .35s}
   .dm-atc.is-loading,.dm-atc.is-added{opacity:1!important;cursor:wait}
   .dm-atc[disabled]:not(.is-loading):not(.is-added){opacity:.4;cursor:not-allowed}
+  /* DocMed Varianten-Popup */
+  html.dmqa-lock{overflow:hidden}
+  .dmqa{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:20px}
+  .dmqa[hidden]{display:none}
+  .dmqa__bg{position:absolute;inset:0;background:rgba(245,247,249,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:dmqaFade .2s ease}
+  .dmqa__box{position:relative;width:100%;max-width:820px;max-height:calc(100vh - 40px);overflow:auto;background:#fff;border:1px solid #E3EAEE;border-radius:16px;box-shadow:0 20px 60px rgba(29,46,64,.16);padding:28px;color:#1D2E40;animation:dmqaIn .25s cubic-bezier(.2,.9,.3,1)}
+  .dmqa__x{position:absolute;top:14px;right:14px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:#F2F5F7;color:#1D2E40;cursor:pointer}
+  .dmqa__grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px}
+  .dmqa__img{aspect-ratio:1;border:1px solid #E3EAEE;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
+  .dmqa__img img{width:100%;height:100%;object-fit:contain;padding:12px}
+  .dmqa__link{display:inline-block;margin-top:10px;font-size:13px;color:#5B6B7A;text-decoration:underline}
+  .dmqa__info{padding-right:36px;min-width:0}
+  .dmqa__vendor{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#5B6B7A}
+  .dmqa__title{margin:4px 0 8px;font-size:22px;line-height:1.25;color:#1D2E40}
+  .dmqa__meta{font-size:13px;color:#5B6B7A}
+  .dmqa__meta b{color:#1D2E40}
+  .dmqa__price{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:14px 0 4px}
+  .dmqa__now{font-size:26px;font-weight:700}
+  .dmqa__now.is-sale{color:#E60023}
+  .dmqa__was{font-size:15px;color:#5B6B7A}
+  .dmqa__price small{flex-basis:100%;font-size:12px;color:#5B6B7A}
+  .dmqa__stock{display:flex;align-items:center;gap:8px;font-size:13px}
+  .dmqa__stock i{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#22c55e}
+  .dmqa__stock.is-out i{background:#ef4444}
+  .dmqa__opt{margin-top:16px}
+  .dmqa__opt-l{margin:0 0 8px;font-size:13px;font-weight:700}
+  .dmqa__vals{display:flex;flex-wrap:wrap;gap:8px}
+  .dmqa__val{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;border:1px solid #D6E0E5;border-radius:10px;background:#fff;color:#1D2E40;font:inherit;font-size:14px;cursor:pointer;transition:border-color .15s,background .15s}
+  .dmqa__val span{color:#5B6B7A;font-size:13px}
+  .dmqa__val.is-on{border:2px solid #1D2E40;padding:7px 13px;background:#EAF3F4}
+  .dmqa__val.is-out{color:#9AA7B1;text-decoration:line-through}
+  .dmqa__buy{display:flex;gap:10px;margin-top:20px}
+  .dmqa__qty{display:flex;align-items:center;width:120px;flex:0 0 120px;height:48px;border:1px solid #D6E0E5;border-radius:10px}
+  .dmqa__qty button{width:38px;height:100%;border:0;background:none;font-size:18px;color:#1D2E40;cursor:pointer}
+  .dmqa__qty input{width:44px;min-width:0;height:100%;border:0;text-align:center;font:inherit;font-size:15px;-moz-appearance:textfield;background:none}
+  .dmqa__qty input::-webkit-outer-spin-button,.dmqa__qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .dmqa__add{position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:10px;height:48px;border:0;border-radius:10px;background:#1D2E40;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;overflow:hidden}
+  .dmqa__add[disabled]{opacity:.45;cursor:not-allowed}
+  .dmqa__add .dm-atc__ui{width:22px;height:22px}
+  .dmqa__add.is-loading .dm-atc__cart,.dmqa__add.is-added .dm-atc__cart{opacity:0;transform:scale(.5)}
+  .dmqa__add.is-loading .dm-atc__spin{opacity:1}
+  .dmqa__add.is-added .dm-atc__chk{animation:dmAtcPop .35s cubic-bezier(.2,1.4,.4,1) forwards}
+  .dmqa__add.is-added .dm-atc__chk path{animation:dmAtcDraw .35s .12s ease forwards}
+  .dmqa__err{margin:10px 0 0;font-size:13px;color:#E60023}
+  .dmqa__err:empty{display:none}
+  @keyframes dmqaFade{from{opacity:0}}
+  @keyframes dmqaIn{from{opacity:0;transform:translateY(12px) scale(.98)}}
+  @media (max-width:749px){
+    .dmqa{align-items:flex-end;padding:0}
+    .dmqa__box{max-width:none;max-height:88vh;border-radius:18px 18px 0 0;padding:20px 16px calc(16px + env(safe-area-inset-bottom));animation:dmqaUp .28s cubic-bezier(.2,.9,.3,1)}
+    .dmqa__grid{grid-template-columns:96px minmax(0,1fr);gap:14px}
+    .dmqa__img img{padding:6px}
+    .dmqa__link{font-size:12px}
+    .dmqa__info{padding-right:30px}
+    .dmqa__title{font-size:16px}
+    .dmqa__now{font-size:22px}
+    .dmqa__opt,.dmqa__buy,.dmqa__err{grid-column:1/-1}
+    .dmqa__info{display:contents}
+    .dmqa__head{grid-column:2;padding-right:34px}
+  }
+  @keyframes dmqaUp{from{transform:translateY(100%)}}
   @keyframes dmAtcSpin{to{transform:rotate(360deg)}}
   @keyframes dmAtcPop{to{opacity:1;transform:scale(1)}}
   @keyframes dmAtcDraw{to{stroke-dashoffset:0}}
@@ -341,6 +402,182 @@
         setTimeout(function () { btn.classList.remove('is-error'); }, 600);
       });
   }, true);
+})();
+</script>
+
+<script>
+(function () {
+  if (window.__dmQa) return;
+  window.__dmQa = true;
+  var CART = '<span class="dm-atc__ui" aria-hidden="true"><svg class="dm-atc__cart" viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17.5" cy="20" r="1.4" fill="currentColor"/></svg><span class="dm-atc__spin"></span><svg class="dm-atc__chk" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  var root = (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
+  var cur = (window.Shopify && Shopify.currency && Shopify.currency.active) || 'EUR';
+  var fmt = new Intl.NumberFormat('de-DE', { style: 'currency', currency: cur });
+  var money = function (c) { return fmt.format(c / 100); };
+  var esc = function (t) { var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; };
+  var M, st = {}, cache = {}, lastBtn;
+
+  function build() {
+    M = document.createElement('div');
+    M.className = 'dmqa';
+    M.hidden = true;
+    M.innerHTML =
+      '<div class="dmqa__bg" data-dmqa-close></div>' +
+      '<div class="dmqa__box" role="dialog" aria-modal="true" aria-labelledby="DmqaTitle">' +
+        '<button type="button" class="dmqa__x" data-dmqa-close aria-label="Schließen"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>' +
+        '<div class="dmqa__grid">' +
+          '<div><div class="dmqa__img"><img alt="" width="400" height="400"></div><a class="dmqa__link" href="#">Zum Produkt</a></div>' +
+          '<div class="dmqa__info">' +
+            '<div class="dmqa__head"><div class="dmqa__vendor"></div><h2 class="dmqa__title" id="DmqaTitle"></h2><div class="dmqa__meta"></div>' +
+            '<div class="dmqa__price"><span class="dmqa__now"></span><s class="dmqa__was"></s><small>inkl. MwSt., zzgl. Versand</small></div>' +
+            '<div class="dmqa__stock"><i></i><span></span></div></div>' +
+            '<div class="dmqa__opts"></div>' +
+            '<div class="dmqa__buy"><div class="dmqa__qty"><button type="button" data-q="-1" aria-label="Menge verringern">−</button><input type="number" min="1" value="1" aria-label="Menge"><button type="button" data-q="1" aria-label="Menge erhöhen">+</button></div>' +
+            '<button type="button" class="dmqa__add">' + CART + '<span class="dmqa__add-t">In den Warenkorb</span></button></div>' +
+            '<p class="dmqa__err" role="alert"></p>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(M);
+  }
+  function $(s) { return M.querySelector(s); }
+  function optName(o) { return typeof o === 'string' ? o : o.name; }
+  function values(i) {
+    var out = [];
+    st.p.variants.forEach(function (v) { var x = v.options[i]; if (out.indexOf(x) === -1) out.push(x); });
+    return out;
+  }
+  function find(sel) {
+    return st.p.variants.filter(function (v) { return v.options.every(function (x, i) { return x === sel[i]; }); })[0];
+  }
+  function render() {
+    var p = st.p, v = st.v, single = p.options.length === 1;
+    var img = (v.featured_image && v.featured_image.src) || p.featured_image;
+    if (img) { $('.dmqa__img img').src = img + (img.indexOf('?') > -1 ? '&' : '?') + 'width=520'; $('.dmqa__img img').alt = p.title; }
+    $('.dmqa__vendor').textContent = p.vendor || '';
+    $('.dmqa__title').textContent = p.title;
+    var ve = (st.vemap && st.vemap[v.id]) || st.ve;
+    $('.dmqa__meta').innerHTML = [v.sku ? '<b>SKU:</b> ' + esc(v.sku) : '', ve ? '<b>VE:</b> ' + esc(ve) : ''].filter(Boolean).join(' · ');
+    var now = $('.dmqa__now'), was = $('.dmqa__was'), sale = v.compare_at_price > v.price;
+    now.textContent = money(v.price);
+    now.classList.toggle('is-sale', sale);
+    was.textContent = sale ? money(v.compare_at_price) : '';
+    var s = $('.dmqa__stock');
+    s.classList.toggle('is-out', !v.available);
+    s.querySelector('span').innerHTML = v.available ? '<b>' + esc(st.label) + ':</b> ' + esc(st.delivery) : '<b>Nicht verfügbar</b>';
+    var h = '';
+    p.options.forEach(function (o, i) {
+      h += '<div class="dmqa__opt"><p class="dmqa__opt-l">' + esc(optName(o)) + ': <span style="font-weight:400">' + esc(v.options[i]) + '</span></p><div class="dmqa__vals">';
+      values(i).forEach(function (val) {
+        var sel = v.options.slice(); sel[i] = val;
+        var m = find(sel) || st.p.variants.filter(function (x) { return x.options[i] === val; })[0];
+        var on = v.options[i] === val, out = !m || !m.available;
+        h += '<button type="button" class="dmqa__val' + (on ? ' is-on' : '') + (out ? ' is-out' : '') + '" data-i="' + i + '" data-val="' + esc(val) + '" aria-pressed="' + on + '">' + esc(val) + (single && m ? ' <span>' + money(m.price) + '</span>' : '') + '</button>';
+      });
+      h += '</div></div>';
+    });
+    $('.dmqa__opts').innerHTML = h;
+    var add = $('.dmqa__add');
+    add.disabled = !v.available;
+    $('.dmqa__add-t').textContent = v.available ? 'In den Warenkorb' : 'Ausverkauft';
+    $('.dmqa__err').textContent = '';
+  }
+  function open(btn) {
+    if (!M) build();
+    var url = btn.getAttribute('data-dm-qa');
+    lastBtn = btn;
+    btn.classList.add('is-loading');
+    var go = cache[url] ? Promise.resolve(cache[url]) : fetch(url + '.js').then(function (r) { if (!r.ok) throw r; return r.json(); });
+    go.then(function (p) {
+      cache[url] = p;
+      var vm = {};
+      try { vm = JSON.parse(btn.getAttribute('data-dm-qa-vemap') || '{}') || {}; } catch (e) {}
+      st = {
+        p: p, url: url,
+        v: p.variants.filter(function (x) { return x.available; })[0] || p.variants[0],
+        ve: btn.getAttribute('data-dm-qa-ve') || '',
+        vemap: vm,
+        label: btn.getAttribute('data-dm-qa-label') || 'Auf Lager',
+        delivery: btn.getAttribute('data-dm-qa-delivery') || ''
+      };
+      $('.dmqa__link').href = url;
+      $('.dmqa__qty input').value = 1;
+      render();
+      M.hidden = false;
+      document.documentElement.classList.add('dmqa-lock');
+      $('.dmqa__x').focus();
+    }).catch(function () { location.href = url; })
+      .finally(function () { btn.classList.remove('is-loading'); });
+  }
+  function close() {
+    if (!M || M.hidden) return;
+    M.hidden = true;
+    document.documentElement.classList.remove('dmqa-lock');
+    if (lastBtn) lastBtn.focus();
+  }
+  function sectionIds(d) {
+    if (d && typeof d.getSectionsToRender === 'function') {
+      try { var ids = d.getSectionsToRender().map(function (s) { return s.id; }).filter(Boolean); if (ids.length) return ids; } catch (e) {}
+    }
+    return ['cart-drawer', 'cart-icon-bubble'];
+  }
+  function addToCart() {
+    var add = $('.dmqa__add');
+    if (add.disabled || add.classList.contains('is-loading')) return;
+    var q = Math.max(1, parseInt($('.dmqa__qty input').value, 10) || 1);
+    var drawer = document.querySelector('cart-drawer');
+    add.classList.add('is-loading');
+    fetch(root + 'cart/add.js', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+      body: JSON.stringify({ id: st.v.id, quantity: q, sections: sectionIds(drawer), sections_url: location.pathname })
+    })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.status) throw j; return j; }); })
+      .then(function (state) {
+        add.classList.remove('is-loading');
+        add.classList.add('is-added');
+        $('.dmqa__add-t').textContent = 'Hinzugefügt';
+        setTimeout(function () {
+          close();
+          add.classList.remove('is-added');
+          drawer = document.querySelector('cart-drawer');
+          if (drawer && typeof drawer.renderContents === 'function' && state.sections && state.sections['cart-drawer']) {
+            drawer.classList.remove('is-empty');
+            drawer.setActiveElement && drawer.setActiveElement(lastBtn);
+            drawer.renderContents(state);
+          } else {
+            var bubble = document.getElementById('cart-icon-bubble');
+            if (bubble && state.sections && state.sections['cart-icon-bubble']) {
+              var src = new DOMParser().parseFromString(state.sections['cart-icon-bubble'], 'text/html').querySelector('.shopify-section');
+              if (src) bubble.innerHTML = src.innerHTML;
+            }
+          }
+        }, 800);
+      })
+      .catch(function (err) {
+        add.classList.remove('is-loading');
+        $('.dmqa__err').textContent = (err && err.description) || 'Das hat nicht geklappt. Bitte versuche es erneut.';
+      });
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-dm-qa]');
+    if (t) { e.preventDefault(); e.stopPropagation(); open(t); return; }
+    if (!M || M.hidden || !M.contains(e.target)) return;
+    if (e.target.closest('[data-dmqa-close]')) { close(); return; }
+    var val = e.target.closest('.dmqa__val');
+    if (val) {
+      var i = +val.dataset.i, sel = st.v.options.slice();
+      sel[i] = val.dataset.val;
+      st.v = find(sel) || st.p.variants.filter(function (x) { return x.options[i] === sel[i] && x.available; })[0] || st.p.variants.filter(function (x) { return x.options[i] === sel[i]; })[0];
+      render();
+      return;
+    }
+    var qb = e.target.closest('[data-q]');
+    if (qb) { var inp = $('.dmqa__qty input'); inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) + (+qb.dataset.q)); return; }
+    if (e.target.closest('.dmqa__add')) addToCart();
+  }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 })();
 </script>
 
@@ -1093,10 +1330,17 @@
                       %}
                     {% endif %}
 
+                    {%- capture dm_qa_attrs -%}
+                      data-dm-qa="{{ card_product.url | split: '?' | first }}"
+                      data-dm-qa-label="{{ availability_label | escape }}"
+                      data-dm-qa-delivery="{{ delivery_text | escape }}"
+                      data-dm-qa-ve="{{ card_product.metafields.custom.ve | escape }}"
+                      data-dm-qa-vemap="{%- capture dm_ve_map -%}{ {%- for v in card_product.variants -%}"{{ v.id }}":{{ v.metafields.custom.unit.value | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} }{%- endcapture -%}{{ dm_ve_map | strip | escape }}"
+                    {%- endcapture -%}
                     {% if enable_addtocart %}
                       {% unless card_product.has_only_default_variant or show_variants != true %}
                         {% unless allVariantDisabled %}
-                          <button type="button" class="wb_select_btn button button--primary dm-atc" aria-label="In den Warenkorb">
+                          <button type="button" class="wb_select_btn button button--primary dm-atc" aria-label="Variante wählen" {{ dm_qa_attrs }}>
                             {{ dm_atc_ui }}
                           </button>
                         {% endunless %}
@@ -1192,6 +1436,7 @@
                                 aria-haspopup="dialog"
                                 aria-labelledby="{{ quick_product_form_id }}-submit title-{{ section_id }}-{{ card_product.id }}"
                                 data-product-url="{{ card_product.url }}"
+                                {{ dm_qa_attrs }}
                               >
                                 {% comment %}
                                   <span>{{ 'products.product.choose_options' | t }}</span>
