@@ -18,6 +18,38 @@
     text-transform: none !important;
   }
 
+  /* DocMed: Titel sauber kürzen, Preis + Button unten bündig */
+  .card_product_infomation .product__vendor{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card_product_infomation .card__heading{max-height:none!important;margin:2px 0 6px!important}
+  .card_product_infomation .card__heading a{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .card_product_infomation .card-bottom{flex:1;display:flex;flex-direction:column}
+  .card_product_infomation .card-bottom > .card-information{flex:1;display:flex;flex-direction:column}
+  .price-addtocart__container{margin-top:auto;padding-top:10px;gap:8px}
+  .card_sale_price{white-space:nowrap}
+
+  /* DocMed: Warenkorb-Button + Animation */
+  .dm-atc{position:relative;flex:0 0 44px;display:inline-flex!important;align-items:center;justify-content:center;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border:0!important;border-radius:10px!important;background:#1D2E40!important;color:#fff!important;box-shadow:none!important;cursor:pointer;overflow:hidden;transition:background .2s}
+  .dm-atc::before,.dm-atc::after{display:none!important}
+  .dm-atc .loading-overlay__spinner{display:none!important}
+  .dm-atc__ui{position:relative;display:block;width:22px;height:22px;pointer-events:none}
+  .dm-atc__ui svg{position:absolute;inset:0;width:22px;height:22px}
+  .dm-atc__cart{transition:transform .2s,opacity .2s}
+  .dm-atc__spin{position:absolute;inset:1px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;opacity:0;animation:dmAtcSpin .7s linear infinite}
+  .dm-atc__chk{opacity:0;transform:scale(.4)}
+  .dm-atc__chk path{stroke-dasharray:24;stroke-dashoffset:24}
+  .dm-atc.is-loading .dm-atc__cart,.dm-atc.loading .dm-atc__cart,.dm-atc.is-added .dm-atc__cart{opacity:0;transform:scale(.5)}
+  .dm-atc.is-loading .dm-atc__spin,.dm-atc.loading .dm-atc__spin{opacity:1}
+  .dm-atc.is-added .dm-atc__chk{animation:dmAtcPop .35s cubic-bezier(.2,1.4,.4,1) forwards}
+  .dm-atc.is-added .dm-atc__chk path{animation:dmAtcDraw .35s .12s ease forwards}
+  .dm-atc.is-error{animation:dmAtcShake .35s}
+  .dm-atc.is-loading,.dm-atc.is-added{opacity:1!important;cursor:wait}
+  .dm-atc[disabled]:not(.is-loading):not(.is-added){opacity:.4;cursor:not-allowed}
+  @media (hover:hover){.dm-atc:not([disabled]):hover{background:#7FC7CF!important;color:#fff!important}}
+  @keyframes dmAtcSpin{to{transform:rotate(360deg)}}
+  @keyframes dmAtcPop{to{opacity:1;transform:scale(1)}}
+  @keyframes dmAtcDraw{to{stroke-dashoffset:0}}
+  @keyframes dmAtcShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
   .add-to-cart__submit{
     padding: 0.5rem !important;
   }
@@ -225,18 +257,14 @@
     align-items: center;
   }
 
-  @media screen and (max-width: 425px) {
-    .card-product__sku__container {
-      max-height: 100px !important;
-    }
-  }
-
   @media screen and (max-width: 500px) {
     .card_product_Price {
       display: flex;
       flex-direction: column;
       justify-content: center;
+      min-width: 0;
     }
+    .card_sale_price{font-size:16px}
   }
 </style>
 
@@ -245,96 +273,70 @@
   if (window.__quickAddFbtInit) return;
   window.__quickAddFbtInit = true;
 
-  var checkSvg = '<svg viewBox="0 0 14 14" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1.5,7 5,11 12.5,3"/></svg>';
-
-  /* Dawn's CartDrawer.getSectionsToRender() returns { id, selector } objects;
-     the IDs we must request from cart/add.js are the .id values. */
   function getSectionIds(drawer) {
     if (drawer && typeof drawer.getSectionsToRender === 'function') {
       try {
-        var ids = drawer.getSectionsToRender()
-          .map(function (s) { return s.id; })
-          .filter(Boolean);
+        var ids = drawer.getSectionsToRender().map(function (s) { return s.id; }).filter(Boolean);
         if (ids.length) return ids;
       } catch (e) {}
     }
     return ['cart-drawer', 'cart-icon-bubble'];
   }
 
-  /* Delegated + capture phase: fires before any stopPropagation in the card and
-     before the form submits, so preventDefault reliably takes over the click.
-     Works for slider / AJAX-rendered cards too. */
+  /* Quick add: Spinner -> Häkchen -> Warenkorb-Drawer */
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('.fbt-quick-add[data-quick-add-variant]');
-    checkmark = document.getElementById("checkmark");
     if (!btn) return;
     e.preventDefault();
     e.stopPropagation();
-    if (btn.disabled) return;
+    if (btn.disabled || btn.classList.contains('is-loading')) return;
+    btn.classList.remove('is-added', 'is-error');
+    btn.classList.add('is-loading');
     btn.disabled = true;
 
-    var originalHTML = btn.innerHTML;
     var drawer = document.querySelector('cart-drawer');
-    var sectionIds = getSectionIds(drawer);
-
-    /* 1. Build the spinner on demand (kept out of the markup) and show it */
-    var spinner = document.createElement('span');
-    spinner.className = 'fbt-qa-spinner fbt-qa-spinner--active';
-    spinner.setAttribute('aria-hidden', 'true');
-    spinner.innerHTML = '<span class="fbt-spin"></span>';
-    btn.appendChild(spinner);
-    btn.classList.add('fbt-loading');
-
     fetch(window.Shopify.routes.root + 'cart/add.js', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
       body: JSON.stringify({
         id: parseInt(btn.getAttribute('data-quick-add-variant'), 10),
         quantity: 1,
-        sections: sectionIds,
+        sections: getSectionIds(drawer),
         sections_url: window.location.pathname
       })
     })
-    .then(function (r) { if (!r.ok) throw new Error('cart/add failed'); return r.json(); })
-    .then(function (state) {
-      /* 2. Spinner -> green tick (identical to the FBT button) */
-      btn.classList.remove('fbt-loading');
-      btn.classList.add('fbt-quick-add--done');
-      btn.innerHTML = `<span id="checkmark" class="button-icon button-icon--checkmark">
-                                      {% render 'icon-checkmark' %}
-                                    </span>`;
-
-      /* 3. Hold the tick a beat, THEN update + open the cart drawer */
-      setTimeout(function () {
-        drawer = document.querySelector('cart-drawer');
-        var hasDrawerHTML = state.sections && state.sections['cart-drawer'];
-        if (drawer && typeof drawer.renderContents === 'function' && hasDrawerHTML) {
-          /* If the cart was empty at page load, <cart-drawer> still has the
-             is-empty class -> open() looks for .drawer__inner-empty (gone once
-             items exist) and crashes / shows a blank drawer. Clear it like Dawn's
-             product-form does in its .finally. */
-          drawer.classList.remove('is-empty');
-          drawer.setActiveElement && drawer.setActiveElement(btn);
-          drawer.renderContents(state);
-
-        } else if (drawer && typeof drawer.open === 'function') {
-          drawer.open(btn);
-        }
-      }, 450);
- 
-      /* 4. Revert button back to + */
-      setTimeout(function () {
-        btn.classList.remove('fbt-quick-add--done');
-        btn.innerHTML = originalHTML;
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.status) throw j; return j; }); })
+      .then(function (state) {
+        btn.classList.remove('is-loading');
+        btn.classList.add('is-added');
+        setTimeout(function () {
+          drawer = document.querySelector('cart-drawer');
+          if (drawer && typeof drawer.renderContents === 'function' && state.sections && state.sections['cart-drawer']) {
+            drawer.classList.remove('is-empty');
+            drawer.setActiveElement && drawer.setActiveElement(btn);
+            drawer.renderContents(state);
+          } else {
+            var bubble = document.getElementById('cart-icon-bubble');
+            if (bubble && state.sections && state.sections['cart-icon-bubble']) {
+              var src = new DOMParser().parseFromString(state.sections['cart-icon-bubble'], 'text/html').querySelector('.shopify-section');
+              if (src) bubble.innerHTML = src.innerHTML;
+            }
+            if (drawer && typeof drawer.open === 'function') drawer.open(btn);
+          }
+        }, 600);
+        setTimeout(function () {
+          btn.classList.remove('is-added');
+          btn.disabled = false;
+        }, 1800);
+      })
+      .catch(function (err) {
+        console.error('[quick-add]', err);
+        btn.classList.remove('is-loading');
+        btn.classList.add('is-error');
+        if (err && err.description) btn.title = err.description;
         btn.disabled = false;
-      }, 1600);
-    })
-    .catch(function (err) {
-      console.error('[quick-add]', err);
-      btn.classList.remove('fbt-loading');
-      btn.innerHTML = originalHTML;
-      btn.disabled = false;
-    });
+        setTimeout(function () { btn.classList.remove('is-error'); }, 600);
+      });
   }, true);
 })();
 </script>
@@ -368,7 +370,21 @@
       assign ratio = 1
     endif
     assign timestamp = 'now' | date: '%Y%m%d%H%M%S'
+    assign card_url = card_product.url
+    assign url_sep = '?'
+    if card_url contains '?'
+      assign url_sep = '&'
+    endif
+    assign card_variant_url = card_url | append: url_sep | append: 'variant=' | append: card_product.selected_or_first_available_variant.id
   -%}
+  {%- capture dm_atc_ui -%}
+    <span class="dm-atc__ui" aria-hidden="true">
+      <svg class="dm-atc__cart" viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17.5" cy="20" r="1.4" fill="currentColor"/></svg>
+      <span class="dm-atc__spin"></span>
+      <svg class="dm-atc__chk" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <span class="visually-hidden">In den Warenkorb</span>
+  {%- endcapture -%}
   <div class="card-wrapper wbproduct-container product-card-wrapper {{ settings.card_text_alignment }}">
     <product-info
       id="ProductInfo-{{ section.id }}-{{ card_product.id }}"
@@ -409,7 +425,7 @@
 
               <div class="product__media-item" data-media-id="{{ section.id }}-{{ card_product.id }}-{{ media.id }}">
                 <a
-                  href="{{ card_product.url | append: '?variant=' | append: card_product.selected_or_first_available_variant.id | default: '#' }}"
+                  href="{{ card_variant_url }}"
                   title="{{ card_product.title | escape }}"
                   class="media media--transparent media--{{ media_size }} media--hover-effect"
                   {% if media_size == 'adapt' and card_product.featured_media %}
@@ -796,12 +812,11 @@
                 {% endunless %}
               {% endif %}
               {%- if show_vendor -%}
-                <div style="height: 100%; max-height: 35px;" class="product__vendor cardhide_toggle">
+                <div class="product__vendor cardhide_toggle">
                   {{ card_product.vendor }}
                 </div>
               {%- endif -%}
               <h3
-                style="max-height: 60px;"
                 class="cardhide_toggle card__heading{% if card_product.featured_media or card_style == 'standard' %} h5{% endif %}"
                 {% if card_product.featured_media or card_style == 'card' %}
                   id="title-{{ section_id }}-{{ card_product.id }}"
@@ -818,7 +833,7 @@
               </h3>
               <div
                 class="card-product__sku__container"
-                style="height: 100%; max-height: 100px; display: flex; flex-direction: column; justify-content: start; margin-bottom: 5px;"
+                style="display: flex; flex-direction: column; justify-content: start; margin-bottom: 5px;"
               >
                 {% if card_product.selected_or_first_available_variant.sku != blank %}
                   <p
@@ -901,7 +916,7 @@
                 {%- assign availability_dot_class = 'availability-dot--in' -%}
               {%- endif -%}
 
-              <div>
+              <div class="card-bottom">
                 <p
                   class="product__availability no-js-hidden"
                   id="Availability-{{ section.id }}-{{ card_product.id }}"
@@ -994,11 +1009,6 @@
                         </div>
                       </div>
                     {%- endif -%}
-                  {% else %}
-                    <div class="star-rating">
-                      <span class="stars"> ★★★★★ </span>
-                      <span class="review-count">0 {{ 'products.product.review' | t }}</span>
-                    </div>
                   {%- endif -%}
                   <div class="price-addtocart__container">
                     <div
@@ -1083,14 +1093,8 @@
                     {% if enable_addtocart %}
                       {% unless card_product.has_only_default_variant or show_variants != true %}
                         {% unless allVariantDisabled %}
-                          <button class="wb_select_btn button button--primary">
-                            <span>
-                              +
-                              {% comment %}
-                                {%- render 'icon-plus' -%}
-                                {{- 'products.product.select_option' | t -}}
-                              {% endcomment %}
-                            </span>
+                          <button type="button" class="wb_select_btn button button--primary dm-atc" aria-label="In den Warenkorb">
+                            {{ dm_atc_ui }}
                           </button>
                         {% endunless %}
                         <product-form
@@ -1181,7 +1185,7 @@
                                 id="{{ quick_product_form_id }}-submit"
                                 type="submit"
                                 name="add"
-                                class="asdaswqe add-to-cart__submit button button button--primary{% if horizontal_quick_add %} card--horizontal__quick-add animate-arrow{% endif %}"
+                                class="asdaswqe add-to-cart__submit button button button--primary dm-atc{% if horizontal_quick_add %} card--horizontal__quick-add animate-arrow{% endif %}"
                                 aria-haspopup="dialog"
                                 aria-labelledby="{{ quick_product_form_id }}-submit title-{{ section_id }}-{{ card_product.id }}"
                                 data-product-url="{{ card_product.url }}"
@@ -1192,7 +1196,7 @@
                                     <span class="icon-wrap">{% render 'icon-arrow' %}</span>
                                   {%- endif -%}
                                 {% endcomment %}
-                                <span class="button-icon button-icon--plus">+</span>
+                                {{ dm_atc_ui }}
                                 <div class="loading-overlay__spinner hidden">
                                   <svg
                                     aria-hidden="true"
@@ -1265,17 +1269,13 @@
                                   type="button"
                                   data-quick-add-variant="{{ card_product.selected_or_first_available_variant.id }}"
                                   aria-haspopup="dialog"
-                                  class="product-form__submit button button--full-width button--primary fbt-quick-add"
+                                  class="product-form__submit button button--primary fbt-quick-add dm-atc"
+                                  aria-label="In den Warenkorb"
                                   {% if card_product.selected_or_first_available_variant.available == false %}
                                     disabled
                                   {% endif %}
                                 >
-                                  <span class="button-icon-wrapper">
-                                    <span class="button-icon button-icon--plus"> + </span>
-                                    <span id="checkmark" class="button-icon button-icon--checkmark hidden">
-                                      {% render 'icon-checkmark' %}
-                                    </span>
-                                  </span>
+                                  {{ dm_atc_ui }}
                                 </button>
                               {%- endform -%}
                             </product-form>

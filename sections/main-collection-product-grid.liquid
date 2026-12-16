@@ -472,41 +472,8 @@
   .dmf-show{min-height:48px;padding:0 18px;border:0;border-radius:10px;background:var(--dmf-a);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s}
   html.dmf-lock{overflow:hidden}
 
-  /* Quick add: Warenkorb-Icon + Animation */
-  .dmf-main .dmf-atc{position:relative;display:inline-flex!important;align-items:center;justify-content:center;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border:0!important;border-radius:10px!important;background:var(--dmf-a)!important;color:#fff!important;box-shadow:none!important;cursor:pointer;overflow:hidden;transition:background .2s}
-  .dmf-main .dmf-atc::before,.dmf-main .dmf-atc::after{display:none!important}
-  .dmf-main .dmf-atc{font-size:0!important;line-height:0!important}
-  .dmf-main .dmf-atc>*:not(.dmf-atc__ui){position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
-  .dmf-atc__ui{position:relative;display:block;width:22px;height:22px;pointer-events:none}
-  .dmf-atc__ui svg{position:absolute;inset:0;width:22px;height:22px}
-  .dmf-atc__cart{transition:transform .2s,opacity .2s}
-  .dmf-atc__spin{position:absolute;inset:1px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;opacity:0;animation:dmfSpin .7s linear infinite}
-  .dmf-atc__chk{opacity:0;transform:scale(.4)}
-  .dmf-atc__chk path{stroke-dasharray:24;stroke-dashoffset:24}
-  .dmf-atc.is-loading .dmf-atc__cart,.dmf-atc.is-added .dmf-atc__cart{opacity:0;transform:scale(.5)}
-  .dmf-atc.is-loading .dmf-atc__spin{opacity:1}
-  .dmf-atc.is-added .dmf-atc__chk{animation:dmfPop .35s cubic-bezier(.2,1.4,.4,1) forwards}
-  .dmf-atc.is-added .dmf-atc__chk path{animation:dmfDraw .35s .12s ease forwards}
-  .dmf-atc.is-error{animation:dmfShake .35s}
-  .dmf-main .dmf-atc[disabled]{opacity:.4;cursor:not-allowed}
-  /* Karten: Titel sauber kürzen, 0 Bewertungen ausblenden */
-  .dmf-main .card__heading{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden!important;height:auto!important;max-height:none!important;margin-bottom:8px!important}
-  .dmf-main .card__heading a{position:static}
-  .dmf-main .card__information,.dmf-main .card-information{display:flex;flex-direction:column;height:auto!important}
-  .dmf-main .card__information > *,.dmf-main .card-information > *{position:relative!important;top:auto!important;margin-top:0}
-  .dmf-main .jdgm-prev-badge[data-number-of-reviews="0"],
-  .dmf-main .jdgm-widget:has(.jdgm-prev-badge[data-number-of-reviews="0"]),
-  .dmf-main .rating-wrapper:has(.rating-count:empty),
-  .dmf-main .card-information .rating[style*="--rating: 0;"],
-  .dmf-main .card-information .rating[style*="--rating: 0;"] + .rating-text,
-  .dmf-main .card-information .rating[style*="--rating: 0;"] ~ .rating-count{display:none!important}
-  @keyframes dmfSpin{to{transform:rotate(360deg)}}
-  @keyframes dmfPop{to{opacity:1;transform:scale(1)}}
-  @keyframes dmfDraw{to{stroke-dashoffset:0}}
-  @keyframes dmfShake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-
   @media (hover:hover){
-    .dmf-open:hover,.dmf-show:hover,.dmf-main .dmf-atc:not([disabled]):hover{background:var(--dmf-h)!important;color:#fff!important}
+    .dmf-open:hover,.dmf-show:hover{background:var(--dmf-h)!important;color:#fff!important}
     .dmf-chip:hover{border-color:var(--dmf-h)}
   }
   @media (min-width:990px) and (max-width:1279px){
@@ -525,10 +492,7 @@
     .dmf-chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -4px;padding:0 4px 2px;scrollbar-width:none}
     .dmf-chips::-webkit-scrollbar{display:none}
     .dmf-chip,.dmf-clear{flex:0 0 auto;white-space:nowrap}
-    .dmf-main .product-grid{column-gap:10px;row-gap:10px}
-    .dmf-main .card__content,.dmf-main .card__information{padding-left:10px!important;padding-right:10px!important}
-    .dmf-main .card__heading{font-size:14px!important;line-height:1.3!important}
-    .dmf-main .price{font-size:15px}
+
     .dmf-aside{position:fixed;top:0;bottom:0;left:0;z-index:9999;display:flex;flex-direction:column;width:min(380px,90vw);max-height:none;padding:0;background:#fff;box-shadow:0 0 40px rgba(29,46,64,.2);transform:translateX(-105%);transition:transform .28s ease}
     .dmf-root.is-open .dmf-aside{transform:none}
     .dmf-ov{display:block;position:fixed;inset:0;z-index:9998;background:rgba(29,46,64,.45);opacity:0;visibility:hidden;transition:opacity .28s}
@@ -546,8 +510,6 @@
     if (window.__dmf) return;
     window.__dmf = true;
     var ctrl, timer;
-    var CART = '<svg class="dmf-atc__cart" viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17.5" cy="20" r="1.4" fill="currentColor"/></svg>';
-    var CHK = '<svg class="dmf-atc__chk" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
     function root() { return document.querySelector('.dmf-root'); }
     function formOf(el) {
@@ -590,7 +552,6 @@
           if (nf) nf.scrollTop = fs;
           if (na) na.scrollTop = as;
           if (push) history.pushState({ dmf: 1 }, '', url);
-          decorate();
           var top = n.getBoundingClientRect().top;
           if (!drawer && top < 0) window.scrollTo({ top: window.scrollY + top - 120, behavior: 'smooth' });
         })
@@ -657,83 +618,9 @@
 
     window.addEventListener('popstate', function () { if (root()) go(location.href, false); });
 
-    /* Quick add: Button umbauen */
-    function decorate() {
-      document.querySelectorAll('.dmf-main form[action*="/cart/add"] [type="submit"], .dmf-main button[name="add"], .dmf-main .quick-add__submit, .dmf-main modal-opener > button, .dmf-main button[aria-haspopup="dialog"]').forEach(function (b) {
-        if (b.classList.contains('dmf-atc')) return;
-        b.classList.add('dmf-atc');
-        if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', 'In den Warenkorb');
-        var ui = document.createElement('span');
-        ui.className = 'dmf-atc__ui';
-        ui.setAttribute('aria-hidden', 'true');
-        ui.innerHTML = CART + '<span class="dmf-atc__spin"></span>' + CHK;
-        b.appendChild(ui);
-      });
-      /* Restliche Quick-Add-Buttons (z. B. „+“) in Karten ebenfalls umbauen */
-      document.querySelectorAll('.dmf-main .grid__item button, .dmf-main .grid__item a[role="button"]').forEach(function (b) {
-        if (b.classList.contains('dmf-atc') || b.closest('.dmf-atc')) return;
-        var cls = (b.className || '') + ' ' + (b.getAttribute('name') || '') + ' ' + (b.getAttribute('aria-label') || '');
-        if (/swatch|variant|option|quantity|qty|wishlist|compare|slider|gallery|close/i.test(cls)) return;
-        var txt = b.textContent.trim();
-        var isPlus = txt === '+' || !!b.querySelector('svg[class*="plus"], .icon-plus');
-        if (!isPlus && !/quick|add|cart|warenkorb/i.test(cls)) return;
-        b.classList.add('dmf-atc');
-        if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', 'In den Warenkorb');
-        var ui = document.createElement('span');
-        ui.className = 'dmf-atc__ui';
-        ui.setAttribute('aria-hidden', 'true');
-        ui.innerHTML = CART + '<span class="dmf-atc__spin"></span>' + CHK;
-        b.appendChild(ui);
-      });
-    }
-
-    function refreshCart(json) {
-      var s = json && json.sections;
-      if (s && s['cart-icon-bubble']) {
-        var bubble = document.getElementById('cart-icon-bubble');
-        var src = new DOMParser().parseFromString(s['cart-icon-bubble'], 'text/html').querySelector('.shopify-section');
-        if (bubble && src) bubble.innerHTML = src.innerHTML;
-      }
-      fetch('/cart.js').then(function (r) { return r.json(); }).then(function (cart) {
-        document.querySelectorAll('.cart-count-bubble span:not(.visually-hidden), [data-cart-count]').forEach(function (el) { el.textContent = cart.item_count; });
-        document.dispatchEvent(new CustomEvent('cart:refresh', { detail: cart }));
-      }).catch(function () {});
-    }
-
-    /* Quick add: AJAX + Animation (ersetzt Theme-Handler im Raster) */
     document.addEventListener('submit', function (e) {
-      var form = e.target;
-      if (form.matches('[data-dmf-form]')) { e.preventDefault(); submit(form); return; }
-      if (!form.closest('.dmf-main') || (form.getAttribute('action') || '').indexOf('/cart/add') === -1) return;
-      e.preventDefault();
-      e.stopPropagation();
-      var btn = (e.submitter && e.submitter.classList.contains('dmf-atc')) ? e.submitter : form.querySelector('.dmf-atc') || document.querySelector('.dmf-atc[form="' + form.id + '"]');
-      if (!btn || btn.classList.contains('is-loading')) return;
-      btn.classList.remove('is-added', 'is-error');
-      btn.classList.add('is-loading');
-      var fd = new FormData(form);
-      fd.append('sections', 'cart-icon-bubble');
-      fd.append('sections_url', location.pathname);
-      fetch('/cart/add.js', { method: 'POST', headers: { 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, body: fd })
-        .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.status) throw j; return j; }); })
-        .then(function (json) {
-          btn.classList.remove('is-loading');
-          btn.classList.add('is-added');
-          refreshCart(json);
-          setTimeout(function () { btn.classList.remove('is-added'); }, 1800);
-        })
-        .catch(function (err) {
-          btn.classList.remove('is-loading');
-          btn.classList.add('is-error');
-          if (err && err.description) btn.title = err.description;
-          setTimeout(function () { btn.classList.remove('is-error'); }, 600);
-        });
-    }, true);
-
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', decorate); else decorate();
-    var mo = new MutationObserver(function () { requestAnimationFrame(decorate); });
-    document.addEventListener('DOMContentLoaded', function () { mo.observe(document.body, { childList: true, subtree: true }); });
-    if (document.body) mo.observe(document.body, { childList: true, subtree: true });
+      if (e.target.matches('[data-dmf-form]')) { e.preventDefault(); submit(e.target); }
+    });
   })();
 </script>
 {%- else -%}
