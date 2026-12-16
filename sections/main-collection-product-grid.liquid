@@ -475,6 +475,7 @@
   /* Quick add: Warenkorb-Icon + Animation */
   .dmf-main .dmf-atc{position:relative;display:inline-flex!important;align-items:center;justify-content:center;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border:0!important;border-radius:10px!important;background:var(--dmf-a)!important;color:#fff!important;box-shadow:none!important;cursor:pointer;overflow:hidden;transition:background .2s}
   .dmf-main .dmf-atc::before,.dmf-main .dmf-atc::after{display:none!important}
+  .dmf-main .dmf-atc{font-size:0!important;line-height:0!important}
   .dmf-main .dmf-atc>*:not(.dmf-atc__ui){position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
   .dmf-atc__ui{position:relative;display:block;width:22px;height:22px;pointer-events:none}
   .dmf-atc__ui svg{position:absolute;inset:0;width:22px;height:22px}
@@ -491,6 +492,8 @@
   /* Karten: Titel sauber kürzen, 0 Bewertungen ausblenden */
   .dmf-main .card__heading{display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden!important;height:auto!important;max-height:none!important;margin-bottom:8px!important}
   .dmf-main .card__heading a{position:static}
+  .dmf-main .card__information,.dmf-main .card-information{display:flex;flex-direction:column;height:auto!important}
+  .dmf-main .card__information > *,.dmf-main .card-information > *{position:relative!important;top:auto!important;margin-top:0}
   .dmf-main .jdgm-prev-badge[data-number-of-reviews="0"],
   .dmf-main .jdgm-widget:has(.jdgm-prev-badge[data-number-of-reviews="0"]),
   .dmf-main .rating-wrapper:has(.rating-count:empty),
@@ -658,6 +661,22 @@
     function decorate() {
       document.querySelectorAll('.dmf-main form[action*="/cart/add"] [type="submit"], .dmf-main button[name="add"], .dmf-main .quick-add__submit, .dmf-main modal-opener > button, .dmf-main button[aria-haspopup="dialog"]').forEach(function (b) {
         if (b.classList.contains('dmf-atc')) return;
+        b.classList.add('dmf-atc');
+        if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', 'In den Warenkorb');
+        var ui = document.createElement('span');
+        ui.className = 'dmf-atc__ui';
+        ui.setAttribute('aria-hidden', 'true');
+        ui.innerHTML = CART + '<span class="dmf-atc__spin"></span>' + CHK;
+        b.appendChild(ui);
+      });
+      /* Restliche Quick-Add-Buttons (z. B. „+“) in Karten ebenfalls umbauen */
+      document.querySelectorAll('.dmf-main .grid__item button, .dmf-main .grid__item a[role="button"]').forEach(function (b) {
+        if (b.classList.contains('dmf-atc') || b.closest('.dmf-atc')) return;
+        var cls = (b.className || '') + ' ' + (b.getAttribute('name') || '') + ' ' + (b.getAttribute('aria-label') || '');
+        if (/swatch|variant|option|quantity|qty|wishlist|compare|slider|gallery|close/i.test(cls)) return;
+        var txt = b.textContent.trim();
+        var isPlus = txt === '+' || !!b.querySelector('svg[class*="plus"], .icon-plus');
+        if (!isPlus && !/quick|add|cart|warenkorb/i.test(cls)) return;
         b.classList.add('dmf-atc');
         if (!b.getAttribute('aria-label')) b.setAttribute('aria-label', 'In den Warenkorb');
         var ui = document.createElement('span');
