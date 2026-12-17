@@ -30,7 +30,8 @@
   .card wb-card-variant,.card wb-card-variant > .card__product,.card_product_infomation{min-width:0;max-width:100%}
   .card wb-card-variant > .card__product{width:100%}
   .card_product_infomation .availability-label{min-width:0}
-  @media (max-width:749px){.card_product_infomation .dm-del{display:none}}
+  .card_product_infomation .dm-mob{display:none}
+  @media (max-width:749px){.card_product_infomation .dm-del{display:none}.card_product_infomation .dm-mob{display:inline}}
   .card_product_infomation .unit-price{text-transform:none}
   .card_product_infomation .wbhrating,.card_product_infomation .jdgm-widget,.card_product_infomation .star-rating{display:none!important}
   .card_product_infomation .card__heading a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -1188,7 +1189,7 @@
               {%- assign fallback_delivery = 'products.delivery.default' | t -%}
               {%- assign delivery_text = metafield_delivery | default: fallback_delivery -%}
 
-              {%- comment -%} Mobil nur „Auf Lager“ zeigen; bei „Im Zulauf“ bleibt die Lieferzeit stehen {%- endcomment -%}
+              {%- comment -%} Mobil nur „Sofort lieferbar“ zeigen; bei „Im Zulauf“ bleibt die Lieferzeit stehen {%- endcomment -%}
               {%- assign dm_del = 'dm-del' -%}
               {%- if metafield_delivery != blank -%}
                 {%- assign dm_del = '' -%}
@@ -1209,7 +1210,8 @@
                   {%- if current_variant.available -%}
                     <span class="availability-dot {{ availability_dot_class }}" aria-hidden="true"></span>
                     <span class="availability-label" style="font-weight: 400;"
-                      ><b>{{ availability_label }}<span class="{{ dm_del }}">:</span></b><span class="{{ dm_del }}"> {{ delivery_text }}</span>
+                      ><b class="{{ dm_del }}">{{ availability_label }}:</b><span class="{{ dm_del }}"> {{ delivery_text }}</span>
+                      {%- if dm_del != blank -%}<b class="dm-mob">{% if request.locale.iso_code contains 'de' %}Sofort lieferbar{% else %}Available now{% endif %}</b>{%- endif -%}
                     </span>
                   {%- else -%}
                     <span class="availability-dot availability-dot--out" aria-hidden="true"></span>
