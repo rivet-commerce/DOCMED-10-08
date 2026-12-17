@@ -292,7 +292,30 @@ body .wbhuserleft span, .wbcarthtotal span,body .wbhcart .wbcarthtotal span:nth-
     endif
   endfor
 -%}
+{%- comment -%} DocMed Menü: an/aus über die Header-Einstellung „Neues DocMed-Menü“ {%- endcomment -%}
+{%- liquid
+  assign dm_menu_on = false
+  assign dm_menu_links = blank
+  assign dm_menu_label = 'sections.header.menu' | t
+  for block in section.blocks
+    if block.type == 'categories' and block.settings.main_mega_menu != blank
+      assign dm_menu_links = block.settings.main_mega_menu
+      if block.settings.menu_heading != blank
+        assign dm_menu_label = block.settings.menu_heading
+      endif
+      if section.settings.dm_menu and section.settings.logo_position == 'top-left'
+        assign dm_menu_on = true
+      endif
+    endif
+  endfor
+-%}
 {%- capture wb_categories_nav -%}
+{%- if dm_menu_on -%}
+  <button type="button" class="dmm-btn" data-dmm-open aria-expanded="false" aria-controls="DmMenu">
+    <svg class="dmm-i-b" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="dmm-i-x" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    <span>{{ dm_menu_label | escape }}</span>
+  </button>
+{%- else -%}
           {%- unless section.settings.logo_position == 'top-center' -%}
             {% for block in section.blocks %}
               {% if block.type == 'categories' or block.settings.main_mega_menu != blank %}
@@ -483,10 +506,16 @@ body .wbhuserleft span, .wbcarthtotal span,body .wbhcart .wbcarthtotal span:nth-
               {% endif %}
             {% endfor %}
           {% endunless %}
+{%- endif -%}
 {%- endcapture -%}
 <{% if section.settings.sticky_header_type != 'none' %}sticky-header data-sticky-type="{{ section.settings.sticky_header_type }}"{% else %}div{% endif %} class="header-wrapper color-{{ section.settings.color_scheme }} gradient header-wrapper--border-bottom dropm-menu" data-maindrop="{{ section.settings.main_drop_menu }}">
 <div class="page-width">
   <header class="header header--{{ section.settings.logo_position }} header--menu-{{ menu__position }}{% if section.settings.logo_position == 'middle-left' and section.settings.menu == blank %} search-full-width{% endif %} header--mobile-left{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if settings.wb_cartnumber == 'wb_shoptotal' or settings.wb_cartnumber == 'wb_shopqtytotal' %} wbcartbth{% endif %}">
+      {%- if dm_menu_on -%}
+        <button type="button" class="dmm-burger" data-dmm-open aria-expanded="false" aria-controls="DmMenu" aria-label="{{ dm_menu_label | escape }}">
+          <svg class="dmm-i-b" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="dmm-i-x" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        </button>
+      {%- else -%}
       <header-drawer data-breakpoint="tablet" class="mobile-drawer">
         <details id="Details-menu-drawer-container" class="menu-drawer-container">
           <summary class="header__icon header__icon--menu header__icon--summary link focus-inset" aria-label="{{ 'sections.header.menu' | t }}">
@@ -897,6 +926,7 @@ body .wbhuserleft span, .wbcarthtotal span,body .wbhcart .wbcarthtotal span:nth-
         document.addEventListener("shopify:section:load", menutabJavascript);
         menutabJavascript();
       </script>
+      {%- endif -%}
     {%- if section.settings.logo_position != 'middle-center' -%}
       {%- if request.page_type == 'index' -%}
         <p class="header__heading">
@@ -2657,6 +2687,9 @@ body .wbhuserleft span, .wbcarthtotal span,body .wbhcart .wbcarthtotal span:nth-
       </div>
     {% endif %}
   {%- endunless -%}
+{%- if dm_menu_on -%}
+  {%- render 'dm-menu', menu: dm_menu_links, s: section.settings -%}
+{%- endif -%}
 </{% if section.settings.sticky_header_type != 'none' %}sticky-header{% else %}div{% endif %}>
 {%- if settings.cart_type == "notification" and template != "cart" -%}
   {%- render 'cart-notification', color_scheme: settings.drawer_color_scheme, desktop_menu_type: section.settings.menu_type_desktop -%}
@@ -2897,6 +2930,15 @@ customElements.define('sticky-header', StickyHeader);
   "class": "section-header",
   "max_blocks": 10,
   "settings": [
+    {"type": "header", "content": "Menü (DocMed)"},
+    {"type": "checkbox", "id": "dm_menu", "label": "Neues DocMed-Menü", "default": true, "info": "Aus = altes Theme-Menü. Die Kategorien kommen aus dem Menü im Block „Kategorien“, für Desktop und Mobil."},
+    {"type": "range", "id": "dmm_limit", "label": "Einträge pro Gruppe bei langen Kategorien", "min": 3, "max": 10, "step": 1, "default": 4, "info": "Nur Desktop und nur bei mehr als 8 Gruppen"},
+    {"type": "range", "id": "dmm_rail", "label": "Breite Kategorienspalte (ab 1280 px)", "min": 260, "max": 380, "step": 4, "unit": "px", "default": 324},
+    {"type": "range", "id": "dmm_radius", "label": "Eckenradius", "min": 0, "max": 28, "step": 2, "unit": "px", "default": 16},
+    {"type": "color", "id": "dmm_accent", "label": "Text und aktive Kategorie", "default": "#1D2E40"},
+    {"type": "color", "id": "dmm_soft", "label": "Hintergrund Kategorienspalte", "default": "#F5F8FB"},
+    {"type": "color", "id": "dmm_icon_bg", "label": "Hintergrund Icons (mobil)", "default": "#EAF3F4"},
+    {"type": "color", "id": "dmm_sale", "label": "Farbe Sale", "default": "#C8102E"},
     {"type": "header", "content": "Such-Dropdown (DocMed)"},
     {"type": "textarea", "id": "dm_search_terms", "label": "Beliebte Suchbegriffe", "info": "Ein Begriff pro Zeile – führt automatisch zur Suche", "default": "Nitrilhandschuhe\nDesinfektionsmittel\nAlkoholtupfer\nWundversorgung"},
     {"type": "text", "id": "dm_search_terms_heading", "label": "Überschrift Suchbegriffe", "default": "Beliebte Suchbegriffe"},
