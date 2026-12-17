@@ -21,7 +21,7 @@
   /* DocMed: Titel sauber kürzen, Preis + Button unten bündig */
   .card_product_infomation .product__vendor{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;line-height:1.4;min-height:1.4em;text-transform:uppercase;color:#5B6B7A}
   .card_product_infomation .card__heading{max-height:none!important;font-size:15px!important;line-height:1.35!important;min-height:2.7em;margin:4px 0 14px!important}
-  @media (max-width:749px){.card_product_infomation .card__heading{font-size:14px!important}}
+  @media (max-width:749px){.card_product_infomation .card__heading,.card_product_infomation .card__heading a{font-size:13px!important;letter-spacing:.01em}}
   .card_product_infomation .card__heading a{line-height:inherit}
   .card_product_infomation .card-product__sku__container{min-height:66px;justify-content:flex-start!important;margin-bottom:6px!important}
   .card_product_infomation .card-product__sku__container p[hidden]{display:none}
@@ -36,6 +36,10 @@
   .card_product_infomation .card-bottom{flex:1;display:flex;flex-direction:column}
   .card_product_infomation .card-bottom > .card-information{flex:1;display:flex;flex-direction:column}
   .price-addtocart__container{margin-top:auto;padding-top:10px;gap:8px}
+  /* Warenkorb-Button in allen Karten auf gleicher Höhe, egal wie viele Preiszeilen */
+  .card_product_infomation .price-addtocart__container{align-items:flex-end}
+  .card_product_infomation .price-addtocart__container > .wbhprice{display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:44px}
+  .card_product_infomation .price-addtocart__container .selectedbtn{margin:0!important}
   .card_sale_price{white-space:nowrap}
 
   /* DocMed: Warenkorb-Button + Animation */
