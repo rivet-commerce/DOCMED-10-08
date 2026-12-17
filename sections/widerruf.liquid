@@ -1,0 +1,410 @@
+{%- comment -%}
+  DocMed – Vertrag widerrufen (Design wie „Angebot anfordern“)
+  Datei: sections/dm-widerruf.liquid
+
+  Ablauf: 1. Angaben → 2. Prüfen + „Widerruf bestätigen“ → 3. Eingang
+  Versand: Shopify-Kontaktformular an die Absender-E-Mail des Shops.
+  Jede Einsendung enthält „Formular: Widerruf“ (Filter für die automatische Eingangsbestätigung).
+  Wird ein App-Block hinzugefügt, ersetzt er das Formular.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign a = 'wdr-' | append: section.id
+  assign form_id = a | append: '-form'
+  assign phone_href = s.contact_phone | remove: ' ' | remove: '-' | remove: '/' | remove: '(' | remove: ')'
+  assign has_app = false
+  assign step_count = 0
+  for block in section.blocks
+    if block.type == '@app'
+      assign has_app = true
+    elsif block.type == 'step'
+      assign step_count = step_count | plus: 1
+    endif
+  endfor
+-%}
+{%- style -%}
+  #{{ a }}{--t:{{ s.color_text }};--m:{{ s.color_muted }};--b:{{ s.color_border }};--ac:{{ s.color_accent }};--soft:{{ s.color_accent | color_modify: 'alpha', 0.18 }};--btn:{{ s.color_btn_bg }};--err:{{ s.color_error }};--px:{{ s.padding_x_mobile }}px;--ov:{{ s.overlap_mobile }}px;--pad:{{ s.card_padding_mobile }}px;background:{{ s.color_bg }};color:var(--t);font-family:var(--font-body-family,inherit)}
+  #{{ a }} *,#{{ a }} *::before{box-sizing:border-box}
+  #{{ a }} [hidden]{display:none!important}
+  #{{ a }} .wdr__hero{background:{{ s.color_hero_bg }}}
+  #{{ a }} .wdr__hero-in{max-width:{{ s.max_width }}px;margin:0 auto;box-sizing:content-box;padding:{{ s.hero_pt_mobile }}px var(--px) calc({{ s.hero_pb_mobile }}px + var(--ov))}
+  #{{ a }} h1{margin:0 0 14px;color:{{ s.color_hero_text }};font-family:var(--font-heading-family,inherit);font-weight:var(--font-heading-weight,400);font-size:{{ s.heading_size_mobile }}px;line-height:1.12;overflow-wrap:break-word}
+  #{{ a }} .wdr__intro,#{{ a }} .wdr__intro p{margin:0;max-width:660px;color:{{ s.color_hero_muted }};font-size:16px;line-height:1.55}
+  #{{ a }} .wdr__body{max-width:{{ s.max_width }}px;margin:calc(var(--ov)*-1) auto 0;box-sizing:content-box;padding:0 var(--px) {{ s.pb_mobile }}px;display:flex;flex-direction:column;gap:24px}
+  #{{ a }} .wdr__main{min-width:0}
+  #{{ a }} .wdr__card{background:#fff;border-radius:{{ s.card_radius }}px;padding:var(--pad);box-shadow:0 1px 2px rgba(29,46,64,.06),0 16px 40px rgba(29,46,64,.08);scroll-margin-top:120px}
+  #{{ a }} .wdr__h{margin:0 0 4px;font-family:var(--font-heading-family,inherit);font-weight:var(--font-heading-weight,400);font-size:20px;line-height:1.25;color:var(--t);outline:0!important;box-shadow:none!important}
+  #{{ a }} .wdr__hint{margin:0 0 20px;font-size:14px;line-height:1.5;color:var(--m)}
+  #{{ a }} .wdr__bar{display:flex;gap:10px;margin:0 0 28px;padding:0;list-style:none}
+  #{{ a }} .wdr__bar li{flex:1;margin:0;padding-top:8px;border-top:3px solid var(--b);font-size:14px;line-height:1.3;color:var(--m)}
+  #{{ a }} .wdr__bar li.is-on{border-color:var(--ac);color:var(--t);font-weight:700}
+  #{{ a }} .wdr__fields{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+  #{{ a }} .wdr__field{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:14px;font-weight:700;color:var(--t)}
+  #{{ a }} .wdr__field small{font-size:14px;font-weight:400;line-height:1.4;color:var(--m)}
+  #{{ a }} .wdr__in{width:100%;min-width:0;min-height:48px;margin:0;padding:12px 14px;border:1px solid var(--b);border-radius:{{ s.input_radius }}px;background:#fff;color:var(--t);font-family:inherit;font-size:16px;font-weight:400;line-height:1.4;box-shadow:none;outline:0;-webkit-appearance:none;appearance:none}
+  #{{ a }} .wdr__in:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--soft)}
+  #{{ a }} .wdr__in::placeholder{color:var(--m);opacity:.7}
+  #{{ a }} .wdr__note{margin:18px 0 0;font-size:14px;line-height:1.5;color:var(--m)}
+  #{{ a }} .wdr__note a{color:var(--t);font-weight:700;text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:2px;text-underline-offset:3px}
+  #{{ a }} .wdr__btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:24px 0 0;padding:14px 24px;border:0;border-radius:{{ s.button_radius }}px;background:var(--btn);color:{{ s.color_btn_text }};font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;transition:background .2s}
+  #{{ a }} .wdr__btn:hover{background:{{ s.color_btn_hover }}}
+  #{{ a }} .wdr__btn.is-busy{opacity:.7;cursor:wait}
+  #{{ a }} .wdr__back{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:8px 0 0;border:0;background:none;color:var(--t);font-family:inherit;font-size:16px;font-weight:700;text-decoration:underline;text-decoration-color:var(--ac);text-underline-offset:3px;cursor:pointer}
+  #{{ a }} button:focus-visible,#{{ a }} a:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+  #{{ a }} .wdr__decl{margin:16px 0 0;padding:16px 18px;border-radius:{{ s.input_radius }}px;background:var(--soft);font-size:16px;line-height:1.5;color:var(--t)}
+  #{{ a }} .wdr__sum{margin:12px 0 0;font-size:16px;line-height:1.45}
+  #{{ a }} .wdr__sum div{display:flex;flex-wrap:wrap;gap:2px 16px;padding:12px 0;border-bottom:1px solid var(--b)}
+  #{{ a }} .wdr__sum dt{flex:0 0 150px;margin:0;color:var(--m)}
+  #{{ a }} .wdr__sum dd{flex:1 1 200px;min-width:0;margin:0;font-weight:700;overflow-wrap:anywhere}
+  #{{ a }} .wdr__errors{margin:0 0 20px;padding:14px 16px;border-radius:{{ s.input_radius }}px;background:#FDF0EE;color:var(--err);font-size:14px}
+  #{{ a }} .wdr__ok{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:0 0 14px;border-radius:50%;background:var(--soft);color:var(--t)}
+  #{{ a }} .wdr__oktext,#{{ a }} .wdr__oktext p{margin:0;font-size:16px;line-height:1.6;color:var(--m)}
+  #{{ a }} .wdr__aside{display:flex;flex-direction:column;gap:16px;min-width:0}
+  #{{ a }} .wdr__box{background:#fff;border-radius:{{ s.card_radius }}px;padding:28px;box-shadow:0 1px 2px rgba(29,46,64,.06)}
+  #{{ a }} .wdr__box-h{margin:0 0 16px;font-family:var(--font-heading-family,inherit);font-weight:var(--font-heading-weight,400);font-size:18px;line-height:1.3;color:inherit}
+  #{{ a }} .wdr__steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;font-size:16px;line-height:1.45}
+  #{{ a }} .wdr__steps li{display:flex;gap:12px;margin:0}
+  #{{ a }} .wdr__no{flex:none;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--soft);font-size:14px;font-weight:700}
+  #{{ a }} .wdr__contact{background:{{ s.color_contact_bg }};color:{{ s.color_contact_text }};box-shadow:none}
+  #{{ a }} .wdr__contact .wdr__box-h{margin-bottom:6px}
+  #{{ a }} .wdr__contact p.wdr__ct{margin:0 0 14px;font-size:14px;line-height:1.5;color:{{ s.color_hero_muted }}}
+  #{{ a }} .wdr__contact a{display:flex;align-items:center;gap:10px;min-height:44px;color:inherit;text-decoration:none;font-size:16px;font-weight:700;overflow-wrap:anywhere}
+  #{{ a }} .wdr__contact svg{flex:none;color:var(--ac)}
+  @media (min-width:600px){
+    #{{ a }} .wdr__fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #{{ a }} .wdr__full{grid-column:1/-1}
+  }
+  @media (min-width:990px){
+    #{{ a }}{--px:{{ s.padding_x_desktop }}px;--ov:{{ s.overlap_desktop }}px;--pad:{{ s.card_padding_desktop }}px}
+    #{{ a }} .wdr__hero-in{padding-top:{{ s.hero_pt_desktop }}px;padding-bottom:calc({{ s.hero_pb_desktop }}px + var(--ov))}
+    #{{ a }} h1{font-size:{{ s.heading_size_desktop }}px}
+    #{{ a }} .wdr__intro,#{{ a }} .wdr__intro p{font-size:18px}
+    #{{ a }} .wdr__body{flex-direction:row;align-items:flex-start;padding-bottom:{{ s.pb_desktop }}px}
+    #{{ a }} .wdr__main{flex:1 1 0}
+    #{{ a }} .wdr__aside{flex:0 0 {{ s.aside_width }}px;position:sticky;top:100px}
+  }
+  @media print{
+    body *{visibility:hidden}
+    #{{ a }} .wdr__card,#{{ a }} .wdr__card *{visibility:visible}
+    #{{ a }} .wdr__card{position:absolute;inset:0 0 auto 0;box-shadow:none}
+    #{{ a }} .wdr__card button,#{{ a }} .wdr__bar{display:none}
+  }
+{%- endstyle -%}
+
+<section id="{{ a }}" class="wdr" aria-labelledby="{{ a }}-h1" data-wdr>
+  <div class="wdr__hero">
+    <div class="wdr__hero-in">
+      <h1 id="{{ a }}-h1">{{ s.heading | escape }}</h1>
+      <div class="wdr__intro">{{ s.intro }}</div>
+    </div>
+  </div>
+
+  <div class="wdr__body">
+    <div class="wdr__main">
+      <div class="wdr__card" data-wdr-card>
+        {%- if has_app -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == '@app' -%}{% render block %}{%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- form 'contact', id: form_id -%}
+            {%- if form.posted_successfully? -%}
+              <div role="status" data-wdr-done>
+                <span class="wdr__ok" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span>
+                <h2 class="wdr__h">{{ s.success_heading | escape }}</h2>
+                <div class="wdr__oktext">{{ s.success_text }}</div>
+                <dl class="wdr__sum" data-wdr-receipt hidden>
+                  <div><dt>{{ s.label_name | escape }}</dt><dd data-v="name"></dd></div>
+                  <div><dt>{{ s.label_order | escape }}</dt><dd data-v="order"></dd></div>
+                  <div><dt>{{ s.label_email_short | escape }}</dt><dd data-v="email"></dd></div>
+                  <div><dt>{{ s.label_scope | escape }}</dt><dd data-v="items"></dd></div>
+                  <div><dt>{{ s.label_time | escape }}</dt><dd data-v="time"></dd></div>
+                </dl>
+                <button type="button" class="wdr__back" data-wdr-print hidden>{{ s.print_label | escape }}</button>
+              </div>
+            {%- else -%}
+              {%- if form.errors -%}
+                <div class="wdr__errors" role="alert" data-wdr-errors>{{ form.errors | default_errors }}</div>
+              {%- endif -%}
+              <ol class="wdr__bar" data-wdr-bar hidden>
+                <li class="is-on" aria-current="step">1. {{ s.bar_1 | escape }}</li>
+                <li>2. {{ s.bar_2 | escape }}</li>
+              </ol>
+
+              <input type="hidden" name="contact[Formular]" value="Widerruf">
+              <input type="hidden" name="contact[Erklärung]" value="{{ s.declaration | escape }}">
+              <input type="hidden" name="contact[Abgesendet am]" value="" data-wdr-time>
+
+              <div data-wdr-s1>
+                <h2 class="wdr__h" tabindex="-1">{{ s.step1_heading | escape }}</h2>
+                <p class="wdr__hint">{{ s.step1_hint | escape }}</p>
+                <div class="wdr__fields">
+                  <label class="wdr__field">{{ s.label_name | escape }} *
+                    <input class="wdr__in" type="text" name="contact[name]" data-k="name" autocomplete="name" maxlength="150" value="{{ customer.name | escape }}" required>
+                  </label>
+                  <label class="wdr__field">{{ s.label_order | escape }} *
+                    <input class="wdr__in" type="text" name="contact[Bestellnummer]" data-k="order" autocomplete="off" maxlength="80" placeholder="{{ s.placeholder_order | escape }}" required>
+                  </label>
+                  <label class="wdr__field wdr__full">{{ s.label_email | escape }} *
+                    <input class="wdr__in" type="email" name="contact[email]" data-k="email" autocomplete="email" spellcheck="false" autocapitalize="off" value="{{ form.email | default: customer.email | escape }}" required>
+                  </label>
+                  <label class="wdr__field wdr__full">{{ s.label_items | escape }}
+                    <input class="wdr__in" type="text" name="contact[Nur diese Artikel]" data-k="items" autocomplete="off" maxlength="500" placeholder="{{ s.placeholder_items | escape }}">
+                    <small>{{ s.items_hint | escape }}</small>
+                  </label>
+                </div>
+                <p class="wdr__note">{{ s.privacy_text | escape }} <a href="{{ s.privacy_url | default: '/policies/privacy-policy' }}" target="_blank" rel="noopener">{{ s.privacy_link | escape }}</a></p>
+                <button type="button" class="wdr__btn" data-wdr-next hidden>{{ s.next_label | escape }}</button>
+              </div>
+
+              <div data-wdr-s2>
+                <h2 class="wdr__h" tabindex="-1" data-wdr-s2h hidden>{{ s.step2_heading | escape }}</h2>
+                <p class="wdr__decl">{{ s.declaration | escape }}</p>
+                <dl class="wdr__sum" data-wdr-review hidden>
+                  <div><dt>{{ s.label_name | escape }}</dt><dd data-v="name"></dd></div>
+                  <div><dt>{{ s.label_order | escape }}</dt><dd data-v="order"></dd></div>
+                  <div><dt>{{ s.label_email_short | escape }}</dt><dd data-v="email"></dd></div>
+                  <div><dt>{{ s.label_scope | escape }}</dt><dd data-v="items" data-all="{{ s.scope_all | escape }}"></dd></div>
+                </dl>
+                <button type="submit" class="wdr__btn" data-wdr-confirm>{{ s.confirm_label | escape }}</button>
+                <button type="button" class="wdr__back" data-wdr-back hidden>{{ s.back_label | escape }}</button>
+              </div>
+            {%- endif -%}
+          {%- endform -%}
+        {%- endif -%}
+      </div>
+    </div>
+
+    <aside class="wdr__aside" aria-label="{{ s.steps_heading | escape }}">
+      {%- if step_count > 0 -%}
+        <div class="wdr__box">
+          <h2 class="wdr__box-h">{{ s.steps_heading | escape }}</h2>
+          <ol class="wdr__steps">
+            {%- assign n = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'step' -%}
+                {%- assign n = n | plus: 1 -%}
+                <li {{ block.shopify_attributes }}><span class="wdr__no" aria-hidden="true">{{ n }}</span><span>{{ block.settings.text }}</span></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ol>
+          {%- if s.policy_link != blank -%}
+            <p class="wdr__note"><a href="{{ s.policy_url | default: '/policies/refund-policy' }}">{{ s.policy_link | escape }}</a></p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if s.show_contact -%}
+        <div class="wdr__box wdr__contact">
+          <h2 class="wdr__box-h">{{ s.contact_heading | escape }}</h2>
+          <p class="wdr__ct">{{ s.contact_text | escape }}</p>
+          {%- if s.contact_phone != blank -%}
+            <a href="tel:{{ phone_href }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>{{ s.contact_phone | escape }}</a>
+          {%- endif -%}
+          {%- if s.contact_email != blank -%}
+            <a href="mailto:{{ s.contact_email }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>{{ s.contact_email | escape }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </aside>
+  </div>
+</section>
+
+<script>
+(function () {
+  var KEY = 'dmWiderruf';
+  function load() { try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+  function save(d) { try { sessionStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
+
+  function init(root) {
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    var q = function (x) { return root.querySelector(x); };
+    var fill = function (box, d) {
+      box.querySelectorAll('[data-v]').forEach(function (el) { el.textContent = d[el.dataset.v] || el.dataset.all || ''; });
+    };
+
+    /* Schritt 3: Angaben nach dem Absenden anzeigen */
+    if (q('[data-wdr-done]')) {
+      var sent = load();
+      if (sent) {
+        fill(q('[data-wdr-receipt]'), sent);
+        q('[data-wdr-receipt]').hidden = false;
+        q('[data-wdr-print]').hidden = false;
+        q('[data-wdr-print]').addEventListener('click', function () { window.print(); });
+        try { sessionStorage.removeItem(KEY); } catch (e) {}
+      }
+      q('[data-wdr-card]').scrollIntoView({ block: 'start' });
+      return;
+    }
+
+    var s1 = q('[data-wdr-s1]');
+    if (!s1) return;
+    var s2 = q('[data-wdr-s2]'), next = q('[data-wdr-next]'), confirm = q('[data-wdr-confirm]'), back = q('[data-wdr-back]');
+    var bar = q('[data-wdr-bar]'), review = q('[data-wdr-review]'), inputs = s1.querySelectorAll('[data-k]');
+
+    /* Ohne JavaScript bleibt alles auf einer Seite absendbar */
+    [bar, next, back, review, q('[data-wdr-s2h]')].forEach(function (el) { el.hidden = false; });
+
+    function data() {
+      var d = {};
+      inputs.forEach(function (i) { d[i.dataset.k] = i.value.trim(); });
+      return d;
+    }
+    function show(n, focus) {
+      s1.hidden = n !== 1;
+      s2.hidden = n !== 2;
+      confirm.disabled = n !== 2;
+      bar.querySelectorAll('li').forEach(function (li, i) {
+        li.classList.toggle('is-on', i < n);
+        if (i === n - 1) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      });
+      if (focus) {
+        (n === 1 ? s1 : s2).querySelector('.wdr__h').focus({ preventScroll: true });
+        q('[data-wdr-card]').scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }
+    }
+    function goNext() {
+      for (var i = 0; i < inputs.length; i++) {
+        if (inputs[i].required && !inputs[i].value.trim()) inputs[i].value = '';
+        if (!inputs[i].reportValidity()) return;
+      }
+      fill(review, data());
+      show(2, true);
+    }
+
+    next.addEventListener('click', goNext);
+    back.addEventListener('click', function () { show(1, true); });
+    s1.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); goNext(); }
+    });
+    confirm.addEventListener('click', function (e) {
+      if (confirm.classList.contains('is-busy')) { e.preventDefault(); return; }
+      var d = data();
+      d.time = new Date().toLocaleString(document.documentElement.lang || 'de', { dateStyle: 'long', timeStyle: 'short' });
+      d.items = d.items || review.querySelector('[data-v="items"]').dataset.all;
+      q('[data-wdr-time]').value = d.time;
+      save(d);
+      confirm.classList.add('is-busy');
+      setTimeout(function () { confirm.classList.remove('is-busy'); }, 8000);
+    });
+
+    /* Nach einem Fehler die Eingaben wiederherstellen */
+    if (q('[data-wdr-errors]')) {
+      var old = load(), all = review.querySelector('[data-v="items"]').dataset.all;
+      if (old) inputs.forEach(function (i) { var v = old[i.dataset.k]; if (v && v !== all) i.value = v; });
+    }
+    show(1, false);
+  }
+
+  document.querySelectorAll('[data-wdr]').forEach(init);
+  document.addEventListener('shopify:section:load', function (e) { init(e.target.querySelector('[data-wdr]')); });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Vertrag widerrufen",
+  "tag": "div",
+  "class": "section-dm-widerruf",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "paragraph", "content": "Widerrufe gehen an die Absender-E-Mail des Shops (Einstellungen → Benachrichtigungen). Der Kunde braucht zusätzlich eine automatische Eingangsbestätigung per E-Mail. Ein App-Block ersetzt das Formular." },
+    { "type": "header", "content": "Kopfbereich" },
+    { "type": "text", "id": "heading", "label": "Überschrift (H1)", "default": "Vertrag widerrufen" },
+    { "type": "richtext", "id": "intro", "label": "Text", "default": "<p>Hier widerrufen Sie Ihre Bestellung online: ohne Kundenkonto und ohne Angabe von Gründen.</p>" },
+    { "type": "header", "content": "Schritt 1: Angaben" },
+    { "type": "text", "id": "bar_1", "label": "Fortschritt 1", "default": "Angaben" },
+    { "type": "text", "id": "step1_heading", "label": "Überschrift", "default": "Ihre Angaben" },
+    { "type": "text", "id": "step1_hint", "label": "Hinweis", "default": "Felder mit * benötigen wir, um Ihre Bestellung zuzuordnen." },
+    { "type": "text", "id": "label_name", "label": "Feld Name", "default": "Name" },
+    { "type": "text", "id": "label_order", "label": "Feld Bestellnummer", "default": "Bestellnummer" },
+    { "type": "text", "id": "placeholder_order", "label": "Platzhalter Bestellnummer", "default": "z. B. #1256" },
+    { "type": "text", "id": "label_email", "label": "Feld E-Mail", "default": "E-Mail für die Eingangsbestätigung" },
+    { "type": "text", "id": "label_items", "label": "Feld einzelne Artikel", "default": "Nur einzelne Artikel widerrufen? (freiwillig)" },
+    { "type": "text", "id": "placeholder_items", "label": "Platzhalter Artikel", "default": "Artikelname und Menge" },
+    { "type": "text", "id": "items_hint", "label": "Hinweis Artikel", "default": "Leer lassen, wenn Sie die gesamte Bestellung widerrufen." },
+    { "type": "text", "id": "privacy_text", "label": "Datenschutz: Text", "default": "Ihre Daten nutzen wir nur, um Ihren Widerruf zu bearbeiten." },
+    { "type": "text", "id": "privacy_link", "label": "Datenschutz: Linktext", "default": "Datenschutzerklärung" },
+    { "type": "url", "id": "privacy_url", "label": "Link Datenschutz", "info": "Leer = /policies/privacy-policy" },
+    { "type": "text", "id": "next_label", "label": "Button Weiter", "default": "Weiter zur Prüfung" },
+    { "type": "header", "content": "Schritt 2: Prüfen und bestätigen" },
+    { "type": "text", "id": "bar_2", "label": "Fortschritt 2", "default": "Prüfen und bestätigen" },
+    { "type": "text", "id": "step2_heading", "label": "Überschrift", "default": "Bitte prüfen und bestätigen" },
+    { "type": "textarea", "id": "declaration", "label": "Widerrufserklärung", "default": "Hiermit widerrufe ich den von mir abgeschlossenen Vertrag über den Kauf der Waren aus dieser Bestellung." },
+    { "type": "text", "id": "label_email_short", "label": "Zeile E-Mail", "default": "E-Mail" },
+    { "type": "text", "id": "label_scope", "label": "Zeile Umfang", "default": "Umfang" },
+    { "type": "text", "id": "scope_all", "label": "Text ganze Bestellung", "default": "Gesamte Bestellung" },
+    { "type": "text", "id": "confirm_label", "label": "Button Bestätigen", "default": "Widerruf bestätigen", "info": "Gesetzlich vorgegeben: „Widerruf bestätigen“ oder gleichbedeutend." },
+    { "type": "text", "id": "back_label", "label": "Button Zurück", "default": "Angaben ändern" },
+    { "type": "header", "content": "Nach dem Absenden" },
+    { "type": "text", "id": "success_heading", "label": "Überschrift", "default": "Ihr Widerruf ist bei uns eingegangen" },
+    { "type": "richtext", "id": "success_text", "label": "Text", "default": "<p>Sie erhalten eine Eingangsbestätigung per E-Mail. Bitte sehen Sie auch im Spam-Ordner nach.</p>" },
+    { "type": "text", "id": "label_time", "label": "Zeile Zeitpunkt", "default": "Abgesendet am" },
+    { "type": "text", "id": "print_label", "label": "Button Drucken", "default": "Angaben drucken oder als PDF speichern" },
+    { "type": "header", "content": "Seitenleiste" },
+    { "type": "text", "id": "steps_heading", "label": "Überschrift Ablauf", "default": "So geht es weiter" },
+    { "type": "text", "id": "policy_link", "label": "Linktext Widerrufsbelehrung", "default": "Zur Widerrufsbelehrung" },
+    { "type": "url", "id": "policy_url", "label": "Link Widerrufsbelehrung", "info": "Leer = /policies/refund-policy" },
+    { "type": "checkbox", "id": "show_contact", "label": "Kontaktbox anzeigen", "default": true },
+    { "type": "text", "id": "contact_heading", "label": "Kontaktbox: Überschrift", "default": "Fragen zum Widerruf?" },
+    { "type": "text", "id": "contact_text", "label": "Kontaktbox: Text", "default": "Unser Team hilft Ihnen gern weiter." },
+    { "type": "text", "id": "contact_phone", "label": "Telefon", "default": "+49 234 54573550" },
+    { "type": "text", "id": "contact_email", "label": "E-Mail", "default": "shop@docmed.de" },
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "max_width", "label": "Maximale Breite", "min": 960, "max": 1600, "step": 20, "unit": "px", "default": 1500 },
+    { "type": "range", "id": "aside_width", "label": "Breite Seitenleiste", "min": 240, "max": 440, "step": 10, "unit": "px", "default": 340 },
+    { "type": "range", "id": "hero_pt_desktop", "label": "Kopf: Abstand oben (Desktop)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "hero_pb_desktop", "label": "Kopf: Abstand unten (Desktop)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "hero_pt_mobile", "label": "Kopf: Abstand oben (Mobil)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "hero_pb_mobile", "label": "Kopf: Abstand unten (Mobil)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "overlap_desktop", "label": "Überlappung Formular (Desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96 },
+    { "type": "range", "id": "overlap_mobile", "label": "Überlappung Formular (Mobil)", "min": 0, "max": 96, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_x_desktop", "label": "Seitenrand (Desktop)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_x_mobile", "label": "Seitenrand (Mobil)", "min": 8, "max": 40, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "pb_desktop", "label": "Abstand unten (Desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 88 },
+    { "type": "range", "id": "pb_mobile", "label": "Abstand unten (Mobil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "card_padding_desktop", "label": "Formular-Box: Innenabstand (Desktop)", "min": 16, "max": 64, "step": 2, "unit": "px", "default": 36 },
+    { "type": "range", "id": "card_padding_mobile", "label": "Formular-Box: Innenabstand (Mobil)", "min": 12, "max": 40, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "card_radius", "label": "Eckenradius Boxen", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 20 },
+    { "type": "range", "id": "input_radius", "label": "Eckenradius Felder", "min": 0, "max": 20, "step": 1, "unit": "px", "default": 8 },
+    { "type": "range", "id": "button_radius", "label": "Eckenradius Button", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 10 },
+    { "type": "range", "id": "heading_size_desktop", "label": "Überschrift (Desktop)", "min": 24, "max": 64, "step": 1, "unit": "px", "default": 48 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Überschrift (Mobil)", "min": 22, "max": 44, "step": 1, "unit": "px", "default": 32 },
+    { "type": "header", "content": "Farben" },
+    { "type": "color", "id": "color_bg", "label": "Seitenhintergrund", "default": "#F5F8FB" },
+    { "type": "color", "id": "color_hero_bg", "label": "Kopf: Hintergrund", "default": "#1D2E40" },
+    { "type": "color", "id": "color_hero_text", "label": "Kopf: Überschrift", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_hero_muted", "label": "Kopf: Text", "default": "#C6D6DE" },
+    { "type": "color", "id": "color_text", "label": "Text und Überschriften", "default": "#1D2E40" },
+    { "type": "color", "id": "color_muted", "label": "Hinweistexte", "default": "#4A5868" },
+    { "type": "color", "id": "color_border", "label": "Rahmen", "default": "#C9D4DC" },
+    { "type": "color", "id": "color_accent", "label": "Akzent", "default": "#7FC7CF" },
+    { "type": "color", "id": "color_btn_bg", "label": "Button: Hintergrund", "default": "#1D2E40" },
+    { "type": "color", "id": "color_btn_text", "label": "Button: Text", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_btn_hover", "label": "Button: Hover", "default": "#2B4157" },
+    { "type": "color", "id": "color_contact_bg", "label": "Kontaktbox: Hintergrund", "default": "#1D2E40" },
+    { "type": "color", "id": "color_contact_text", "label": "Kontaktbox: Text", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_error", "label": "Fehler", "default": "#B42318" }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "step",
+      "name": "Ablauf-Schritt",
+      "settings": [
+        { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Sie erhalten eine <strong>Eingangsbestätigung per E-Mail</strong>." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Vertrag widerrufen",
+      "blocks": [
+        { "type": "step", "settings": { "text": "Sie erhalten eine <strong>Eingangsbestätigung per E-Mail</strong>." } },
+        { "type": "step", "settings": { "text": "Sie senden die Ware <strong>innerhalb von 14 Tagen</strong> an uns zurück." } },
+        { "type": "step", "settings": { "text": "Wir erstatten den Betrag über Ihre <strong>ursprüngliche Zahlungsart</strong>." } }
+      ]
+    }
+  ]
+}
+{% endschema %}
