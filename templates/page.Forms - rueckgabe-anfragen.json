@@ -21,39 +21,109 @@
         "padding_bottom": 60
       }
     },
-    "forms": {
-      "type": "apps",
+    "widerruf_DqD9zP": {
+      "type": "widerruf",
       "blocks": {
-        "ba62369f-f5c6-4dd9-9f3e-dd36b84d9c51": {
-          "type": "shopify://apps/forms/blocks/inline/8744a304-fcb1-4347-b211-bb6b4759a76a",
+        "step_nmn4Wx": {
+          "type": "step",
           "settings": {
-            "form_id": "856276",
-            "text_color": "#1d2e40",
-            "button_background_color": "#1d2e40",
-            "button_label_color": "#ffffff",
-            "links_color": "#7fc7cf",
-            "errors_color": "#e02229",
-            "text_alignment": "center",
-            "form_alignment": "center",
-            "padding_top": 0,
-            "padding_bottom": 24,
-            "padding_right": 0,
-            "padding_left": 0
+            "text": "Sie erhalten eine <strong>Eingangsbestätigung per E-Mail</strong>."
+          }
+        },
+        "step_ri7nDq": {
+          "type": "step",
+          "settings": {
+            "text": "Sie senden die Ware <strong>innerhalb von 14 Tagen</strong> an uns zurück."
+          }
+        },
+        "step_8Xphye": {
+          "type": "step",
+          "settings": {
+            "text": "Wir erstatten den Betrag über Ihre <strong>ursprüngliche Zahlungsart</strong>."
           }
         }
       },
       "block_order": [
-        "ba62369f-f5c6-4dd9-9f3e-dd36b84d9c51"
+        "step_nmn4Wx",
+        "step_ri7nDq",
+        "step_8Xphye"
       ],
+      "name": "Vertrag widerrufen",
       "settings": {
-        "include_margins": true,
-        "padding_top": 60,
-        "padding_bottom": 0
+        "heading": "Vertrag widerrufen",
+        "intro": "<p>Hier widerrufen Sie Ihre Bestellung online: ohne Kundenkonto und ohne Angabe von Gründen.</p>",
+        "bar_1": "Angaben",
+        "step1_heading": "Ihre Angaben",
+        "step1_hint": "Felder mit * benötigen wir, um Ihre Bestellung zuzuordnen.",
+        "label_name": "Name",
+        "label_order": "Bestellnummer",
+        "placeholder_order": "z. B. #1256",
+        "label_email": "E-Mail für die Eingangsbestätigung",
+        "label_items": "Nur einzelne Artikel widerrufen? (freiwillig)",
+        "placeholder_items": "Artikelname und Menge",
+        "items_hint": "Leer lassen, wenn Sie die gesamte Bestellung widerrufen.",
+        "privacy_text": "Ihre Daten nutzen wir nur, um Ihren Widerruf zu bearbeiten.",
+        "privacy_link": "Datenschutzerklärung",
+        "privacy_url": "",
+        "next_label": "Weiter zur Prüfung",
+        "bar_2": "Prüfen und bestätigen",
+        "step2_heading": "Bitte prüfen und bestätigen",
+        "declaration": "Hiermit widerrufe ich den von mir abgeschlossenen Vertrag über den Kauf der Waren aus dieser Bestellung.",
+        "label_email_short": "E-Mail",
+        "label_scope": "Umfang",
+        "scope_all": "Gesamte Bestellung",
+        "confirm_label": "Widerruf bestätigen",
+        "back_label": "Angaben ändern",
+        "success_heading": "Ihr Widerruf ist bei uns eingegangen",
+        "success_text": "<p>Sie erhalten eine Eingangsbestätigung per E-Mail. Bitte sehen Sie auch im Spam-Ordner nach.</p>",
+        "label_time": "Abgesendet am",
+        "print_label": "Angaben drucken oder als PDF speichern",
+        "steps_heading": "So geht es weiter",
+        "policy_link": "Zur Widerrufsbelehrung",
+        "policy_url": "",
+        "show_contact": true,
+        "contact_heading": "Fragen zum Widerruf?",
+        "contact_text": "Unser Team hilft Ihnen gern weiter.",
+        "contact_phone": "+49 234 54573550",
+        "contact_email": "shop@docmed.de",
+        "max_width": 1500,
+        "aside_width": 340,
+        "hero_pt_desktop": 64,
+        "hero_pb_desktop": 32,
+        "hero_pt_mobile": 40,
+        "hero_pb_mobile": 24,
+        "overlap_desktop": 96,
+        "overlap_mobile": 48,
+        "padding_x_desktop": 24,
+        "padding_x_mobile": 20,
+        "pb_desktop": 88,
+        "pb_mobile": 56,
+        "card_padding_desktop": 36,
+        "card_padding_mobile": 20,
+        "card_radius": 20,
+        "input_radius": 8,
+        "button_radius": 10,
+        "heading_size_desktop": 48,
+        "heading_size_mobile": 32,
+        "color_bg": "#F5F8FB",
+        "color_hero_bg": "#1D2E40",
+        "color_hero_text": "#FFFFFF",
+        "color_hero_muted": "#C6D6DE",
+        "color_text": "#1D2E40",
+        "color_muted": "#4A5868",
+        "color_border": "#C9D4DC",
+        "color_accent": "#7FC7CF",
+        "color_btn_bg": "#1D2E40",
+        "color_btn_text": "#FFFFFF",
+        "color_btn_hover": "#2B4157",
+        "color_contact_bg": "#1D2E40",
+        "color_contact_text": "#FFFFFF",
+        "color_error": "#B42318"
       }
     }
   },
   "order": [
     "f1988715-d94b-4074-b8f0-6b27fb6bcaea",
-    "forms"
+    "widerruf_DqD9zP"
   ]
 }
