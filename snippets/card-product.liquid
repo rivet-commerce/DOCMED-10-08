@@ -165,11 +165,11 @@
     background: #22c55e;
   }
 
-  /* DocMed: grüner Punkt pulsiert mobil, sobald die Karte ins Bild kommt (Dauerlauf: 2 durch infinite ersetzen) */
+  /* DocMed: grüner Punkt pulsiert mobil dauerhaft, solange die Karte im Bild ist */
   @media (max-width:749px) and (prefers-reduced-motion:no-preference){
     .product__availability .availability-dot--in{position:relative}
     .product__availability .availability-dot--in::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22c55e;opacity:0;pointer-events:none}
-    .product__availability .availability-dot--in.is-seen::after{animation:dmPulse 2.2s ease-out 2}
+    .product__availability .availability-dot--in.is-seen::after{animation:dmPulse 2.2s ease-out infinite}
   }
   @keyframes dmPulse{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.4);opacity:0}}
 
