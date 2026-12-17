@@ -162,6 +162,12 @@
     "drawer_free_away_after": "",
     "cart_drawer_collection": "",
     "show_cartpayment": false,
+    "dmcu_on": true,
+    "dmcu_products": [
+      "sterillium-classic-pure-100-ml-flasche-kopie",
+      "alkoholtupfer-ratiomed-6-x-3-cm",
+      "soft-8-cm-x-5-m"
+    ],
     "upsellp": false,
     "wbuphead": "Passende Produkte",
     "upsellcollection": "",
@@ -204,25 +210,20 @@
         "disabled": false,
         "settings": {}
       },
-      "144831480468751239": {
-        "type": "shopify://apps/essential-upsell/blocks/app-embed/50627fd9-24fd-4250-8614-accc12826d80",
-        "disabled": false,
-        "settings": {}
-      },
       "5190533890702845989": {
         "type": "shopify://apps/google-reviews/blocks/sticky-compact-slider-widget-block_embedded/8b378e9e-c56d-47ce-a754-feca5e0caf59",
         "disabled": true,
         "settings": {
-          "contentIndex": "1",
-          "customContentIndex": 31,
-          "font": "default",
           "themeId": "light",
           "cardColor": "#F3F6F9",
           "starsColor": "#FBB000",
           "textColor": "#404040",
-          "transparent": 1,
+          "contentIndex": "1",
+          "customContentIndex": 31,
           "verticalPositionId": "bottom",
           "horizontalPositionId": "right",
+          "font": "default",
+          "transparent": 1,
           "delay": 5
         }
       },
@@ -230,17 +231,17 @@
         "type": "shopify://apps/google-reviews/blocks/sticky-compact-widget-block_embedded/8b378e9e-c56d-47ce-a754-feca5e0caf59",
         "disabled": true,
         "settings": {
-          "contentIndex": "1",
-          "customContentIndex": 31,
-          "font": "default",
           "themeId": "light",
           "cardColor": "#F3F6F9",
           "starsColor": "#FBB000",
           "textColor": "#404040",
-          "transparent": 1,
+          "contentIndex": "1",
+          "customContentIndex": 31,
           "verticalPositionId": "bottom",
           "horizontalPositionId": "right",
-          "minimize": false
+          "minimize": false,
+          "font": "default",
+          "transparent": 1
         }
       },
       "13768625480086291342": {
@@ -322,7 +323,7 @@
       },
       "scheme-77b2cfd5-6085-45ba-893c-34c1568058e1": {
         "settings": {
-          "background": "#F8FCFE",
+          "background": "#f8fcfe",
           "background_gradient": "",
           "text": "#1d2e40",
           "button": "#1d2e40",
