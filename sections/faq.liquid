@@ -1,0 +1,847 @@
+{%- comment -%}
+  DocMed – FAQ (Design wie „Angebot anfordern“)
+  Datei: sections/faq.liquid
+  Reihenfolge der Blöcke: Thema, danach die Fragen dazu. Strukturierte Daten (FAQPage) entstehen automatisch.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign a = 'fq-' | append: section.id
+  assign phone_href = s.phone | remove: ' ' | remove: '-' | remove: '/' | remove: '(' | remove: ')'
+  assign links = 0
+  for block in section.blocks
+    if block.type == 'link'
+      assign links = links | plus: 1
+    endif
+  endfor
+-%}
+{%- style -%}
+  #{{ a }}{--t:{{ s.color_text }};--b:{{ s.color_border }};--ac:{{ s.color_accent }};--soft:{{ s.color_accent | color_modify: 'alpha', 0.18 }};--px:{{ s.padding_x_mobile }}px;--ov:{{ s.overlap_mobile }}px;--pad:{{ s.card_padding_mobile }}px;background:{{ s.color_bg }};color:var(--t);font-family:var(--font-body-family,inherit)}
+  #{{ a }} *,#{{ a }} *::before{box-sizing:border-box}
+  #{{ a }} .fq__hero{background:{{ s.color_hero_bg }}}
+  #{{ a }} .fq__hero-in{max-width:{{ s.max_width }}px;margin:0 auto;box-sizing:content-box;padding:{{ s.hero_pt_mobile }}px var(--px) calc({{ s.hero_pb_mobile }}px + var(--ov))}
+  #{{ a }} h1{margin:0 0 14px;color:{{ s.color_hero_text }};font-family:var(--font-heading-family,inherit);font-weight:var(--font-heading-weight,400);font-size:{{ s.heading_size_mobile }}px;line-height:1.12;overflow-wrap:break-word;hyphens:auto}
+  #{{ a }} .fq__intro,#{{ a }} .fq__intro p{margin:0;max-width:660px;color:{{ s.color_hero_muted }};font-size:16px;line-height:1.55}
+  #{{ a }} .fq__body{max-width:{{ s.max_width }}px;margin:calc(var(--ov)*-1) auto 0;box-sizing:content-box;padding:0 var(--px) {{ s.pb_mobile }}px;display:flex;flex-direction:column;gap:24px}
+  #{{ a }} .fq__main,#{{ a }} .fq__aside{display:flex;flex-direction:column;gap:24px;min-width:0}
+  #{{ a }} .fq__card{background:#fff;border-radius:{{ s.card_radius }}px;padding:var(--pad);box-shadow:0 1px 2px rgba(29,46,64,.06),0 16px 40px rgba(29,46,64,.08)}
+  #{{ a }} .fq__box{background:#fff;border-radius:{{ s.card_radius }}px;padding:28px;box-shadow:0 1px 2px rgba(29,46,64,.06)}
+  #{{ a }} h2{margin:0 0 12px;color:inherit;font-family:var(--font-heading-family,inherit);font-weight:var(--font-heading-weight,400);font-size:22px;line-height:1.3;overflow-wrap:break-word}
+  #{{ a }} h3{margin:20px 0 6px;color:inherit;font-family:inherit;font-weight:700;font-size:17px;line-height:1.4}
+  #{{ a }} .fq__box h2{font-size:18px}
+  #{{ a }} .fq__rte{max-width:78ch;font-size:16px;line-height:1.65;color:var(--t)}
+  #{{ a }} .fq__rte p{margin:0 0 12px;font-size:inherit;color:inherit}
+  #{{ a }} .fq__rte ul,#{{ a }} .fq__rte ol{margin:0 0 12px;padding:0 0 0 22px}
+  #{{ a }} .fq__rte ul{list-style:disc}
+  #{{ a }} .fq__rte ol{list-style:decimal}
+  #{{ a }} .fq__rte li{margin:0 0 6px;padding-left:4px;font-size:inherit;color:inherit}
+  #{{ a }} .fq__rte>:last-child{margin-bottom:0}
+  #{{ a }} .fq__sec+.fq__sec{margin-top:32px;padding-top:32px;border-top:1px solid var(--b)}
+  #{{ a }} .fq__contact{background:{{ s.color_contact_bg }};color:{{ s.color_contact_text }};box-shadow:none}
+  #{{ a }} .fq__box p{margin:0 0 12px;font-size:16px;line-height:1.55;color:inherit}
+  #{{ a }} .fq__box address{margin:0;font-style:normal;font-size:16px;line-height:1.55;color:inherit}
+  #{{ a }} .fq__link{display:flex;align-items:center;gap:10px;min-height:44px;color:inherit;font-size:16px;font-weight:700;text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:2px;text-underline-offset:4px;overflow-wrap:anywhere}
+  #{{ a }} .fq__link svg{flex:none}
+  #{{ a }} .fq__contact .fq__link svg{color:var(--ac)}
+  #{{ a }} .fq__rte a{color:var(--t);font-weight:700;text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:2px;text-underline-offset:3px}
+  #{{ a }} a:focus-visible{outline:3px solid var(--t);outline-offset:3px;border-radius:2px;box-shadow:none}
+  #{{ a }} .fq__contact a:focus-visible{outline-color:#fff}
+  #{{ a }} [hidden]{display:none!important}
+  #{{ a }} .fq__search{position:relative;margin:0 0 18px}
+  #{{ a }} .fq__search label{display:block;margin:0 0 6px;font-size:15px;font-weight:700;line-height:1.4}
+  #{{ a }} .fq__search input{width:100%;min-height:50px;margin:0;padding:12px 16px;border:1px solid #7A8996;border-radius:8px;background:#fff;color:var(--t);font-family:inherit;font-size:16px;line-height:1.4;box-shadow:none;-webkit-appearance:none;appearance:none}
+  #{{ a }} .fq__search input:focus{outline:3px solid var(--t);outline-offset:2px}
+  #{{ a }} .fq__none{margin:14px 0 0;font-size:16px;line-height:1.5}
+  #{{ a }} .fq__chips{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+  #{{ a }} .fq__chips li{margin:0}
+  #{{ a }} .fq__chips a{display:flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--b);border-radius:8px;background:#fff;color:var(--t);font-size:15px;font-weight:700;line-height:1.3;text-decoration:none;transition:background .2s}
+  #{{ a }} .fq__chips a:hover{background:var(--soft)}
+  #{{ a }} .fq__group{scroll-margin-top:120px}
+  #{{ a }} .fq__group h2{margin-bottom:8px}
+  #{{ a }} details{border-bottom:1px solid var(--b)}
+  #{{ a }} details:last-child{border-bottom:0}
+  #{{ a }} summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:14px 0;list-style:none;cursor:pointer}
+  #{{ a }} summary::-webkit-details-marker{display:none}
+  #{{ a }} summary h3{margin:0;font-size:17px}
+  #{{ a }} summary svg{flex:none;transition:transform .2s}
+  #{{ a }} details[open] summary svg{transform:rotate(180deg)}
+  #{{ a }} summary:focus-visible{outline:3px solid var(--t);outline-offset:2px;border-radius:4px;box-shadow:none}
+  #{{ a }} details .fq__rte{padding:0 0 20px}
+  #{{ a }} .fq__links{margin:0;padding:0;list-style:none}
+  #{{ a }} .fq__links li{margin:0}
+  @media (prefers-reduced-motion:reduce){#{{ a }} *{transition:none!important}}
+  @media (min-width:990px){
+    #{{ a }}{--px:{{ s.padding_x_desktop }}px;--ov:{{ s.overlap_desktop }}px;--pad:{{ s.card_padding_desktop }}px}
+    #{{ a }} .fq__hero-in{padding-top:{{ s.hero_pt_desktop }}px;padding-bottom:calc({{ s.hero_pb_desktop }}px + var(--ov))}
+    #{{ a }} h1{font-size:{{ s.heading_size_desktop }}px}
+    #{{ a }} .fq__intro,#{{ a }} .fq__intro p{font-size:18px}
+    #{{ a }} .fq__body{flex-direction:row;align-items:flex-start;padding-bottom:{{ s.pb_desktop }}px}
+    #{{ a }} .fq__main{flex:1 1 0}
+    #{{ a }} .fq__aside{flex:0 0 {{ s.aside_width }}px;gap:16px;position:sticky;top:100px}
+  }
+{%- endstyle -%}
+
+<section id="{{ a }}" class="fq" aria-labelledby="{{ a }}-h1" data-fq>
+  <div class="fq__hero">
+    <div class="fq__hero-in">
+      <h1 id="{{ a }}-h1">{{ s.heading | escape }}</h1>
+      <div class="fq__intro">{{ s.intro }}</div>
+    </div>
+  </div>
+
+  <div class="fq__body">
+    <div class="fq__main">
+      <div class="fq__card">
+        <div class="fq__search" data-fq-search hidden>
+          <label for="{{ a }}-q">{{ s.search_label | escape }}</label>
+          <input id="{{ a }}-q" type="search" autocomplete="off" placeholder="{{ s.search_placeholder | escape }}">
+          <p class="fq__none" role="status" data-fq-none data-text="{{ s.search_none | escape }}"></p>
+        </div>
+        <nav aria-label="{{ s.topics_label | escape }}">
+          <ul class="fq__chips" role="list">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'group' -%}
+                <li><a href="#{{ block.settings.heading | handleize }}">{{ block.settings.heading | escape }}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </nav>
+      </div>
+
+      {%- assign open = false -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'group' -%}
+          {%- if open -%}</div>{%- endif -%}
+          {%- assign open = true -%}
+          <div class="fq__card fq__group" id="{{ block.settings.heading | handleize }}" data-fq-group {{ block.shopify_attributes }}>
+            <h2>{{ block.settings.heading | escape }}</h2>
+        {%- elsif block.type == 'question' -%}
+          {%- unless open -%}
+            {%- assign open = true -%}
+            <div class="fq__card fq__group" data-fq-group>
+          {%- endunless -%}
+          <details data-fq-item {{ block.shopify_attributes }}>
+            <summary><h3>{{ block.settings.question | escape }}</h3><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></summary>
+            <div class="fq__rte">{{ block.settings.answer }}</div>
+          </details>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if open -%}</div>{%- endif -%}
+    </div>
+
+    <div class="fq__aside">
+      <div class="fq__box fq__contact">
+        <h2>{{ s.contact_heading | escape }}</h2>
+        <p>{{ s.contact_text | escape }}</p>
+        <a class="fq__link" href="tel:{{ phone_href }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>{{ s.phone | escape }}</a>
+        <a class="fq__link" href="mailto:{{ s.email }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>{{ s.email | escape }}</a>
+      </div>
+      {%- if links > 0 -%}
+        <nav class="fq__box" aria-labelledby="{{ a }}-links">
+          <h2 id="{{ a }}-links">{{ s.links_heading | escape }}</h2>
+          <ul class="fq__links" role="list">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'link' -%}
+                <li {{ block.shopify_attributes }}><a class="fq__link" href="{{ block.settings.url }}">{{ block.settings.label | escape }}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{%- assign first = true -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{%- for block in section.blocks -%}
+  {%- if block.type == 'question' and block.settings.answer != blank -%}
+    {%- unless first -%},{%- endunless -%}
+    {%- assign first = false -%}
+    {"@type":"Question","name":{{ block.settings.question | json }},"acceptedAnswer":{"@type":"Answer","text":{{ block.settings.answer | json }}}}
+  {%- endif -%}
+{%- endfor -%}
+]}
+</script>
+
+<script>
+(function () {
+  function init(root) {
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    var box = root.querySelector('[data-fq-search]'), input = box.querySelector('input'), none = box.querySelector('[data-fq-none]');
+    var items = root.querySelectorAll('[data-fq-item]'), groups = root.querySelectorAll('[data-fq-group]');
+    box.hidden = false;
+    input.addEventListener('input', function () {
+      var words = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean), hits = 0;
+      items.forEach(function (d) {
+        var text = d.textContent.toLowerCase();
+        var ok = words.every(function (w) { return text.indexOf(w) > -1; });
+        d.hidden = !ok;
+        if (ok) hits++;
+      });
+      groups.forEach(function (g) { g.hidden = !g.querySelector('[data-fq-item]:not([hidden])'); });
+      none.textContent = hits ? '' : none.dataset.text;
+    });
+  }
+  document.querySelectorAll('[data-fq]').forEach(init);
+  document.addEventListener('shopify:section:load', function (e) { init(e.target.querySelector('[data-fq]')); });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "tag": "div",
+  "class": "section-faq",
+  "max_blocks": 50,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Kopfbereich"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift (H1)",
+      "default": "Häufige Fragen (FAQ)"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Text",
+      "default": "<p>Antworten zu Bestellung, Versand, Rechnung, Rückgabe und Produkten. Nichts Passendes dabei? Rufen Sie uns an oder schreiben Sie uns.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Suche und Themen"
+    },
+    {
+      "type": "text",
+      "id": "search_label",
+      "label": "Suchfeld: Beschriftung",
+      "default": "Fragen durchsuchen"
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Suchfeld: Platzhalter",
+      "default": "z. B. Rechnung oder Versand"
+    },
+    {
+      "type": "text",
+      "id": "search_none",
+      "label": "Text ohne Treffer",
+      "default": "Dazu haben wir keine Antwort gefunden. Rufen Sie uns gern an oder schreiben Sie uns."
+    },
+    {
+      "type": "text",
+      "id": "topics_label",
+      "label": "Themen: Name für Screenreader",
+      "default": "Themen"
+    },
+    {
+      "type": "header",
+      "content": "Seitenleiste"
+    },
+    {
+      "type": "text",
+      "id": "contact_heading",
+      "label": "Kontaktbox: Überschrift",
+      "default": "Noch eine Frage?"
+    },
+    {
+      "type": "textarea",
+      "id": "contact_text",
+      "label": "Kontaktbox: Text",
+      "default": "Unser Team hilft Ihnen gern weiter: Montag bis Freitag von 8:00 bis 17:00 Uhr."
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Telefon",
+      "default": "+49 234 54573550"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "E-Mail",
+      "default": "shop@docmed.de"
+    },
+    {
+      "type": "text",
+      "id": "links_heading",
+      "label": "Links: Überschrift",
+      "default": "Schnell zum Ziel"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximale Breite",
+      "min": 960,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1500
+    },
+    {
+      "type": "range",
+      "id": "aside_width",
+      "label": "Breite Seitenleiste",
+      "min": 260,
+      "max": 440,
+      "step": 10,
+      "unit": "px",
+      "default": 360
+    },
+    {
+      "type": "range",
+      "id": "hero_pt_desktop",
+      "label": "Kopf: Abstand oben (Desktop)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "hero_pb_desktop",
+      "label": "Kopf: Abstand unten (Desktop)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "hero_pt_mobile",
+      "label": "Kopf: Abstand oben (Mobil)",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "hero_pb_mobile",
+      "label": "Kopf: Abstand unten (Mobil)",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "overlap_desktop",
+      "label": "Überlappung (Desktop)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "overlap_mobile",
+      "label": "Überlappung (Mobil)",
+      "min": 0,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_x_desktop",
+      "label": "Seitenrand (Desktop)",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_x_mobile",
+      "label": "Seitenrand (Mobil)",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "pb_desktop",
+      "label": "Abstand unten (Desktop)",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "pb_mobile",
+      "label": "Abstand unten (Mobil)",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "card_padding_desktop",
+      "label": "Boxen: Innenabstand (Desktop)",
+      "min": 16,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "card_padding_mobile",
+      "label": "Boxen: Innenabstand (Mobil)",
+      "min": 12,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Eckenradius Boxen",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "heading_size_desktop",
+      "label": "Überschrift (Desktop)",
+      "min": 24,
+      "max": 64,
+      "step": 1,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Überschrift (Mobil)",
+      "min": 22,
+      "max": 44,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "header",
+      "content": "Farben"
+    },
+    {
+      "type": "color",
+      "id": "color_bg",
+      "label": "Seitenhintergrund",
+      "default": "#F5F8FB"
+    },
+    {
+      "type": "color",
+      "id": "color_hero_bg",
+      "label": "Kopf: Hintergrund",
+      "default": "#1D2E40"
+    },
+    {
+      "type": "color",
+      "id": "color_hero_text",
+      "label": "Kopf: Überschrift",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "color_hero_muted",
+      "label": "Kopf: Text",
+      "default": "#C6D6DE"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text und Überschriften",
+      "default": "#1D2E40"
+    },
+    {
+      "type": "color",
+      "id": "color_border",
+      "label": "Trennlinien",
+      "default": "#C9D4DC"
+    },
+    {
+      "type": "color",
+      "id": "color_accent",
+      "label": "Akzent",
+      "default": "#7FC7CF"
+    },
+    {
+      "type": "color",
+      "id": "color_contact_bg",
+      "label": "Kontaktbox: Hintergrund",
+      "default": "#1D2E40"
+    },
+    {
+      "type": "color",
+      "id": "color_contact_text",
+      "label": "Kontaktbox: Text",
+      "default": "#FFFFFF"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Thema",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Überschrift",
+          "default": "Neues Thema"
+        }
+      ]
+    },
+    {
+      "type": "question",
+      "name": "Frage",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Frage",
+          "default": "Neue Frage?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Antwort",
+          "default": "<p>Antwort</p>"
+        }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "Link Seitenleiste",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Linktext",
+          "default": "Link"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Ziel"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        {
+          "type": "group",
+          "settings": {
+            "heading": "Bestellung und Angebot"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Wer kann bei DocMed bestellen?",
+            "answer": "<p>Bei DocMed können Privatpersonen, Unternehmen und Einrichtungen bestellen. Dazu gehören zum Beispiel Arztpraxen, Labore, <a href=\"/collections/krankenhausbedarf\">Krankenhäuser und Kliniken</a>, <a href=\"/collections/alten-pflegeheime\">Alten- und Pflegeheime</a> und <a href=\"/collections/pflegedienste\">Pflegedienste</a>.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Wie kann ich bei DocMed bestellen?",
+            "answer": "<p>Am schnellsten bestellen Sie direkt im Online-Shop. Ein Kundenkonto ist dafür nicht nötig.</p><p>Sie können auch telefonisch unter +49 234 54573550 oder per E-Mail an shop@docmed.de bestellen.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Kann ich ein individuelles Angebot bekommen?",
+            "answer": "<p>Ja. Für größere Mengen, regelmäßigen Bedarf und Ausschreibungen erstellen wir Ihnen ein persönliches Angebot mit Staffelpreisen. Nennen Sie uns Artikel und Mengen über die Seite <a href=\"/pages/angebote-anfordern\">Angebot anfordern</a>.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Kann DocMed Artikel besorgen, die nicht im Shop sind?",
+            "answer": "<p>In vielen Fällen ja. Schicken Sie uns Artikelname, PZN, EAN oder Artikelnummer über <a href=\"/pages/angebote-anfordern\">Angebot anfordern</a>. Wir prüfen, ob wir den Artikel beschaffen können.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Was bedeuten PZN, SKU und VE?",
+            "answer": "<ul><li><strong>PZN:</strong> Pharmazentralnummer, die bundeseinheitliche Nummer für Arzneimittel und viele Medizinprodukte</li><li><strong>SKU:</strong> unsere Artikelnummer</li><li><strong>VE:</strong> Verpackungseinheit, also wie viele Stück in einer Packung sind</li></ul><p>In der Suche können Sie Name, EAN, SKU oder PZN eingeben.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Warum wurde meine Bestellung storniert?",
+            "answer": "<p>Das kann verschiedene Gründe haben. Schreiben Sie uns mit Ihrer Bestellnummer an shop@docmed.de. Wir prüfen den Grund und helfen Ihnen weiter.</p>"
+          }
+        },
+        {
+          "type": "group",
+          "settings": {
+            "heading": "Zahlung und Rechnung"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Welche Zahlungsarten gibt es bei DocMed?",
+            "answer": "<p>Sie können unter anderem mit Kreditkarte, PayPal, Klarna, Apple Pay, Google Pay und Shop Pay bezahlen. Welche Zahlungsarten für Ihre Bestellung möglich sind, sehen Sie an der Kasse.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Kann ich bei DocMed auf Rechnung kaufen?",
+            "answer": "<p>Ja, der Kauf auf Rechnung ist über unsere Zahlungspartner möglich. Voraussetzung ist eine erfolgreiche Bonitätsprüfung. Ob die Zahlungsart für Sie verfügbar ist, sehen Sie an der Kasse.</p><p>Praxen, Kliniken und Behörden können den Rechnungskauf auch direkt mit uns abstimmen, am einfachsten über <a href=\"/pages/angebote-anfordern\">Angebot anfordern</a>.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Wo finde ich meine Rechnung?",
+            "answer": "<p>Den Button „Rechnung herunterladen“ finden Sie in Ihrer Bestellbestätigung, in der Versandbestätigung und in der Zustellbestätigung per E-Mail. Darüber laden Sie die Rechnung als PDF herunter.</p>"
+          }
+        },
+        {
+          "type": "group",
+          "settings": {
+            "heading": "Versand und Lieferung"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Wie lange dauert der Versand bei DocMed?",
+            "answer": "<p>Innerhalb Deutschlands dauert die Lieferung in der Regel 1 bis 2 Werktage. Bestellungen, die werktags bis 12:00 Uhr eingehen, verschicken wir in der Regel noch am selben Tag.</p><p>Für einzelne Artikel gelten längere Lieferzeiten. Die Angabe auf der Produktseite ist maßgeblich. Alle Länder finden Sie in den <a href=\"/policies/shipping-policy\">Versandinformationen</a>.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Wie hoch sind die Versandkosten?",
+            "answer": "<p>Innerhalb Deutschlands kostet der Standardversand 4,90 € netto. Ab einem Bestellwert von 49,01 € netto ist er kostenlos. Für Produkte von <a href=\"/collections/erler-zimmer\">Erler-Zimmer</a> und für Speditionsware gelten eigene Versandkosten.</p><p>Die Kosten für andere Länder stehen in den <a href=\"/policies/shipping-policy\">Versandinformationen</a>.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Liefert DocMed auch ins Ausland?",
+            "answer": "<p>Ja. Wir liefern in viele europäische Länder, zum Beispiel nach Österreich, in die Schweiz, in die Niederlande und nach Frankreich. Lieferzeiten und Kosten je Land finden Sie in den <a href=\"/policies/shipping-policy\">Versandinformationen</a>.</p><p>Ihr Land ist nicht dabei? Schreiben Sie uns an shop@docmed.de.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Wie kann ich meine Sendung verfolgen?",
+            "answer": "<p>Sobald Ihre Bestellung unterwegs ist, erhalten Sie eine Versandbestätigung per E-Mail. Den Status Ihrer Bestellungen sehen Sie auch in Ihrem <a href=\"https://account.docmed.de\">Kundenkonto</a> unter „Bestellungen“.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Wie werden große Artikel geliefert?",
+            "answer": "<p>Große Artikel wie Untersuchungsstühle oder andere <a href=\"/collections/praxiseinrichtung\">Praxiseinrichtung</a> liefern wir per Spedition. Die Lieferung erfolgt bis zur Bordsteinkante, wenn nichts anderes vereinbart ist. Für manche Möbel bieten wir Aufbau und Einweisung an. Sprechen Sie uns dazu vor der Bestellung an.</p>"
+          }
+        },
+        {
+          "type": "group",
+          "settings": {
+            "heading": "Rückgabe und Widerruf"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Wie lange kann ich meine Bestellung zurückgeben?",
+            "answer": "<p>Als Verbraucher können Sie Ihre Bestellung innerhalb von 30 Tagen nach Erhalt der Ware ohne Angabe von Gründen widerrufen. Einzelheiten und Ausnahmen stehen in der <a href=\"/policies/refund-policy\">Widerrufsbelehrung</a>.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Wie widerrufe ich meine Bestellung?",
+            "answer": "<ol><li>Öffnen Sie die Seite <a href=\"/pages/vertrag-widerrufen\">Vertrag widerrufen</a>.</li><li>Geben Sie Name, Bestellnummer und E-Mail-Adresse ein.</li><li>Prüfen Sie Ihre Angaben und klicken Sie auf „Widerruf bestätigen“.</li></ol><p>Ein Kundenkonto brauchen Sie dafür nicht. Danach senden Sie die Ware innerhalb von 14 Tagen an uns zurück.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Was kostet die Rücksendung?",
+            "answer": "<p>Aus Deutschland ist die Rücksendung kostenlos. Melden Sie die Rückgabe bitte vorher an, damit Sie von uns ein Rücksendeetikett bekommen. Aus anderen Ländern tragen Sie die Kosten der Rücksendung selbst.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Welche Artikel kann ich nicht zurückgeben?",
+            "answer": "<p>Versiegelte Ware, die aus Gründen des Gesundheitsschutzes oder der Hygiene nicht zur Rückgabe geeignet ist, können Sie nach dem Öffnen der Versiegelung nicht mehr zurückgeben. Ausgenommen sind auch Sonderanfertigungen und schnell verderbliche Ware. Alle Ausnahmen finden Sie in der <a href=\"/policies/refund-policy\">Widerrufsbelehrung</a>.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Wann bekomme ich mein Geld zurück?",
+            "answer": "<p>Wir erstatten den Betrag spätestens 14 Tage, nachdem Ihr Widerruf bei uns eingegangen ist. Wir dürfen mit der Erstattung warten, bis die Ware bei uns ist oder Sie den Versand nachgewiesen haben. Das Geld erhalten Sie über Ihre ursprüngliche Zahlungsart.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Was mache ich bei beschädigter oder falscher Ware?",
+            "answer": "<p>Schreiben Sie uns bitte zeitnah an shop@docmed.de. Nennen Sie Ihre Bestellnummer und schicken Sie, wenn möglich, ein Foto mit. Wir klären dann mit Ihnen, wie es weitergeht.</p>"
+          }
+        },
+        {
+          "type": "group",
+          "settings": {
+            "heading": "Kundenkonto"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Wie melde ich mich bei DocMed an?",
+            "answer": "<p>Öffnen Sie das <a href=\"https://account.docmed.de\">Kundenkonto</a> und geben Sie Ihre E-Mail-Adresse ein. Sie erhalten einen 6-stelligen Code per E-Mail, mit dem Sie sich anmelden. Ein Passwort brauchen Sie nicht.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Kann ich mehrere Adressen speichern?",
+            "answer": "<p>Ja. In Ihrem <a href=\"https://account.docmed.de\">Kundenkonto</a> können Sie unter „Profil“ Adressen hinzufügen und bearbeiten.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Wie lösche ich mein Kundenkonto?",
+            "answer": "<p>Schreiben Sie uns von der E-Mail-Adresse Ihres Kontos an shop@docmed.de und bitten Sie um Löschung. Daten, die wir gesetzlich aufbewahren müssen, zum Beispiel Rechnungen, löschen wir nach Ablauf der Frist.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Wie melde ich mich vom Newsletter ab?",
+            "answer": "<p>Klicken Sie unten in einer unserer E-Mails auf „Abonnement kündigen“. Sie können uns auch an shop@docmed.de schreiben.</p>"
+          }
+        },
+        {
+          "type": "group",
+          "settings": {
+            "heading": "Produktberatung"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Was ist der Unterschied zwischen Nitril-, Latex- und Vinylhandschuhen?",
+            "answer": "<p>Nitril und Vinyl enthalten kein Naturkautschuklatex. Latex ist sehr elastisch, kann aber Allergien auslösen. Nitril ist für Untersuchung, Pflege und Labor häufig eine vielseitige Wahl, Vinyl wird oft in Pflege und Hygiene genutzt.</p><p>Mehr dazu: <a href=\"/blogs/ratgeber/nitril-latex-vinyl-handschuh-unterschied\">Nitril, Latex oder Vinyl im Vergleich</a>. Zum Sortiment: <a href=\"/collections/handschuhe-1\">Handschuhe</a>.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Welche Handschuhgröße brauche ich?",
+            "answer": "<p>Messen Sie den Umfang Ihrer dominanten Hand an der breitesten Stelle der Handfläche, ohne Daumen. Vergleichen Sie den Wert mit der Größentabelle des Herstellers, denn die Größen fallen je nach Modell unterschiedlich aus.</p><p>Die Anleitung finden Sie im Ratgeber <a href=\"/blogs/ratgeber/welche-handschuhgroesse-brauche-ich\">Welche Handschuhgröße brauche ich?</a></p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Welches Blutentnahmeröhrchen brauche ich?",
+            "answer": "<p>Das hängt von der Untersuchung ab:</p><ul><li><strong>EDTA:</strong> vor allem für die Hämatologie, zum Beispiel das Blutbild</li><li><strong>Citrat:</strong> für die Gerinnungsdiagnostik</li><li><strong>Lithium-Heparin:</strong> für Plasma in der klinischen Chemie</li><li><strong>Serum:</strong> für klinische Chemie und Serologie</li></ul><p>Maßgeblich sind die Vorgaben Ihres Labors. Mehr dazu: <a href=\"/blogs/ratgeber/blutentnahmeroehrchen-edta-citrat-heparin-serum\">Blutentnahmeröhrchen im Vergleich</a>. Zum Sortiment: <a href=\"/collections/blutentnahme\">Blutentnahme</a>.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Passt jede Kanüle auf jede Spritze?",
+            "answer": "<p>Nein, entscheidend ist der Anschluss. Standardkanülen mit Luer-Anschluss passen grundsätzlich auf kompatible Luer- und Luer-Lock-Spritzen. Pen-Nadeln, ENFit-Systeme und Spritzen mit fester Kanüle lassen sich nicht frei kombinieren.</p><p>Mehr dazu: <a href=\"/blogs/ratgeber/url-slug-kann-jede-kanuele-auf-jede-spritze-gesteckt-werden\">Kanülen und Spritzen richtig kombinieren</a>. Zum Sortiment: <a href=\"/collections/kanulen\">Kanülen</a> und <a href=\"/collections/spritzen\">Spritzen</a>.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Welcher Verbandkasten ist für Auto und Betrieb vorgeschrieben?",
+            "answer": "<p>Für das Auto gilt die DIN 13164. Im Betrieb kommen die DIN 13157 (kleiner Verbandkasten) und die DIN 13169 (großer Verbandkasten) infrage. Welche Ausstattung nötig ist, hängt von der Zahl der Beschäftigten und der Gefährdungsbeurteilung ab.</p><p>Mehr dazu: <a href=\"/blogs/ratgeber/erste-hilfe-kasten-abgelaufen-oder-unvollstandig-so-fullen-sie-ihn-richtig-nach\">Erste-Hilfe-Kasten richtig nachfüllen</a>. Zum Sortiment: <a href=\"/collections/verbandkasten\">Verbandkästen</a>.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Welches Blutdruckmessgerät ist für zu Hause geeignet?",
+            "answer": "<p>Für die regelmäßige Messung zu Hause werden geprüfte, automatische Oberarmgeräte bevorzugt. Achten Sie darauf, dass das Modell klinisch validiert ist und die Manschette zu Ihrem Armumfang passt.</p><p>Mehr dazu: <a href=\"/blogs/ratgeber/welches-blutdruckmessgerat-ist-das-richtige\">Welches Blutdruckmessgerät ist das richtige?</a> Zum Sortiment: <a href=\"/collections/blutdruckmessung\">Blutdruckmessung</a>.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Was ist der Unterschied zwischen Mull- und Vlieskompressen?",
+            "answer": "<p>Mullkompressen bestehen aus gewebtem Verbandmull, häufig aus Baumwolle. Vlieskompressen bestehen aus einem nicht gewebten Faserverbund, zum Beispiel aus Viskose und Polyester, und sind oft weicher. Beide gibt es steril und unsteril.</p><p>Mehr dazu: <a href=\"/blogs/ratgeber/mullkompresse-oder-vlieskompresse-unterschied\">Mull- oder Vlieskompresse?</a> Zum Sortiment: <a href=\"/collections/wundkompressen\">Wundkompressen</a>.</p>"
+          }
+        },
+        {
+          "type": "group",
+          "settings": {
+            "heading": "Über DocMed"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Was ist DocMed?",
+            "answer": "<p>Die DocMed GmbH ist ein Onlineshop für Medizin-, Praxis- und Laborbedarf mit Sitz in Bochum. Zum Sortiment gehören <a href=\"/collections/praxisbedarf\">Praxisbedarf</a>, <a href=\"/collections/laborbedarf-produkte\">Laborbedarf</a>, <a href=\"/collections/in-vitro-diagnostik-tests-diagnostik\">In-vitro-Diagnostik</a>, <a href=\"/collections/verbandmittel\">Verbandmittel</a>, <a href=\"/collections/desinfektionsmittel\">Desinfektionsmittel</a> und <a href=\"/collections/anatomische-modelle\">anatomische Modelle</a>.</p><p>Mehr über uns: <a href=\"/pages/about-us\">Über DocMed</a>.</p>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Wie erreiche ich DocMed?",
+            "answer": "<ul><li><strong>Telefon:</strong> +49 234 54573550, Montag bis Freitag von 8:00 bis 17:00 Uhr</li><li><strong>E-Mail:</strong> shop@docmed.de</li><li><strong>Anschrift:</strong> DocMed GmbH, Lothringer Höhe 1, 44805 Bochum</li></ul>"
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Wo finde ich Informationen zur Barrierefreiheit?",
+            "answer": "<p>Auf der Seite <a href=\"/pages/barrierefreiheit\">Barrierefreiheit</a> lesen Sie, wie wir die Anforderungen erfüllen und wie Sie eine Barriere melden.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
