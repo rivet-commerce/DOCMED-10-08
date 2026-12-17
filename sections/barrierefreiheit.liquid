@@ -1,0 +1,231 @@
+{%- comment -%}
+  DocMed – Informationen zur Barrierefreiheit (Design wie „Angebot anfordern“)
+  Datei: sections/barrierefreiheit.liquid
+  Neue Verbesserung eintragen: Theme-Editor > Block „Verbesserung“ hinzufügen, nach oben ziehen, „Stand“ anpassen.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign a = 'bf-' | append: section.id
+  assign phone_href = s.phone | remove: ' ' | remove: '-' | remove: '/' | remove: '(' | remove: ')'
+  assign mphone_href = s.msa_phone | remove: ' ' | remove: '-' | remove: '/' | remove: '(' | remove: ')'
+  assign sp = s.stand | split: '.'
+  assign updates = 0
+  for block in section.blocks
+    if block.type == 'update'
+      assign updates = updates | plus: 1
+    endif
+  endfor
+-%}
+{%- style -%}
+  #{{ a }}{--t:{{ s.color_text }};--m:{{ s.color_muted }};--b:{{ s.color_border }};--ac:{{ s.color_accent }};--soft:{{ s.color_accent | color_modify: 'alpha', 0.18 }};--px:{{ s.padding_x_mobile }}px;--ov:{{ s.overlap_mobile }}px;--pad:{{ s.card_padding_mobile }}px;background:{{ s.color_bg }};color:var(--t);font-family:var(--font-body-family,inherit)}
+  #{{ a }} *,#{{ a }} *::before{box-sizing:border-box}
+  #{{ a }} .bf__hero{background:{{ s.color_hero_bg }}}
+  #{{ a }} .bf__hero-in{max-width:{{ s.max_width }}px;margin:0 auto;box-sizing:content-box;padding:{{ s.hero_pt_mobile }}px var(--px) calc({{ s.hero_pb_mobile }}px + var(--ov))}
+  #{{ a }} h1{margin:0 0 14px;color:{{ s.color_hero_text }};font-family:var(--font-heading-family,inherit);font-weight:var(--font-heading-weight,400);font-size:{{ s.heading_size_mobile }}px;line-height:1.12;overflow-wrap:break-word;hyphens:auto}
+  #{{ a }} .bf__intro,#{{ a }} .bf__intro p{margin:0;max-width:660px;color:{{ s.color_hero_muted }};font-size:16px;line-height:1.55}
+  #{{ a }} .bf__body{max-width:{{ s.max_width }}px;margin:calc(var(--ov)*-1) auto 0;box-sizing:content-box;padding:0 var(--px) {{ s.pb_mobile }}px;display:flex;flex-direction:column;gap:24px}
+  #{{ a }} .bf__main,#{{ a }} .bf__aside{display:flex;flex-direction:column;gap:24px;min-width:0}
+  #{{ a }} .bf__card{background:#fff;border-radius:{{ s.card_radius }}px;padding:var(--pad);box-shadow:0 1px 2px rgba(29,46,64,.06),0 16px 40px rgba(29,46,64,.08)}
+  #{{ a }} .bf__box{background:#fff;border-radius:{{ s.card_radius }}px;padding:28px;box-shadow:0 1px 2px rgba(29,46,64,.06)}
+  #{{ a }} h2{margin:0 0 12px;color:inherit;font-family:var(--font-heading-family,inherit);font-weight:var(--font-heading-weight,400);font-size:22px;line-height:1.3;overflow-wrap:break-word}
+  #{{ a }} h3{margin:20px 0 6px;color:inherit;font-family:inherit;font-weight:700;font-size:17px;line-height:1.4}
+  #{{ a }} .bf__box h2{font-size:18px}
+  #{{ a }} .bf__rte{max-width:78ch;font-size:16px;line-height:1.65;color:var(--t)}
+  #{{ a }} .bf__rte p{margin:0 0 12px;font-size:inherit;color:inherit}
+  #{{ a }} .bf__rte ul,#{{ a }} .bf__rte ol{margin:0 0 12px;padding:0 0 0 22px}
+  #{{ a }} .bf__rte ul{list-style:disc}
+  #{{ a }} .bf__rte ol{list-style:decimal}
+  #{{ a }} .bf__rte li{margin:0 0 6px;padding-left:4px;font-size:inherit;color:inherit}
+  #{{ a }} .bf__rte>:last-child{margin-bottom:0}
+  #{{ a }} .bf__sec+.bf__sec{margin-top:32px;padding-top:32px;border-top:1px solid var(--b)}
+  #{{ a }} .bf__stand{display:inline-block;margin:0 0 16px;padding:6px 12px;border-radius:8px;background:var(--soft);font-size:15px;font-weight:700;line-height:1.4;color:var(--t)}
+  #{{ a }} .bf__log{margin:20px 0 0;padding:0;list-style:none}
+  #{{ a }} .bf__log li{position:relative;margin:0;padding:0 0 24px 28px}
+  #{{ a }} .bf__log li::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:50%;background:var(--ac);border:2px solid var(--t)}
+  #{{ a }} .bf__log li:not(:last-child)::after{content:"";position:absolute;left:5px;top:23px;bottom:-3px;width:2px;background:var(--b)}
+  #{{ a }} .bf__log li:last-child{padding-bottom:0}
+  #{{ a }} .bf__log time{display:block;font-size:15px;line-height:1.6;color:var(--m)}
+  #{{ a }} .bf__log h3{margin:0 0 4px}
+  #{{ a }} .bf__contact{background:{{ s.color_contact_bg }};color:{{ s.color_contact_text }};box-shadow:none}
+  #{{ a }} .bf__box p{margin:0 0 12px;font-size:16px;line-height:1.55;color:inherit}
+  #{{ a }} .bf__box address{margin:0;font-style:normal;font-size:16px;line-height:1.55;color:inherit}
+  #{{ a }} .bf__link{display:flex;align-items:center;gap:10px;min-height:44px;color:inherit;font-size:16px;font-weight:700;text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:2px;text-underline-offset:4px;overflow-wrap:anywhere}
+  #{{ a }} .bf__link svg{flex:none}
+  #{{ a }} .bf__contact .bf__link svg{color:var(--ac)}
+  #{{ a }} .bf__rte a{color:var(--t);font-weight:700;text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:2px;text-underline-offset:3px}
+  #{{ a }} a:focus-visible{outline:3px solid var(--t);outline-offset:3px;border-radius:2px;box-shadow:none}
+  #{{ a }} .bf__contact a:focus-visible{outline-color:#fff}
+  @media (min-width:990px){
+    #{{ a }}{--px:{{ s.padding_x_desktop }}px;--ov:{{ s.overlap_desktop }}px;--pad:{{ s.card_padding_desktop }}px}
+    #{{ a }} .bf__hero-in{padding-top:{{ s.hero_pt_desktop }}px;padding-bottom:calc({{ s.hero_pb_desktop }}px + var(--ov))}
+    #{{ a }} h1{font-size:{{ s.heading_size_desktop }}px}
+    #{{ a }} .bf__intro,#{{ a }} .bf__intro p{font-size:18px}
+    #{{ a }} .bf__body{flex-direction:row;align-items:flex-start;padding-bottom:{{ s.pb_desktop }}px}
+    #{{ a }} .bf__main{flex:1 1 0}
+    #{{ a }} .bf__aside{flex:0 0 {{ s.aside_width }}px;gap:16px;position:sticky;top:100px}
+  }
+{%- endstyle -%}
+
+<section id="{{ a }}" class="bf" aria-labelledby="{{ a }}-h1">
+  <div class="bf__hero">
+    <div class="bf__hero-in">
+      <h1 id="{{ a }}-h1">{{ s.heading | escape }}</h1>
+      <div class="bf__intro">{{ s.intro }}</div>
+    </div>
+  </div>
+
+  <div class="bf__body">
+    <div class="bf__main">
+      <div class="bf__card">
+        <p class="bf__stand">{{ s.stand_label | escape }} <time datetime="{{ sp[2] }}-{{ sp[1] }}-{{ sp[0] }}">{{ s.stand | escape }}</time></p>
+        <h2>{{ s.status_heading | escape }}</h2>
+        <div class="bf__rte">{{ s.status_text }}</div>
+      </div>
+
+      {%- if updates > 0 -%}
+        <div class="bf__card">
+          <h2>{{ s.updates_heading | escape }}</h2>
+          <ol class="bf__log" role="list">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'update' -%}
+                {%- assign dp = block.settings.date | split: '.' -%}
+                <li {{ block.shopify_attributes }}>
+                  <time datetime="{{ dp[2] }}-{{ dp[1] }}-{{ dp[0] }}">{{ block.settings.date | escape }}</time>
+                  <h3>{{ block.settings.title | escape }}</h3>
+                  <div class="bf__rte">{{ block.settings.text }}</div>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ol>
+        </div>
+      {%- endif -%}
+
+      <div class="bf__card">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'text' -%}
+            <div class="bf__sec" {{ block.shopify_attributes }}>
+              <h2>{{ block.settings.heading | escape }}</h2>
+              <div class="bf__rte">{{ block.settings.text }}</div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="bf__aside">
+      <div class="bf__box bf__contact">
+        <h2>{{ s.contact_heading | escape }}</h2>
+        <p>{{ s.contact_text | escape }}</p>
+        <a class="bf__link" href="tel:{{ phone_href }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>{{ s.phone | escape }}</a>
+        <a class="bf__link" href="mailto:{{ s.email }}?subject={{ s.mail_subject | url_encode | replace: '+', '%20' }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>{{ s.email | escape }}</a>
+        <address style="margin-top:12px">{{ s.address | escape | newline_to_br }}</address>
+      </div>
+
+      <div class="bf__box">
+        <h2>{{ s.msa_heading | escape }}</h2>
+        <p>{{ s.msa_text | escape }}</p>
+        <address>{{ s.msa_address | escape | newline_to_br }}</address>
+        <a class="bf__link" href="tel:{{ mphone_href }}">{{ s.msa_phone | escape }}</a>
+        <a class="bf__link" href="mailto:{{ s.msa_email }}">{{ s.msa_email | escape }}</a>
+        <a class="bf__link" href="{{ s.msa_url }}">{{ s.msa_link | escape }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Barrierefreiheit",
+  "tag": "div",
+  "class": "section-barrierefreiheit",
+  "max_blocks": 40,
+  "settings": [
+    { "type": "header", "content": "Kopfbereich" },
+    { "type": "text", "id": "heading", "label": "Überschrift (H1)", "default": "Barrierefreiheit" },
+    { "type": "richtext", "id": "intro", "label": "Text", "default": "<p>Alle Menschen sollen bei DocMed selbstständig einkaufen können. Hier lesen Sie, was unser Shop bietet, was wir zuletzt verbessert haben und wer Ihnen hilft.</p>" },
+    { "type": "header", "content": "Stand" },
+    { "type": "text", "id": "stand_label", "label": "Text vor dem Datum", "default": "Stand:" },
+    { "type": "text", "id": "stand", "label": "Datum", "default": "17.12.2026", "info": "Format TT.MM.JJJJ. Nach jeder Änderung anpassen." },
+    { "type": "text", "id": "status_heading", "label": "Überschrift", "default": "So barrierefrei ist unser Shop" },
+    { "type": "richtext", "id": "status_text", "label": "Text", "default": "<p>Auf dieser Seite beschreiben wir den aktuellen Stand unseres Online-Shops.</p><p>Grundlage sind das Barrierefreiheitsstärkungsgesetz (BFSG) und die zugehörige Verordnung (BFSGV). Wir richten uns nach der Norm EN 301 549 und den Richtlinien WCAG 2.1, Stufe AA. Die Angaben beruhen auf unserer eigenen Durchsicht.</p>" },
+    { "type": "text", "id": "updates_heading", "label": "Überschrift Verbesserungen", "default": "Was wir zuletzt verbessert haben" },
+    { "type": "header", "content": "Barriere melden" },
+    { "type": "text", "id": "contact_heading", "label": "Überschrift", "default": "Barriere melden oder Hilfe bekommen" },
+    { "type": "textarea", "id": "contact_text", "label": "Text", "default": "Etwas funktioniert nicht? Schreiben Sie uns, auf welcher Seite das Problem auftritt. Wir helfen Ihnen auch gern bei Ihrer Bestellung." },
+    { "type": "text", "id": "phone", "label": "Telefon", "default": "+49 234 54573550" },
+    { "type": "text", "id": "email", "label": "E-Mail", "default": "shop@docmed.de" },
+    { "type": "text", "id": "mail_subject", "label": "Betreff der E-Mail", "default": "Barriere im Shop melden" },
+    { "type": "textarea", "id": "address", "label": "Anschrift", "default": "DocMed GmbH\nLothringer Höhe 1\n44805 Bochum" },
+    { "type": "header", "content": "Marktüberwachungsbehörde (Pflichtangabe)" },
+    { "type": "text", "id": "msa_heading", "label": "Überschrift", "default": "Zuständige Behörde" },
+    { "type": "textarea", "id": "msa_text", "label": "Text", "default": "Konnten wir Ihnen nicht helfen? Dann wenden Sie sich an die Marktüberwachungsbehörde." },
+    { "type": "textarea", "id": "msa_address", "label": "Anschrift", "default": "Marktüberwachungsstelle der Länder für die Barrierefreiheit von Produkten und Dienstleistungen (MLBF)\nCarl-Miller-Straße 6\n39112 Magdeburg" },
+    { "type": "text", "id": "msa_phone", "label": "Telefon", "default": "+49 391 289 230 23" },
+    { "type": "text", "id": "msa_email", "label": "E-Mail", "default": "kontakt@mlbf-barrierefrei.de" },
+    { "type": "text", "id": "msa_url", "label": "Link", "default": "https://www.mlbf-barrierefrei.de" },
+    { "type": "text", "id": "msa_link", "label": "Linktext", "default": "Website der MLBF" },
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "max_width", "label": "Maximale Breite", "min": 960, "max": 1600, "step": 20, "unit": "px", "default": 1500 },
+    { "type": "range", "id": "aside_width", "label": "Breite Seitenleiste", "min": 260, "max": 440, "step": 10, "unit": "px", "default": 360 },
+    { "type": "range", "id": "hero_pt_desktop", "label": "Kopf: Abstand oben (Desktop)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "hero_pb_desktop", "label": "Kopf: Abstand unten (Desktop)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "hero_pt_mobile", "label": "Kopf: Abstand oben (Mobil)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "hero_pb_mobile", "label": "Kopf: Abstand unten (Mobil)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "overlap_desktop", "label": "Überlappung (Desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96 },
+    { "type": "range", "id": "overlap_mobile", "label": "Überlappung (Mobil)", "min": 0, "max": 96, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_x_desktop", "label": "Seitenrand (Desktop)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_x_mobile", "label": "Seitenrand (Mobil)", "min": 8, "max": 40, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "pb_desktop", "label": "Abstand unten (Desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 88 },
+    { "type": "range", "id": "pb_mobile", "label": "Abstand unten (Mobil)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "card_padding_desktop", "label": "Boxen: Innenabstand (Desktop)", "min": 16, "max": 64, "step": 2, "unit": "px", "default": 36 },
+    { "type": "range", "id": "card_padding_mobile", "label": "Boxen: Innenabstand (Mobil)", "min": 12, "max": 40, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "card_radius", "label": "Eckenradius Boxen", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 20 },
+    { "type": "range", "id": "heading_size_desktop", "label": "Überschrift (Desktop)", "min": 24, "max": 64, "step": 1, "unit": "px", "default": 48 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Überschrift (Mobil)", "min": 22, "max": 44, "step": 1, "unit": "px", "default": 32 },
+    { "type": "header", "content": "Farben" },
+    { "type": "color", "id": "color_bg", "label": "Seitenhintergrund", "default": "#F5F8FB" },
+    { "type": "color", "id": "color_hero_bg", "label": "Kopf: Hintergrund", "default": "#1D2E40" },
+    { "type": "color", "id": "color_hero_text", "label": "Kopf: Überschrift", "default": "#FFFFFF" },
+    { "type": "color", "id": "color_hero_muted", "label": "Kopf: Text", "default": "#C6D6DE" },
+    { "type": "color", "id": "color_text", "label": "Text und Überschriften", "default": "#1D2E40" },
+    { "type": "color", "id": "color_muted", "label": "Datum", "default": "#4A5868" },
+    { "type": "color", "id": "color_border", "label": "Trennlinien", "default": "#C9D4DC" },
+    { "type": "color", "id": "color_accent", "label": "Akzent", "default": "#7FC7CF" },
+    { "type": "color", "id": "color_contact_bg", "label": "Kontaktbox: Hintergrund", "default": "#1D2E40" },
+    { "type": "color", "id": "color_contact_text", "label": "Kontaktbox: Text", "default": "#FFFFFF" }
+  ],
+  "blocks": [
+    {
+      "type": "update",
+      "name": "Verbesserung",
+      "settings": [
+        { "type": "text", "id": "date", "label": "Datum", "default": "17.12.2026", "info": "Format TT.MM.JJJJ" },
+        { "type": "text", "id": "title", "label": "Was wurde verbessert?", "default": "Neue Verbesserung" },
+        { "type": "richtext", "id": "text", "label": "Beschreibung", "default": "<p>Was ist für Kundinnen und Kunden jetzt einfacher?</p>" }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Textabschnitt",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Überschrift", "default": "Überschrift" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Text</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Barrierefreiheit",
+      "blocks": [
+        {"type": "update", "settings": {"date": "17.12.2026", "title": "Vertrag widerrufen: Seite neu aufgebaut", "text": "<p>Alle Felder sind beschriftet. Vor dem Absenden sehen Sie Ihre Angaben noch einmal und können sie ändern. Ein Kundenkonto ist nicht nötig.</p>"}},
+        {"type": "update", "settings": {"date": "16.12.2026", "title": "Produktfilter und Variantenauswahl überarbeitet", "text": "<p>Die Auswahl der Varianten lässt sich mit der Escape-Taste schließen. Schaltflächen ohne Text haben eine Beschriftung für Screenreader. Die Anzahl der gefundenen Produkte ist als Statusmeldung ausgezeichnet.</p>"}},
+        {"type": "update", "settings": {"date": "15.12.2026", "title": "Angebote anfordern: Formular neu aufgebaut", "text": "<p>Das Formular ist in klare Schritte gegliedert. Alle Felder sind beschriftet, und das aktive Feld ist deutlich hervorgehoben.</p>"}},
+        {"type": "update", "settings": {"date": "18.09.2025", "title": "Seite zur Barrierefreiheit veröffentlicht", "text": "<p>Seitdem informieren wir hier über die Barrierefreiheit unseres Shops.</p>"}},
+        {"type": "text", "settings": {"heading": "Unser Angebot", "text": "<p>Diese Informationen gelten für den Online-Shop www.docmed.de der DocMed GmbH. Dort kaufen Sie Medizin-, Labor- und Praxisbedarf: zum Beispiel Verbandmittel, Schnelltests, Desinfektionsmittel und Praxiseinrichtung.</p>"}},
+        {"type": "text", "settings": {"heading": "So bestellen Sie", "text": "<ol><li><strong>Produkt finden:</strong> über das Menü oder die Suche. Sie können nach Name, EAN, SKU oder PZN suchen.</li><li><strong>In den Warenkorb legen:</strong> Menge und, falls vorhanden, Variante wählen.</li><li><strong>Zur Kasse gehen:</strong> Adresse, Versand und Zahlungsart angeben. Sie können ohne Kundenkonto bestellen.</li><li><strong>Bestellung prüfen und absenden:</strong> Danach erhalten Sie eine Bestätigung per E-Mail.</li></ol><p>Sie kommen an einer Stelle nicht weiter? Rufen Sie uns an, wir helfen Ihnen bei der Bestellung.</p>"}},
+        {"type": "text", "settings": {"heading": "So erfüllen wir die Anforderungen", "text": "<h3>Wahrnehmbar</h3><ul><li>Die meisten Produktbilder haben einen Alternativtext, den Screenreader vorlesen.</li><li>Texte stehen überwiegend in dunklem Blau auf hellem Grund.</li><li>Die Seiten passen sich an Computer, Tablet und Smartphone an.</li></ul><h3>Bedienbar</h3><ul><li>Ein Sprunglink am Seitenanfang führt direkt zum Inhalt.</li><li>Menü, Suche, Filter und Warenkorb bestehen aus Links, Feldern und Schaltflächen, die für die Tastatur ausgelegt sind.</li><li>Ein Rahmen zeigt, welches Element gerade ausgewählt ist.</li></ul><h3>Verständlich</h3><ul><li>Die Sprache jeder Seite ist technisch hinterlegt, damit Screenreader sie richtig aussprechen.</li><li>Formularfelder sind beschriftet, Pflichtfelder gekennzeichnet.</li><li>Eine Brotkrümelnavigation zeigt auf vielen Seiten, wo Sie sich befinden.</li></ul><h3>Robust</h3><ul><li>Überschriften, Listen und Schaltflächen sind im Code als solche ausgezeichnet.</li><li>Symbole ohne sichtbaren Text haben in der Regel eine Beschriftung für Screenreader.</li></ul>"}}
+      ]
+    }
+  ]
+}
+{% endschema %}
