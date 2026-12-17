@@ -327,6 +327,7 @@
         {{ 'accessibility.loading' | t }}
       </p>
     </form>
+    {%- if cart != empty -%}{% render 'dm-cart-upsell', place: 'page' %}{%- endif -%}
   </div>
 </cart-items>
 {% schema %}
