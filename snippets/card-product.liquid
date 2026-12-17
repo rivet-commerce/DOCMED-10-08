@@ -165,6 +165,14 @@
     background: #22c55e;
   }
 
+  /* DocMed: grüner Punkt pulsiert mobil, sobald die Karte ins Bild kommt (Dauerlauf: 2 durch infinite ersetzen) */
+  @media (max-width:749px) and (prefers-reduced-motion:no-preference){
+    .product__availability .availability-dot--in{position:relative}
+    .product__availability .availability-dot--in::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22c55e;opacity:0;pointer-events:none}
+    .product__availability .availability-dot--in.is-seen::after{animation:dmPulse 2.2s ease-out 2}
+  }
+  @keyframes dmPulse{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.4);opacity:0}}
+
   .product__availability .availability-dot--inbound{
     background: rgb(251 205 10);
 
@@ -620,6 +628,26 @@
     if (e.target.closest('.dmqa__add')) addToCart();
   }, true);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+
+<script>
+(function () {
+  if (window.__dmPulse || !('IntersectionObserver' in window)) return;
+  window.__dmPulse = true;
+  var io = new IntersectionObserver(function (list) {
+    list.forEach(function (e) { e.target.classList.toggle('is-seen', e.isIntersecting); });
+  }, { threshold: 1 });
+  function scan() {
+    document.querySelectorAll('.availability-dot--in:not([data-seen])').forEach(function (d) { d.dataset.seen = '1'; io.observe(d); });
+  }
+  function start() {
+    var wait;
+    scan();
+    /* nachgeladene Karten (Mehr anzeigen, Filter) */
+    new MutationObserver(function () { clearTimeout(wait); wait = setTimeout(scan, 150); }).observe(document.getElementById('MainContent') || document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 
