@@ -202,8 +202,8 @@
     background: #22c55e;
   }
 
-  /* DocMed: grüner Punkt pulsiert mobil dauerhaft (wie auf den Produktkarten) */
-  @media (max-width:749px) and (prefers-reduced-motion:no-preference){
+  /* DocMed: grüner Punkt pulsiert dauerhaft (Desktop und Mobil) */
+  @media (prefers-reduced-motion:no-preference){
     .main-product__delivery__text .availability-dot--in{position:relative}
     .main-product__delivery__text .availability-dot--in::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22c55e;opacity:0;pointer-events:none;animation:dmPulsePdp 2.2s ease-out infinite}
   }
