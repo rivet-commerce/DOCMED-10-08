@@ -1,0 +1,187 @@
+{%- comment -%}
+  DocMed: „Empfohlene Artikel“ im Warenkorb (ersetzt App Essential Upsell)
+  Einstellungen: Theme-Einstellungen > Warenkorb > Empfohlene Artikel
+  - place: 'drawer' | 'page'
+{%- endcomment -%}
+{%- if settings.dmcu_on and settings.dmcu_products != blank -%}
+  {%- liquid
+    assign in_cart = ','
+    for item in cart.items
+      assign in_cart = in_cart | append: item.product_id | append: ','
+    endfor
+    assign pct = settings.dmcu_discount | default: 0
+    assign shown = 0
+  -%}
+  {%- capture slides -%}
+    {%- for p in settings.dmcu_products -%}
+      {%- assign key = ',' | append: p.id | append: ',' -%}
+      {%- assign v = p.first_available_variant -%}
+      {%- if p == blank or v == blank or in_cart contains key -%}{%- continue -%}{%- endif -%}
+      {%- liquid
+        assign shown = shown | plus: 1
+        assign price = v.price
+        assign old = v.compare_at_price
+        assign unit = v.unit_price
+        if pct > 0
+          assign keep = 100 | minus: pct
+          assign old = v.price
+          assign price = v.price | times: keep | divided_by: 100.0 | round
+          if unit
+            assign unit = unit | times: keep | divided_by: 100.0 | round
+          endif
+        endif
+        assign url = p.url
+        unless p.has_only_default_variant
+          assign url = v.url
+        endunless
+      -%}
+      <li class="dmcu__item">
+        <a class="dmcu__img" href="{{ url }}" tabindex="-1" aria-hidden="true">
+          {%- assign img = v.featured_image | default: p.featured_image -%}
+          {%- if img -%}
+            {{ img | image_url: width: 192 | image_tag: widths: '64, 128, 192', sizes: '64px', width: 64, height: 64, loading: 'lazy', alt: '' }}
+          {%- endif -%}
+        </a>
+        <div class="dmcu__txt">
+          <a class="dmcu__name" href="{{ url }}" title="{{ p.title | escape }}">{{ p.title | escape }}</a>
+          {%- unless p.has_only_default_variant -%}
+            <span class="dmcu__var">{{ v.title | escape }}</span>
+          {%- endunless -%}
+          <div class="dmcu__price">
+            {%- if old > price -%}
+              <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+              <strong class="dmcu__now is-sale">{{ price | money }}</strong>
+              <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+              <s class="dmcu__old">{{ old | money }}</s>
+            {%- else -%}
+              <strong class="dmcu__now">{{ price | money }}</strong>
+            {%- endif -%}
+            {%- if v.unit_price_measurement -%}
+              <span class="dmcu__unit">
+                {{- unit | money }} / {% if v.unit_price_measurement.reference_value != 1 %}{{ v.unit_price_measurement.reference_value }} {% endif %}{{ v.unit_price_measurement.reference_unit -}}
+              </span>
+            {%- endif -%}
+          </div>
+        </div>
+        <button type="button" class="dm-atc" data-dmcu-add="{{ v.id }}" aria-label="{{ p.title | escape }}: {{ 'products.product.add_to_cart' | t | remove: '+' | strip }}">
+          <span class="dm-atc__ui" aria-hidden="true">
+            <svg class="dm-atc__cart" viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17.5" cy="20" r="1.4" fill="currentColor"/></svg>
+            <span class="dm-atc__spin"></span>
+            <svg class="dm-atc__chk" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </button>
+      </li>
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  {%- if shown > 0 -%}
+    <style>
+      .dmcu{padding:{{ settings.dmcu_pt }}px 0 {{ settings.dmcu_pb }}px;color:#1D2E40}
+      .dmcu__head{display:flex;align-items:center;justify-content:space-between;min-height:32px;margin:0 0 6px}
+      .dmcu__title{margin:0;font-size:16px;line-height:24px;font-weight:600;color:#1D2E40}
+      .dmcu__nav{display:flex;gap:2px}
+      .dmcu__nav button{display:flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:6px;background:none;color:#1D2E40;cursor:pointer;transition:background .2s}
+      .dmcu__nav button:hover{background:rgba(127,199,207,.25)}
+      .dmcu__nav svg{width:18px;height:18px}
+      .dmcu ul.dmcu__list{display:flex;gap:10px;margin:0;padding:0;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+      .dmcu__list::-webkit-scrollbar{display:none}
+      .dmcu__item{flex:0 0 100%;min-width:0;box-sizing:border-box;display:flex;align-items:center;gap:12px;margin:0;padding:10px 14px;border:1px solid #1D2E40;border-radius:2px;background:#fff;scroll-snap-align:start}
+      .dmcu__img{flex:0 0 64px;width:64px;height:64px}
+      .dmcu__img img{display:block;width:64px;height:64px;object-fit:contain}
+      .dmcu__txt{flex:1;min-width:0}
+      .dmcu__name{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;line-height:20px;color:#1D2E40;text-decoration:none}
+      .dmcu__name:hover{text-decoration:underline}
+      .dmcu__var{display:block;font-size:12px;line-height:16px;color:#5B6875}
+      .dmcu__price{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;font-size:14px;line-height:20px}
+      .dmcu__now{font-weight:600;color:#1D2E40}
+      .dmcu__now.is-sale{color:#D0021B}
+      .dmcu__old{color:#6B7580}
+      .dmcu__unit{font-size:12px;color:#5B6875}
+      .dmcu__err{margin:6px 0 0;font-size:13px;line-height:18px;color:#B42318}
+      .dmcu__err:empty{display:none}
+      .dmcu--page .dmcu__item{flex-basis:calc((100% - 10px)/2)}
+      @media (max-width:767px){
+        {% unless settings.dmcu_mobile %}.dmcu--drawer{display:none}{% endunless %}
+        .dmcu--page .dmcu__item{flex-basis:100%}
+      }
+      .dmcu .dm-atc{position:relative;flex:0 0 44px;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:10px;background:#1D2E40;color:#fff;cursor:pointer;overflow:hidden}
+      .dmcu .dm-atc__ui{position:relative;display:block;width:22px;height:22px;pointer-events:none}
+      .dmcu .dm-atc__ui svg{position:absolute;inset:0;width:22px;height:22px}
+      .dmcu .dm-atc__cart{transition:transform .2s,opacity .2s}
+      .dmcu .dm-atc__spin{position:absolute;inset:1px;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;opacity:0;animation:dmcuSpin .7s linear infinite}
+      .dmcu .dm-atc__chk{opacity:0;transform:scale(.4);transition:transform .25s,opacity .2s}
+      .dmcu .is-loading .dm-atc__cart,.dmcu .is-added .dm-atc__cart{opacity:0;transform:scale(.5)}
+      .dmcu .is-loading .dm-atc__spin{opacity:1}
+      .dmcu .is-added .dm-atc__chk{opacity:1;transform:scale(1)}
+      .dmcu .is-added .dm-atc__chk path{stroke-dasharray:none;stroke-dashoffset:0}
+      .dmcu a:focus-visible,.dmcu button:focus-visible{outline:2px solid #7FC7CF;outline-offset:2px}
+      @keyframes dmcuSpin{to{transform:rotate(360deg)}}
+    </style>
+    <div class="dmcu dmcu--{{ place | default: 'drawer' }}" role="group" aria-label="{{ settings.dmcu_title | escape }}">
+      <div class="dmcu__head">
+        <p class="dmcu__title">{{ settings.dmcu_title | escape }}</p>
+        {%- if shown > 1 -%}
+          <div class="dmcu__nav">
+            <button type="button" data-dmcu-nav="-1" aria-label="{{ 'general.slider.previous_slide' | t }}"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12 5l-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" data-dmcu-nav="1" aria-label="{{ 'general.slider.next_slide' | t }}"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        {%- endif -%}
+      </div>
+      <ul class="dmcu__list" role="list">{{ slides }}</ul>
+      <p class="dmcu__err" role="alert"></p>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} Immer ausgeben: Drawer wird per AJAX neu gerendert, Skripte laufen dabei nicht erneut {%- endcomment -%}
+  <script>
+  (function () {
+    if (window.__dmcu) return;
+    window.__dmcu = true;
+
+    document.addEventListener('click', function (e) {
+      var nav = e.target.closest('[data-dmcu-nav]');
+      if (nav) {
+        var list = nav.closest('.dmcu').querySelector('.dmcu__list');
+        var step = list.firstElementChild.offsetWidth + 10;
+        var max = list.scrollWidth - list.clientWidth;
+        var dir = +nav.dataset.dmcuNav;
+        var to = list.scrollLeft + dir * step;
+        if (dir > 0 && list.scrollLeft >= max - 4) to = 0;
+        if (dir < 0 && list.scrollLeft <= 4) to = max;
+        list.scrollTo({ left: to, behavior: 'smooth' });
+        return;
+      }
+
+      var btn = e.target.closest('[data-dmcu-add]');
+      if (!btn || btn.classList.contains('is-loading') || btn.classList.contains('is-added')) return;
+      var err = btn.closest('.dmcu').querySelector('.dmcu__err');
+      var drawer = document.querySelector('cart-drawer');
+      err.textContent = '';
+      btn.classList.add('is-loading');
+
+      fetch(window.Shopify.routes.root + 'cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+        body: JSON.stringify({
+          items: [{ id: +btn.dataset.dmcuAdd, quantity: 1 }],
+          sections: ['cart-drawer', 'cart-icon-bubble'],
+          sections_url: window.location.pathname
+        })
+      })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.status) throw j; return j; }); })
+        .then(function (state) {
+          btn.classList.remove('is-loading');
+          btn.classList.add('is-added');
+          setTimeout(function () {
+            if (drawer && drawer.renderContents && state.sections && state.sections['cart-drawer']) drawer.renderContents(state);
+            else window.location.reload();
+          }, 600);
+        })
+        .catch(function (x) {
+          btn.classList.remove('is-loading');
+          err.textContent = (x && x.description) || (window.cartStrings && window.cartStrings.error) || '';
+        });
+    });
+  })();
+  </script>
+{%- endif -%}
