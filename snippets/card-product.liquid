@@ -26,6 +26,11 @@
   .card_product_infomation .card-product__sku__container{min-height:66px;justify-content:flex-start!important;margin-bottom:6px!important}
   .card_product_infomation .card-product__sku__container p[hidden]{display:none}
   .card_product_infomation .card-product__sku,.card_product_infomation .card-product__pzn,.card_product_infomation .card-product__ve{margin:0!important;line-height:22px}
+  /* DocMed: lange Markennamen dürfen die Karte nicht breiter drücken */
+  .card wb-card-variant,.card wb-card-variant > .card__product,.card_product_infomation{min-width:0;max-width:100%}
+  .card wb-card-variant > .card__product{width:100%}
+  .card_product_infomation .availability-label{min-width:0}
+  .card_product_infomation .unit-price{text-transform:none}
   .card_product_infomation .wbhrating,.card_product_infomation .jdgm-widget,.card_product_infomation .star-rating{display:none!important}
   .card_product_infomation .card__heading a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .card_product_infomation .card-bottom{flex:1;display:flex;flex-direction:column}
@@ -1201,7 +1206,7 @@
                   {%- else -%}
                     <span class="availability-dot availability-dot--out" aria-hidden="true"></span>
                     <span class="availability-label" style="font-weight: 400;"
-                      ><b>{{ 'products.availability.out_of_stock' }}</b></span
+                      ><b>{{ 'products.availability.out_of_stock' | t }}</b></span
                     >
                   {%- endif -%}
                 </p>
@@ -1253,7 +1258,8 @@
                               -%}
                                 {{- card_product.selected_or_first_available_variant.unit_price_measurement.reference_value -}}
                               {%- endif -%}
-                              {{ card_product.selected_or_first_available_variant.unit_price_measurement.reference_unit }}
+                              {% assign dm_unit = card_product.selected_or_first_available_variant.unit_price_measurement.reference_unit %}
+                              {%- if dm_unit == 'item' and request.locale.iso_code contains 'de' %}Stück{% else %}{{ dm_unit }}{% endif %}
                             </span>
                           </small>
                         {% endif %}
