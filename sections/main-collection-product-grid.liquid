@@ -29,6 +29,9 @@
           padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
       }
   }
+  .dm-prev { margin: 0 0 16px; text-align: center; }
+  .dm-prev a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: #1D2E40; text-decoration: underline; text-underline-offset: 4px; }
+  .load-more a.button { text-decoration: none; }
 {%- endstyle -%}
 {%- capture dm_grid -%}
       <div
@@ -56,6 +59,11 @@
           {%- else -%}
             <div class="collection">
               <div class="loading-overlay gradient"></div>
+              {%- if paginate.previous and section.settings.pagination_type != 'paged' -%}
+                <p class="dm-prev">
+                  <a href="{{ paginate.previous.url }}">{% if request.locale.iso_code contains 'de' %}Vorherige Produkte anzeigen{% else %}Show previous products{% endif %}</a>
+                </p>
+              {%- endif -%}
               <ul
                 id="product-grid"
                 data-id="{{ section.id }}"
@@ -217,9 +225,14 @@
                 {%- if paginate.next.url -%}
                   <div class="load-more{% if section.settings.pagination_type == 'infinite' %} load-more--infinite{% endif %}">
                     <load-more{% if section.settings.pagination_type == 'infinite' %} data-infinite="true"{% endif %}>
-                      <div class="button">
-                        <span>{{ 'wbcustomlabel.wballtext.load_more' | t }}</span>
-                      </div>
+                      {%- comment -%} Echter Link auf die nächste Seite: für Google lesbar, Klick lädt weiter per AJAX {%- endcomment -%}
+                      <a
+                        class="button"
+                        href="{{ paginate.next.url }}"
+                        onclick="if (!event.metaKey && !event.ctrlKey && !event.shiftKey && window.customElements && customElements.get('load-more')) event.preventDefault();"
+                      >
+                        <span>{{ 'wbcustomlabel.wballtext.load_more' | t | capitalize }}</span>
+                      </a>
                       <div class="load-more_spinner">
                         <svg
                           aria-hidden="true"
