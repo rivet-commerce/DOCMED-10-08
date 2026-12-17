@@ -9,389 +9,410 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "main-page",
-      "disabled": true,
+    "breadcrumb_faq": {
+      "type": "breadcrumb",
+      "name": "Breadcrumb",
       "settings": {
-        "heading_size": "h0",
-        "head_align": "left",
-        "heading_color_scheme": "",
-        "head_space": true,
-        "padding_top": 0,
-        "padding_bottom": 0
+        "show_breadcrumb": true,
+        "home_label": "Startseite",
+        "home_icon": false,
+        "hide_mobile": true,
+        "mobile_compact": false,
+        "enable_schema": true,
+        "skip_collections": "all,frontpage,startseite,neuheiten,angebote,bestseller",
+        "page_parent_label": "",
+        "page_parent_link": "",
+        "label_search": "Suche",
+        "label_cart": "Warenkorb",
+        "label_account": "Kundenkonto",
+        "label_all_collections": "Alle Kategorien",
+        "label_404": "Seite nicht gefunden",
+        "aria_label": "Brotkrümelnavigation",
+        "font_size_desktop": 14,
+        "font_size_mobile": 13,
+        "margin_top_desktop": 16,
+        "margin_bottom_desktop": 16,
+        "margin_top_mobile": 10,
+        "margin_bottom_mobile": 10,
+        "color_link": "#4a5868",
+        "color_hover": "#1d2e40",
+        "color_current": "#1d2e40",
+        "color_separator": "#9aa9b6",
+        "breadcrumb_limit": 5
       }
     },
-    "faq_4qAAdg": {
+    "faq": {
       "type": "faq",
       "blocks": {
-        "group_JCFHVq": {
+        "group_1": {
           "type": "group",
           "settings": {
             "heading": "Bestellung und Angebot"
           }
         },
-        "question_wGfYkt": {
+        "question_2": {
           "type": "question",
           "settings": {
             "question": "Wer kann bei DocMed bestellen?",
             "answer": "<p>Bei DocMed können Privatpersonen, Unternehmen und Einrichtungen bestellen. Dazu gehören zum Beispiel Arztpraxen, Labore, <a href=\"/collections/krankenhausbedarf\">Krankenhäuser und Kliniken</a>, <a href=\"/collections/alten-pflegeheime\">Alten- und Pflegeheime</a> und <a href=\"/collections/pflegedienste\">Pflegedienste</a>.</p>"
           }
         },
-        "question_kqnygm": {
+        "question_3": {
           "type": "question",
           "settings": {
             "question": "Wie kann ich bei DocMed bestellen?",
             "answer": "<p>Am schnellsten bestellen Sie direkt im Online-Shop. Ein Kundenkonto ist dafür nicht nötig.</p><p>Sie können auch telefonisch unter +49 234 54573550 oder per E-Mail an shop@docmed.de bestellen.</p>"
           }
         },
-        "question_qUmRBH": {
+        "question_4": {
           "type": "question",
           "settings": {
             "question": "Kann ich ein individuelles Angebot bekommen?",
             "answer": "<p>Ja. Für größere Mengen, regelmäßigen Bedarf und Ausschreibungen erstellen wir Ihnen ein persönliches Angebot mit Staffelpreisen. Nennen Sie uns Artikel und Mengen über die Seite <a href=\"/pages/angebote-anfordern\">Angebot anfordern</a>.</p>"
           }
         },
-        "question_DPJMUy": {
+        "question_5": {
           "type": "question",
           "settings": {
             "question": "Kann DocMed Artikel besorgen, die nicht im Shop sind?",
             "answer": "<p>In vielen Fällen ja. Schicken Sie uns Artikelname, PZN, EAN oder Artikelnummer über <a href=\"/pages/angebote-anfordern\">Angebot anfordern</a>. Wir prüfen, ob wir den Artikel beschaffen können.</p>"
           }
         },
-        "question_xnN47b": {
+        "question_6": {
           "type": "question",
           "settings": {
             "question": "Was bedeuten PZN, SKU und VE?",
             "answer": "<ul><li><strong>PZN:</strong> Pharmazentralnummer, die bundeseinheitliche Nummer für Arzneimittel und viele Medizinprodukte</li><li><strong>SKU:</strong> unsere Artikelnummer</li><li><strong>VE:</strong> Verpackungseinheit, also wie viele Stück in einer Packung sind</li></ul><p>In der Suche können Sie Name, EAN, SKU oder PZN eingeben.</p>"
           }
         },
-        "question_jyWyKQ": {
+        "question_7": {
           "type": "question",
           "settings": {
             "question": "Warum wurde meine Bestellung storniert?",
             "answer": "<p>Das kann verschiedene Gründe haben. Schreiben Sie uns mit Ihrer Bestellnummer an shop@docmed.de. Wir prüfen den Grund und helfen Ihnen weiter.</p>"
           }
         },
-        "group_LbmYgg": {
+        "group_8": {
           "type": "group",
           "settings": {
             "heading": "Zahlung und Rechnung"
           }
         },
-        "question_HU99TR": {
+        "question_9": {
           "type": "question",
           "settings": {
             "question": "Welche Zahlungsarten gibt es bei DocMed?",
             "answer": "<p>Sie können unter anderem mit Kreditkarte, PayPal, Klarna, Apple Pay, Google Pay und Shop Pay bezahlen. Welche Zahlungsarten für Ihre Bestellung möglich sind, sehen Sie an der Kasse.</p>"
           }
         },
-        "question_ANaCp8": {
+        "question_10": {
           "type": "question",
           "settings": {
             "question": "Kann ich bei DocMed auf Rechnung kaufen?",
             "answer": "<p>Ja, der Kauf auf Rechnung ist über unsere Zahlungspartner möglich. Voraussetzung ist eine erfolgreiche Bonitätsprüfung. Ob die Zahlungsart für Sie verfügbar ist, sehen Sie an der Kasse.</p><p>Praxen, Kliniken und Behörden können den Rechnungskauf auch direkt mit uns abstimmen, am einfachsten über <a href=\"/pages/angebote-anfordern\">Angebot anfordern</a>.</p>"
           }
         },
-        "question_Y3NaXX": {
+        "question_11": {
           "type": "question",
           "settings": {
             "question": "Wo finde ich meine Rechnung?",
             "answer": "<p>Den Button „Rechnung herunterladen“ finden Sie in Ihrer Bestellbestätigung, in der Versandbestätigung und in der Zustellbestätigung per E-Mail. Darüber laden Sie die Rechnung als PDF herunter.</p>"
           }
         },
-        "group_i7zqNQ": {
+        "group_12": {
           "type": "group",
           "settings": {
             "heading": "Versand und Lieferung"
           }
         },
-        "question_TRcmDX": {
+        "question_13": {
           "type": "question",
           "settings": {
             "question": "Wie lange dauert der Versand bei DocMed?",
             "answer": "<p>Innerhalb Deutschlands dauert die Lieferung in der Regel 1 bis 2 Werktage. Bestellungen, die werktags bis 12:00 Uhr eingehen, verschicken wir in der Regel noch am selben Tag.</p><p>Für einzelne Artikel gelten längere Lieferzeiten. Die Angabe auf der Produktseite ist maßgeblich. Alle Länder finden Sie in den <a href=\"/policies/shipping-policy\">Versandinformationen</a>.</p>"
           }
         },
-        "question_jyBJjC": {
+        "question_14": {
           "type": "question",
           "settings": {
             "question": "Wie hoch sind die Versandkosten?",
             "answer": "<p>Innerhalb Deutschlands kostet der Standardversand 4,90 € netto. Ab einem Bestellwert von 49,01 € netto ist er kostenlos. Für Produkte von <a href=\"/collections/erler-zimmer\">Erler-Zimmer</a> und für Speditionsware gelten eigene Versandkosten.</p><p>Die Kosten für andere Länder stehen in den <a href=\"/policies/shipping-policy\">Versandinformationen</a>.</p>"
           }
         },
-        "question_H4cQaH": {
+        "question_15": {
           "type": "question",
           "settings": {
             "question": "Liefert DocMed auch ins Ausland?",
             "answer": "<p>Ja. Wir liefern in viele europäische Länder, zum Beispiel nach Österreich, in die Schweiz, in die Niederlande und nach Frankreich. Lieferzeiten und Kosten je Land finden Sie in den <a href=\"/policies/shipping-policy\">Versandinformationen</a>.</p><p>Ihr Land ist nicht dabei? Schreiben Sie uns an shop@docmed.de.</p>"
           }
         },
-        "question_E3AHy9": {
+        "question_16": {
           "type": "question",
           "settings": {
             "question": "Wie kann ich meine Sendung verfolgen?",
             "answer": "<p>Sobald Ihre Bestellung unterwegs ist, erhalten Sie eine Versandbestätigung per E-Mail. Den Status Ihrer Bestellungen sehen Sie auch in Ihrem <a href=\"https://account.docmed.de\">Kundenkonto</a> unter „Bestellungen“.</p>"
           }
         },
-        "question_kQPEiF": {
+        "question_17": {
           "type": "question",
           "settings": {
             "question": "Wie werden große Artikel geliefert?",
             "answer": "<p>Große Artikel wie Untersuchungsstühle oder andere <a href=\"/collections/praxiseinrichtung\">Praxiseinrichtung</a> liefern wir per Spedition. Die Lieferung erfolgt bis zur Bordsteinkante, wenn nichts anderes vereinbart ist. Für manche Möbel bieten wir Aufbau und Einweisung an. Sprechen Sie uns dazu vor der Bestellung an.</p>"
           }
         },
-        "group_GXwjJV": {
+        "group_18": {
           "type": "group",
           "settings": {
             "heading": "Rückgabe und Widerruf"
           }
         },
-        "question_rVcYVB": {
+        "question_19": {
           "type": "question",
           "settings": {
             "question": "Wie lange kann ich meine Bestellung zurückgeben?",
             "answer": "<p>Als Verbraucher können Sie Ihre Bestellung innerhalb von 30 Tagen nach Erhalt der Ware ohne Angabe von Gründen widerrufen. Einzelheiten und Ausnahmen stehen in der <a href=\"/policies/refund-policy\">Widerrufsbelehrung</a>.</p>"
           }
         },
-        "question_iJd7fj": {
+        "question_20": {
           "type": "question",
           "settings": {
             "question": "Wie widerrufe ich meine Bestellung?",
             "answer": "<ol><li>Öffnen Sie die Seite <a href=\"/pages/vertrag-widerrufen\">Vertrag widerrufen</a>.</li><li>Geben Sie Name, Bestellnummer und E-Mail-Adresse ein.</li><li>Prüfen Sie Ihre Angaben und klicken Sie auf „Widerruf bestätigen“.</li></ol><p>Ein Kundenkonto brauchen Sie dafür nicht. Danach senden Sie die Ware innerhalb von 14 Tagen an uns zurück.</p>"
           }
         },
-        "question_piMxyn": {
+        "question_21": {
           "type": "question",
           "settings": {
             "question": "Was kostet die Rücksendung?",
             "answer": "<p>Aus Deutschland ist die Rücksendung kostenlos. Melden Sie die Rückgabe bitte vorher an, damit Sie von uns ein Rücksendeetikett bekommen. Aus anderen Ländern tragen Sie die Kosten der Rücksendung selbst.</p>"
           }
         },
-        "question_mJhUJt": {
+        "question_22": {
           "type": "question",
           "settings": {
             "question": "Welche Artikel kann ich nicht zurückgeben?",
             "answer": "<p>Versiegelte Ware, die aus Gründen des Gesundheitsschutzes oder der Hygiene nicht zur Rückgabe geeignet ist, können Sie nach dem Öffnen der Versiegelung nicht mehr zurückgeben. Ausgenommen sind auch Sonderanfertigungen und schnell verderbliche Ware. Alle Ausnahmen finden Sie in der <a href=\"/policies/refund-policy\">Widerrufsbelehrung</a>.</p>"
           }
         },
-        "question_UPUY8r": {
+        "question_23": {
           "type": "question",
           "settings": {
             "question": "Wann bekomme ich mein Geld zurück?",
             "answer": "<p>Wir erstatten den Betrag spätestens 14 Tage, nachdem Ihr Widerruf bei uns eingegangen ist. Wir dürfen mit der Erstattung warten, bis die Ware bei uns ist oder Sie den Versand nachgewiesen haben. Das Geld erhalten Sie über Ihre ursprüngliche Zahlungsart.</p>"
           }
         },
-        "question_9XLLqC": {
+        "question_24": {
           "type": "question",
           "settings": {
             "question": "Was mache ich bei beschädigter oder falscher Ware?",
             "answer": "<p>Schreiben Sie uns bitte zeitnah an shop@docmed.de. Nennen Sie Ihre Bestellnummer und schicken Sie, wenn möglich, ein Foto mit. Wir klären dann mit Ihnen, wie es weitergeht.</p>"
           }
         },
-        "group_PGdaPN": {
+        "group_25": {
           "type": "group",
           "settings": {
             "heading": "Kundenkonto"
           }
         },
-        "question_TmdBag": {
+        "question_26": {
           "type": "question",
           "settings": {
             "question": "Wie melde ich mich bei DocMed an?",
             "answer": "<p>Öffnen Sie das <a href=\"https://account.docmed.de\">Kundenkonto</a> und geben Sie Ihre E-Mail-Adresse ein. Sie erhalten einen 6-stelligen Code per E-Mail, mit dem Sie sich anmelden. Ein Passwort brauchen Sie nicht.</p>"
           }
         },
-        "question_hxxe4q": {
+        "question_27": {
           "type": "question",
           "settings": {
             "question": "Kann ich mehrere Adressen speichern?",
             "answer": "<p>Ja. In Ihrem <a href=\"https://account.docmed.de\">Kundenkonto</a> können Sie unter „Profil“ Adressen hinzufügen und bearbeiten.</p>"
           }
         },
-        "question_e6jKkU": {
+        "question_28": {
           "type": "question",
           "settings": {
             "question": "Wie lösche ich mein Kundenkonto?",
             "answer": "<p>Schreiben Sie uns von der E-Mail-Adresse Ihres Kontos an shop@docmed.de und bitten Sie um Löschung. Daten, die wir gesetzlich aufbewahren müssen, zum Beispiel Rechnungen, löschen wir nach Ablauf der Frist.</p>"
           }
         },
-        "question_QGRWqd": {
+        "question_29": {
           "type": "question",
           "settings": {
             "question": "Wie melde ich mich vom Newsletter ab?",
             "answer": "<p>Klicken Sie unten in einer unserer E-Mails auf „Abonnement kündigen“. Sie können uns auch an shop@docmed.de schreiben.</p>"
           }
         },
-        "group_z7UVVc": {
+        "group_30": {
           "type": "group",
           "settings": {
             "heading": "Produktberatung"
           }
         },
-        "question_hqUndV": {
+        "question_31": {
           "type": "question",
           "settings": {
             "question": "Was ist der Unterschied zwischen Nitril-, Latex- und Vinylhandschuhen?",
             "answer": "<p>Nitril und Vinyl enthalten kein Naturkautschuklatex. Latex ist sehr elastisch, kann aber Allergien auslösen. Nitril ist für Untersuchung, Pflege und Labor häufig eine vielseitige Wahl, Vinyl wird oft in Pflege und Hygiene genutzt.</p><p>Mehr dazu: <a href=\"/blogs/ratgeber/nitril-latex-vinyl-handschuh-unterschied\">Nitril, Latex oder Vinyl im Vergleich</a>. Zum Sortiment: <a href=\"/collections/handschuhe-1\">Handschuhe</a>.</p>"
           }
         },
-        "question_eBKaYT": {
+        "question_32": {
           "type": "question",
           "settings": {
             "question": "Welche Handschuhgröße brauche ich?",
             "answer": "<p>Messen Sie den Umfang Ihrer dominanten Hand an der breitesten Stelle der Handfläche, ohne Daumen. Vergleichen Sie den Wert mit der Größentabelle des Herstellers, denn die Größen fallen je nach Modell unterschiedlich aus.</p><p>Die Anleitung finden Sie im Ratgeber <a href=\"/blogs/ratgeber/welche-handschuhgroesse-brauche-ich\">Welche Handschuhgröße brauche ich?</a></p>"
           }
         },
-        "question_wfLLJ8": {
+        "question_33": {
           "type": "question",
           "settings": {
             "question": "Welches Blutentnahmeröhrchen brauche ich?",
             "answer": "<p>Das hängt von der Untersuchung ab:</p><ul><li><strong>EDTA:</strong> vor allem für die Hämatologie, zum Beispiel das Blutbild</li><li><strong>Citrat:</strong> für die Gerinnungsdiagnostik</li><li><strong>Lithium-Heparin:</strong> für Plasma in der klinischen Chemie</li><li><strong>Serum:</strong> für klinische Chemie und Serologie</li></ul><p>Maßgeblich sind die Vorgaben Ihres Labors. Mehr dazu: <a href=\"/blogs/ratgeber/blutentnahmeroehrchen-edta-citrat-heparin-serum\">Blutentnahmeröhrchen im Vergleich</a>. Zum Sortiment: <a href=\"/collections/blutentnahme\">Blutentnahme</a>.</p>"
           }
         },
-        "question_UtqArN": {
+        "question_34": {
           "type": "question",
           "settings": {
             "question": "Passt jede Kanüle auf jede Spritze?",
             "answer": "<p>Nein, entscheidend ist der Anschluss. Standardkanülen mit Luer-Anschluss passen grundsätzlich auf kompatible Luer- und Luer-Lock-Spritzen. Pen-Nadeln, ENFit-Systeme und Spritzen mit fester Kanüle lassen sich nicht frei kombinieren.</p><p>Mehr dazu: <a href=\"/blogs/ratgeber/url-slug-kann-jede-kanuele-auf-jede-spritze-gesteckt-werden\">Kanülen und Spritzen richtig kombinieren</a>. Zum Sortiment: <a href=\"/collections/kanulen\">Kanülen</a> und <a href=\"/collections/spritzen\">Spritzen</a>.</p>"
           }
         },
-        "question_JmLJbg": {
+        "question_35": {
           "type": "question",
           "settings": {
             "question": "Welcher Verbandkasten ist für Auto und Betrieb vorgeschrieben?",
             "answer": "<p>Für das Auto gilt die DIN 13164. Im Betrieb kommen die DIN 13157 (kleiner Verbandkasten) und die DIN 13169 (großer Verbandkasten) infrage. Welche Ausstattung nötig ist, hängt von der Zahl der Beschäftigten und der Gefährdungsbeurteilung ab.</p><p>Mehr dazu: <a href=\"/blogs/ratgeber/erste-hilfe-kasten-abgelaufen-oder-unvollstandig-so-fullen-sie-ihn-richtig-nach\">Erste-Hilfe-Kasten richtig nachfüllen</a>. Zum Sortiment: <a href=\"/collections/verbandkasten\">Verbandkästen</a>.</p>"
           }
         },
-        "question_V4yYtA": {
+        "question_36": {
           "type": "question",
           "settings": {
             "question": "Welches Blutdruckmessgerät ist für zu Hause geeignet?",
             "answer": "<p>Für die regelmäßige Messung zu Hause werden geprüfte, automatische Oberarmgeräte bevorzugt. Achten Sie darauf, dass das Modell klinisch validiert ist und die Manschette zu Ihrem Armumfang passt.</p><p>Mehr dazu: <a href=\"/blogs/ratgeber/welches-blutdruckmessgerat-ist-das-richtige\">Welches Blutdruckmessgerät ist das richtige?</a> Zum Sortiment: <a href=\"/collections/blutdruckmessung\">Blutdruckmessung</a>.</p>"
           }
         },
-        "question_XEQrFq": {
+        "question_37": {
           "type": "question",
           "settings": {
             "question": "Was ist der Unterschied zwischen Mull- und Vlieskompressen?",
             "answer": "<p>Mullkompressen bestehen aus gewebtem Verbandmull, häufig aus Baumwolle. Vlieskompressen bestehen aus einem nicht gewebten Faserverbund, zum Beispiel aus Viskose und Polyester, und sind oft weicher. Beide gibt es steril und unsteril.</p><p>Mehr dazu: <a href=\"/blogs/ratgeber/mullkompresse-oder-vlieskompresse-unterschied\">Mull- oder Vlieskompresse?</a> Zum Sortiment: <a href=\"/collections/wundkompressen\">Wundkompressen</a>.</p>"
           }
         },
-        "group_BzRgPm": {
+        "group_38": {
           "type": "group",
           "settings": {
             "heading": "Über DocMed"
           }
         },
-        "question_n4yWaq": {
+        "question_39": {
           "type": "question",
           "settings": {
             "question": "Was ist DocMed?",
             "answer": "<p>Die DocMed GmbH ist ein Onlineshop für Medizin-, Praxis- und Laborbedarf mit Sitz in Bochum. Zum Sortiment gehören <a href=\"/collections/praxisbedarf\">Praxisbedarf</a>, <a href=\"/collections/laborbedarf-produkte\">Laborbedarf</a>, <a href=\"/collections/in-vitro-diagnostik-tests-diagnostik\">In-vitro-Diagnostik</a>, <a href=\"/collections/verbandmittel\">Verbandmittel</a>, <a href=\"/collections/desinfektionsmittel\">Desinfektionsmittel</a> und <a href=\"/collections/anatomische-modelle\">anatomische Modelle</a>.</p><p>Mehr über uns: <a href=\"/pages/about-us\">Über DocMed</a>.</p>"
           }
         },
-        "question_PzCiTM": {
+        "question_40": {
           "type": "question",
           "settings": {
             "question": "Wie erreiche ich DocMed?",
             "answer": "<ul><li><strong>Telefon:</strong> +49 234 54573550, Montag bis Freitag von 8:00 bis 17:00 Uhr</li><li><strong>E-Mail:</strong> shop@docmed.de</li><li><strong>Anschrift:</strong> DocMed GmbH, Lothringer Höhe 1, 44805 Bochum</li></ul>"
           }
         },
-        "question_xkzigp": {
+        "question_41": {
           "type": "question",
           "settings": {
             "question": "Wo finde ich Informationen zur Barrierefreiheit?",
             "answer": "<p>Auf der Seite <a href=\"/pages/barrierefreiheit\">Barrierefreiheit</a> lesen Sie, wie wir die Anforderungen erfüllen und wie Sie eine Barriere melden.</p>"
           }
+        },
+        "link_42": {
+          "type": "link",
+          "settings": {
+            "label": "Angebot anfordern",
+            "url": "/pages/angebote-anfordern"
+          }
+        },
+        "link_43": {
+          "type": "link",
+          "settings": {
+            "label": "Lieferung und Versand",
+            "url": "/policies/shipping-policy"
+          }
+        },
+        "link_44": {
+          "type": "link",
+          "settings": {
+            "label": "Vertrag widerrufen",
+            "url": "/pages/vertrag-widerrufen"
+          }
+        },
+        "link_45": {
+          "type": "link",
+          "settings": {
+            "label": "Kundenkonto",
+            "url": "https://account.docmed.de"
+          }
+        },
+        "link_46": {
+          "type": "link",
+          "settings": {
+            "label": "Ratgeber",
+            "url": "/blogs/ratgeber"
+          }
         }
       },
       "block_order": [
-        "group_JCFHVq",
-        "question_wGfYkt",
-        "question_kqnygm",
-        "question_qUmRBH",
-        "question_DPJMUy",
-        "question_xnN47b",
-        "question_jyWyKQ",
-        "group_LbmYgg",
-        "question_HU99TR",
-        "question_ANaCp8",
-        "question_Y3NaXX",
-        "group_i7zqNQ",
-        "question_TRcmDX",
-        "question_jyBJjC",
-        "question_H4cQaH",
-        "question_E3AHy9",
-        "question_kQPEiF",
-        "group_GXwjJV",
-        "question_rVcYVB",
-        "question_iJd7fj",
-        "question_piMxyn",
-        "question_mJhUJt",
-        "question_UPUY8r",
-        "question_9XLLqC",
-        "group_PGdaPN",
-        "question_TmdBag",
-        "question_hxxe4q",
-        "question_e6jKkU",
-        "question_QGRWqd",
-        "group_z7UVVc",
-        "question_hqUndV",
-        "question_eBKaYT",
-        "question_wfLLJ8",
-        "question_UtqArN",
-        "question_JmLJbg",
-        "question_V4yYtA",
-        "question_XEQrFq",
-        "group_BzRgPm",
-        "question_n4yWaq",
-        "question_PzCiTM",
-        "question_xkzigp"
+        "group_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6",
+        "question_7",
+        "group_8",
+        "question_9",
+        "question_10",
+        "question_11",
+        "group_12",
+        "question_13",
+        "question_14",
+        "question_15",
+        "question_16",
+        "question_17",
+        "group_18",
+        "question_19",
+        "question_20",
+        "question_21",
+        "question_22",
+        "question_23",
+        "question_24",
+        "group_25",
+        "question_26",
+        "question_27",
+        "question_28",
+        "question_29",
+        "group_30",
+        "question_31",
+        "question_32",
+        "question_33",
+        "question_34",
+        "question_35",
+        "question_36",
+        "question_37",
+        "group_38",
+        "question_39",
+        "question_40",
+        "question_41",
+        "link_42",
+        "link_43",
+        "link_44",
+        "link_45",
+        "link_46"
       ],
-      "name": "FAQ",
-      "settings": {
-        "heading": "Häufige Fragen (FAQ)",
-        "intro": "<p>Antworten zu Bestellung, Versand, Rechnung, Rückgabe und Produkten. Nichts Passendes dabei? Rufen Sie uns an oder schreiben Sie uns.</p>",
-        "search_label": "Fragen durchsuchen",
-        "search_placeholder": "z. B. Rechnung oder Versand",
-        "search_none": "Dazu haben wir keine Antwort gefunden. Rufen Sie uns gern an oder schreiben Sie uns.",
-        "topics_label": "Themen",
-        "contact_heading": "Noch eine Frage?",
-        "contact_text": "Unser Team hilft Ihnen gern weiter: Montag bis Freitag von 8:00 bis 17:00 Uhr.",
-        "phone": "+49 234 54573550",
-        "email": "shop@docmed.de",
-        "links_heading": "Schnell zum Ziel",
-        "max_width": 1500,
-        "aside_width": 360,
-        "hero_pt_desktop": 64,
-        "hero_pb_desktop": 32,
-        "hero_pt_mobile": 40,
-        "hero_pb_mobile": 24,
-        "overlap_desktop": 96,
-        "overlap_mobile": 48,
-        "padding_x_desktop": 24,
-        "padding_x_mobile": 20,
-        "pb_desktop": 88,
-        "pb_mobile": 56,
-        "card_padding_desktop": 36,
-        "card_padding_mobile": 20,
-        "card_radius": 20,
-        "heading_size_desktop": 48,
-        "heading_size_mobile": 32,
-        "color_bg": "#F5F8FB",
-        "color_hero_bg": "#1D2E40",
-        "color_hero_text": "#FFFFFF",
-        "color_hero_muted": "#C6D6DE",
-        "color_text": "#1D2E40",
-        "color_border": "#C9D4DC",
-        "color_accent": "#7FC7CF",
-        "color_contact_bg": "#1D2E40",
-        "color_contact_text": "#FFFFFF"
-      }
+      "settings": {}
     }
   },
   "order": [
-    "main",
-    "faq_4qAAdg"
+    "breadcrumb_faq",
+    "faq"
   ]
 }
