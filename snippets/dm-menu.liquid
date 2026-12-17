@@ -80,8 +80,8 @@
 
   @media (min-width:992px){
     .dmm-burger{display:none}
-    .dmm-btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border:1px solid var(--dmm-a);border-radius:999px;background:#fff;font-size:16px;font-weight:600;line-height:1;transition:background .2s,color .2s}
-    .dmm-btn:hover,.dmm-btn[aria-expanded="true"]{background:var(--dmm-a);color:#fff}
+    .dmm-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:140px;height:44px;padding:0 22px;border:0;border-radius:999px;background:var(--dmm-a);color:#fff;font-size:15px;font-weight:500;line-height:1;transition:background .2s}
+    .dmm-btn:hover{background:#2C425A}
     .header.header--top-left>.dmm-btn{grid-column:2;grid-row:1}
     .dmm__wrap{padding-top:10px!important;pointer-events:none}
     .dmm__box{display:grid;grid-template-columns:{{ s.dmm_rail | default: 324 }}px minmax(0,1fr);grid-template-rows:minmax(0,1fr);max-height:calc(100vh - var(--dmm-top,122px) - 24px);pointer-events:auto;border-radius:{{ s.dmm_radius | default: 16 }}px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(29,46,64,.18)}
