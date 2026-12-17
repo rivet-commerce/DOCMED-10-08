@@ -10,6 +10,19 @@
   Usage:
   {% render 'buy-buttons', block: block, product: product, product_form_id: product_form_id, section_id: section.id, show_pickup_availability: true %}
 {% endcomment %}
+<style>
+  /* DocMed: Warenkorb-Icon im Button */
+  .product-form__submit{gap:10px}
+  .product-form__submit .dm-cart-ic{position:relative;z-index:2;flex:none;width:22px;height:22px;fill:none}
+  .product-form__submit[disabled] .dm-cart-ic{display:none}
+</style>
+<script>
+  /* „+“ auch nach einem Variantenwechsel weglassen */
+  document.addEventListener('DOMContentLoaded', function () {
+    var v = window.variantStrings;
+    if (v && v.addToCart) v.addToCart = v.addToCart.replace('+', '').trim();
+  });
+</script>
 <div {{ block.shopify_attributes }}>
   {%- if product != blank -%}
     {%- liquid
@@ -294,11 +307,14 @@
               class="product-form__submit button button--full-width {% if show_dynamic_checkout %}button--primary{% else %}button--primary{% endif %}"
 
             >
+              {%- if product.available -%}
+                <svg class="dm-cart-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17.5" cy="20" r="1.4" fill="currentColor"/></svg>
+              {%- endif -%}
               <span>
                 {%- if product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
                   {{ 'products.product.sold_out' | t }}
                 {%- else -%}
-                  {{ 'products.product.add_to_cart' | t }}
+                  {{ 'products.product.add_to_cart' | t | remove: '+' | strip }}
                 {%- endif -%}
               </span>
               <div class="loading-overlay__spinner hidden">
