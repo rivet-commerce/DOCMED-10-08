@@ -40,6 +40,9 @@
     if section.settings.swipe_on_mobile and products_to_display > columns_mobile_int
       assign show_mobile_slider = true
     endif
+    if section.settings.mobile_stack
+      assign show_mobile_slider = false
+    endif
     assign show_desktop_slider = false
     if section.settings.enable_desktop_slider and products_to_display > section.settings.columns_desktop
       assign show_desktop_slider = true
@@ -86,6 +89,47 @@
     .section-{{ section.id }}-padding .wbproduct-container .wbstockinfo_soon{
         color: {{ section.settings.continue_selling_color }};
     }
+
+    {%- if section.settings.mobile_stack %}
+    /* Mobil: Produkte untereinander statt zum Wischen */
+    .section-{{ section.id }}-more { display: none; }
+    @media screen and (max-width: 991px) {
+      #Slider-{{ section.id }} {
+        display: grid;
+        grid-template-columns: repeat({{ section.settings.columns_mobile }}, minmax(0, 1fr));
+        gap: {{ section.settings.mobile_gap }}px;
+        margin: 12px 0 0;
+        padding: 0 1px;
+        overflow: visible;
+      }
+      #Slider-{{ section.id }} > .grid__item {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+      }
+      #Slider-{{ section.id }} > .grid__item:nth-child(n+{{ section.settings.mobile_limit | plus: 1 }}) { display: none; }
+      .section-{{ section.id }}-more {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        margin: 20px 1px 8px;
+        padding: 0 20px;
+        border: 1px solid #1D2E40;
+        border-radius: 999px;
+        background: #fff;
+        color: #1D2E40;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+    }
+    @media screen and (min-width: 600px) and (max-width: 991px) {
+      #Slider-{{ section.id }} { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    {%- endif %}
 
     {%- if section.settings.custom_desktop_width %}
     /* Eigene Desktop-Breite (ab 990 px): Inhaltsbreite + seitlicher Abstand */
@@ -499,6 +543,9 @@
           </div>
         </div>
       </slider-component>
+      {%- if section.settings.mobile_stack and section.settings.collection != blank and section.settings.mobile_more != blank and section.settings.collection.products_count > section.settings.mobile_limit -%}
+        <a class="section-{{ section.id }}-more" href="{{ section.settings.collection.url }}">{{ section.settings.mobile_more | escape }}</a>
+      {%- endif -%}
       {%- if section.settings.show_view_all and more_in_collection -%}
         {% if section.settings.view_button_pos == 'bottom' %}
           <div class="wb_home_sbtn center">
@@ -1242,6 +1289,39 @@
       "id": "swipe_on_mobile",
       "default": false,
       "label": "t:sections.featured-collection.settings.swipe_on_mobile.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_stack",
+      "default": true,
+      "label": "Mobil untereinander anzeigen",
+      "info": "Hat Vorrang vor dem Wischen. Aus = wieder zum Wischen."
+    },
+    {
+      "type": "range",
+      "id": "mobile_limit",
+      "min": 2,
+      "max": 24,
+      "step": 1,
+      "default": 6,
+      "label": "Anzahl Produkte mobil"
+    },
+    {
+      "type": "range",
+      "id": "mobile_gap",
+      "min": 4,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 10,
+      "label": "Abstand zwischen den Karten"
+    },
+    {
+      "type": "text",
+      "id": "mobile_more",
+      "default": "Alle Bestseller ansehen",
+      "label": "Button unter den Produkten",
+      "info": "Nur mobil. Führt zur gewählten Kategorie, leer = kein Button."
     },
     {
       "type": "header",
