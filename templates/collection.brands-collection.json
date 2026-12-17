@@ -52,6 +52,8 @@
       "type": "dm-brand-header",
       "name": "DocMed Marken-Kopf",
       "settings": {
+        "hide_mobile": true,
+        "hide_desktop": false,
         "label": "Marke",
         "show_count": false,
         "show_types": false,
@@ -105,7 +107,7 @@
         "limited_stock_color": "#ff0000",
         "in_stock_color": "#008a00",
         "continue_selling_color": "#ff0000",
-        "dm_filter": true,
+        "dm_filter": false,
         "dmf_sticky": true,
         "dmf_width": 270,
         "dmf_open": 3,
