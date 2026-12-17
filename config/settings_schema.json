@@ -1881,6 +1881,66 @@
       },
       {
         "type": "header",
+        "content": "Empfohlene Artikel (DocMed)"
+      },
+      {
+        "type": "checkbox",
+        "id": "dmcu_on",
+        "label": "Empfohlene Artikel anzeigen",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "dmcu_mobile",
+        "label": "Auch mobil im Warenkorb-Drawer anzeigen",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "dmcu_title",
+        "label": "Überschrift",
+        "default": "Empfohlene Artikel"
+      },
+      {
+        "type": "product_list",
+        "id": "dmcu_products",
+        "label": "Produkte",
+        "limit": 12,
+        "info": "Artikel, die schon im Warenkorb liegen oder ausverkauft sind, werden ausgeblendet."
+      },
+      {
+        "type": "range",
+        "id": "dmcu_discount",
+        "min": 0,
+        "max": 50,
+        "step": 5,
+        "unit": "%",
+        "default": 0,
+        "label": "Angezeigter Rabatt",
+        "info": "Nur Anzeige. Es muss ein gleich hoher automatischer Rabatt unter Rabatte aktiv sein."
+      },
+      {
+        "type": "range",
+        "id": "dmcu_pt",
+        "min": 0,
+        "max": 60,
+        "step": 2,
+        "unit": "px",
+        "default": 4,
+        "label": "Abstand oben"
+      },
+      {
+        "type": "range",
+        "id": "dmcu_pb",
+        "min": 0,
+        "max": 60,
+        "step": 2,
+        "unit": "px",
+        "default": 20,
+        "label": "Abstand unten"
+      },
+      {
+        "type": "header",
         "content": "Cart upsell products"
       },
       {
