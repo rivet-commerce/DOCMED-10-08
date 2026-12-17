@@ -231,6 +231,9 @@
         "color_scheme": "background-1",
         "show_seprator": false,
         "swipe_mobile": true,
+        "custom_desktop_width": true,
+        "desktop_width": 1500,
+        "desktop_side_padding": 40,
         "margin_top": 24,
         "margin_bottom": 0,
         "padding_top": 0,
@@ -419,6 +422,10 @@
         "enable_desktop_slider": true,
         "show_title": false,
         "color_scheme": "",
+        "custom_desktop_width": true,
+        "desktop_width": 1500,
+        "desktop_side_padding": 40,
+        "desktop_inner_padding": 80,
         "swipe_on_mobile": true,
         "padding_top": 60,
         "padding_bottom": 60
@@ -493,6 +500,13 @@
         "card_color_scheme": "",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
+        "mobile_stack": true,
+        "mobile_limit": 6,
+        "mobile_gap": 10,
+        "mobile_more": "Alle Bestseller ansehen",
+        "custom_desktop_width": true,
+        "desktop_width": 1500,
+        "desktop_side_padding": 40,
         "padding_top": 16,
         "padding_bottom": 16
       }
@@ -731,6 +745,13 @@
         "card_color_scheme": "",
         "columns_mobile": "2",
         "swipe_on_mobile": true,
+        "mobile_stack": true,
+        "mobile_limit": 6,
+        "mobile_gap": 10,
+        "mobile_more": "Alle Bestseller ansehen",
+        "custom_desktop_width": true,
+        "desktop_width": 1500,
+        "desktop_side_padding": 40,
         "padding_top": 16,
         "padding_bottom": 36
       }
@@ -790,7 +811,7 @@
             "button_border": "#1d2e40",
             "button_hover_bg": "#f1fafb",
             "button_hover_text": "#1d2e40",
-            "button_radius": 6,
+            "button_radius": 20,
             "button_height": 44,
             "button_padding": 20,
             "button_font_size": 14
@@ -844,6 +865,7 @@
         "intro": "<p>DocMed ist ein Anbieter für Medizin- und Gesundheitsbedarf mit Sitz in Bochum. Wir beliefern Fachkunden und Privatkunden im In- und Ausland.</p>",
         "button_label": "Mehr über DocMed",
         "button_link": "/pages/about-us",
+        "button_arrow": true,
         "tablist_label": "Themen",
         "default_tab": 1,
         "show_numbers": false,
@@ -863,6 +885,12 @@
         "color_panel_title": "#1d2e40",
         "color_panel_text": "#4a5868",
         "color_link": "#7fc7cf",
+        "button_bg": "#ffffff",
+        "button_text": "#1d2e40",
+        "button_border": "#1d2e40",
+        "button_hover_background": "#eff8f9",
+        "button_hover_color": "#1d2e40",
+        "button_hover_border": "#1d2e40",
         "max_width": 1500,
         "side_padding": 36,
         "side_padding_mobile": 16,
@@ -878,6 +906,8 @@
         "panel_padding": 34,
         "panel_padding_mobile": 20,
         "radius": 16,
+        "button_radius": 20,
+        "button_border_width": 1,
         "heading_size": 36,
         "heading_size_mobile": 26,
         "intro_size": 14,
@@ -886,7 +916,8 @@
         "panel_title_size": 22,
         "panel_title_size_mobile": 19,
         "panel_text_size": 16,
-        "panel_text_size_mobile": 15
+        "panel_text_size_mobile": 15,
+        "button_font_size": 14
       }
     },
     "collapsible_content_whK9TT": {
