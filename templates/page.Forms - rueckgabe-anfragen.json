@@ -27,7 +27,7 @@
         "step_nmn4Wx": {
           "type": "step",
           "settings": {
-            "text": "Sie erhalten eine <strong>Eingangsbestätigung per E-Mail</strong>."
+            "text": "Wir <strong>melden uns per E-Mail</strong> bei Ihnen."
           }
         },
         "step_ri7nDq": {
@@ -58,7 +58,7 @@
         "label_name": "Name",
         "label_order": "Bestellnummer",
         "placeholder_order": "z. B. #1256",
-        "label_email": "E-Mail für die Eingangsbestätigung",
+        "label_email": "E-Mail",
         "label_items": "Nur einzelne Artikel widerrufen? (freiwillig)",
         "placeholder_items": "Artikelname und Menge",
         "items_hint": "Leer lassen, wenn Sie die gesamte Bestellung widerrufen.",
@@ -75,9 +75,9 @@
         "confirm_label": "Widerruf bestätigen",
         "back_label": "Angaben ändern",
         "success_heading": "Ihr Widerruf ist bei uns eingegangen",
-        "success_text": "<p>Sie erhalten eine Eingangsbestätigung per E-Mail. Bitte sehen Sie auch im Spam-Ordner nach.</p>",
-        "label_time": "Abgesendet am",
-        "print_label": "Angaben drucken oder als PDF speichern",
+        "success_text": "<p>Speichern Sie jetzt Ihre Bestätigung als PDF. Wir melden uns per E-Mail bei Ihnen.</p>",
+        "label_time": "Eingegangen am",
+        "print_label": "Bestätigung als PDF speichern",
         "steps_heading": "So geht es weiter",
         "policy_link": "Zur Widerrufsbelehrung",
         "policy_url": "",
@@ -118,7 +118,9 @@
         "color_btn_hover": "#2B4157",
         "color_contact_bg": "#1D2E40",
         "color_contact_text": "#FFFFFF",
-        "color_error": "#B42318"
+        "color_error": "#B42318",
+        "print_title": "Eingangsbestätigung Ihres Widerrufs",
+        "print_note": "Wir haben Ihren Widerruf erhalten und melden uns per E-Mail bei Ihnen. Dieses Dokument bestätigt den Eingang Ihres Widerrufs."
       }
     }
   },
