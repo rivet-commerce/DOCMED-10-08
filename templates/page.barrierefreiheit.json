@@ -9,18 +9,6 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "main-page",
-      "disabled": true,
-      "settings": {
-        "heading_size": "h0",
-        "head_align": "left",
-        "heading_color_scheme": "",
-        "head_space": false,
-        "padding_top": 0,
-        "padding_bottom": 60
-      }
-    },
     "breadcrumb_8LqWXE": {
       "type": "breadcrumb",
       "name": "Breadcrumb",
@@ -43,7 +31,7 @@
         "font_size_desktop": 14,
         "font_size_mobile": 13,
         "margin_top_desktop": 16,
-        "margin_bottom_desktop": 0,
+        "margin_bottom_desktop": 16,
         "margin_top_mobile": 10,
         "margin_bottom_mobile": 10,
         "color_link": "#4a5868",
@@ -52,10 +40,78 @@
         "color_separator": "#9aa9b6",
         "breadcrumb_limit": 5
       }
+    },
+    "barrierefreiheit": {
+      "type": "barrierefreiheit",
+      "blocks": {
+        "update_1": {
+          "type": "update",
+          "settings": {
+            "date": "17.12.2026",
+            "title": "Vertrag widerrufen: Seite neu aufgebaut",
+            "text": "<p>Alle Felder sind beschriftet. Vor dem Absenden sehen Sie Ihre Angaben noch einmal und können sie ändern. Ein Kundenkonto ist nicht nötig.</p>"
+          }
+        },
+        "update_2": {
+          "type": "update",
+          "settings": {
+            "date": "16.12.2026",
+            "title": "Produktfilter und Variantenauswahl überarbeitet",
+            "text": "<p>Die Auswahl der Varianten lässt sich mit der Escape-Taste schließen. Schaltflächen ohne Text haben eine Beschriftung für Screenreader. Die Anzahl der gefundenen Produkte ist als Statusmeldung ausgezeichnet.</p>"
+          }
+        },
+        "update_3": {
+          "type": "update",
+          "settings": {
+            "date": "15.12.2026",
+            "title": "Angebote anfordern: Formular neu aufgebaut",
+            "text": "<p>Das Formular ist in klare Schritte gegliedert. Alle Felder sind beschriftet, und das aktive Feld ist deutlich hervorgehoben.</p>"
+          }
+        },
+        "update_4": {
+          "type": "update",
+          "settings": {
+            "date": "18.09.2025",
+            "title": "Seite zur Barrierefreiheit veröffentlicht",
+            "text": "<p>Seitdem informieren wir hier über die Barrierefreiheit unseres Shops.</p>"
+          }
+        },
+        "text_5": {
+          "type": "text",
+          "settings": {
+            "heading": "Unser Angebot",
+            "text": "<p>Diese Informationen gelten für den Online-Shop www.docmed.de der DocMed GmbH. Dort kaufen Sie Medizin-, Labor- und Praxisbedarf: zum Beispiel Verbandmittel, Schnelltests, Desinfektionsmittel und Praxiseinrichtung.</p>"
+          }
+        },
+        "text_6": {
+          "type": "text",
+          "settings": {
+            "heading": "So bestellen Sie",
+            "text": "<ol><li><strong>Produkt finden:</strong> über das Menü oder die Suche. Sie können nach Name, EAN, SKU oder PZN suchen.</li><li><strong>In den Warenkorb legen:</strong> Menge und, falls vorhanden, Variante wählen.</li><li><strong>Zur Kasse gehen:</strong> Adresse, Versand und Zahlungsart angeben. Sie können ohne Kundenkonto bestellen.</li><li><strong>Bestellung prüfen und absenden:</strong> Danach erhalten Sie eine Bestätigung per E-Mail.</li></ol><p>Sie kommen an einer Stelle nicht weiter? Rufen Sie uns an, wir helfen Ihnen bei der Bestellung.</p>"
+          }
+        },
+        "text_7": {
+          "type": "text",
+          "settings": {
+            "heading": "So erfüllen wir die Anforderungen",
+            "text": "<h3>Wahrnehmbar</h3><ul><li>Die meisten Produktbilder haben einen Alternativtext, den Screenreader vorlesen.</li><li>Texte stehen überwiegend in dunklem Blau auf hellem Grund.</li><li>Die Seiten passen sich an Computer, Tablet und Smartphone an.</li></ul><h3>Bedienbar</h3><ul><li>Ein Sprunglink am Seitenanfang führt direkt zum Inhalt.</li><li>Menü, Suche, Filter und Warenkorb bestehen aus Links, Feldern und Schaltflächen, die für die Tastatur ausgelegt sind.</li><li>Ein Rahmen zeigt, welches Element gerade ausgewählt ist.</li></ul><h3>Verständlich</h3><ul><li>Die Sprache jeder Seite ist technisch hinterlegt, damit Screenreader sie richtig aussprechen.</li><li>Formularfelder sind beschriftet, Pflichtfelder gekennzeichnet.</li><li>Eine Brotkrümelnavigation zeigt auf vielen Seiten, wo Sie sich befinden.</li></ul><h3>Robust</h3><ul><li>Überschriften, Listen und Schaltflächen sind im Code als solche ausgezeichnet.</li><li>Symbole ohne sichtbaren Text haben in der Regel eine Beschriftung für Screenreader.</li></ul>"
+          }
+        }
+      },
+      "block_order": [
+        "update_1",
+        "update_2",
+        "update_3",
+        "update_4",
+        "text_5",
+        "text_6",
+        "text_7"
+      ],
+      "settings": {}
     }
   },
   "order": [
-    "main",
-    "breadcrumb_8LqWXE"
+    "breadcrumb_8LqWXE",
+    "barrierefreiheit"
   ]
 }
