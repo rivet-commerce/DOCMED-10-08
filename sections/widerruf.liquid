@@ -83,12 +83,32 @@
     #{{ a }} .wdr__main{flex:1 1 0}
     #{{ a }} .wdr__aside{flex:0 0 {{ s.aside_width }}px;position:sticky;top:100px}
   }
+  /* Druck / PDF: eigenes A4-Dokument */
+  .wdr-paper{display:none}
   @media print{
-    body *{visibility:hidden}
-    #{{ a }} .wdr__card,#{{ a }} .wdr__card *{visibility:visible}
-    #{{ a }} .wdr__card{position:absolute;inset:0 0 auto 0;box-shadow:none}
-    #{{ a }} .wdr__card button,#{{ a }} .wdr__bar{display:none}
+    body.wdr-print{display:block!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important}
+    body.wdr-print>*:not(.wdr-paper){display:none!important}
+    body.wdr-print>.wdr-paper{display:block!important}
   }
+  .wdr-paper{width:100%;color:#1D2E40;background:#fff;font-family:var(--font-body-family,Arial,sans-serif);font-size:11pt;line-height:1.5;letter-spacing:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wdr-paper *{box-sizing:border-box;letter-spacing:0}
+  .wdr-paper p,.wdr-paper h1,.wdr-paper h2,.wdr-paper dl,.wdr-paper dd,.wdr-paper ol{margin:0;color:inherit}
+  .wdr-paper__top{display:flex;justify-content:space-between;align-items:flex-start;gap:24pt;padding-bottom:14pt;border-bottom:2pt solid {{ s.color_accent }}}
+  .wdr-paper__top img{display:block;width:{{ s.print_logo_width }}px;height:auto}
+  .wdr-paper__co{font-size:9pt;line-height:1.5;text-align:right;color:#4A5868}
+  .wdr-paper h1{margin:26pt 0 4pt;font-family:var(--font-heading-family,inherit);font-weight:var(--font-heading-weight,400);font-size:22pt;line-height:1.2}
+  .wdr-paper__date{color:#4A5868}
+  .wdr-paper__decl{margin-top:18pt!important;padding:12pt 14pt;border-left:3pt solid {{ s.color_accent }};background:#EEF7F8}
+  .wdr-paper dl{margin-top:16pt}
+  .wdr-paper dl div{display:flex;gap:14pt;padding:8pt 0;border-bottom:.75pt solid #D5DEE4;break-inside:avoid}
+  .wdr-paper dt{flex:0 0 110pt;color:#4A5868}
+  .wdr-paper dd{flex:1;min-width:0;font-weight:700;overflow-wrap:anywhere}
+  .wdr-paper h2{margin:24pt 0 8pt;font-family:var(--font-heading-family,inherit);font-weight:var(--font-heading-weight,400);font-size:14pt;line-height:1.3}
+  .wdr-paper ol{padding:0;list-style:none;break-inside:avoid}
+  .wdr-paper li{display:flex;gap:9pt;margin:0 0 6pt}
+  .wdr-paper li b{flex:none;width:18pt;height:18pt;border-radius:50%;background:#DDF0F2;font-size:9pt;line-height:18pt;text-align:center}
+  .wdr-paper__note{margin-top:18pt!important;font-size:9.5pt;color:#4A5868}
+  .wdr-paper__foot{margin-top:22pt!important;padding-top:10pt;border-top:.75pt solid #D5DEE4;font-size:8.5pt;line-height:1.5;color:#4A5868;break-inside:avoid}
 {%- endstyle -%}
 
 <section id="{{ a }}" class="wdr" aria-labelledby="{{ a }}-h1" data-wdr>
@@ -120,7 +140,44 @@
                   <div><dt>{{ s.label_scope | escape }}</dt><dd data-v="items"></dd></div>
                   <div><dt>{{ s.label_time | escape }}</dt><dd data-v="time"></dd></div>
                 </dl>
-                <button type="button" class="wdr__back" data-wdr-print hidden>{{ s.print_label | escape }}</button>
+                <button type="button" class="wdr__btn" data-wdr-print hidden>{{ s.print_label | escape }}</button>
+              </div>
+
+              {%- comment -%} Dokument für Druck / PDF {%- endcomment -%}
+              <style>@page{size:A4;margin:16mm 18mm}</style>
+              <div class="wdr-paper" data-wdr-paper>
+                <div class="wdr-paper__top">
+                  {%- assign logo = s.print_logo | default: settings.logo -%}
+                  {%- if logo != blank -%}
+                    <img src="{{ logo | image_url: width: 800 }}" alt="{{ shop.name | escape }}" width="{{ logo.width }}" height="{{ logo.height }}">
+                  {%- else -%}
+                    <strong>{{ shop.name }}</strong>
+                  {%- endif -%}
+                  <p class="wdr-paper__co">{{ s.print_company | escape | newline_to_br }}</p>
+                </div>
+                <h1>{{ s.print_title | escape }}</h1>
+                <p class="wdr-paper__date">{{ s.label_time | escape }}: <span data-v="time"></span></p>
+                <p class="wdr-paper__decl">{{ s.declaration | escape }}</p>
+                <dl>
+                  <div><dt>{{ s.label_name | escape }}</dt><dd data-v="name"></dd></div>
+                  <div><dt>{{ s.label_order | escape }}</dt><dd data-v="order"></dd></div>
+                  <div><dt>{{ s.label_email_short | escape }}</dt><dd data-v="email"></dd></div>
+                  <div><dt>{{ s.label_scope | escape }}</dt><dd data-v="items"></dd></div>
+                </dl>
+                {%- if step_count > 0 -%}
+                  <h2>{{ s.steps_heading | escape }}</h2>
+                  <ol>
+                    {%- assign pn = 0 -%}
+                    {%- for block in section.blocks -%}
+                      {%- if block.type == 'step' -%}
+                        {%- assign pn = pn | plus: 1 -%}
+                        <li><b>{{ pn }}</b><span>{{ block.settings.text }}</span></li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ol>
+                {%- endif -%}
+                {%- if s.print_note != blank -%}<p class="wdr-paper__note">{{ s.print_note | escape }}</p>{%- endif -%}
+                <p class="wdr-paper__foot">{{ s.print_footer | escape | newline_to_br }}</p>
               </div>
             {%- else -%}
               {%- if form.errors -%}
@@ -230,10 +287,28 @@
         fill(q('[data-wdr-receipt]'), sent);
         q('[data-wdr-receipt]').hidden = false;
         q('[data-wdr-print]').hidden = false;
-        q('[data-wdr-print]').addEventListener('click', function () { window.print(); });
+        var paper = q('[data-wdr-paper]');
+        fill(paper, sent);
+        document.body.appendChild(paper);
+        document.body.classList.add('wdr-print');
+        q('[data-wdr-print]').addEventListener('click', function () {
+          var title = document.title, img = paper.querySelector('img');
+          var go = function () {
+            /* Dateiname der PDF */
+            document.title = ('Widerruf ' + (sent.order || '')).replace(/[^\wäöüÄÖÜß -]/g, '').trim() + ' - DocMed';
+            window.print();
+            setTimeout(function () { document.title = title; }, 1000);
+          };
+          if (img && !img.complete) { img.onload = img.onerror = go; } else go();
+        });
         try { sessionStorage.removeItem(KEY); } catch (e) {}
       }
-      q('[data-wdr-card]').scrollIntoView({ block: 'start' });
+      /* Seite oben anzeigen statt zum Formular zu springen */
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var top = function () { window.scrollTo({ top: 0, behavior: 'instant' }); };
+      top();
+      if (document.readyState !== 'complete') window.addEventListener('load', top, { once: true });
       return;
     }
 
@@ -260,7 +335,9 @@
       });
       if (focus) {
         (n === 1 ? s1 : s2).querySelector('.wdr__h').focus({ preventScroll: true });
-        q('[data-wdr-card]').scrollIntoView({ block: 'start', behavior: 'smooth' });
+        /* Nie nach unten scrollen; nur nach oben, wenn der Anfang der Box nicht sichtbar ist (Handy) */
+        var y = q('[data-wdr-card]').getBoundingClientRect().top;
+        if (y < 0) window.scrollTo({ top: window.scrollY + y - 120, behavior: 'instant' });
       }
     }
     function goNext() {
@@ -293,6 +370,9 @@
       var old = load(), all = review.querySelector('[data-v="items"]').dataset.all;
       if (old) inputs.forEach(function (i) { var v = old[i.dataset.k]; if (v && v !== all) i.value = v; });
     }
+    /* Anker entfernen, sonst springt der Browser nach dem Absenden zum Formular */
+    var form = s1.closest('form');
+    form.setAttribute('action', form.getAttribute('action').split('#')[0]);
     show(1, false);
   }
 
@@ -340,7 +420,14 @@
     { "type": "text", "id": "success_heading", "label": "Überschrift", "default": "Ihr Widerruf ist bei uns eingegangen" },
     { "type": "richtext", "id": "success_text", "label": "Text", "default": "<p>Sie erhalten eine Eingangsbestätigung per E-Mail. Bitte sehen Sie auch im Spam-Ordner nach.</p>" },
     { "type": "text", "id": "label_time", "label": "Zeile Zeitpunkt", "default": "Abgesendet am" },
-    { "type": "text", "id": "print_label", "label": "Button Drucken", "default": "Angaben drucken oder als PDF speichern" },
+    { "type": "text", "id": "print_label", "label": "Button Drucken", "default": "Als PDF speichern oder drucken" },
+    { "type": "header", "content": "PDF / Ausdruck" },
+    { "type": "image_picker", "id": "print_logo", "label": "Logo", "info": "Leer = Logo aus den Theme-Einstellungen" },
+    { "type": "range", "id": "print_logo_width", "label": "Logobreite", "min": 100, "max": 320, "step": 10, "unit": "px", "default": 210 },
+    { "type": "text", "id": "print_title", "label": "Titel", "default": "Ihr Widerruf" },
+    { "type": "textarea", "id": "print_company", "label": "Absender oben rechts", "default": "DocMed GmbH\nLothringer Höhe 1\n44805 Bochum\n+49 234 54573550\nshop@docmed.de" },
+    { "type": "textarea", "id": "print_note", "label": "Hinweis", "default": "Diese Übersicht ist eine Kopie Ihrer Angaben. Die Eingangsbestätigung erhalten Sie per E-Mail." },
+    { "type": "textarea", "id": "print_footer", "label": "Fußzeile", "default": "DocMed GmbH · Amtsgericht Bochum, HRB 16744 · USt-IdNr. DE313371765\nGeschäftsführung: Leander R. Czech, Christopher Karl-Heinz Czech · www.docmed.de" },
     { "type": "header", "content": "Seitenleiste" },
     { "type": "text", "id": "steps_heading", "label": "Überschrift Ablauf", "default": "So geht es weiter" },
     { "type": "text", "id": "policy_link", "label": "Linktext Widerrufsbelehrung", "default": "Zur Widerrufsbelehrung" },
