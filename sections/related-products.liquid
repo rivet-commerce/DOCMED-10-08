@@ -28,13 +28,38 @@
   }
 }
 
-/* Show ~1.5 products per view on mobile */
+#Slider-{{ section.id }} { padding: 4px; }
+
+{%- if section.settings.mobile_stack %}
+/* Mobil: Produkte untereinander statt zum Wischen */
+@media screen and (max-width: 991px) {
+  #Slider-{{ section.id }} {
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.columns_mobile }}, minmax(0, 1fr));
+    gap: {{ section.settings.mobile_gap }}px;
+    margin: 12px 0 0;
+    padding: 0 1px;
+    overflow: visible;
+  }
+  #Slider-{{ section.id }} > .grid__item {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+  #Slider-{{ section.id }} .wb_select_btn.dm-atc { margin-left: 0 !important; margin-right: 0 !important; }
+  #Slider-{{ section.id }} > .grid__item:nth-child(n+{{ section.settings.mobile_limit | plus: 1 }}) { display: none; }
+}
+{%- else %}
+/* Mobil: zum Wischen, ca. 1,5 Produkte sichtbar */
 @media screen and (max-width: 749px) {
-  .related-products .product-grid.slider .slider__slide {
+  #Slider-{{ section.id }}.slider .slider__slide {
     flex: 0 0 calc(100% / 1.5);
     max-width: calc(100% / 1.5);
   }
 }
+{%- endif %}
 {%- endstyle -%}
 {%- liquid
   assign products_to_display = recommendations.products_count
@@ -66,7 +91,7 @@
           </div>
           {%- if section.settings.show__slider and section.settings.arrow_position == 'top' -%}
             <div class="wb_button_combo bcombo_auto">
-                <div class="wb_home_sbtn slider-buttons no-js-hidden {% unless show_desktop_slider %} desktop-arrows-hide mobile-arrows-hide {% endunless %}">
+                <div class="wb_home_sbtn slider-buttons no-js-hidden {% unless show_desktop_slider %} desktop-arrows-hide{% endunless %}{% if section.settings.mobile_stack or show_desktop_slider == false %} mobile-arrows-hide{% endif %}">
                   <button
                   type="button"
                   class="slider-button slider-button--prev button"
@@ -91,7 +116,7 @@
         </div>
         <div class="{% if section.settings.arrow_position == 'inline' %} relative {% endif %}">
         {%- if section.settings.show__slider and section.settings.arrow_position == 'inline' -%}
-          <div class="wb_home_sbtn slider-buttons no-js-hidden {% unless show_desktop_slider %} desktop-arrows-hide mobile-arrows-hide {% endunless %}">
+          <div class="wb_home_sbtn slider-buttons no-js-hidden {% unless show_desktop_slider %} desktop-arrows-hide{% endunless %}{% if section.settings.mobile_stack or show_desktop_slider == false %} mobile-arrows-hide{% endif %}">
             <button
             type="button"
             class="slider-button slider-button--prev button"
@@ -103,9 +128,8 @@
             </button>
           </div>
         {%- endif -%}
-        <ul id="Slider-{{ section.id }}-{{ block.id }}"
-          style="padding: 4px;"
-          class="over_scroll {% if section.settings.show__slider %} slider slider--desktop slider--tablet{% endif %} grid product-grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--3-col-tablet grid--{{ section.settings.columns_mobile }}-col-tablet-down"
+        <ul id="Slider-{{ section.id }}"
+          class="over_scroll {% if section.settings.show__slider %} slider slider--desktop{% unless section.settings.mobile_stack %} slider--tablet{% endunless %}{% endif %} grid product-grid grid--{{ section.settings.columns_desktop }}-col-desktop grid--3-col-tablet grid--{{ section.settings.columns_mobile }}-col-tablet-down"
           >
           {% for recommendation in recommendations.products %}
             <li class="grid__item {% if section.settings.show__slider %} slider__slide{% endif %}" id="Slide-{{ section.id }}-{{ forloop.index }}">
@@ -141,7 +165,7 @@
           {% endfor %}
         </ul>
         {%- if section.settings.show__slider and section.settings.arrow_position == 'inline' -%}
-          <div class="wb_home_sbtn slider-buttons no-js-hidden {% unless show_desktop_slider %} desktop-arrows-hide mobile-arrows-hide {% endunless %}">
+          <div class="wb_home_sbtn slider-buttons no-js-hidden {% unless show_desktop_slider %} desktop-arrows-hide{% endunless %}{% if section.settings.mobile_stack or show_desktop_slider == false %} mobile-arrows-hide{% endif %}">
           <button
               type="button"
               class="slider-button slider-button--next button"
@@ -541,6 +565,32 @@
           "label": "t:sections.related-products.settings.columns_mobile.options__2.label"
         }
       ]
+    },
+    {
+      "type": "checkbox",
+      "id": "mobile_stack",
+      "default": true,
+      "label": "Mobil untereinander anzeigen",
+      "info": "Aus = wieder zum Wischen."
+    },
+    {
+      "type": "range",
+      "id": "mobile_limit",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4,
+      "label": "Anzahl Produkte mobil"
+    },
+    {
+      "type": "range",
+      "id": "mobile_gap",
+      "min": 4,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 10,
+      "label": "Abstand zwischen den Karten"
     },
     {
       "type": "header",
