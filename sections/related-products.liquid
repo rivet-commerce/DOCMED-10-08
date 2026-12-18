@@ -71,6 +71,19 @@
     assign show_desktop_slider = true
   endif
 -%}
+{%- comment -%}
+  Die Produkte werden nachgeladen, Scripts in nachgeladenem HTML laufen nicht.
+  Deshalb hier die Scripts aus card-product (Warenkorb-Animation, Varianten-Popup, Punkt) direkt mit der Seite ausgeben.
+{%- endcomment -%}
+{%- unless recommendations.performed -%}
+  {%- capture dm_card -%}{% render 'card-product', card_product: product, enable_addtocart: true, section_id: section.id %}{%- endcapture -%}
+  {%- assign dm_parts = dm_card | split: '<script>' -%}
+  {%- for part in dm_parts offset: 1 -%}
+    {%- if part contains '__quickAddFbtInit' or part contains '__dmQa' or part contains '__dmPulse' -%}
+      <script>{{ part | split: '</script>' | first }}</script>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endunless -%}
 <div class="color-{{ section.settings.color_scheme }} gradient no-js-hidden slider-arrow--{{ section.settings.arrow_position }}">
   <product-recommendations
     data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_to_show }}">
