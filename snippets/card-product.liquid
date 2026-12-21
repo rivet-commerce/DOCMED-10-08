@@ -45,9 +45,9 @@
   .card_sale_price{white-space:nowrap}
 
   /* DocMed: Warenkorb-Button + Animation */
-  .dm-atc{position:relative;flex:0 0 44px;display:inline-flex!important;align-items:center;justify-content:center;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border:0!important;border-radius:10px!important;background:#1D2E40!important;color:#fff!important;box-shadow:none!important;cursor:pointer;overflow:hidden;transition:background .2s}
+  .dm-atc{position:relative;flex:0 0 44px;display:inline-flex!important;align-items:center;justify-content:center;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border:0!important;border-radius:10px!important;background:#7FC7CF!important;color:#fff!important;box-shadow:none!important;cursor:pointer;overflow:hidden;transition:background .2s}
   .dm-atc::before,.dm-atc::after{display:none!important}
-  .dm-atc:hover,.dm-atc:focus,.dm-atc:active{background:#1D2E40!important;color:#fff!important}
+  .dm-atc:hover,.dm-atc:focus,.dm-atc:active{background:#6BB8C1!important;color:#fff!important}
   .dm-atc:hover svg,.dm-atc:hover .dm-atc__ui{color:#fff!important}
   .dm-atc .dm-atc__ui svg path{stroke:currentColor!important}
   .dm-atc .dm-atc__ui svg circle{fill:currentColor!important}
@@ -126,7 +126,8 @@
     .dmqa__info{padding-right:30px}
     .dmqa__title{font-size:16px}
     .dmqa__now{font-size:22px}
-    .dmqa__opt,.dmqa__buy,.dmqa__err{grid-column:1/-1}
+    .dmqa__opts,.dmqa__buy,.dmqa__err{grid-column:1/-1;min-width:0}
+    .dmqa__opt:first-child{margin-top:4px}
     .dmqa__info{display:contents}
     .dmqa__head{grid-column:2;padding-right:34px}
   }
@@ -165,8 +166,8 @@
     background: #22c55e;
   }
 
-  /* DocMed: grüner Punkt pulsiert mobil dauerhaft, solange die Karte im Bild ist */
-  @media (max-width:749px) and (prefers-reduced-motion:no-preference){
+  /* DocMed: grüner Punkt pulsiert dauerhaft (Desktop + Mobil), solange die Karte im Bild ist */
+  @media (prefers-reduced-motion:no-preference){
     .product__availability .availability-dot--in{position:relative}
     .product__availability .availability-dot--in::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22c55e;opacity:0;pointer-events:none}
     .product__availability .availability-dot--in.is-seen::after{animation:dmPulse 2.2s ease-out infinite}
@@ -547,7 +548,7 @@
         vemap: vm,
         pzn: btn.getAttribute('data-dm-qa-pzn') || '',
         pznmap: pm,
-        label: btn.getAttribute('data-dm-qa-label') || 'Auf Lager',
+        label: btn.getAttribute('data-dm-qa-label') || 'Sofort lieferbar',
         delivery: btn.getAttribute('data-dm-qa-delivery') || ''
       };
       $('.dmqa__link').href = url;
@@ -1225,7 +1226,7 @@
                 {%- assign availability_dot_class = 'availability-dot--inbound' -%}
 
               {%- else -%}
-                {%- assign availability_label = 'products.availability.in_stock' | t -%}
+                {%- if request.locale.iso_code contains 'de' -%}{%- assign availability_label = 'Sofort lieferbar' -%}{%- else -%}{%- assign availability_label = 'Available now' -%}{%- endif -%}
                 {%- assign availability_dot_class = 'availability-dot--in' -%}
               {%- endif -%}
 
