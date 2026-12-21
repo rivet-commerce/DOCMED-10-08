@@ -159,9 +159,10 @@
 
 /* Product cards */
 .section-featured-collection-new .feaprod .over_scroll .grid__item {
-  background: #fff;
-  box-shadow:0px 0px 1px 1px #0003;
-  border-radius: 13px;
+  /* Rahmen/Schatten kommen jetzt von der Karte selbst (card-product, Design A) */
+  background: transparent;
+  box-shadow: none;
+  border-radius: 18px;
   margin: 10px 0;
   {% comment %} padding-bottom: 20px; {% endcomment %}
 }
@@ -248,14 +249,12 @@
   color: #000;
 }
 
-/* Warenkorb-Buttons in den Produktkarten: dunkelblau mit weißem Einkaufswagen statt +, ohne Hover-Wechsel */
+/* Warenkorb-Buttons in den Produktkarten: Türkis mit weißem Einkaufswagen statt + */
 .section-featured-collection-new .card-wrapper .card :is(.product-form__submit, .add-to-cart__submit).button.button--primary,
 .section-featured-collection-new .card-wrapper .card :is(.product-form__submit, .add-to-cart__submit).button.button--primary:hover,
 .section-featured-collection-new .card-wrapper .card :is(.product-form__submit, .add-to-cart__submit).button.button--primary:focus-visible {
-  background: #1D2E40 !important;
+  /* Farbe kommt aus snippets/card-product.liquid (.dm-atc) */
   color: #FFFFFF !important;
-  border: 0;
-  box-shadow: none;
 }
 .section-featured-collection-new .card-wrapper .card :is(.product-form__submit, .add-to-cart__submit).button.button--primary:focus-visible {
   outline: 2px solid #7FC7CF;
