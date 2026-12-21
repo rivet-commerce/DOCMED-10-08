@@ -435,7 +435,7 @@
   {%- endif -%}
   <div class="footer__payments-row">
     <div class="page-width">
-      {%- render 'footer-payment-icons' -%}
+      {%- render 'footer-payment-icons', heading: section.settings.payment_heading -%}
     </div>
   </div>
   {% if section.settings.enable_language_selector
@@ -1172,6 +1172,13 @@
     {
       "type": "header",
       "content": "t:sections.footer.settings.header__7.content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "payment_heading",
+      "label": "Überschrift Zahlungsarten",
+      "default": "Sichere Bezahlung",
+      "info": "Übersetzen in Translate & Adapt unter Thema > Bereiche > Fußzeile."
     },
     {
       "type": "checkbox",
