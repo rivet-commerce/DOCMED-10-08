@@ -74,6 +74,12 @@
   .card-wrapper .card.card--card .card__content{padding:10px 18px 16px!important}
   .card_product_infomation .product__vendor{font-size:11px!important;font-weight:600;letter-spacing:.05em;color:#5B6B7A!important}
   .card_product_infomation .product__availability{color:#15803D;font-weight:600}
+  /* „Nicht lagernd“: gleiche Optik wie „Sofort lieferbar“, in Gelb/Orange */
+  .card_product_infomation .product__availability.is-inbound{color:#B45309;align-items:flex-start}
+  .card_product_infomation .product__availability.is-inbound .availability-dot{margin-top:4px}
+  .card_product_infomation .product__availability.is-inbound .availability-label{color:#B45309}
+  .card_product_infomation .product__availability.is-inbound .availability-label b{font-weight:600}
+  .card_product_infomation .product__availability.is-inbound .availability-label span{font-weight:400}
   .card_product_infomation .product__availability .availability-dot{width:8px;height:8px;flex-basis:8px}
   .card_product_infomation .product__availability .availability-label b{font-weight:600}
   .card_product_infomation .card-product__sku__container{color:#4A5A68}
@@ -187,6 +193,10 @@
     .product__availability .availability-dot--in{position:relative}
     .product__availability .availability-dot--in::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22c55e;opacity:0;pointer-events:none}
     .product__availability .availability-dot--in.is-seen::after{animation:dmPulse 2.2s ease-out infinite}
+    /* gelber Punkt („Nicht lagernd“) pulsiert genauso */
+    .product__availability .availability-dot--inbound{position:relative}
+    .product__availability .availability-dot--inbound::after{content:"";position:absolute;inset:0;border-radius:50%;background:#F5B800;opacity:0;pointer-events:none}
+    .product__availability .availability-dot--inbound.is-seen::after{animation:dmPulse 2.2s ease-out infinite}
   }
   @keyframes dmPulse{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.4);opacity:0}}
 
@@ -656,7 +666,7 @@
     list.forEach(function (e) { e.target.classList.toggle('is-seen', e.isIntersecting); });
   }, { threshold: 1 });
   function scan() {
-    document.querySelectorAll('.availability-dot--in:not([data-seen])').forEach(function (d) { d.dataset.seen = '1'; io.observe(d); });
+    document.querySelectorAll('.availability-dot--in:not([data-seen]),.availability-dot--inbound:not([data-seen])').forEach(function (d) { d.dataset.seen = '1'; io.observe(d); });
   }
   function start() {
     var wait;
@@ -1238,7 +1248,7 @@
               {%- assign dm_del = 'dm-del' -%}
               {%- if metafield_delivery != blank -%}
                 {%- assign dm_del = '' -%}
-                {%- assign availability_label = 'products.availability.inbound' | t -%}
+                {%- if request.locale.iso_code contains 'de' -%}{%- assign availability_label = 'Nicht lagernd' -%}{%- else -%}{%- assign availability_label = 'Not in stock' -%}{%- endif -%}
                 {%- assign availability_dot_class = 'availability-dot--inbound' -%}
 
               {%- else -%}
@@ -1248,7 +1258,7 @@
 
               <div class="card-bottom">
                 <p
-                  class="product__availability no-js-hidden"
+                  class="product__availability no-js-hidden{% if metafield_delivery != blank %} is-inbound{% endif %}"
                   id="Availability-{{ section.id }}-{{ card_product.id }}"
                   role="status"
                 >
