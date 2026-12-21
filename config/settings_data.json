@@ -273,10 +273,10 @@
           "button": "#1d2e40",
           "button_label": "#ffffff",
           "button_hover": "#7fc7cf",
-          "button_label_hover": "#121212",
-          "secondary_button_label": "#121212",
+          "button_label_hover": "rgba(0,0,0,0)",
+          "secondary_button_label": "rgba(0,0,0,0)",
           "link_hover": "#1d2e40",
-          "shadow": "#121212"
+          "shadow": "rgba(0,0,0,0)"
         }
       },
       "inverse": {
