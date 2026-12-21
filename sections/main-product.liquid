@@ -176,8 +176,20 @@
     text-transform: none !important;
   }
 
-  .product__title.cus-product-title-wrp > span {
+  .product__title.cus-product-title-wrp > span,
+  .product__title.cus-product-title-wrp > h1 > span {
     font-weight: 700;
+  }
+
+  /* H1 im Titel-Block erbt Schrift, Größe und Farbe vom Wrapper (vorher war der Wrapper selbst die H1) */
+  .cus-product-title-wrp > h1.dm-pdp-h1 {
+    margin: 0;
+    font: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    text-transform: none;
   }
 
   .product__availability {
@@ -620,21 +632,27 @@
 
 
               {%- when 'title' -%}
-
-                {%- assign downcase_vendor = product.vendor | downcase -%}
-                {%- assign url = '#' -%}
-
-                {%- for collection in product.collections -%}
-                  {%- assign downcase_title = collection.title | downcase -%}
-                  {%- if downcase_title == downcase_vendor -%}
-                    {%- assign url = collection.url -%}
-                  {%- endif -%}
-                {%- endfor -%}
-
-
-                {% comment %}
-                  Build normalized vendor name for Shopify Content > Files
-                {% endcomment %}
+                {%- liquid
+                  comment
+                    Hersteller-Link: Kategorie mit gleichem Namen wie der Hersteller,
+                    sonst die automatische Herstellerseite von Shopify (nie mehr "#").
+                    Logo: Bild dieser Kategorie, sonst Datei unter Inhalte > Dateien.
+                  endcomment
+                  assign downcase_vendor = product.vendor | downcase | strip
+                  assign vendor_collection = nil
+                  for collection in product.collections
+                    assign downcase_title = collection.title | downcase | strip
+                    if downcase_title == downcase_vendor
+                      assign vendor_collection = collection
+                      break
+                    endif
+                  endfor
+                  if vendor_collection
+                    assign url = vendor_collection.url
+                  else
+                    assign url = product.vendor | url_for_vendor
+                  endif
+                -%}
 
                 {% assign vendor_name = product.vendor
                   | replace: ". ", "._"
@@ -645,59 +663,50 @@
                   | replace: "ä", "a"
                 %}
 
-
                 {% case vendor_name %}
-
                   {% when "3M/Solventum", "3M-Medica" %}
                     {% assign vendor_logo_name = "3m_Healthcare_logo" %}
-
                   {% when "B.Braun", "B. Braun" %}
                     {% assign vendor_logo_name = "B.Braun" %}
-
                   {% else %}
                     {% assign vendor_logo_name = vendor_name %}
-
                 {% endcase %}
-
 
                 {% if vendor_logo_name == "Smith_Nephew" or vendor_logo_name == "smith_nephew" %}
                   {% assign vendor_logo_name = "Smith_Nephew_v2" %}
                 {% endif %}
 
-
                 {% assign vendor_logo_file = vendor_logo_name | append: ".png" %}
                 {% assign vendor_logo_url = vendor_logo_file | file_url %}
 
-
-                <h1 class="product__title test cus-product-title-wrp" {{ block.shopify_attributes }}>
-
+                {%- comment -%}
+                  Hersteller steht über der H1, nicht darin: die H1 enthält nur den Produktnamen.
+                {%- endcomment -%}
+                <div class="product__title test cus-product-title-wrp" {{ block.shopify_attributes }}>
                   {% if product.vendor != blank %}
-
                     <a href="{{ url }}" class="vendor cus-vendor">
-
-                      <img
-                        id="vendor-logo-{{ product.id }}"
-                        src="{{ vendor_logo_url }}"
-                        alt="{{ product.vendor | escape }}"
-                        class="vendor-logo"
-                        style="max-width:160px; max-height:40px; width:auto; height:auto; object-fit:contain;"
-                        onload="this.nextElementSibling.style.display='none';"
-                        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
-                      >
-
-                      <span style="display:none;">
-                        {{ product.vendor | escape }}
-                      </span>
-
+                      {%- if vendor_collection and vendor_collection.image -%}
+                        {{ vendor_collection.image | image_url: width: 320 | image_tag: alt: product.vendor, class: 'vendor-logo', style: 'max-width:160px; max-height:40px; width:auto; height:auto; object-fit:contain;' }}
+                      {%- else -%}
+                        <img
+                          id="vendor-logo-{{ product.id }}"
+                          src="{{ vendor_logo_url }}"
+                          alt="{{ product.vendor | escape }}"
+                          class="vendor-logo"
+                          style="max-width:160px; max-height:40px; width:auto; height:auto; object-fit:contain;"
+                          onload="this.nextElementSibling.style.display='none';"
+                          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';"
+                        >
+                        <span style="display:none;">
+                          {{ product.vendor | escape }}
+                        </span>
+                      {%- endif -%}
                     </a>
-
                   {% endif %}
 
-                  <span>{{ product.title | escape }}</span>
+                  <h1 class="dm-pdp-h1"><span>{{ product.title | escape }}</span></h1>
+                </div>
 
-                </h1>
-
- 
               {%- when 'product_meta' -%}
                 <ul class="wbmeta_main">
                   <li>
@@ -1461,7 +1470,7 @@
 
           <div class="sh-trust">
             <div class="sh-advantage">
-              <img src="https://cdn.shopify.com/s/files/1/0889/3356/4681/files/free-shipping.png?v=1758796995" />
+              <img src="https://cdn.shopify.com/s/files/1/0889/3356/4681/files/free-shipping.png?v=1758796995" alt="" width="23" height="23" loading="lazy" />
               <div class="sh-meta_text">
                 {% liquid
                   assign isNumber = settings.wbmin_order | plus: 0
@@ -1496,7 +1505,7 @@
             </div>
 
             <div class="sh-advantage">
-              <img src="https://cdn.shopify.com/s/files/1/0705/2974/5186/files/klarna-svgrepo-com_3_1.svg?v=1709644222" />
+              <img src="https://cdn.shopify.com/s/files/1/0705/2974/5186/files/klarna-svgrepo-com_3_1.svg?v=1709644222" alt="" width="23" height="23" loading="lazy" />
               <div class="sh-meta_text">
                 <p class="sh-meta_titel">{{'customer.order.purchase_on_account' | t}}</p>
                 <p class="sh-meta_untertitel">{{'customer.order.with_klarna' | t}}</p>
@@ -1504,13 +1513,13 @@
             </div>
 
             <div class='sh-trust__unten'>
-              <div class='sh-advantage'><img src='https://cdn.shopify.com/s/files/1/0889/3356/4681/files/product-return.png?v=1758796944'>
+              <div class='sh-advantage'><img src='https://cdn.shopify.com/s/files/1/0889/3356/4681/files/product-return.png?v=1758796944' alt='' width='23' height='23' loading='lazy'>
                 <div class='sh-meta_text'>
                   <p class='sh-meta_titel'>{{'customer.order.return_policy_title' | t}}</p>
                   <p class='sh-meta_untertitel'>{{'customer.order.return_policy' | t}}</p>
                 </div>
               </div>
-              <div class='sh-advantage'><img src='https://cdn.shopify.com/s/files/1/0889/3356/4681/files/certificate.png?v=1758796882'>
+              <div class='sh-advantage'><img src='https://cdn.shopify.com/s/files/1/0889/3356/4681/files/certificate.png?v=1758796882' alt='' width='23' height='23' loading='lazy'>
                 <div class='sh-meta_text'>
                   <p class='sh-meta_titel'>{{'customer.order.certified' | t}}</p>
                   <p class='sh-meta_untertitel'>{{'customer.order.at_the_federal_ministry_of_health' | t}}</p>
@@ -1658,13 +1667,13 @@
               "sku": {{ variant.sku | json }},
             {%- endif -%}
             {%- if variant.barcode.size == 12 -%}
-              "gtin12": {{ variant.barcode }},
+              "gtin12": {{ variant.barcode | json }},
             {%- endif -%}
             {%- if variant.barcode.size == 13 -%}
-              "gtin13": {{ variant.barcode }},
+              "gtin13": {{ variant.barcode | json }},
             {%- endif -%}
             {%- if variant.barcode.size == 14 -%}
-              "gtin14": {{ variant.barcode }},
+              "gtin14": {{ variant.barcode | json }},
             {%- endif -%}
             "availability" : "http://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
             "price" : {{ variant.price | divided_by: 100.00 | json }},
