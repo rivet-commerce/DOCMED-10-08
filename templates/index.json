@@ -359,7 +359,7 @@
           "type": "logo_image",
           "settings": {
             "image": "shopify://shop_images/meditrade_e1e64b11-2f20-4242-a72d-d7901ca04c98.png",
-            "link": "shopify://collections/medirade",
+            "link": "shopify://collections/meditrade",
             "logo_title": ""
           }
         },
@@ -561,7 +561,7 @@
             "image": "shopify://shop_images/Design_ohne_Titel_3_be629107-9563-4bfd-b11a-33af0ab5b4d5.png",
             "title": "In-vitro-Diagnostik",
             "item1_text": "Drogentests",
-            "item1_link": "shopify://collections/drgenteste",
+            "item1_link": "shopify://collections/drogentests",
             "item2_text": "Alkoholtest",
             "item2_link": "shopify://collections/alkoholtests",
             "item3_text": "Geschlechtskrankheiten",
@@ -645,7 +645,7 @@
             "category_8_label": "Erste Hilfe Taschen & Koffer",
             "category_8_url": "shopify://collections/erste-hilfe-koffer",
             "category_9_label": "Drogenteste",
-            "category_9_url": "shopify://collections/drgenteste",
+            "category_9_url": "shopify://collections/drogentests",
             "category_10_label": "Sicherheitsbehälter",
             "category_10_url": "shopify://collections/entsorgung-verbrauchsmaterial",
             "category_11_label": "Handdesinfektion",
