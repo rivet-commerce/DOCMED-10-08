@@ -11,6 +11,8 @@
 {%- style -%}
   #{{ sid }}{--rg-bg:{{ s.color_bg }};--rg-acc:{{ s.color_accent }};--rg-text:{{ s.color_text }};--rg-muted:{{ s.color_muted }};--rg-cat:{{ s.color_category }};color:var(--rg-text);font-family:var(--font-body-family)}
   #{{ sid }} *{box-sizing:border-box}
+  #{{ sid }} a,#{{ sid }} a:hover,#{{ sid }} a:focus,#{{ sid }} a *,#{{ sid }} a:hover *{text-decoration:none!important;background-image:none}
+  #{{ sid }} .rg-card:hover h3 a,#{{ sid }} .rg-feat h2 a:hover{color:var(--rg-cat)}
   #{{ sid }} .rg-wrap{max-width:{{ s.max_width }}px;margin:0 auto;padding:0 40px}
   #{{ sid }} .rg-hero{background:var(--rg-bg);color:#fff}
   #{{ sid }} .rg-hero .rg-wrap{padding-top:{{ s.hero_pt }}px;padding-bottom:{{ s.hero_pb }}px}
