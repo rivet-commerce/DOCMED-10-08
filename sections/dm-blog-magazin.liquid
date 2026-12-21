@@ -1,0 +1,212 @@
+{%- comment -%}
+  DocMed – Blog-Übersicht im Magazin-Stil
+  Datei: sections/dm-blog-magazin.liquid
+  Kopfbereich mit H1, Themen-Chips (aus Artikel-Tags), neuester Artikel groß, Raster, „Weitere laden“.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign sid = 'dm-rg-' | append: section.id
+  assign h1 = s.heading | default: blog.title
+-%}
+{%- style -%}
+  #{{ sid }}{--rg-bg:{{ s.color_bg }};--rg-acc:{{ s.color_accent }};--rg-text:{{ s.color_text }};--rg-muted:{{ s.color_muted }};--rg-cat:{{ s.color_category }};color:var(--rg-text);font-family:var(--font-body-family)}
+  #{{ sid }} *{box-sizing:border-box}
+  #{{ sid }} .rg-wrap{max-width:{{ s.max_width }}px;margin:0 auto;padding:0 40px}
+  #{{ sid }} .rg-hero{background:var(--rg-bg);color:#fff}
+  #{{ sid }} .rg-hero .rg-wrap{padding-top:{{ s.hero_pt }}px;padding-bottom:{% if s.show_featured %}120px{% else %}48px{% endif %}}
+  #{{ sid }} .rg-head{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-end;justify-content:space-between}
+  #{{ sid }} .rg-h1{margin:0 0 16px;max-width:820px;font-size:{{ s.h1_size }}px;line-height:1.12;font-weight:600;color:#fff}
+  #{{ sid }} .rg-intro{max-width:820px;font-size:17px;line-height:1.6;color:#C6D6DE}
+  #{{ sid }} .rg-intro p{margin:0}
+  #{{ sid }} .rg-count{font-size:14px;color:#C6D6DE;white-space:nowrap}
+  #{{ sid }} .rg-chips{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 0;padding:0;list-style:none}
+  #{{ sid }} .rg-chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.3);color:#fff;font-size:14px;text-decoration:none;transition:background .15s,color .15s}
+  #{{ sid }} .rg-chips a:hover,#{{ sid }} .rg-chips a:focus-visible{border-color:var(--rg-acc)}
+  #{{ sid }} .rg-chips a[aria-current]{background:var(--rg-acc);border-color:var(--rg-acc);color:var(--rg-bg);font-weight:600}
+  #{{ sid }} .rg-feat{display:flex;flex-wrap:wrap;margin-top:-80px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 12px 40px rgba(29,46,64,.12)}
+  #{{ sid }} .rg-feat__img{flex:1 1 520px;min-height:360px;background:#E8F4F5}
+  #{{ sid }} .rg-feat__img img{width:100%;height:100%;object-fit:cover;display:block}
+  #{{ sid }} .rg-feat__body{flex:1 1 440px;padding:48px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+  #{{ sid }} .rg-meta{font-size:13px;color:var(--rg-muted)}
+  #{{ sid }} .rg-feat h2{margin:0;font-size:32px;line-height:1.25;font-weight:600;color:var(--rg-text)}
+  #{{ sid }} .rg-feat h2 a,#{{ sid }} .rg-card h3 a{color:inherit;text-decoration:none}
+  #{{ sid }} .rg-feat p{margin:0;font-size:16px;line-height:1.6;color:var(--rg-muted)}
+  #{{ sid }} .rg-btn{align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:10px;background:var(--rg-bg);color:#fff;font-size:15px;font-weight:600;text-decoration:none}
+  #{{ sid }} .rg-btn:hover{opacity:.9}
+  #{{ sid }} .rg-list{padding-top:72px;padding-bottom:{{ s.pb }}px}
+  #{{ sid }} .rg-list h2.rg-sub{margin:0 0 28px;font-size:26px;font-weight:600;color:var(--rg-text)}
+  #{{ sid }} .rg-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px;margin:0;padding:0;list-style:none}
+  #{{ sid }} .rg-card{position:relative;display:flex;flex-direction:column;gap:10px}
+  #{{ sid }} .rg-card__img{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:#E8F4F5}
+  #{{ sid }} .rg-card__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+  #{{ sid }} .rg-card:hover .rg-card__img img{transform:scale(1.03)}
+  #{{ sid }} .rg-cat{font-size:12px;font-weight:600;color:var(--rg-cat)}
+  #{{ sid }} .rg-card h3{margin:0;font-size:17px;line-height:1.35;font-weight:600;color:var(--rg-text)}
+  #{{ sid }} .rg-card h3 a::after{content:'';position:absolute;inset:0}
+  #{{ sid }} .rg-card h3 a:focus-visible{outline:2px solid var(--rg-bg);outline-offset:4px}
+  #{{ sid }} .rg-more{display:flex;justify-content:center;margin-top:56px}
+  #{{ sid }} .rg-more a{display:inline-flex;align-items:center;min-height:48px;padding:0 32px;border:1px solid var(--rg-text);border-radius:10px;color:var(--rg-text);font-size:15px;font-weight:600;text-decoration:none}
+  #{{ sid }} .rg-more a[aria-busy=true]{opacity:.5;pointer-events:none}
+  @media (max-width:989px){#{{ sid }} .rg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:749px){
+    #{{ sid }} .rg-wrap{padding:0 16px}
+    #{{ sid }} .rg-hero .rg-wrap{padding-top:28px;padding-bottom:{% if s.show_featured %}96px{% else %}32px{% endif %}}
+    #{{ sid }} .rg-h1{font-size:{{ s.h1_size_mobile }}px}
+    #{{ sid }} .rg-intro{font-size:15px}
+    #{{ sid }} .rg-chips{flex-wrap:nowrap;overflow-x:auto;margin:24px -16px 0;padding:0 16px 4px;scrollbar-width:none}
+    #{{ sid }} .rg-chips li{flex:none}
+    #{{ sid }} .rg-feat__img{min-height:220px}
+    #{{ sid }} .rg-feat__body{padding:24px}
+    #{{ sid }} .rg-feat h2{font-size:23px}
+    #{{ sid }} .rg-list{padding-top:48px}
+    #{{ sid }} .rg-grid{gap:28px 14px}
+    #{{ sid }} .rg-card h3{font-size:15px}
+  }
+  @media (prefers-reduced-motion:reduce){#{{ sid }} *{transition:none!important}}
+{%- endstyle -%}
+
+<div id="{{ sid }}" class="dm-rg">
+  {%- paginate blog.articles by s.per_page -%}
+    {%- liquid
+      assign show_feat = false
+      if s.show_featured and paginate.current_page == 1 and blog.articles.size > 0
+        assign show_feat = true
+      endif
+    -%}
+    <section class="rg-hero" aria-labelledby="{{ sid }}-h1">
+      <div class="rg-wrap">
+        <div class="rg-head">
+          <div>
+            <h1 id="{{ sid }}-h1" class="rg-h1">{{ h1 | escape }}</h1>
+            {%- if s.intro != blank -%}<div class="rg-intro">{{ s.intro }}</div>{%- endif -%}
+          </div>
+          {%- if s.show_count -%}
+            <div class="rg-count">{{ blog.articles_count }} {{ s.count_label | escape }}</div>
+          {%- endif -%}
+        </div>
+        {%- if s.show_tags and blog.all_tags.size > 0 -%}
+          <ul class="rg-chips" role="list" aria-label="{{ s.tags_aria | escape }}">
+            <li><a href="{{ blog.url }}"{% if current_tags == blank %} aria-current="page"{% endif %}>{{ s.all_label | escape }}</a></li>
+            {%- for tag in blog.all_tags -%}
+              <li><a href="{{ blog.url }}/tagged/{{ tag | handleize }}"{% if current_tags contains tag %} aria-current="page"{% endif %}>{{ tag | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    </section>
+
+    <div class="rg-wrap">
+      {%- if show_feat -%}
+        {%- assign f = blog.articles.first -%}
+        <article class="rg-feat">
+          <a class="rg-feat__img" href="{{ f.url }}" tabindex="-1" aria-hidden="true">
+            {%- if f.image -%}
+              {{ f.image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1400', alt: '' }}
+            {%- endif -%}
+          </a>
+          <div class="rg-feat__body">
+            <div class="rg-meta">
+              {%- if s.new_label != blank -%}{{ s.new_label | escape }} · {% endif -%}
+              {{ f.published_at | time_tag: format: 'date' }}
+              {%- if f.tags.size > 0 %} · {{ f.tags.first | escape }}{% endif -%}
+            </div>
+            <h2><a href="{{ f.url }}">{{ f.title | escape }}</a></h2>
+            <p>{{ f.excerpt_or_content | strip_html | truncatewords: 32 }}</p>
+            <a class="rg-btn" href="{{ f.url }}" aria-label="{{ s.read_label | escape }}: {{ f.title | escape }}">{{ s.read_label | escape }}</a>
+          </div>
+        </article>
+      {%- endif -%}
+    </div>
+
+    <section class="rg-wrap rg-list" aria-labelledby="{{ sid }}-sub">
+      <h2 id="{{ sid }}-sub" class="rg-sub">{{ s.grid_heading | escape }}</h2>
+      <ul class="rg-grid" role="list" data-rg-grid>
+        {%- for article in blog.articles -%}
+          {%- if show_feat and forloop.first -%}{%- continue -%}{%- endif -%}
+          <li class="rg-card">
+            <div class="rg-card__img">
+              {%- if article.image -%}
+                {{ article.image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 50vw', widths: '300, 400, 600, 800', alt: '' }}
+              {%- endif -%}
+            </div>
+            {%- if article.tags.size > 0 -%}<div class="rg-cat">{{ article.tags.first | escape }}</div>{%- endif -%}
+            <h3><a href="{{ article.url }}">{{ article.title | escape }}</a></h3>
+            <div class="rg-meta">{{ article.published_at | time_tag: format: 'date' }}</div>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- if paginate.next -%}
+        <div class="rg-more">
+          <a href="{{ paginate.next.url }}" data-rg-more>{{ s.more_label | escape }}</a>
+        </div>
+      {%- endif -%}
+      <p class="visually-hidden" aria-live="polite" data-rg-status></p>
+    </section>
+  {%- endpaginate -%}
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('{{ sid }}');
+    if (!root || root.dataset.rgInit) return;
+    root.dataset.rgInit = '1';
+    root.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-rg-more]');
+      if (!btn) return;
+      e.preventDefault();
+      btn.setAttribute('aria-busy', 'true');
+      fetch(btn.href).then(function (r) { return r.text(); }).then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var src = doc.getElementById('{{ sid }}');
+        var grid = root.querySelector('[data-rg-grid]');
+        var items = src ? src.querySelectorAll('[data-rg-grid] > li') : [];
+        items.forEach(function (li) { grid.appendChild(li); });
+        var next = src && src.querySelector('[data-rg-more]');
+        if (next) { btn.href = next.href; btn.removeAttribute('aria-busy'); }
+        else { btn.parentNode.remove(); }
+        var st = root.querySelector('[data-rg-status]');
+        if (st) { st.textContent = ''; requestAnimationFrame(function () { st.textContent = items.length + ' {{ s.loaded_label | escape }}'; }); }
+      }).catch(function () { window.location.href = btn.href; });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "DocMed Ratgeber (Magazin)",
+  "tag": "div",
+  "class": "section",
+  "enabled_on": { "templates": ["blog"] },
+  "settings": [
+    { "type": "header", "content": "Kopfbereich" },
+    { "type": "text", "id": "heading", "label": "Überschrift (H1)", "default": "Ratgeber für Praxis, Labor & Erste Hilfe", "info": "Leer = Blogname" },
+    { "type": "richtext", "id": "intro", "label": "Einleitung", "default": "<p>Produktvergleiche und Auswahlhilfen von unserem Fachteam: welches Material passt zu welchem Gerät, welcher Einsatz und welche Praxis.</p>" },
+    { "type": "checkbox", "id": "show_count", "label": "Artikelanzahl anzeigen", "default": true },
+    { "type": "text", "id": "count_label", "label": "Text nach der Anzahl", "default": "Artikel" },
+    { "type": "checkbox", "id": "show_tags", "label": "Themen-Chips anzeigen", "default": true, "info": "Erscheinen nur, wenn Artikel Tags haben." },
+    { "type": "text", "id": "all_label", "label": "Chip „Alle“", "default": "Alle Themen" },
+    { "type": "text", "id": "tags_aria", "label": "Beschriftung Themenliste (Screenreader)", "default": "Themen" },
+    { "type": "header", "content": "Neuester Artikel" },
+    { "type": "checkbox", "id": "show_featured", "label": "Neuesten Artikel groß zeigen", "default": true },
+    { "type": "text", "id": "new_label", "label": "Kennzeichnung", "default": "Neu" },
+    { "type": "text", "id": "read_label", "label": "Button-Text", "default": "Artikel lesen" },
+    { "type": "header", "content": "Artikelliste" },
+    { "type": "text", "id": "grid_heading", "label": "Überschrift", "default": "Neueste Artikel" },
+    { "type": "range", "id": "per_page", "label": "Artikel pro Seite", "min": 8, "max": 24, "step": 1, "default": 13, "info": "Ungerade Zahl, wenn der neueste Artikel groß gezeigt wird (1 + Raster)." },
+    { "type": "text", "id": "more_label", "label": "Button „Weitere laden“", "default": "Weitere Artikel laden" },
+    { "type": "text", "id": "loaded_label", "label": "Ansage nach dem Nachladen (Screenreader)", "default": "weitere Artikel geladen" },
+    { "type": "header", "content": "Farben & Maße" },
+    { "type": "color", "id": "color_bg", "label": "Kopfbereich & Buttons", "default": "#1D2E40" },
+    { "type": "color", "id": "color_accent", "label": "Akzent", "default": "#7FC7CF" },
+    { "type": "color", "id": "color_text", "label": "Text", "default": "#1D2E40" },
+    { "type": "color", "id": "color_muted", "label": "Text gedämpft", "default": "#4A5868" },
+    { "type": "color", "id": "color_category", "label": "Themen-Beschriftung", "default": "#2E7F88" },
+    { "type": "range", "id": "max_width", "label": "Maximale Breite", "min": 1100, "max": 1600, "step": 20, "unit": "px", "default": 1500 },
+    { "type": "range", "id": "h1_size", "label": "H1 Desktop", "min": 32, "max": 64, "step": 2, "unit": "px", "default": 52 },
+    { "type": "range", "id": "h1_size_mobile", "label": "H1 Mobil", "min": 24, "max": 40, "step": 2, "unit": "px", "default": 30 },
+    { "type": "range", "id": "hero_pt", "label": "Abstand oben", "min": 16, "max": 96, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "pb", "label": "Abstand unten", "min": 24, "max": 120, "step": 4, "unit": "px", "default": 96 }
+  ],
+  "presets": [{ "name": "DocMed Ratgeber (Magazin)" }]
+}
+{% endschema %}
