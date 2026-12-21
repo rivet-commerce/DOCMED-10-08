@@ -178,6 +178,10 @@
     {{ sid }} .dc-ts__price{align-items:flex-start;text-align:left}
   }
   @media (prefers-reduced-motion:reduce){ {{ sid }} *{transition:none!important} }
+  {%- if s.hide_mobile -%}
+  /* Mobil komplett ausblenden */
+  @media (max-width:749px){ {{ sid }}{display:none!important} }
+  {%- endif -%}
 {%- endstyle -%}
 
 <section id="dm-coll-{{ section.id }}" class="dc collection-hero" aria-labelledby="dc-title-{{ section.id }}">
@@ -299,6 +303,7 @@
     { "type": "range", "id": "body_size", "label": "Schriftgröße Text", "min": 13, "max": 22, "step": 1, "unit": "px", "default": 17 },
 
     { "type": "header", "content": "Layout Mobil" },
+    { "type": "checkbox", "id": "hide_mobile", "label": "Auf Mobil ausblenden", "default": true, "info": "Bis 749 px Bildschirmbreite wird die ganze Section ausgeblendet." },
     { "type": "range", "id": "px_m", "label": "Abstand seitlich", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 20 },
     { "type": "range", "id": "pt_m", "label": "Abstand oben", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 16 },
     { "type": "range", "id": "pb_m", "label": "Abstand unten", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 20 },
