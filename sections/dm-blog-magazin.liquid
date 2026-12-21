@@ -13,6 +13,10 @@
   #{{ sid }} *{box-sizing:border-box}
   #{{ sid }} a,#{{ sid }} a:hover,#{{ sid }} a:focus,#{{ sid }} a *,#{{ sid }} a:hover *{text-decoration:none!important;background-image:none}
   #{{ sid }} .rg-card:hover h3 a,#{{ sid }} .rg-feat h2 a:hover{color:var(--rg-cat)}
+  #{{ sid }} .rg-chips a::before,#{{ sid }} .rg-chips a::after,#{{ sid }} .rg-btn::before,#{{ sid }} .rg-btn::after,#{{ sid }} .rg-more a::before,#{{ sid }} .rg-more a::after,#{{ sid }} .rg-feat h2 a::after,#{{ sid }} .rg-feat__img::after{content:none!important;display:none!important}
+  #{{ sid }} .rg-card h3 a::before{content:none!important}
+  #{{ sid }} .rg-card h3 a::after{border:0!important;background:none!important;box-shadow:none!important;transform:none!important;height:auto!important;width:auto!important}
+  #{{ sid }} a:hover,#{{ sid }} a:focus{box-shadow:none}
   #{{ sid }} .rg-wrap{max-width:{{ s.max_width }}px;margin:0 auto;padding:0 40px}
   #{{ sid }} .rg-hero{background:var(--rg-bg);color:#fff}
   #{{ sid }} .rg-hero .rg-wrap{padding-top:{{ s.hero_pt }}px;padding-bottom:{{ s.hero_pb }}px}
