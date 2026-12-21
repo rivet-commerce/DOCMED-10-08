@@ -30,8 +30,6 @@
   .card wb-card-variant,.card wb-card-variant > .card__product,.card_product_infomation{min-width:0;max-width:100%}
   .card wb-card-variant > .card__product{width:100%}
   .card_product_infomation .availability-label{min-width:0}
-  .card_product_infomation .dm-mob{display:none}
-  @media (max-width:749px){.card_product_infomation .dm-del{display:none}.card_product_infomation .dm-mob{display:inline}}
   .card_product_infomation .unit-price{text-transform:none}
   .card_product_infomation .wbhrating,.card_product_infomation .jdgm-widget,.card_product_infomation .star-rating{display:none!important}
   .card_product_infomation .card__heading a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -512,7 +510,7 @@
     $('.dmqa__unit').textContent = unitLine(v, ve);
     var s = $('.dmqa__stock');
     s.classList.toggle('is-out', !v.available);
-    s.querySelector('span').innerHTML = v.available ? '<b>' + esc(st.label) + ':</b> ' + esc(st.delivery) : '<b>Nicht verfügbar</b>';
+    s.querySelector('span').innerHTML = v.available ? (st.delivery ? '<b>' + esc(st.label) + ':</b> ' + esc(st.delivery) : '<b>' + esc(st.label) + '</b>') : '<b>Nicht verfügbar</b>';
     var h = '';
     p.options.forEach(function (o, i) {
       h += '<div class="dmqa__opt"><p class="dmqa__opt-l">' + esc(optName(o)) + ': <span style="font-weight:400">' + esc(v.options[i]) + '</span></p><div class="dmqa__vals">';
@@ -1239,8 +1237,7 @@
                   {%- if current_variant.available -%}
                     <span class="availability-dot {{ availability_dot_class }}" aria-hidden="true"></span>
                     <span class="availability-label" style="font-weight: 400;"
-                      ><b class="{{ dm_del }}">{{ availability_label }}:</b><span class="{{ dm_del }}"> {{ delivery_text }}</span>
-                      {%- if dm_del != blank -%}<b class="dm-mob">{% if request.locale.iso_code contains 'de' %}Sofort lieferbar{% else %}Available now{% endif %}</b>{%- endif -%}
+                      >{%- if dm_del != blank -%}<b>{{ availability_label }}</b>{%- else -%}<b>{{ availability_label }}:</b><span> {{ delivery_text }}</span>{%- endif -%}
                     </span>
                   {%- else -%}
                     <span class="availability-dot availability-dot--out" aria-hidden="true"></span>
@@ -1335,7 +1332,7 @@
                     {%- capture dm_qa_attrs -%}
                       data-dm-qa="{{ card_product.url | split: '?' | first }}"
                       data-dm-qa-label="{{ availability_label | escape }}"
-                      data-dm-qa-delivery="{{ delivery_text | escape }}"
+                      data-dm-qa-delivery="{% if dm_del == blank %}{{ delivery_text | escape }}{% endif %}"
                       data-dm-qa-ve="{{ card_product.metafields.custom.ve | escape }}"
                       data-dm-qa-pzn="{{ card_product.metafields.custom.pzn | escape }}"
                       data-dm-qa-pznmap="{%- capture dm_pzn_map -%}{ {%- for v in card_product.variants -%}"{{ v.id }}":{{ v.metafields.custom.variant_pzn.value | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} }{%- endcapture -%}{{ dm_pzn_map | strip | escape }}"
