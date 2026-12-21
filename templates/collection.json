@@ -43,12 +43,11 @@
     },
     "banner": {
       "type": "main-collection-banner",
-      "disabled": true,
       "settings": {
-        "show_breadcrumbs": true,
+        "show_breadcrumbs": false,
         "home_label": "Startseite",
         "show_description": true,
-        "show_pills": true,
+        "show_pills": false,
         "pills_label": "Unterkategorien",
         "align": "left",
         "schema_enabled": true,
