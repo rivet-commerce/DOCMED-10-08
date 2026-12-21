@@ -4,6 +4,7 @@
   Text unter dem Titel = Kollektionsbeschreibung (Produkte > Kollektionen > Beschreibung)
   - custom.subcollections     (Liste: Kollektion)               – Buttons zu Unterkategorien
   - custom.parent_collection  (Kollektion, optional)            – Zwischenstufe in den Brotkrumen
+  - custom.bestseller         (Liste: Produkt)                  – Topseller rechts (wie Marken-Kopf)
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
@@ -11,6 +12,103 @@
   assign mf = collection.metafields.custom
   assign subs = mf.subcollections.value
   assign parent = mf.parent_collection.value
+
+  comment
+    Topseller: Produktliste aus dem Metafeld (Standard custom.bestseller), sonst optional die ersten Produkte der Kollektion
+  endcomment
+  assign ts_source = nil
+  assign mf_parts = s.bestseller_key | split: '.'
+  if mf_parts.size == 2
+    assign ts_source = collection.metafields[mf_parts[0]][mf_parts[1]].value
+  endif
+  if ts_source == blank and s.ts_fallback
+    assign ts_source = collection.products
+  endif
+  assign fallback_delivery = 'products.delivery.default' | t
+  if request.locale.iso_code contains 'de'
+    assign ts_now = 'Sofort lieferbar'
+  else
+    assign ts_now = 'Available now'
+  endif
+  assign ts_heading = s.ts_heading | replace: '{kategorie}', collection.title
+
+-%}
+{%- capture ts_items -%}
+  {%- assign ts_count = 0 -%}
+  {%- for p in ts_source -%}
+    {%- if ts_count >= s.ts_limit -%}{%- break -%}{%- endif -%}
+    {%- unless p.available -%}{%- continue -%}{%- endunless -%}
+    {%- liquid
+      assign ts_count = ts_count | plus: 1
+      assign v = p.selected_or_first_available_variant
+      assign md = p.metafields.custom.delivery_text.value
+      assign delivery = md | default: fallback_delivery
+      if md != blank
+        assign av_label = 'products.availability.inbound' | t
+      else
+        assign av_label = ts_now
+      endif
+      assign has_variants = false
+      if p.has_only_default_variant == false or v.quantity_rule.min > 1 or v.quantity_rule.increment > 1
+        assign has_variants = true
+      endif
+      assign ts_pzn = v.metafields.custom.variant_pzn.value | default: p.metafields.custom.pzn
+      assign ts_ve = v.metafields.custom.unit.value | default: p.metafields.custom.ve
+    -%}
+    <li class="dc-ts__item">
+      <a href="{{ p.url }}" class="dc-ts__img" tabindex="-1" aria-hidden="true">
+        {%- if p.featured_image -%}
+          {{ p.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', width: 56, height: 56, alt: '' }}
+        {%- endif -%}
+      </a>
+      <div class="dc-ts__info">
+        <a href="{{ p.url }}" class="dc-ts__name">{{ p.title | escape }}</a>
+        <span class="dc-ts__meta">
+          {%- if v.sku != blank -%}<span><b>SKU:</b> {{ v.sku }}</span>{%- endif -%}
+          {%- if ts_pzn != blank -%}<span><b>PZN:</b> {{ ts_pzn }}</span>{%- endif -%}
+          {%- if ts_ve != blank -%}<span><b>VE:</b> {{ ts_ve }}</span>{%- endif -%}
+        </span>
+        <span class="dc-ts__stock{% if md != blank %} is-inbound{% endif %}">
+          <i aria-hidden="true"></i>
+          {%- if md != blank -%}<span><b>{{ av_label }}:</b> {{ delivery }}</span>{%- else -%}<b>{{ av_label }}</b>{%- endif -%}
+        </span>
+      </div>
+      <div class="dc-ts__buy">
+        <span class="dc-ts__price">
+          <span{% if p.compare_at_price > p.price %} class="is-sale"{% endif %}>{%- if p.price_varies -%}ab {% endif -%}{{ p.price | money }}</span>
+          {%- if p.compare_at_price > p.price -%}<s>{{ p.compare_at_price | money }}</s>{%- endif -%}
+        </span>
+        {%- if has_variants -%}
+          <button
+            type="button"
+            class="dm-atc"
+            aria-label="{{ p.title | escape }}: Variante wählen"
+            data-dm-qa="{{ p.url | split: '?' | first }}"
+            data-dm-qa-label="{{ av_label | escape }}"
+            data-dm-qa-delivery="{% if md != blank %}{{ delivery | escape }}{% endif %}"
+            data-dm-qa-ve="{{ p.metafields.custom.ve | escape }}"
+            data-dm-qa-pzn="{{ p.metafields.custom.pzn | escape }}"
+            data-dm-qa-vemap="{%- capture ve_map -%}{ {%- for x in p.variants -%}"{{ x.id }}":{{ x.metafields.custom.unit.value | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} }{%- endcapture -%}{{ ve_map | strip | escape }}"
+            data-dm-qa-pznmap="{%- capture pzn_map -%}{ {%- for x in p.variants -%}"{{ x.id }}":{{ x.metafields.custom.variant_pzn.value | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} }{%- endcapture -%}{{ pzn_map | strip | escape }}"
+          >
+        {%- else -%}
+          <button type="button" class="dm-atc fbt-quick-add" aria-label="{{ p.title | escape }} in den Warenkorb" data-quick-add-variant="{{ v.id }}">
+        {%- endif -%}
+            <span class="dm-atc__ui" aria-hidden="true">
+              <svg class="dm-atc__cart" viewBox="0 0 24 24" fill="none"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="20" r="1.4" fill="currentColor"/><circle cx="17.5" cy="20" r="1.4" fill="currentColor"/></svg>
+              <span class="dm-atc__spin"></span>
+              <svg class="dm-atc__chk" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+      </div>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- liquid
+  assign has_ts = false
+  if s.show_topseller and ts_count > 0
+    assign has_ts = true
+  endif
 -%}
 {%- style -%}
   {{ sid }}{
@@ -23,6 +121,31 @@
   }
   {{ sid }} *{box-sizing:border-box}
   {{ sid }} .dc-wrap{max-width:var(--dc-max);margin:0 auto;text-align:{{ s.align }}}
+  {{ sid }} .dc-wrap.has-ts{display:grid;grid-template-columns:minmax(0,1fr) {{ s.ts_width }}%;gap:40px;align-items:start;text-align:left}
+  {{ sid }} .dc-ts{padding:20px;background:#fff;border:1px solid var(--dc-line);border-radius:18px;box-shadow:0 1px 3px rgba(29,46,64,.06),0 10px 28px rgba(29,46,64,.07)}
+  {{ sid }} .dc-ts__title{margin:0 0 12px;font-size:17px;line-height:1.3;color:var(--dc-text)}
+  {{ sid }} .dc-ts__list{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+  {{ sid }} .dc-ts__item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;margin:0;padding:8px 10px;border:1px solid #E3EAEE;border-radius:12px;background:#fff}
+  {{ sid }} .dc-ts__item::before{display:none}
+  {{ sid }} .dc-ts__img{display:block;width:56px;height:56px;border-radius:8px;background:#F5F8FB;overflow:hidden}
+  {{ sid }} .dc-ts__img img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+  {{ sid }} .dc-ts__info{min-width:0}
+  {{ sid }} .dc-ts__name{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:14px;line-height:1.35;font-weight:600;color:#1D2E40;text-decoration:none}
+  {{ sid }} .dc-ts__name:hover{color:#3E8F99}
+  {{ sid }} .dc-ts__meta{display:flex;flex-wrap:wrap;row-gap:2px;margin:2px 0;font-size:12px;color:#5B6B7A}
+  {{ sid }} .dc-ts__meta b{color:#1D2E40;font-weight:600}
+  {{ sid }} .dc-ts__meta span+span{margin-left:8px;padding-left:8px;border-left:1px solid #D6E0E5}
+  {{ sid }} .dc-ts__stock{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.3;color:#15803D}
+  {{ sid }} .dc-ts__stock i{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:#22c55e}
+  {{ sid }} .dc-ts__stock b{font-weight:600}
+  {{ sid }} .dc-ts__stock.is-inbound{color:#4A5866}
+  {{ sid }} .dc-ts__stock.is-inbound i{background:rgb(251 205 10)}
+  {{ sid }} .dc-ts__stock.is-inbound b{color:#1D2E40}
+  {{ sid }} .dc-ts__buy{display:flex;align-items:center;gap:12px}
+  {{ sid }} .dc-ts__price{display:flex;flex-direction:column;align-items:flex-end;text-align:right;font-size:16px;font-weight:800;color:#1D2E40;white-space:nowrap}
+  {{ sid }} .dc-ts__price .is-sale{color:#D7261E}
+  {{ sid }} .dc-ts__price s{font-size:12px;font-weight:400;color:#5B6B7A}
+  @media (max-width:989px){ {{ sid }} .dc-wrap.has-ts{grid-template-columns:minmax(0,1fr);gap:22px} }
   {{ sid }} .dc-crumbs{margin:0 0 18px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--dc-muted){% if s.align == 'center' %};justify-content:center{% endif %}}
   {{ sid }} .dc-crumbs li{display:flex;align-items:center;gap:6px}
   {{ sid }} .dc-crumbs li + li::before{content:'›';color:var(--dc-muted)}
@@ -47,12 +170,19 @@
     {{ sid }} .dc-pills::-webkit-scrollbar{display:none}
     {{ sid }} .dc-pills li{flex:none}
     {{ sid }} .dc-pills a{font-size:13px;padding:7px 14px}
+    {%- unless s.ts_mobile -%}{{ sid }} .dc-ts{display:none}{{ sid }} .dc-wrap.has-ts{display:block}{%- endunless -%}
+    {{ sid }} .dc-ts{padding:14px}
+    {{ sid }} .dc-ts__item{grid-template-columns:48px minmax(0,1fr);gap:10px}
+    {{ sid }} .dc-ts__img{width:48px;height:48px}
+    {{ sid }} .dc-ts__buy{grid-column:1 / -1;justify-content:space-between}
+    {{ sid }} .dc-ts__price{align-items:flex-start;text-align:left}
   }
   @media (prefers-reduced-motion:reduce){ {{ sid }} *{transition:none!important} }
 {%- endstyle -%}
 
 <section id="dm-coll-{{ section.id }}" class="dc collection-hero" aria-labelledby="dc-title-{{ section.id }}">
-  <div class="dc-wrap">
+  <div class="dc-wrap{% if has_ts %} has-ts{% endif %}">
+    <div class="dc-main">
     {%- if s.show_breadcrumbs -%}
       <nav aria-label="Breadcrumb">
         <ol class="dc-crumbs">
@@ -75,6 +205,14 @@
           <li><a href="{{ c.url }}">{{ c.title | escape }}</a></li>
         {%- endfor -%}
       </ul>
+    {%- endif -%}
+    </div>
+
+    {%- if has_ts -%}
+      <aside class="dc-ts" aria-labelledby="dc-ts-{{ section.id }}">
+        <h2 id="dc-ts-{{ section.id }}" class="dc-ts__title">{{ ts_heading | escape }}</h2>
+        <ol class="dc-ts__list">{{ ts_items }}</ol>
+      </aside>
     {%- endif -%}
   </div>
 </section>
@@ -141,6 +279,15 @@
       { "value": "left", "label": "Links" }, { "value": "center", "label": "Zentriert" }
     ] },
     { "type": "checkbox", "id": "schema_enabled", "label": "Strukturierte Daten ausgeben (CollectionPage, Brotkrumen)", "default": true },
+
+    { "type": "header", "content": "Topseller" },
+    { "type": "checkbox", "id": "show_topseller", "label": "Topseller anzeigen", "default": true },
+    { "type": "text", "id": "ts_heading", "label": "Überschrift", "default": "Topseller in {kategorie}", "info": "{kategorie} wird durch den Kategorienamen ersetzt." },
+    { "type": "range", "id": "ts_width", "label": "Breite Topseller-Box", "min": 30, "max": 50, "step": 5, "unit": "%", "default": 40 },
+    { "type": "range", "id": "ts_limit", "label": "Anzahl Produkte", "min": 2, "max": 6, "step": 1, "default": 3 },
+    { "type": "text", "id": "bestseller_key", "label": "Metafeld für Topseller", "default": "custom.bestseller", "info": "Produktliste an der Kollektion, wie beim Marken-Kopf." },
+    { "type": "checkbox", "id": "ts_fallback", "label": "Ohne Metafeld: erste Produkte der Kategorie zeigen", "default": true, "info": "Dafür in der Kollektion die Sortierung „Meistverkauft“ einstellen." },
+    { "type": "checkbox", "id": "ts_mobile", "label": "Topseller auch mobil anzeigen", "default": false },
 
     { "type": "header", "content": "Layout Desktop" },
     { "type": "range", "id": "max_width", "label": "Max. Breite Inhalt", "min": 800, "max": 1800, "step": 20, "unit": "px", "default": 1500 },
