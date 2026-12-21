@@ -29,6 +29,14 @@
 }
 
 #Slider-{{ section.id }} { padding: 4px; }
+/* Karten-Design A: Theme-Rahmen am Listenelement aus, Schatten nicht abschneiden */
+#Slider-{{ section.id }} > .grid__item { box-shadow: none !important; background: transparent !important; border-radius: 18px !important; overflow: visible !important; }
+@media screen and (min-width: 992px) {
+  #Slider-{{ section.id }} { padding: 6px 14px 30px !important; margin: 0 -14px -24px !important; }
+}
+/* Platz freihalten, bis die Produkte da sind (kein Springen der Seite) */
+#DmRecs-{{ section.id }}:not(.is-loaded) { min-height: 620px; }
+@media screen and (max-width: 991px) { #DmRecs-{{ section.id }}:not(.is-loaded) { min-height: 0; } }
 
 {%- if section.settings.mobile_stack %}
 /* Mobil: Produkte untereinander statt zum Wischen */
@@ -85,14 +93,17 @@
   {%- endfor -%}
 {%- endunless -%}
 <div class="color-{{ section.settings.color_scheme }} gradient no-js-hidden slider-arrow--{{ section.settings.arrow_position }}">
-  <product-recommendations
+  {%- comment -%} Kein Lazy Loading: Produkte werden sofort beim Seitenaufruf geladen, nicht erst beim Scrollen {%- endcomment -%}
+  <div
+    id="DmRecs-{{ section.id }}"
+    class="dm-recs{% if recommendations.performed %} is-loaded{% endif %}"
     data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_to_show }}">
     {% if recommendations.performed and recommendations.products_count > 0 %} 
-    <div class="related-products page-width section-{{ section.id }}-padding isolate {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    <div class="related-products page-width section-{{ section.id }}-padding isolate {% if settings.animations_reveal_on_scroll %}{% endif %}">
     {% if recommendations.performed and recommendations.products_count > 0 %}
       <slider-component>
         <div class="{{ section.settings.head_align }} title-wrapper-with-link title-wrapper color-{{ section.settings.heading_color_scheme }} gradient content-container">
-          <div class="heading inline-richtext {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+          <div class="heading inline-richtext {% if settings.animations_reveal_on_scroll %}{% endif %}">
             {%- if section.settings.title != blank -%}
               <h2 class="{{ section.settings.heading_size }}">{{ section.settings.title }}</h2>
             {%- endif -%}
@@ -195,8 +206,27 @@
     {% endif %}
   </div>
   {% endif %} 
-  </product-recommendations>
+  </div>
 </div>
+{%- unless recommendations.performed -%}
+<script>
+(function () {
+  var el = document.getElementById('DmRecs-{{ section.id }}');
+  if (!el || el.dataset.dmLoaded) return;
+  el.dataset.dmLoaded = '1';
+  fetch(el.dataset.url)
+    .then(function (r) { return r.text(); })
+    .then(function (t) {
+      var d = document.createElement('div');
+      d.innerHTML = t;
+      var n = d.querySelector('#DmRecs-{{ section.id }}');
+      if (n && n.innerHTML.trim()) el.innerHTML = n.innerHTML;
+    })
+    .catch(function () {})
+    .finally(function () { el.classList.add('is-loaded'); });
+})();
+</script>
+{%- endunless -%}
 {% schema %}
 {
   "name": "t:sections.related-products.name",

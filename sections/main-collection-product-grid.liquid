@@ -32,6 +32,10 @@
   .dm-prev { margin: 0 0 16px; text-align: center; }
   .dm-prev a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: #1D2E40; text-decoration: underline; text-underline-offset: 4px; }
   .load-more a.button { text-decoration: none; }
+  /* DocMed: „Mehr anzeigen“ ohne Hover-Effekt, bleibt immer Navy */
+  .load-more a.button,.load-more a.button:hover,.load-more a.button:focus,.load-more a.button:active{background:#1D2E40!important;color:#fff!important;box-shadow:none!important;transform:none!important}
+  .load-more a.button::before,.load-more a.button::after{display:none!important}
+  .load-more a.button span,.load-more a.button:hover span{color:#fff!important}
 {%- endstyle -%}
 {%- capture dm_grid -%}
       <div
