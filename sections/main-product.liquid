@@ -209,6 +209,12 @@
   }
   @keyframes dmPulsePdp{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(2.4);opacity:0}}
 
+  /* DocMed: Lieferstatus als grüner Badge */
+  .main-product__delivery__text.dm-stock-pill{display:inline-flex!important;align-items:center;gap:9px;width:auto;max-width:100%;padding:7px 14px 7px 12px;border-radius:999px;background:#ECFDF3;color:#15803D;line-height:1.35}
+  .dm-stock-pill .availability-dot{width:9px;height:9px;flex:0 0 9px}
+  .dm-stock-pill .availability-label{font-weight:400;color:#166534}
+  .dm-stock-pill .availability-label b{font-weight:700;color:#15803D}
+
   .product__availability .availability-dot--inbound{
     background: rgb(251, 205, 10);
   }
@@ -981,19 +987,25 @@
                     {%- assign availability_label = 'products.availability.inbound' | t -%}
                     {%- assign availability_dot_class = 'availability-dot--inbound' -%}
                   {%- else -%}
-                    {%- assign availability_label = 'products.availability.in_stock' | t -%}
+                    {%- if request.locale.iso_code contains 'de' -%}{%- assign availability_label = 'Sofort lieferbar' -%}{%- else -%}{%- assign availability_label = 'Available now' -%}{%- endif -%}
                     {%- assign availability_dot_class = 'availability-dot--in' -%}
                   {%- endif -%}
 
                   <p
-                    class="product__availability no-js-hidden main-product__delivery__text"
+                    class="product__availability no-js-hidden main-product__delivery__text{% if current_variant.available and metafield_delivery == blank %} dm-stock-pill{% endif %}"
                     id="Availability-{{ section.id }}-{{ product.id }}"
                     role="status"
                     style="margin-top: 10px; font-size: 14px;"
                   >
                     {%- if current_variant.available -%}
                       <span class="availability-dot {{ availability_dot_class }}" aria-hidden="true"></span>
-                      <span class="availability-label" style="font-weight: 400;"><b>{{ availability_label }}:</b> {{ delivery_text }}</span>
+                      {%- if metafield_delivery == blank -%}
+                        {%- assign dm_first = delivery_text | slice: 0 | downcase -%}
+                        {%- assign dm_rest = delivery_text | slice: 1, 200 -%}
+                        <span class="availability-label"><b>{{ availability_label }}</b> <span class="dm-stock-pill__txt">{{ dm_first }}{{ dm_rest }}</span></span>
+                      {%- else -%}
+                        <span class="availability-label" style="font-weight: 400;"><b>{{ availability_label }}:</b> {{ delivery_text }}</span>
+                      {%- endif -%}
                     {%- else -%}
                       <span class="availability-dot availability-dot--out" aria-hidden="true"></span>
                       <span class="availability-label" style="font-weight: 400;"><b>{{ 'products.availability.out_of_stock' | t }}</b></span>
