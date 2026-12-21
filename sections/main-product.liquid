@@ -954,7 +954,7 @@
                           <svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1L17 17M17 1L1 17"/></svg>
                         </button>
                         <h2 class="shipping-policy-modal__title">{{ shop.shipping_policy.title }}</h2>
-                        <div class="shipping-policy-modal__body rte">{{ shop.shipping_policy.body }}</div>
+                        <div class="shipping-policy-modal__body rte">{{ shop.shipping_policy.body | replace: '<h1', '<h3' | replace: '</h1>', '</h3>' }}</div>
                       </div>
                     </dialog>
                   {%- endif -%}
