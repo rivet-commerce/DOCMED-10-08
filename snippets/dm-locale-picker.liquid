@@ -1,0 +1,104 @@
+{%- comment -%}
+  Länder- und Sprachauswahl mit Flaggen. Die Länder kommen automatisch aus Shopify Markets.
+  Aufruf: {% render 'dm-locale-picker', position: 'bar' %}    (Leiste oben)
+          {% render 'dm-locale-picker', position: 'drawer' %} (Mobilmenü)
+
+  HIER ANPASSEN:
+    priority_codes = Länder ganz oben, in dieser Reihenfolge
+    hidden_codes   = ausgeblendete Länder, z. B. 'HR' oder 'HR,MC'
+{%- endcomment -%}
+{%- liquid
+  assign priority_codes = 'DE,AT,CH,GB,US,NO' | split: ','
+  assign hidden_codes = '' | split: ','
+
+  assign t_label = 'Choose country and language'
+  assign t_language = 'Language'
+  assign t_country = 'Ship to'
+  assign t_search = 'Search country'
+  assign t_more = 'More countries'
+  assign t_empty = 'No matching country found'
+  if localization.language.iso_code == 'de'
+    assign t_label = 'Land und Sprache wählen'
+    assign t_language = 'Sprache'
+    assign t_country = 'Lieferland'
+    assign t_search = 'Land suchen'
+    assign t_more = 'Weitere Länder'
+    assign t_empty = 'Kein passendes Land gefunden'
+  endif
+  assign language_form_id = 'DmLocaleLanguage-' | append: position
+  assign country_form_id = 'DmLocaleCountry-' | append: position
+-%}
+{{ 'dm-locale-picker.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'dm-locale-picker.js' | asset_url }}" defer="defer"></script>
+<dm-locale-picker
+  class="dm-locale dm-locale--{{ position }}"
+  data-country="{{ localization.country.iso_code }}"
+  data-language="{{ localization.language.iso_code }}"
+>
+  <button
+    type="button"
+    class="localization-selector dm-locale__toggle"
+    aria-expanded="false"
+    aria-controls="DmLocale-{{ position }}"
+    aria-label="{{ t_label }}: {{ localization.country.name | escape }}, {{ localization.country.currency.iso_code }}, {{ localization.language.endonym_name | escape }}"
+  >
+    {{ localization.country | image_url: width: 48 | image_tag: class: 'dm-locale__flag', width: 24, height: 18, alt: '', widths: '24, 48' }}
+    <span class="dm-locale__current">{{ localization.country.name }} ({{ localization.country.currency.symbol }})</span>
+    <span class="dm-locale__current-language">{{ localization.language.endonym_name | capitalize }}</span>
+    <svg class="dm-locale__caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+  </button>
+  <div class="dm-locale__panel" id="DmLocale-{{ position }}" hidden>
+    {%- if localization.available_languages.size > 1 -%}
+      <p class="dm-locale__heading">{{ t_language }}</p>
+      {%- form 'localization', id: language_form_id, class: 'dm-locale__languages' -%}
+        {%- for language in localization.available_languages -%}
+          {%- liquid
+            assign flag_code = language.iso_code | split: '-' | last | upcase
+            if flag_code == 'EN'
+              assign flag_code = 'GB'
+            endif
+          -%}
+          <button
+            type="submit"
+            name="locale_code"
+            value="{{ language.iso_code }}"
+            lang="{{ language.iso_code }}"
+            class="localization-selector dm-locale__language"
+            {% if language.iso_code == localization.language.iso_code %}aria-current="true"{% endif %}
+          >
+            {%- for country in localization.available_countries -%}
+              {%- if country.iso_code == flag_code -%}
+                {{ country | image_url: width: 48 | image_tag: class: 'dm-locale__flag', width: 24, height: 18, alt: '', loading: 'lazy', widths: '24, 48' }}
+              {%- endif -%}
+            {%- endfor -%}
+            <span>{{ language.endonym_name | capitalize }}</span>
+          </button>
+        {%- endfor -%}
+      {%- endform -%}
+    {%- endif -%}
+    <p class="dm-locale__heading">{{ t_country }}</p>
+    <input type="search" class="dm-locale__search" placeholder="{{ t_search }}" aria-label="{{ t_search }}" autocomplete="off">
+    {%- form 'localization', id: country_form_id, class: 'dm-locale__countries' -%}
+      <ul class="dm-locale__list" role="list">
+        {%- for code in priority_codes -%}
+          {%- unless hidden_codes contains code -%}
+            {%- for country in localization.available_countries -%}
+              {%- if country.iso_code == code -%}
+                {%- render 'dm-locale-country', country: country -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endunless -%}
+        {%- endfor -%}
+      </ul>
+      <p class="dm-locale__heading dm-locale__heading--more">{{ t_more }}</p>
+      <ul class="dm-locale__list" role="list">
+        {%- for country in localization.available_countries -%}
+          {%- unless priority_codes contains country.iso_code or hidden_codes contains country.iso_code -%}
+            {%- render 'dm-locale-country', country: country -%}
+          {%- endunless -%}
+        {%- endfor -%}
+      </ul>
+      <p class="dm-locale__empty" role="status" hidden>{{ t_empty }}</p>
+    {%- endform -%}
+  </div>
+</dm-locale-picker>

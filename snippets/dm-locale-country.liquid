@@ -1,0 +1,17 @@
+{%- comment -%}
+  Ein Land in der Liste von dm-locale-picker.
+  Aufruf: {% render 'dm-locale-country', country: country %}
+{%- endcomment -%}
+<li class="dm-locale__item" data-name="{{ country.name | downcase | escape }} {{ country.iso_code | downcase }}">
+  <button
+    type="submit"
+    name="country_code"
+    value="{{ country.iso_code }}"
+    class="localization-selector dm-locale__option"
+    {% if country.iso_code == localization.country.iso_code %}aria-current="true"{% endif %}
+  >
+    {{ country | image_url: width: 48 | image_tag: class: 'dm-locale__flag', width: 24, height: 18, alt: '', loading: 'lazy', widths: '24, 48' }}
+    <span class="dm-locale__name">{{ country.name }}</span>
+    <span class="dm-locale__currency">{{ country.currency.iso_code }}</span>
+  </button>
+</li>
