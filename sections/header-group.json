@@ -54,7 +54,7 @@
         "enable_country_selector": false,
         "enable_language_selector": true,
         "color_scheme": "background-1",
-        "mobile_bar": false
+        "mobile_bar": true
       }
     },
     "header": {
@@ -81,6 +81,14 @@
         "#HIER-ID-ODER-KLASSE {display: none !important;}"
       ],
       "settings": {
+        "dm_menu": true,
+        "dmm_limit": 4,
+        "dmm_rail": 324,
+        "dmm_radius": 16,
+        "dmm_accent": "#1d2e40",
+        "dmm_soft": "#f5f8fb",
+        "dmm_icon_bg": "#eaf3f4",
+        "dmm_sale": "#c8102e",
         "dm_search_terms": "Nitrilhandschuhe\nDesinfektionsmittel\nAlkoholtupfer\nWundversorgung",
         "dm_search_terms_heading": "Beliebte Suchbegriffe",
         "dm_search_cats": [],
