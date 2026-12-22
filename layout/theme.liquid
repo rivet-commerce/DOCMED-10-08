@@ -350,7 +350,17 @@
       {% comment %}
         {% render 'breadcrumbs' %}
       {% endcomment %}
-      {{ content_for_layout }}
+      {%- liquid
+        if request.locale.primary
+          echo content_for_layout
+        else
+          assign dm_abs_to = 'href="https://www.docmed.de' | append: routes.root_url | append: '/'
+          assign dm_rel_to = 'href="' | append: routes.root_url | append: '/'
+          assign dm_html = content_for_layout | replace: 'href="//', 'href="__DMPR__' | replace: 'href="/cdn/', 'href="__DMCDN__' | replace: 'href="https://www.docmed.de/en-gb/', 'href="https://www.docmed.de/' | replace: 'href="https://www.docmed.de/en/', 'href="https://www.docmed.de/' | replace: 'href="/en-gb/', 'href="/' | replace: 'href="/en/', 'href="/'
+          assign dm_html = dm_html | replace: 'href="https://www.docmed.de/', dm_abs_to | replace: 'href="https://docmed.de/', dm_abs_to | replace: 'href="/', dm_rel_to | replace: 'href="__DMPR__', 'href="//' | replace: 'href="__DMCDN__', 'href="/cdn/'
+          echo dm_html
+        endif
+      -%}
     </main>
     {% sections 'footer-group' %}
     {% section 'age-verification' %}
