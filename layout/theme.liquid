@@ -18,7 +18,7 @@
     {% if template.name == 'collection' %}
       <link rel="canonical" href="{{ shop.url }}{{ collection.url }}">
     {% else %}
-      {% assign canonical = canonical_url | remove: '/en' | remove: '/en-be' | remove: '/de-at' | split: '?' | first %}
+     {% assign canonical = canonical_url | split: '?' | first | replace_first: 'docmed.de/de-at', 'docmed.de' | replace_first: 'docmed.de/en-be', 'docmed.de/en' %}
       <link rel="canonical" href="{{ canonical }}">
     {% endif %}
 
