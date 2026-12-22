@@ -176,6 +176,11 @@
         {%- endfor -%}
       </ul>
 
+      {%- comment -%} Länder- und Sprachauswahl, nur im Mobilmenü sichtbar {%- endcomment -%}
+      <div class="dm-locale-drawer">
+        {%- render 'dm-locale-picker', position: 'drawer' -%}
+      </div>
+
       <div class="dmm__panels">
         {%- assign first = true -%}
         {%- for link in menu.links -%}
