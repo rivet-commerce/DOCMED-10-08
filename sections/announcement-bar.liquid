@@ -1,35 +1,14 @@
 {{ 'section-announcement-bar.css' | asset_url | stylesheet_tag }}
 {{ 'component-slider.css' | asset_url | stylesheet_tag }}
-{%- if section.settings.enable_country_selector or section.settings.enable_language_selector -%}
-  {{ 'component-localization-form.css' | asset_url | stylesheet_tag: preload: true }}
-{%- endif -%}
 {%- liquid
   assign social_icons = true
   if settings.social_facebook_link == blank and settings.social_instagram_link == blank and settings.social_youtube_link == blank and settings.social_tiktok_link == blank and settings.social_twitter_link == blank and settings.social_pinterest_link == blank and settings.social_snapchat_link == blank and settings.social_tumblr_link == blank and settings.social_vimeo_link == blank
     assign social_icons = false
   endif
 -%}
-{%- if section.settings.enable_country_selector or section.settings.enable_language_selector -%}
-  <script src="{{ 'localization-form.js' | asset_url }}" defer="defer"></script>
-{%- endif -%}
 {% if social_icons %}
   {{ 'component-list-social.css' | asset_url | stylesheet_tag }}
 {% endif %}
-<style>
-  @media screen and (max-width: 749px) {
-    /* Show only flags for localization in the announcement bar on mobile */
-    .announcement--bar .localization-form__select span {
-      font-size: 0;
-      line-height: 0;
-    }
-    .announcement--bar .locale-flag {
-      width: 20px;
-      height: 13px;
-      margin-right: 0;
-      display: inline-block;
-    }
-  }
-</style>
 {% liquid
   assign show_home_only = true
   if section.settings.show_home_only == true
@@ -41,7 +20,7 @@
   endif
 %}
 {% if show_home_only %}
-  <div class="announcement--bar color-{{ section.settings.color_scheme }} gradient annoucehome {% if section.settings.mobile_bar %}mobile_announce{% endif %} {% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header-localization{% endif %} {% if section.settings.show_line_separator %} b-border {% endif %}">
+  <div class="announcement--bar color-{{ section.settings.color_scheme }} gradient annoucehome {% if section.settings.mobile_bar %}mobile_announce{% endif %} {% if section.settings.show_line_separator %} b-border {% endif %}">
     <div class="global_headannunce page-width" style="display: flex; align-items: center;">
       <div class="announce_item announce_social">
         {%- if section.settings.show_social and social_icons -%}
@@ -81,82 +60,9 @@
         </slideshow-component>
       </div>
       <div class="localization-wrapper announce_item">
-        {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
-          <noscript>
-            {%- form 'localization', id: 'AnnouncementLanguageMobileFormNoScript', class: 'localization-form' -%}
-              <div class="localization-form__select">
-                <h2 class="visually-hidden" id="AnnouncementLanguageMobileLabelNoScript">
-                  {{ 'localization.language_label' | t }}
-                </h2>
-                <select
-                  class="localization-selector link"
-                  name="locale_code"
-                  aria-labelledby="AnnouncementLanguageMobileLabelNoScript"
-                >
-                  {%- for language in localization.available_languages -%}
-                    <option
-                      value="{{ language.iso_code }}"
-                      lang="{{ language.iso_code }}"
-                      {%- if language.iso_code == localization.language.iso_code %}
-                        selected
-                      {% endif %}
-                    >
-                      {{ language.endonym_name | capitalize }}
-                    </option>
-                  {%- endfor -%}
-                </select>
-                {% render 'icon-caret' %}
-              </div>
-              <button class="button button--tertiary">{{ 'localization.update_language' | t }}</button>
-            {%- endform -%}
-          </noscript>
-          <localization-form class="no-js-hidden">
-            {%- form 'localization', id: 'AnnouncementLanguageForm', class: 'localization-form' -%}
-              <div>
-                <p class="visually-hidden" id="AnnouncementLanguageLabel">{{ 'localization.language_label' | t }}</p>
-                {%- render 'language-localization', localPosition: 'AnnouncementLanguage' -%}
-              </div>
-            {%- endform -%}
-          </localization-form>
+        {%- if section.settings.enable_country_selector or section.settings.enable_language_selector -%}
+          {%- render 'dm-locale-picker', position: 'bar' -%}
         {%- endif -%}
-        {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
-          <noscript>
-            {%- form 'localization', id: 'AnnouncementCountryMobileFormNoScript', class: 'localization-form' -%}
-              <div class="localization-form__select">
-                <h2 class="visually-hidden" id="AnnouncementCountryMobileLabelNoScript">
-                  {{ 'localization.country_label' | t }}
-                </h2>
-                <select
-                  class="localization-selector link"
-                  name="country_code"
-                  aria-labelledby="AnnouncementCountryMobileLabelNoScript"
-                >
-                  {%- for country in localization.available_countries -%}
-                    <option
-                      value="{{ country.iso_code }}"
-                      {%- if country.iso_code == localization.country.iso_code %}
-                        selected
-                      {% endif %}
-                    >
-                      {{ country.name }} ({{ country.currency.iso_code }}
-                      {{ country.currency.symbol }})
-                    </option>
-                  {%- endfor -%}
-                </select>
-                {% render 'icon-caret' %}
-              </div>
-              <button class="button button--tertiary">{{ 'localization.update_country' | t }}</button>
-            {%- endform -%}
-          </noscript>
-          <localization-form class="no-js-hidden">
-            {%- form 'localization', id: 'AnnouncementCountryForm', class: 'localization-form' -%}
-              <div>
-                <P class="visually-hidden" id="AnnouncementCountryLabel">{{ 'localization.country_label' | t }}</P>
-                {%- render 'country-localization', localPosition: 'AnnouncementCountry' -%}
-              </div>
-            {%- endform -%}
-          </localization-form>
-        {% endif %}
       </div>
     </div>
   </div>
