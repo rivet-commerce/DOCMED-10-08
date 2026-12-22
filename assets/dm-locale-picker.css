@@ -4,6 +4,14 @@
 .dm-locale button:focus-visible,
 .dm-locale__search:focus-visible { outline: 0.2rem solid rgb(var(--color-foreground)); outline-offset: -0.2rem; box-shadow: none; }
 
+/* Kein Rahmen beim Antippen, bei Tastaturbedienung bleibt er sichtbar */
+.dm-locale .dm-locale__panel:focus,
+.dm-locale .dm-locale__panel:focus-visible,
+.dm-locale.is-pointer button:focus,
+.dm-locale.is-pointer button:focus-visible { outline: none; }
+.dm-locale.is-pointer button:focus,
+.dm-locale.is-pointer button:focus-visible { box-shadow: none; }
+
 /* Knopf */
 .dm-locale__toggle { display: flex; align-items: center; gap: 0.8rem; min-height: 3.2rem; padding: 0.4rem 0; white-space: nowrap; }
 .dm-locale__caret { flex: none; }

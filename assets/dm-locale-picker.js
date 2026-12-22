@@ -12,7 +12,12 @@ if (!customElements.get('dm-locale-picker')) {
         this.list = this.querySelector('.dm-locale__countries');
         this.items = Array.from(this.querySelectorAll('.dm-locale__item'));
 
-        this.toggle.addEventListener('click', () => this.setOpen(this.panel.hidden));
+        this.toggle.addEventListener('click', (event) => {
+          // Fokus-Rahmen nur bei Tastaturbedienung zeigen, nicht beim Antippen
+          this.classList.toggle('is-pointer', event.detail > 0);
+          this.setOpen(this.panel.hidden);
+        });
+        this.addEventListener('keydown', () => this.classList.remove('is-pointer'), true);
         this.search.addEventListener('input', () => this.filter());
         this.querySelector('.dm-locale__close')?.addEventListener('click', () => this.setOpen(false));
         // Zurück-Taste oder Escape im mobilen Fenster
@@ -172,7 +177,9 @@ if (!customElements.get('dm-locale-picker')) {
           this.isSheet =
             this.classList.contains('dm-locale--bar') && window.matchMedia('(max-width: 767px)').matches;
           if (this.isSheet) {
+            this.panel.tabIndex = -1;
             this.panel.showModal();
+            this.panel.focus({ preventScroll: true });
           } else {
             this.panel.show();
             this.toggle.focus({ preventScroll: true });
