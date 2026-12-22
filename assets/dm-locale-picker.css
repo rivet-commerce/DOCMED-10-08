@@ -67,16 +67,20 @@
   .dm-locale--bar .dm-locale__current { display: none; }
 
   /* Fenster fährt von unten hoch */
-  .dm-locale--bar .dm-locale__panel[open] { position: fixed; top: auto; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; width: 100%; height: 82vh; height: 82dvh; padding: 0.8rem 1.6rem 0; border: 0; border-radius: 1.8rem 1.8rem 0 0; overflow: hidden; animation: dm-locale-up 0.25s ease-out; }
+  .dm-locale--bar .dm-locale__panel[open] { position: fixed; top: auto; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; width: 100%; height: 88vh; height: 88dvh; padding: 0.4rem 1.6rem 0; border: 0; border-radius: 1.8rem 1.8rem 0 0; overflow: hidden; animation: dm-locale-up 0.25s ease-out; }
   .dm-locale--bar .dm-locale__panel::backdrop { background: rgba(16, 28, 40, 0.5); }
-  .dm-locale--bar .dm-locale__top { display: flex; flex: none; align-items: center; justify-content: space-between; margin-bottom: 0.6rem; }
-  .dm-locale--bar .dm-locale__title { margin: 0; font-size: 2rem; font-weight: 600; }
+  .dm-locale--bar .dm-locale__top { display: flex; flex: none; align-items: center; justify-content: space-between; }
+  .dm-locale--bar .dm-locale__top + .dm-locale__heading { display: none; }
+  .dm-locale--bar .dm-locale__title { margin: 0; font-size: 1.8rem; font-weight: 600; }
   .dm-locale--bar .dm-locale__close { display: flex; align-items: center; justify-content: center; width: 4.4rem; height: 4.4rem; margin-right: -1rem; padding: 0; }
-  .dm-locale--bar .dm-locale__languages { flex: none; }
-  .dm-locale--bar .dm-locale__language { min-height: 4.6rem; font-size: 1.5rem; }
-  .dm-locale--bar .dm-locale__search { flex: none; height: 4.6rem; }
+  .dm-locale--bar .dm-locale__languages { flex: none; margin-bottom: 1.2rem; }
+  .dm-locale--bar .dm-locale__heading:not(.dm-locale__heading--more) { margin-bottom: 0.6rem; }
+  .dm-locale--bar .dm-locale__language { min-height: 4.2rem; font-size: 1.4rem; }
+  .dm-locale--bar .dm-locale__search { flex: none; height: 4.2rem; margin-bottom: 0.6rem; }
   .dm-locale--bar .dm-locale__countries { flex: 1; min-height: 0; max-height: none; padding-bottom: env(safe-area-inset-bottom); }
-  .dm-locale--bar .dm-locale__option { min-height: 4.6rem; font-size: 1.6rem; }
+  .dm-locale--bar .dm-locale__option { min-height: 4rem; padding: 0.4rem 0.8rem; font-size: 1.5rem; }
+  .dm-locale--bar .dm-locale__heading--more { margin-top: 0.4rem; padding-top: 0.8rem; }
+  .dm-locale--bar .dm-locale__countries::after { height: 2.8rem; margin-top: -2.8rem; }
   html.dm-locale-lock { overflow: hidden; }
 }
 @keyframes dm-locale-up { from { transform: translateY(100%); } }
