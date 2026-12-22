@@ -12,21 +12,32 @@
   assign hidden_codes = '' | split: ','
 
   assign t_label = 'Choose country and language'
+  assign t_title = 'Country and language'
+  assign t_close = 'Close'
   assign t_language = 'Language'
   assign t_country = 'Ship to'
   assign t_search = 'Search country'
-  assign t_more = 'More countries'
+  assign t_more = 'more countries'
   assign t_empty = 'No matching country found'
   if localization.language.iso_code == 'de'
     assign t_label = 'Land und Sprache wählen'
+    assign t_title = 'Land und Sprache'
+    assign t_close = 'Schließen'
     assign t_language = 'Sprache'
     assign t_country = 'Lieferland'
     assign t_search = 'Land suchen'
-    assign t_more = 'Weitere Länder'
+    assign t_more = 'weitere Länder'
     assign t_empty = 'Kein passendes Land gefunden'
   endif
   assign language_form_id = 'DmLocaleLanguage-' | append: position
   assign country_form_id = 'DmLocaleCountry-' | append: position
+
+  assign more_count = 0
+  for country in localization.available_countries
+    unless priority_codes contains country.iso_code or hidden_codes contains country.iso_code
+      assign more_count = more_count | plus: 1
+    endunless
+  endfor
 -%}
 {{ 'dm-locale-picker.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'dm-locale-picker.js' | asset_url }}" defer="defer"></script>
@@ -47,7 +58,13 @@
     <span class="dm-locale__current-language">{{ localization.language.endonym_name | capitalize }}</span>
     <svg class="dm-locale__caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
   </button>
-  <div class="dm-locale__panel" id="DmLocale-{{ position }}" hidden>
+  <dialog class="dm-locale__panel" id="DmLocale-{{ position }}" aria-label="{{ t_title }}" hidden>
+    <div class="dm-locale__top">
+      <p class="dm-locale__title">{{ t_title }}</p>
+      <button type="button" class="localization-selector dm-locale__close" aria-label="{{ t_close }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
     {%- if localization.available_languages.size > 1 -%}
       <p class="dm-locale__heading">{{ t_language }}</p>
       {%- form 'localization', id: language_form_id, class: 'dm-locale__languages' -%}
@@ -90,7 +107,7 @@
           {%- endunless -%}
         {%- endfor -%}
       </ul>
-      <p class="dm-locale__heading dm-locale__heading--more">{{ t_more }}</p>
+      <p class="dm-locale__heading dm-locale__heading--more">{{ more_count }} {{ t_more }}</p>
       <ul class="dm-locale__list" role="list">
         {%- for country in localization.available_countries -%}
           {%- unless priority_codes contains country.iso_code or hidden_codes contains country.iso_code -%}
@@ -100,5 +117,5 @@
       </ul>
       <p class="dm-locale__empty" role="status" hidden>{{ t_empty }}</p>
     {%- endform -%}
-  </div>
+  </dialog>
 </dm-locale-picker>

@@ -14,6 +14,15 @@ if (!customElements.get('dm-locale-picker')) {
 
         this.toggle.addEventListener('click', () => this.setOpen(this.panel.hidden));
         this.search.addEventListener('input', () => this.filter());
+        this.querySelector('.dm-locale__close')?.addEventListener('click', () => this.setOpen(false));
+        // Zurück-Taste oder Escape im mobilen Fenster
+        this.panel.addEventListener('close', () => this.setOpen(false));
+        // Tippen auf den abgedunkelten Bereich schließt das Fenster
+        this.panel.addEventListener('click', (event) => {
+          if (this.isSheet && event.target === this.panel && event.clientY < this.panel.getBoundingClientRect().top) {
+            this.setOpen(false);
+          }
+        });
         this.list.addEventListener('scroll', () => this.updateFade(), { passive: true });
         this.addEventListener('keydown', (event) => {
           if (event.key !== 'Escape' || this.panel.hidden) return;
@@ -149,11 +158,29 @@ if (!customElements.get('dm-locale-picker')) {
         if (open === !this.panel.hidden) return;
         this.panel.hidden = !open;
         this.toggle.setAttribute('aria-expanded', String(open));
+        if (this.panel.showModal) this.toggleDialog(open);
         if (open) this.updateFade();
         if (!open && this.search.value) {
           this.search.value = '';
           this.filter();
         }
+      }
+
+      // Handy: Fenster von unten über der ganzen Seite. Sonst: normales Aufklappmenü.
+      toggleDialog(open) {
+        if (open) {
+          this.isSheet =
+            this.classList.contains('dm-locale--bar') && window.matchMedia('(max-width: 767px)').matches;
+          if (this.isSheet) {
+            this.panel.showModal();
+          } else {
+            this.panel.show();
+            this.toggle.focus({ preventScroll: true });
+          }
+        } else if (this.panel.open) {
+          this.panel.close();
+        }
+        document.documentElement.classList.toggle('dm-locale-lock', open && this.isSheet);
       }
 
       filter() {
