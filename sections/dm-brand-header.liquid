@@ -24,8 +24,6 @@
 {%- style -%}
   .dmb-{{ section.id }}{padding-top:{{ section.settings.pad_top }}px;padding-bottom:{{ section.settings.pad_bottom }}px}
   @media (max-width:749px){.dmb-{{ section.id }}{padding-top:{{ section.settings.pad_top_m }}px;padding-bottom:{{ section.settings.pad_bottom_m }}px}}
-  .dmb-{{ section.id }} .dmb-desc{-webkit-line-clamp:{{ section.settings.desc_lines }}}
-  @media (max-width:749px){.dmb-{{ section.id }} .dmb-desc{-webkit-line-clamp:{{ section.settings.desc_lines_m }}}}
   {%- if section.settings.hide_mobile -%}
   @media (max-width:749px){#shopify-section-{{ section.id }}{display:none!important}}
   {%- endif -%}
@@ -67,8 +65,7 @@
 
         {%- if collection.description != blank -%}
           <div class="dmb__descwrap">
-            <div class="dmb-desc rte" data-dmb-desc data-lines="{{ section.settings.desc_lines }}">{{ collection.description }}</div>
-            <button type="button" class="dmb__more" data-dmb-more hidden>Mehr anzeigen</button>
+            <div class="dmb-desc rte">{{ collection.description }}</div>
           </div>
         {%- endif -%}
 
@@ -246,11 +243,8 @@
   .dmb__title{margin:2px 0 0;font-size:clamp(26px,2.4vw,34px);line-height:1.15;color:#1D2E40}
   .dmb__sub{margin:6px 0 0;font-size:14px;color:#5B6B7A}
   .dmb__descwrap{margin-top:18px}
-  .dmb-desc{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.6;color:#4A5866}
+  .dmb-desc{font-size:15px;line-height:1.6;color:#4A5866}
   .dmb-desc p{margin:0 0 .6em}
-  .dmb-desc.is-open{display:block;-webkit-line-clamp:unset}
-  .dmb__more[hidden]{display:none!important}
-  .dmb__more{display:inline-block;margin-top:4px;padding:4px 0;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:#1D2E40;text-decoration:underline;cursor:pointer}
   .dmb__chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
   .dmb__chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:#fff;border:1px solid var(--dmb-line);font-size:13px;font-weight:600}
   .dmb__types{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -344,47 +338,6 @@
       if (top > window.innerHeight * 0.55) window.scrollTo({ top: window.scrollY + top - 110, behavior: 'smooth' });
     });
 
-    /* Desktop: Beschreibung so lang wie die Topseller-Box hoch ist */
-    function fit() {
-      document.querySelectorAll('.dmb__box').forEach(function (box) {
-        var d = box.querySelector('[data-dmb-desc]'), ts = box.querySelector('.dmb__ts'), main = box.querySelector('.dmb__main');
-        if (!d) return;
-        if (d.classList.contains('is-open')) return;
-        d.style.webkitLineClamp = '';
-        if (!ts || window.innerWidth < 990) return;
-        var lh = parseFloat(getComputedStyle(d).lineHeight) || 24;
-        var other = 0;
-        [].forEach.call(main.children, function (c) { if (!c.contains(d)) other += c.getBoundingClientRect().height; });
-        var gaps = 18 + 16 + 18 + 34;
-        var lines = Math.floor((ts.getBoundingClientRect().height - other - gaps) / lh) - 1;
-        var min = parseInt(d.dataset.lines, 10) || 4;
-        d.style.webkitLineClamp = Math.max(min, lines);
-      });
-    }
-    /* Beschreibung: „Mehr anzeigen“ nur bei Überlänge */
-    function check() {
-      fit();
-      document.querySelectorAll('[data-dmb-desc]').forEach(function (d) {
-        var b = d.parentNode.querySelector('[data-dmb-more]');
-        if (!b || d.classList.contains('is-open')) return;
-        var clamped = d.getBoundingClientRect().height;
-        d.classList.add('is-open');
-        var full = d.getBoundingClientRect().height;
-        d.classList.remove('is-open');
-        b.hidden = full <= clamped + 4;
-      });
-    }
-    document.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-dmb-more]');
-      if (!b) return;
-      var d = b.parentNode.querySelector('[data-dmb-desc]');
-      var open = d.classList.toggle('is-open');
-      b.textContent = open ? 'Weniger anzeigen' : 'Mehr anzeigen';
-    });
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', check); else check();
-    window.addEventListener('resize', check);
-    window.addEventListener('load', check);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(check);
   })();
 </script>
 
@@ -396,14 +349,12 @@
   "enabled_on": { "templates": ["collection"] },
   "settings": [
     { "type": "header", "content": "Sichtbarkeit" },
-    { "type": "checkbox", "id": "hide_mobile", "label": "Auf Mobil ausblenden", "default": true },
+    { "type": "checkbox", "id": "hide_mobile", "label": "Auf Mobil ausblenden", "default": false, "info": "Nicht empfohlen: Mobil fehlen dann H1 und Markentext. Google bewertet die mobile Ansicht." },
     { "type": "checkbox", "id": "hide_desktop", "label": "Auf Desktop ausblenden", "default": false },
     { "type": "header", "content": "Inhalt" },
     { "type": "text", "id": "label", "label": "Kleine Überschrift", "default": "Marke" },
     { "type": "checkbox", "id": "show_count", "label": "Produktanzahl anzeigen", "default": true },
     { "type": "checkbox", "id": "show_types", "label": "Kategorie-Buttons anzeigen", "default": true, "info": "Nutzt den Filter „Produkttyp“ aus Search & Discovery." },
-    { "type": "range", "id": "desc_lines", "label": "Beschreibung Zeilen (Desktop)", "min": 2, "max": 10, "step": 1, "default": 4 },
-    { "type": "range", "id": "desc_lines_m", "label": "Beschreibung Zeilen (Mobil)", "min": 2, "max": 8, "step": 1, "default": 2 },
     { "type": "header", "content": "Topseller" },
     { "type": "checkbox", "id": "show_topseller", "label": "Topseller anzeigen", "default": true },
     { "type": "text", "id": "ts_heading", "label": "Überschrift", "default": "Topseller von {marke}", "info": "{marke} wird durch den Markennamen ersetzt." },
