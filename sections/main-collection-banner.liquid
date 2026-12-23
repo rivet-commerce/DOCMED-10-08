@@ -8,7 +8,7 @@
 
   SEO-Hinweise:
   - Diese Section liefert die einzige H1 der Kategorieseite. Im Produktraster den Titel ausblenden.
-  - Der Kategorietext steht immer vollständig im HTML. Lange Texte werden nur optisch gekürzt ("Weiterlesen").
+  - Der Kategorietext wird immer vollständig angezeigt.
   - Brotkrumen nur an einer Stelle zeigen: hier ODER in der eigenen Breadcrumb-Section.
 {%- endcomment -%}
 {%- liquid
@@ -123,7 +123,6 @@
     --dc-max:{{ s.max_width }}px;--dc-px:{{ s.px }}px;--dc-px-m:{{ s.px_m }}px;
     --dc-pt:{{ s.pt }}px;--dc-pb:{{ s.pb }}px;--dc-pt-m:{{ s.pt_m }}px;--dc-pb-m:{{ s.pb_m }}px;
     --dc-h1:{{ s.h1_size }}px;--dc-h1-m:{{ s.h1_size_m }}px;--dc-body:{{ s.body_size }}px;--dc-body-m:{{ s.body_size_m }}px;--dc-text-w:{{ s.text_width }}px;
-    --dc-lines:{{ s.desc_lines }};
     background:var(--dc-bg);color:var(--dc-text);padding:var(--dc-pt) var(--dc-px) var(--dc-pb);
     {%- if s.show_border -%}border-bottom:1px solid var(--dc-line);{%- endif -%}
   }
@@ -162,10 +161,6 @@
   {{ sid }} .dc-crumbs [aria-current]{color:var(--dc-text);font-weight:600}
   {{ sid }} .dc-title{margin:0 0 12px;font-size:var(--dc-h1);line-height:1.15;color:var(--dc-text)}
   {{ sid }} .dc-intro{max-width:var(--dc-text-w);font-size:var(--dc-body);line-height:1.6;color:var(--dc-muted){% if s.align == 'center' %};margin-left:auto;margin-right:auto{% endif %}}
-  {{ sid }} .dc-intro.is-clamped{max-height:calc(var(--dc-lines) * 1.6em);overflow:hidden;position:relative}
-  {{ sid }} .dc-intro.is-clamped::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1.6em;background:linear-gradient(rgba(255,255,255,0),var(--dc-bg))}
-  {{ sid }} .dc-more{display:none;margin:8px 0 0;padding:0;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--dc-accent);text-decoration:underline;cursor:pointer}
-  {{ sid }} .dc-more.is-visible{display:inline-block}
   {{ sid }} .dc-intro p{margin:0 0 10px}
   {{ sid }} .dc-intro p:last-child{margin:0}
   {{ sid }} .dc-intro a{color:var(--dc-accent)}
@@ -177,7 +172,7 @@
     {{ sid }}{padding:var(--dc-pt-m) var(--dc-px-m) var(--dc-pb-m)}
     {{ sid }} .dc-crumbs{font-size:12px;margin-bottom:12px}
     {{ sid }} .dc-title{font-size:var(--dc-h1-m);margin-bottom:8px}
-    {{ sid }} .dc-intro{font-size:var(--dc-body-m);line-height:1.55;--dc-lines:{{ s.desc_lines_m }}}
+    {{ sid }} .dc-intro{font-size:var(--dc-body-m);line-height:1.55}
     {{ sid }} .dc-pills{flex-wrap:nowrap;overflow-x:auto;margin:16px calc(var(--dc-px-m) * -1) 0;padding:0 var(--dc-px-m) 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch{% if s.align == 'center' %};justify-content:flex-start{% endif %}}
     {{ sid }} .dc-pills::-webkit-scrollbar{display:none}
     {{ sid }} .dc-pills li{flex:none}
@@ -212,10 +207,7 @@
     <{{ title_tag }} id="dc-title-{{ section.id }}" class="dc-title h1">{{ collection.title | escape }}</{{ title_tag }}>
 
     {%- if s.show_description and intro_html != blank -%}
-      <div class="dc-intro rte{% if s.desc_lines > 0 %} is-clamped{% endif %}" id="dc-intro-{{ section.id }}" data-dc-intro>{{ intro_html }}</div>
-      {%- if s.desc_lines > 0 -%}
-        <button type="button" class="dc-more" data-dc-more aria-controls="dc-intro-{{ section.id }}" aria-expanded="false" data-more="{{ s.more_label | escape }}" data-less="{{ s.less_label | escape }}">{{ s.more_label | escape }}</button>
-      {%- endif -%}
+      <div class="dc-intro rte">{{ intro_html }}</div>
     {%- endif -%}
 
     {%- if s.show_pills and subs != blank and subs.size > 0 -%}
@@ -235,30 +227,6 @@
     {%- endif -%}
   </div>
 </section>
-
-{%- if s.show_description and intro_html != blank and s.desc_lines > 0 -%}
-<script>
-  (function () {
-    var root = document.getElementById('dm-coll-{{ section.id }}');
-    if (!root) return;
-    var box = root.querySelector('[data-dc-intro]');
-    var btn = root.querySelector('[data-dc-more]');
-    if (!box || !btn) return;
-    function check() {
-      if (!box.classList.contains('is-clamped')) return;
-      btn.classList.toggle('is-visible', box.scrollHeight > box.clientHeight + 2);
-    }
-    btn.addEventListener('click', function () {
-      var open = box.classList.toggle('is-clamped') === false;
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.textContent = open ? btn.dataset.less : btn.dataset.more;
-      btn.classList.add('is-visible');
-    });
-    check();
-    window.addEventListener('resize', check);
-  })();
-</script>
-{%- endif -%}
 
 {%- if s.schema_enabled -%}
   {%- liquid
@@ -319,10 +287,6 @@
       { "value": "h1", "label": "H1 (empfohlen)" }, { "value": "h2", "label": "H2" }, { "value": "p", "label": "Normaler Text" }
     ] },
     { "type": "checkbox", "id": "show_description", "label": "Kollektionsbeschreibung anzeigen", "default": true },
-    { "type": "range", "id": "desc_lines", "label": "Text gekürzt auf Zeilen (Desktop)", "min": 0, "max": 12, "step": 1, "default": 4, "info": "0 = immer ganz zeigen. Gekürzter Text bleibt für Google vollständig lesbar." },
-    { "type": "range", "id": "desc_lines_m", "label": "Text gekürzt auf Zeilen (Mobil)", "min": 2, "max": 12, "step": 1, "default": 3 },
-    { "type": "text", "id": "more_label", "label": "Text Button „Weiterlesen“", "default": "Weiterlesen" },
-    { "type": "text", "id": "less_label", "label": "Text Button „Weniger anzeigen“", "default": "Weniger anzeigen" },
     { "type": "checkbox", "id": "show_pills", "label": "Unterkategorie-Buttons anzeigen", "default": true },
     { "type": "text", "id": "pills_label", "label": "Beschriftung Buttons (für Screenreader)", "default": "Unterkategorien" },
     { "type": "select", "id": "align", "label": "Ausrichtung", "default": "left", "options": [
