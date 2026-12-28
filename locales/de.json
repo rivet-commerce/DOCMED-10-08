@@ -338,7 +338,7 @@
       "cart_quantity_error_html": "Sie können Ihrem Warenkorb nur {{ quantity }} Stück dieses Artikels hinzufügen.",
       "taxes_and_shipping_policy_at_checkout_html": "Steuern und <a href=\"{{ link }}\">Versand</a> werden beim Checkout berechnet",
       "taxes_included_but_shipping_at_checkout": "Inkl. Steuern, zzgl. Versand",
-      "taxes_included_and_shipping_policy_html": "Inkl. Steuern,. zzgl. <a href=\"{{ link }}\">Versand </a>",
+      "taxes_included_and_shipping_policy_html": "Inkl. Steuern, zzgl. <a href=\"{{ link }}\">Versand </a>",
       "taxes_and_shipping_at_checkout": "Steuern und Versand werden beim Checkout berechnet",
       "headings": {
         "product": "Produkt",
@@ -664,7 +664,7 @@
       "free_ship": " ",
       "free_shipinner": "Die Versandkosten für Ihre Bestellung entfallen.",
       "free_shiponly": "Noch",
-      "free_shipaway": "bis zum Kostenlosem Versand!",
+      "free_shipaway": "bis zum kostenlosen Versand!",
       "order_note": "Bestellnotiz ",
       "time_days": "Tage",
       "time_hour": "Stunden",
