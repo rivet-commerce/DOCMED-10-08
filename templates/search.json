@@ -38,7 +38,7 @@
         "in_stock_color": "#008a00",
         "continue_selling_color": "#ff0000",
         "enable_filtering": true,
-        "filter_type": "vertical",
+        "filter_type": "drawer",
         "enable_sticky": false,
         "enable_sorting": true,
         "date_position": "above",

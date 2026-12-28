@@ -173,7 +173,7 @@
             "custom_image": "shopify://shop_images/Schneller_Versand.png",
             "icon1": "deal",
             "title": "Schneller Versand",
-            "demotext": "oft innerhalb von 24 Stunden"
+            "demotext": "Lieferung in 1–3 Werktagen"
           }
         },
         "template--16209783881785__3f381c47-733a-4027-b7cc-15a524815a39-image-2": {
@@ -944,7 +944,7 @@
           "settings": {
             "icon": "box",
             "question": "Wie lange dauert der Versand?",
-            "answer": "<p>Die Lieferzeit variiert je nach Produktverfügbarkeit. In der Regel erfolgt der Versand innerhalb von <strong>1–3 Werktagen</strong>. Genauere Informationen finden Sie in der Produktbeschreibung oder im Checkout.</p>"
+            "answer": "<p>Die Lieferzeit variiert je nach Produktverfügbarkeit. In der Regel erfolgt die Lieferung innerhalb von <strong>1–3 Werktagen</strong>. Genauere Informationen finden Sie in der Produktbeschreibung oder im Checkout.</p>"
           }
         },
         "question_b9JkTH": {

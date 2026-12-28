@@ -129,14 +129,14 @@
           "type": "question",
           "settings": {
             "question": "Wie lange dauert der Versand bei DocMed?",
-            "answer": "<p>Innerhalb Deutschlands dauert die Lieferung in der Regel 1 bis 2 Werktage. Bestellungen, die werktags bis 12:00 Uhr eingehen, verschicken wir in der Regel noch am selben Tag.</p><p>Für einzelne Artikel gelten längere Lieferzeiten. Die Angabe auf der Produktseite ist maßgeblich. Alle Länder finden Sie in den <a href=\"/policies/shipping-policy\">Versandinformationen</a>.</p>"
+            "answer": "<p>Innerhalb Deutschlands dauert die Lieferung in der Regel 1 bis 3 Werktage. Bestellungen, die werktags bis 12:00 Uhr eingehen, verschicken wir in der Regel noch am selben Tag.</p><p>Für einzelne Artikel gelten längere Lieferzeiten. Die Angabe auf der Produktseite ist maßgeblich. Alle Länder finden Sie in den <a href=\"/policies/shipping-policy\">Versandinformationen</a>.</p>"
           }
         },
         "question_14": {
           "type": "question",
           "settings": {
             "question": "Wie hoch sind die Versandkosten?",
-            "answer": "<p>Innerhalb Deutschlands kostet der Standardversand 4,90 € netto. Ab einem Bestellwert von 49,01 € netto ist er kostenlos. Für Produkte von <a href=\"/collections/erler-zimmer\">Erler-Zimmer</a> und für Speditionsware gelten eigene Versandkosten.</p><p>Die Kosten für andere Länder stehen in den <a href=\"/policies/shipping-policy\">Versandinformationen</a>.</p>"
+            "answer": "<p>Innerhalb Deutschlands kostet der Standardversand 4,90 € inkl. MwSt. Ab einem Bestellwert von 49,01 € inkl. MwSt. ist er kostenlos. Für Produkte von <a href=\"/collections/erler-zimmer\">Erler-Zimmer</a> und für Speditionsware gelten eigene Versandkosten.</p><p>Die Kosten für andere Länder stehen in den <a href=\"/policies/shipping-policy\">Versandinformationen</a>.</p>"
           }
         },
         "question_15": {
@@ -314,7 +314,7 @@
           "type": "question",
           "settings": {
             "question": "Wie erreiche ich DocMed?",
-            "answer": "<ul><li><strong>Telefon:</strong> +49 234 54573550, Montag bis Freitag von 8:00 bis 17:00 Uhr</li><li><strong>E-Mail:</strong> shop@docmed.de</li><li><strong>Anschrift:</strong> DocMed GmbH, Lothringer Höhe 1, 44805 Bochum</li></ul>"
+            "answer": "<ul><li><strong>Telefon:</strong> +49 234 54573550, 24 Stunden am Tag</li><li><strong>E-Mail:</strong> shop@docmed.de</li><li><strong>Anschrift:</strong> DocMed GmbH, Lothringer Höhe 1, 44805 Bochum</li></ul>"
           }
         },
         "question_41": {

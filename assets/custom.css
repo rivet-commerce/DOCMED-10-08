@@ -307,3 +307,11 @@ html body .contact .button { min-height: var(--dm-btn-h); padding: 0 24px; }
   html body .shopify-policy__body th, html body .shopify-policy__body td { min-width: 100px; }
   html body main [class^="ai-text-image__inner-"] { grid-template-columns: minmax(0, 1fr) !important; }
 }
+
+/* 33. Suche: Filterzeile buendig zum Seitenraster */
+@media screen and (min-width: 990px) {
+  #main-search-filters.facets-wrapper { padding-right: 40px; }
+  #main-search-filters .facets-container-drawer { margin: 10px 0 20px; align-items: center; }
+  #main-search-filters .facets-container-drawer .mobile-facets__wrapper { margin: 0 28px 0 0; }
+  #main-search-filters .product-count { margin: 0 0 0 32px; align-self: center; }
+}
