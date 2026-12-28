@@ -132,3 +132,19 @@ html body .reputon-carousel .reputon-single-review .reputon-top-part { flex: 1 1
 html body .reputon-carousel .reputon-reviews-head,
 html body .reputon-carousel .reputon-single-review .reputon-top-part { border-radius: var(--dm-r-box) !important; }
 html body .reputon-carousel .reputon-leave-review { min-height: var(--dm-btn-h) !important; padding: 0 24px !important; border-radius: var(--dm-r-btn) !important; }
+
+/* Form der Buttons bleibt auch bei Hover, Fokus und Klick gleich */
+html body .banner__buttons a.button:is(:hover, :focus, :active, :visited),
+html body .cart__warnings a.button:is(:hover, :focus, :active, :visited),
+html body .dm-ab__btn:is(:hover, :focus, :active, :visited),
+html body [class^="dm-knowledge__button-"]:is(:hover, :focus, :active, :visited),
+html body .dm-quote__btn:is(:hover, :focus, :active, :visited),
+html body .footer .footer-block__button-wrap a.footer-block__button:is(:hover, :focus, :active, :visited) {
+  min-height: var(--dm-btn-h);
+  padding: 0 24px;
+  border-radius: var(--dm-r-btn);
+  font-size: 15px;
+  line-height: 1.2;
+}
+html body .footer .footer-block__button-wrap a.footer-block__button:is(:hover, :focus, :active, :visited) { display: inline-flex; }
+html body .pro_qtyside .product-form__submit:is(:hover, :focus, :active) { border-radius: var(--dm-r-btn); }
