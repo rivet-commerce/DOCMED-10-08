@@ -148,3 +148,75 @@ html body .footer .footer-block__button-wrap a.footer-block__button:is(:hover, :
 }
 html body .footer .footer-block__button-wrap a.footer-block__button:is(:hover, :focus, :active, :visited) { display: inline-flex; }
 html body .pro_qtyside .product-form__submit:is(:hover, :focus, :active) { border-radius: var(--dm-r-btn); }
+
+/* ===== Mobil-Runde 28.12.2026 ===== */
+
+/* 14. Alle Theme-Buttons rund (Desktop und mobil) */
+:root { --buttons-radius: 999px; --buttons-radius-outset: 999px; }
+html body .load-more a.button,
+html body .cart__checkout-button.button,
+html body .mobile-facets__footer .button,
+html body .ang__btn, html body .ang__add,
+html body .wdr__btn,
+html body .kc-hero__btn, html body .ka__btn, html body .ka2__btn,
+html body .rg-btn, html body .rg-more a,
+html body .fq__chips a { border-radius: var(--dm-r-btn) !important; min-height: var(--dm-btn-h) !important; }
+html body .load-more a.button { padding-left: 28px !important; padding-right: 28px !important; font-size: 15px !important; }
+html body .cart__checkout-button.button { font-size: 16px !important; }
+
+/* 15. Warenkorb: Mengenfeld, Empfehlungen, Bezahl-Buttons */
+html body .cart-quantity.quantity,
+html body .cart-quantity.quantity::before,
+html body .cart-quantity.quantity::after { border-radius: var(--dm-r-btn); }
+html body .dmcu__item { border: 1px solid #E3EAEE !important; border-radius: var(--dm-r-item) !important; }
+html body .cart__dynamic-checkout-buttons { margin-top: 10px !important; }
+html body shopify-accelerated-checkout-cart,
+html body shopify-accelerated-checkout {
+  --shopify-accelerated-checkout-button-border-radius: 22px;
+  --shopify-accelerated-checkout-button-block-size: 44px;
+}
+
+/* 16. FAQ ohne Kästen: gerade Trennlinien */
+@media (max-width: 989px) {
+  html body .dm-faq--two-col .dm-faq__item { border-radius: 0; }
+}
+
+@media (max-width: 767px) {
+  /* 17. Kategorietexte mobil ausblenden */
+  html body .collection-hero .dc-intro { display: none !important; }
+  html body .collection-hero .dc-title { margin-bottom: 0 !important; }
+  html body .collection-hero { padding-bottom: 16px !important; margin-bottom: 8px; }
+
+  /* 18. Suchfeld rund wie am Desktop */
+  html body .search-modal__form .field_wbinput,
+  html body .search-modal__form .search__input { border-radius: var(--dm-r-btn) !important; }
+  html body .search-modal__form .search__input { padding-left: 18px !important; }
+
+  /* 19. Überall derselbe Seitenrand: 15px */
+  html body .docmed-faq, html body .kc-faq,
+  html body .ang__hero-inner, html body .ang__body,
+  html body .wdr__hero-in, html body .wdr__body,
+  html body .kc-hero__inner, html body .ka__inner, html body .kv__inner, html body .ka2__inner,
+  html body .fq__hero-in, html body .fq__body,
+  html body .bf__hero-in, html body .bf__body,
+  html body .rg-wrap,
+  html body .dmar, html body .dmra,
+  html body .dmi, html body .dmj, html body .dmb, html body .ab, html body .jd-in, html body .jd-bar,
+  html body main [class^="ai-text-image"][class*="__inn"],
+  html body main [class^="ai-text-icon-grid"][class$="__container"],
+  html body main [class^="ai-mission-vision-"]:not([class*="__"]),
+  html body main [class^="ai-about-text-"]:not([class*="__"]),
+  html body main [class^="ai-motto-"]:not([class*="__"]) { padding-left: 15px !important; padding-right: 15px !important; }
+
+  /* 20. Vorteile auf der Startseite: Rundung wie die übrigen Kästen */
+  html body main .multicolumn-list__item.flex_direction--column { border-radius: var(--dm-r-item) !important; }
+
+  /* 21. Footer: Luft über der zweiten Spalte, keine losen Trennstriche */
+  html body .footer .footer__menus .footer-block--menu + .footer-block--menu { margin-top: 20px !important; }
+  html body .footer .footer__content-bottom .policies { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; }
+  html body .footer .footer__content-bottom .policies li::before { display: none; }
+}
+html body .cart-item__image { border-radius: var(--dm-r-item); }
+@media (max-width: 767px) {
+  html body .rg-chips { margin-left: -15px !important; margin-right: -15px !important; padding-left: 15px !important; padding-right: 15px !important; }
+}
