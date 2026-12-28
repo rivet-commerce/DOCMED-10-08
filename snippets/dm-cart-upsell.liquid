@@ -39,7 +39,11 @@
         <a class="dmcu__img" href="{{ url }}" tabindex="-1" aria-hidden="true">
           {%- assign img = v.featured_image | default: p.featured_image -%}
           {%- if img -%}
-            {{ img | image_url: width: 192 | image_tag: widths: '64, 128, 192', sizes: '64px', width: 64, height: 64, loading: 'lazy', alt: '' }}
+            {%- if place == 'page' -%}
+              {{ img | image_url: width: 192 | image_tag: widths: '64, 128, 192', sizes: '64px', width: 64, height: 64, loading: 'lazy', alt: '' }}
+            {%- else -%}
+              <span data-dm-thumb="{{ img | image_url: width: 192 }}" data-srcset="{{ img | image_url: width: 64 }} 64w, {{ img | image_url: width: 128 }} 128w, {{ img | image_url: width: 192 }} 192w" data-sizes="64px" data-size="64" hidden></span>
+            {%- endif -%}
           {%- endif -%}
         </a>
         <div class="dmcu__txt">
@@ -184,4 +188,5 @@
     });
   })();
   </script>
+  {% render 'dm-deferred-thumbs' %}
 {%- endif -%}

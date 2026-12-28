@@ -1,0 +1,40 @@
+{%- comment -%}
+  DocMed: Vorschaubilder in Such-Dropdown und Warenkorb-Drawer erst nach der
+  ersten Nutzeraktion (Maus, Touch, Taste, Klick) einsetzen. So stehen fremde
+  Produktbilder nicht als Bild im HTML und Google nimmt sie nicht als Vorschaubild.
+{%- endcomment -%}
+<script>
+  (function () {
+    if (window.__dmThumbs) return;
+    window.__dmThumbs = true;
+    var queued = false;
+    function fill() {
+      queued = false;
+      document.querySelectorAll('[data-dm-thumb]').forEach(function (el) {
+        var d = el.dataset;
+        var img = document.createElement('img');
+        img.loading = 'lazy';
+        img.alt = d.alt || '';
+        img.width = +d.size;
+        img.height = +d.size;
+        if (d.sizes) img.sizes = d.sizes;
+        if (d.srcset) img.srcset = d.srcset;
+        img.src = d.dmThumb;
+        el.replaceWith(img);
+      });
+    }
+    function queue() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(fill);
+    }
+    var events = ['pointermove', 'pointerdown', 'touchstart', 'keydown', 'click'];
+    function start() {
+      events.forEach(function (e) { document.removeEventListener(e, start, true); });
+      fill();
+      // Drawer und Suche werden per AJAX neu gerendert
+      new MutationObserver(queue).observe(document.body, { childList: true, subtree: true });
+    }
+    events.forEach(function (e) { document.addEventListener(e, start, { capture: true, passive: true }); });
+  })();
+</script>
