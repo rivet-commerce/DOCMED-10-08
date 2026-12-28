@@ -1,0 +1,134 @@
+/* DocMed – einheitliche Abstände, Rundungen und Buttons (28.12.2026)
+   Zentrale Werte hier ändern. */
+:root {
+  --dm-r-btn: 999px;
+  --dm-r-box: 18px;
+  --dm-r-item: 12px;
+  --dm-btn-h: 44px;
+  --dm-content: 1420px;
+}
+
+/* 1. Text-Buttons: gleiche Höhe und Rundung wie im Header */
+html body .banner__buttons a.button,
+html body .cart__warnings a.button,
+html body .dm-ab__btn,
+html body [class^="dm-knowledge__button-"],
+html body .dm-quote__btn,
+html body .footer .footer-block__button-wrap a.footer-block__button {
+  min-height: var(--dm-btn-h);
+  padding: 0 24px;
+  border-radius: var(--dm-r-btn);
+  font-size: 15px;
+  line-height: 1.2;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 2. Bereichsüberschriften: eine Größe, eine Schrift */
+html body .feaprod .heading h2,
+html body [class^="dm-knowledge__heading-"],
+html body .dm-ab .dm-ab__heading,
+html body .dm-faq .dm-faq__heading,
+html body .docmed-faq .docmed-faq__heading,
+html body .related-products .heading h2 {
+  font-family: var(--font-heading-family);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+html body .slideshow__text .banner__heading,
+html body .slideshow__text .banner__heading strong { font-family: var(--font-heading-family) !important; }
+
+/* 3. Rundungen: Kästen wie die Produktkarten (18px, mobil 14px), Elemente darin 12px */
+html body [class^="dm-knowledge__card-"],
+html body .dm-ab__panel,
+html body .docmed-faq__inner,
+html body .row-menu-slideshow .slider_main .slider--everywhere,
+html body .card.card--card { border-radius: var(--dm-r-box); }
+html body .dm-faq--two-col .dm-faq__item,
+html body .product__info-wrapper .docmed-option__card.docmed-option__card,
+html body .sh-advantage,
+html body .dm-quote { border-radius: var(--dm-r-item); }
+
+/* 4. Vorteils-Kästchen: Text klebt nicht mehr am Rand */
+html body .sh-advantage { height: auto; min-height: 64px; padding: 10px 12px; }
+html body .sh-advantage img { flex: 0 0 auto; margin-right: 10px; }
+html body .sh-meta_titel,
+html body .sh-meta_untertitel { line-height: 1.25; }
+
+/* 5. Kaufbereich: Menge und Warenkorb-Button gleich hoch und gleich rund */
+html body .pro_qtyside .product-form__submit { height: var(--dm-btn-h) !important; min-height: var(--dm-btn-h) !important; border-radius: var(--dm-r-btn); }
+html body .pro_qtyside .quantity { min-height: var(--dm-btn-h); border-radius: var(--dm-r-btn); }
+html body .pro_qtyside .quantity::before,
+html body .pro_qtyside .quantity::after { border-radius: var(--dm-r-btn); }
+html body .fbt-item__add { width: var(--dm-btn-h); height: var(--dm-btn-h); }
+
+/* 6. "Weitere Produkte" bündig mit den Karten darunter */
+html body .related-products .title-wrapper-with-link { padding: 0; background: transparent; }
+
+/* 7. Große Beitragskarte: Bild füllt die Höhe, keine Leerfläche unten */
+html body [class^="dm-knowledge__feature-media-"] { flex: 1 1 250px; min-height: 250px; height: auto; position: relative; }
+html body [class^="dm-knowledge__feature-media-"] img { position: absolute; inset: 0; }
+
+/* 8. Gleiche Inhaltsbreite auf großen Bildschirmen */
+html body [class^="dm-knowledge__inner-"],
+html body .dm-ab__inner,
+html body .dm-faq__inner,
+html body .docmed-faq__inner { max-width: var(--dm-content); }
+html body .feaprod > .page-width { max-width: 1500px; }
+
+@media (min-width: 992px) {
+  html body [class^="dm-knowledge-"],
+  html body .dm-ab,
+  html body .collection-hero { padding-left: 40px !important; padding-right: 40px !important; }
+
+  /* 9. Banner schließt rechts mit dem Raster ab */
+  html body .row-menu-slideshow .slider_main { flex: 1 1 0; width: auto; min-width: 0; }
+
+  /* 10. Seitenmenü: alle Zeilen gleich hoch, letzte nicht abgeschnitten */
+  html body .row-menu-slideshow #menu-drawer-custom { border-radius: var(--dm-r-box); padding-bottom: 0; }
+  html body .row-menu-slideshow .menu-drawer__menu,
+  html body .row-menu-slideshow .menu-drawer__inner-container { border-radius: var(--dm-r-box); }
+  html body .row-menu-slideshow .menu-drawer__menu > li:first-child > a { border-top: 0; border-radius: var(--dm-r-box) var(--dm-r-box) 0 0; }
+  html body .row-menu-slideshow .menu-drawer__menu > li:last-child > a { border-radius: 0 0 var(--dm-r-box) var(--dm-r-box); }
+  html body .row-menu-slideshow .menu-drawer__menu { display: flex; flex-direction: column; height: 400px; }
+  html body .row-menu-slideshow .menu-drawer__menu > li { flex: 1 0 44px; margin: 0; }
+  html body .row-menu-slideshow .menu-drawer__menu > li > a.menu-drawer__menu-item { height: 100%; padding-top: 0; padding-bottom: 0; align-items: center; }
+
+  /* 11. Widerruf-Button bündig mit der Linkspalte */
+  html body .footer .footer-block__button-wrap { margin-top: 32px; margin-left: 41px; }
+
+  /* 12. Luft zwischen Kategoriekopf und Produkten */
+  html body .collection-hero { margin-bottom: 20px; }
+}
+
+@media (max-width: 767px) {
+  html body [class^="dm-knowledge-"],
+  html body .dm-ab,
+  html body .dm-faq,
+  html body .collection-hero { padding-left: 15px !important; padding-right: 15px !important; }
+  html body .feaprod .heading h2,
+  html body [class^="dm-knowledge__heading-"],
+  html body .dm-ab .dm-ab__heading,
+  html body .dm-faq .dm-faq__heading,
+  html body .docmed-faq .docmed-faq__heading,
+  html body .related-products .heading h2 { font-size: 24px; }
+  html body [class^="dm-knowledge__feature-media-"] { flex: 0 0 190px; min-height: 190px; }
+}
+
+/* Footer-Button: Text mittig */
+html body .footer .footer-block__button-wrap a.footer-block__button { display: inline-flex; }
+
+@media (max-width: 749px) {
+  :root { --dm-r-box: 14px; }
+}
+
+/* 13. Google-Bewertungen: volle Rasterbreite, gleich hohe Karten, Button wie überall */
+html body .reputon-reviews-holder.reputon-carousel { padding-left: 0 !important; padding-right: 0 !important; }
+html body .reputon-carousel .reputon-carousel-container { width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; }
+html body .reputon-carousel .reputon-single-review,
+html body .reputon-carousel .reputon-single-review > .reputon-container { height: 100% !important; }
+html body .reputon-carousel .reputon-single-review .reputon-top-part { flex: 1 1 auto !important; }
+html body .reputon-carousel .reputon-reviews-head,
+html body .reputon-carousel .reputon-single-review .reputon-top-part { border-radius: var(--dm-r-box) !important; }
+html body .reputon-carousel .reputon-leave-review { min-height: var(--dm-btn-h) !important; padding: 0 24px !important; border-radius: var(--dm-r-btn) !important; }
