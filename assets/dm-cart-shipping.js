@@ -14,7 +14,7 @@
   const TTL = 30 * 60 * 1000;
   const QUERY = `mutation ($input: CartInput!, $country: CountryCode!) @inContext(country: $country) {
     cartCreate(input: $input) {
-      cart { deliveryGroups(first: 10) { nodes { deliveryOptions { estimatedCost { amount currencyCode } } } } }
+      cart { deliveryGroups(first: 10) { nodes { cartLines(first: 250) { nodes { id } } deliveryOptions { estimatedCost { amount currencyCode } } } } }
     }
   }`;
 
@@ -58,6 +58,9 @@
       const groups = json?.data?.cartCreate?.cart?.deliveryGroups?.nodes || [];
       // Jede Gruppe (z. B. Spedition) braucht einen Tarif, sonst lieber Fallback-Text
       if (!groups.length || groups.some((group) => !group.deliveryOptions.length)) return null;
+      // Fehlt ein Artikel in den Gruppen, ist er in dieses Land nicht lieferbar
+      const covered = groups.reduce((sum, group) => sum + group.cartLines.nodes.length, 0);
+      if (covered < new Set(input.lines.map((line) => line.merchandiseId)).size) return null;
       let amount = 0;
       let currency;
       groups.forEach((group) => {

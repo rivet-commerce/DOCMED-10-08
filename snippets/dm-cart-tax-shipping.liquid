@@ -1,10 +1,10 @@
 {%- comment -%}
   Steuersatz + Versand im Warenkorb-Slider, passend zum gewählten Land.
-  Steuersätze: Theme-Einstellungen > dm_tax_rates (Format IT:22,FI:25.5)
+  Steuersätze: Theme-Einstellungen > dm_tax_rates (Format IT:22,FI:25.5). Länder ohne Eintrag (Nicht-EU) = 0 %.
 {%- endcomment -%}
 {%- liquid
   assign country_code = localization.country.iso_code
-  assign tax_rate = nil
+  assign tax_rate = '0'
   assign tax_entries = settings.dm_tax_rates | strip_newlines | remove: ' ' | split: ','
   for entry in tax_entries
     assign parts = entry | split: ':'
@@ -29,19 +29,23 @@
         assign ship_country = 'nach ' | append: ship_country
     endcase
   endif
+  assign ship_lines = ''
+  for item in cart.items
+    if item.requires_shipping
+      assign ship_lines = ship_lines | append: item.variant_id | append: ':' | append: item.quantity | append: ','
+    endif
+  endfor
+  assign ship_lines = ship_lines | split: ',' | join: ','
 -%}
-{%- capture ship_lines -%}
-  {%- for item in cart.items -%}{{ item.variant_id }}:{{ item.quantity }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}
-{%- endcapture -%}
 {%- if settings.dm_show_tax and tax_rate != blank and customer.tax_exempt != true -%}
   <div class="totals">
     <span class="totals__subtotal">{{ 'sections.cart.dm_tax' | t }}</span>
-    <p style="font-size: 14px;">{{ 'sections.cart.dm_tax_included' | t: rate: tax_rate }}</p>
+    <p style="font-size: 14px; white-space: nowrap; flex-shrink: 0;">{{ 'sections.cart.dm_tax_included' | t: rate: tax_rate }}</p>
   </div>
 {%- endif -%}
 <div class="totals">
   <span class="totals__subtotal">{{ 'sections.cart.dm_shipping' | t: country: ship_country }}</span>
-  <p style="font-size: 14px;">
+  <p style="font-size: 14px; white-space: nowrap; flex-shrink: 0;">
     <dm-cart-shipping
       data-country="{{ country_code }}"
       data-lines="{{ ship_lines | strip }}"

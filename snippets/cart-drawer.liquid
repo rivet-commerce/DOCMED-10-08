@@ -645,8 +645,8 @@
         {%- endif -%}
         <div class="cart-drawer__footer" {{ block.shopify_attributes }}>
           <div class="totals" role="status">
-            <span class="totals__subtotal">{{ 'sections.cart.subtotal' | t }} ({{ cart.item_count }})</span>
-            <p class="product-option price-original">
+            <span class="totals__subtotal">{{ 'sections.cart.subtotal' | t }} ({{ cart.item_count }}) {% render 'dm-cart-tax-note' %}</span>
+            <p class="product-option price-original" style="white-space: nowrap; flex-shrink: 0;">
               {%- if settings.currency_code_enabled -%}
                 {{ cart.total_price | money_with_currency }}
               {%- else -%}
