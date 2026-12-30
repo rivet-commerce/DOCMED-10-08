@@ -14,14 +14,35 @@
     "cca77815-1089-4a83-a9c7-cb60f7be82d2": {
       "type": "announcement-bar",
       "blocks": {
+        "announcement_cwPNb9": {
+          "type": "announcement",
+          "settings": {
+            "text": "Zertifiziert beim Bundesministerium für Gesundheit"
+          }
+        },
+        "announcement_X84wKK": {
+          "type": "announcement",
+          "settings": {
+            "text": "Lieferung in 1–3 Werktagen"
+          }
+        },
+        "bb5e6f3d-a11a-4482-9e0f-7aba68edd82a": {
+          "type": "announcement",
+          "settings": {
+            "text": "Kostenfreier Versand ab 49€ in DE"
+          }
+        },
         "announcement_gpkid8": {
           "type": "announcement",
           "settings": {
-            "text": "Über 90.000 Zufriedene Kunden"
+            "text": "Über 80.000 Zufriedene Kunden"
           }
         }
       },
       "block_order": [
+        "announcement_cwPNb9",
+        "announcement_X84wKK",
+        "bb5e6f3d-a11a-4482-9e0f-7aba68edd82a",
         "announcement_gpkid8"
       ],
       "settings": {

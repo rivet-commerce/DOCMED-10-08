@@ -1469,6 +1469,49 @@
           </div>
 
           <div class="sh-trust">
+            <div class="sh-advantage">
+              <img src="https://cdn.shopify.com/s/files/1/0889/3356/4681/files/free-shipping.png?v=1758796995" alt="" width="23" height="23" loading="lazy" />
+              <div class="sh-meta_text">
+                {% liquid
+                  assign isNumber = settings.wbmin_order | plus: 0
+                  if isNumber != 0
+                    assign shipminprice = settings.wbmin_order | times: 100
+                  else
+                    assign ship_multicurrencies = settings.wbmin_order | split: ','
+                    for ship_multicurrency in ship_multicurrencies
+                      assign shipminprices = ship_multicurrency | split: ':'
+                      if shipminprices.first == localization.country.currency.iso_code
+                        assign shipminprice = shipminprices.last | times: 100
+                      endif
+                    endfor
+                  endif
+
+                  if localization.country.iso_code == 'CH'
+                    assign shipminprice = 250 | times: 100
+                    assign free_shipping_amount = '250,00 €'
+                  else
+                    if settings.currency_code_enabled
+                      assign free_shipping_amount = shipminprice | money_with_currency
+                    else
+                      assign free_shipping_amount = shipminprice | money
+                    endif
+                  endif
+                %}
+                <p class="sh-meta_titel">{{'customer.order.free_shipping' | t}}</p>
+                <p class="sh-meta_untertitel">
+                  {{ 'customer.order.free_shipping_description' | t: amount: free_shipping_amount, country: localization.country.name }}
+                </p>
+              </div>
+            </div>
+
+            <div class="sh-advantage">
+              <img src="https://cdn.shopify.com/s/files/1/0705/2974/5186/files/klarna-svgrepo-com_3_1.svg?v=1709644222" alt="" width="23" height="23" loading="lazy" />
+              <div class="sh-meta_text">
+                <p class="sh-meta_titel">{{'customer.order.purchase_on_account' | t}}</p>
+                <p class="sh-meta_untertitel">{{'customer.order.with_klarna' | t}}</p>
+              </div>
+            </div>
+
             <div class='sh-trust__unten'>
               <div class='sh-advantage'><img src='https://cdn.shopify.com/s/files/1/0889/3356/4681/files/product-return.png?v=1758796944' alt='' width='23' height='23' loading='lazy'>
                 <div class='sh-meta_text'>
