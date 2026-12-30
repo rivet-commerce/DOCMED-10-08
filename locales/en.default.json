@@ -340,7 +340,6 @@
       "dm_tax": "Tax",
       "dm_tax_included": "{{ rate }}% included",
       "dm_shipping": "Shipping to {{ country }}",
-      "dm_shipping_free": "Free",
       "dm_shipping_checkout": "Calculated at checkout",
       "taxes_included_but_shipping_at_checkout": "Tax included and shipping calculated at checkout",
       "taxes_included_and_shipping_policy_html": "Tax included. <a href=\"{{ link }}\">Shipping</a> calculated at checkout.",

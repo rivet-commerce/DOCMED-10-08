@@ -71,9 +71,7 @@
     }
 
     show({ amount, currency }) {
-      this.textContent = amount === 0
-        ? this.dataset.free
-        : new Intl.NumberFormat(document.documentElement.lang || 'de', { style: 'currency', currency }).format(amount);
+      this.textContent = new Intl.NumberFormat(document.documentElement.lang || 'de', { style: 'currency', currency }).format(amount);
     }
 
     read(key) {
